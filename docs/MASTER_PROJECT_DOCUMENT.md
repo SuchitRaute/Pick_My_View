@@ -1,0 +1,102 @@
+# PickMyView master project document
+Experience Before You Book. The India-first platform lets customers discover a dated session, explore a layout, compare seats and continue to an authorized provider. The shell owns selection. Providers own ticket fulfilment. Every price, view and access claim carries evidence or a clear demo/unknown label.
+
+The recommended vertical slice is one original cinema. The shared revision model supports all seven confirmed domains. Build a modular monolith, relational catalogue and immutable streamed scene assets. Keep the list usable without a GPU. Drive active rendering from the display or XR runtime and qualify desktop, mobile and headset budgets separately. Preferred desktop target is 120–144 FPS with a 240 FPS stretch target. The product has no measured frame rate yet.
+
+Phase 2 develops the shell. Phases 5–7 build and benchmark the viewer. Phase 10 repeats qualification on release candidates. Venue rights, provider authorization, measured hardware coverage and privacy review govern commercial launch. Detailed ownership and decisions are indexed below.
+
+## foundation
+
+- [.env.example](../.env.example)
+- [.gitignore](../.gitignore)
+- [AGENTS.md](../AGENTS.md)
+- [README.md](../README.md)
+- [PHASE_1_COMPLETION_REPORT.md](PHASE_1_COMPLETION_REPORT.md)
+- [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)
+
+## ai
+
+- [AI_ARCHITECTURE.md](ai/AI_ARCHITECTURE.md)
+- [RECOMMENDATION_SYSTEM.md](ai/RECOMMENDATION_SYSTEM.md)
+
+## architecture
+
+- [API_ARCHITECTURE.md](architecture/API_ARCHITECTURE.md)
+- [ARCHITECTURE_DECISIONS.md](architecture/ARCHITECTURE_DECISIONS.md)
+- [HIGH_LEVEL_DESIGN.md](architecture/HIGH_LEVEL_DESIGN.md)
+- [LOW_LEVEL_DESIGN.md](architecture/LOW_LEVEL_DESIGN.md)
+- [SYSTEM_DIAGRAMS.md](architecture/SYSTEM_DIAGRAMS.md)
+- [TECH_STACK.md](architecture/TECH_STACK.md)
+
+## database
+
+- [DATABASE_DESIGN.md](database/DATABASE_DESIGN.md)
+- [ER_DIAGRAM.md](database/ER_DIAGRAM.md)
+
+## design
+
+- [DESIGN_SYSTEM.md](design/DESIGN_SYSTEM.md)
+- [UI_UX_GUIDELINES.md](design/UI_UX_GUIDELINES.md)
+
+## devops
+
+- [COST_ESTIMATION.md](devops/COST_ESTIMATION.md)
+- [DEPLOYMENT_STRATEGY.md](devops/DEPLOYMENT_STRATEGY.md)
+- [DEVELOPMENT_ENVIRONMENT.md](devops/DEVELOPMENT_ENVIRONMENT.md)
+- [ENVIRONMENT_AUDIT.md](devops/ENVIRONMENT_AUDIT.md)
+
+## product
+
+- [DOMAIN_SPECIFICATION.md](product/DOMAIN_SPECIFICATION.md)
+- [MVP_SCOPE.md](product/MVP_SCOPE.md)
+- [PRODUCT_REQUIREMENTS.md](product/PRODUCT_REQUIREMENTS.md)
+- [REQUIREMENTS_TRACEABILITY.md](product/REQUIREMENTS_TRACEABILITY.md)
+- [SOFTWARE_REQUIREMENTS.md](product/SOFTWARE_REQUIREMENTS.md)
+- [USER_JOURNEYS.md](product/USER_JOURNEYS.md)
+
+## research
+
+- [BUSINESS_MODEL.md](research/BUSINESS_MODEL.md)
+- [COMPETITOR_ANALYSIS.md](research/COMPETITOR_ANALYSIS.md)
+- [MARKET_ANALYSIS.md](research/MARKET_ANALYSIS.md)
+- [PROVIDER_INTEGRATION_FEASIBILITY.md](research/PROVIDER_INTEGRATION_FEASIBILITY.md)
+- [TECHNICAL_FEASIBILITY.md](research/TECHNICAL_FEASIBILITY.md)
+
+## roadmap
+
+- [DEVELOPMENT_ROADMAP.md](roadmap/DEVELOPMENT_ROADMAP.md)
+- [PHASE_2_HANDOFF.md](roadmap/PHASE_2_HANDOFF.md)
+- [PROJECT_BACKLOG.md](roadmap/PROJECT_BACKLOG.md)
+- [RISK_REGISTER.md](roadmap/RISK_REGISTER.md)
+
+## security
+
+- [PRIVACY_REQUIREMENTS.md](security/PRIVACY_REQUIREMENTS.md)
+- [SECURITY_ARCHITECTURE.md](security/SECURITY_ARCHITECTURE.md)
+- [THREAT_MODEL.md](security/THREAT_MODEL.md)
+
+## testing
+
+- [TESTING_STRATEGY.md](testing/TESTING_STRATEGY.md)
+
+## three-d
+
+- [3D_ENGINE_ARCHITECTURE.md](three-d/3D_ENGINE_ARCHITECTURE.md)
+- [ASSET_PIPELINE.md](three-d/ASSET_PIPELINE.md)
+- [PERFORMANCE_BUDGET.md](three-d/PERFORMANCE_BUDGET.md)
+- [SEAT_VIEW_SYSTEM.md](three-d/SEAT_VIEW_SYSTEM.md)
+
+## founder
+
+- [LEARNING_LOG.md](founder/LEARNING_LOG.md)
+- [PHASE_01_EXPLAINED.md](founder/PHASE_01_EXPLAINED.md)
+- [PROJECT_PROGRESS.md](founder/PROJECT_PROGRESS.md)
+- [README.md](founder/README.md)
+- [TECHNOLOGY_GUIDE.md](founder/TECHNOLOGY_GUIDE.md)
+
+## prompts
+
+- [PHASE_01_AMENDMENTS.md](prompts/PHASE_01_AMENDMENTS.md)
+- [PHASE_01_AUDIT_REQUIREMENTS.md](prompts/PHASE_01_AUDIT_REQUIREMENTS.md)
+- [PHASE_01_COMPLETION_PROMPT.md](prompts/PHASE_01_COMPLETION_PROMPT.md)
+- [PHASE_01_MASTER_PROMPT.md](prompts/PHASE_01_MASTER_PROMPT.md)

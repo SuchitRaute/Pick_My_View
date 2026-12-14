@@ -1,0 +1,6 @@
+# Ranking without invented evidence
+Given a session and revision, exclude withdrawn units and apply hard constraints first. A strict ₹3,000 ceiling requires a current qualifying quote in INR. Missing access evidence cannot satisfy a required step-free route. For a demo, restrict the entire request to the explicitly simulated catalogue.
+
+Normalize relevant features within the layout, such as centrality, target viewing angle, visible fraction and documented legroom. Use only factors relevant to the domain. Renormalize soft weights on available evidence, attach a coverage penalty and expose which fields are unknown. Store weights and scoring version; break ties by stable unit ID. A customer can choose aisle preference without saving an identity. If no unit qualifies, explain which constraint prevented a match and request permission before relaxing it.
+
+Create a held-out expert-labelled set stratified by domain, budget and accessibility. Measure hard-constraint violations (target zero), nDCG@5, top-k evidence coverage and factual precision. Compare against centrality-only and price-only baselines. Train personalization only after opt-in interactions, minimum coverage review, temporal holdout and a documented deletion path. Audit subgroup performance and roll back to deterministic scoring on regression.

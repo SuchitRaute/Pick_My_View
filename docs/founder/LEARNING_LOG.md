@@ -1,0 +1,16 @@
+# Learning log
+
+## Phase 1 · Design and documentation
+
+| Concept or practice | What we learned from PickMyView | Question to practise aloud |
+|---|---|---|
+| Product versus engineering requirement | The customer wants confidence about a view. The engineer needs a repeatable A/B comparison with matching lens and posture. | How would you catch a misleading comparison in a test? |
+| Versioned data | A2 in a revised auditorium might be somewhere different. Carry the session, layout edition and unit together. | Why is a row label alone an unsafe database key? |
+| Transactions and retries | Commit a complete publication and its audit event together. Check rights again on a repeated referral. | What happens if withdrawal and publication overlap? |
+| Licensing and cache design | Fast delivery depends on what the grant permits. A still can reveal the same licensed content as a model. | Which rights does a thumbnail inherit? |
+| Frame pacing | A 240 Hz period is about 4.17 ms. A fast average can hide a visibly late frame. | Which trace would persuade you that camera movement is smooth? |
+| Evidence and AI | Missing facts stay unknown, even when a fluent answer would sound plausible. | Why do hard filters run before a language model? |
+| Accessible architecture | Selection belongs to the shell. List, scene and fallback can share the same choice. | How can someone finish the task with the canvas disabled? |
+| Reproducible handover | Commit the reviewed documents, link their evidence and distinguish a design claim from an executed test. | How would the other account verify what changed? |
+
+Try explaining each answer with the fictional cinema before introducing another domain. After each future phase, add a dated section with the actual change, one observed result, one trade-off and one interview question. The [tracker](PROJECT_PROGRESS.md) records which phases have evidence.

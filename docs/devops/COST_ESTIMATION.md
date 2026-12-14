@@ -1,0 +1,6 @@
+# Cost model for a solo pilot
+Phase 1 incremental service spend is zero by design. This excludes existing hardware, time and internet. The demo can use self-authored content and local fixtures. Estimate labour separately: at a planning assumption of 40–100 hours per first original auditorium and an illustrative ₹500/hour internal rate, creation costs ₹20,000–50,000 before independent review. Obtain quotes for survey, IP licence, hardware rental and accessibility review before pricing any real venue.
+
+For a pilot scenario of 10,000 monthly previews at 8 MB mean transferred, budget 80 GB delivered plus repeat visits, origin misses and logging. At an illustrative ₹8/GB delivered the transfer component is ₹640; this is scenario arithmetic, not a vendor quote. Add fixed hosting, DB/backup storage, object storage, request charges, monitoring and regional taxes. Use measured compressed bytes and CDN contract rates at procurement.
+
+Monthly AI spend = requests × average input/output tokens × respective negotiated rates. Set a hard project quota and fallback to ranked cards. Compute break-even authorized conversions as monthly operating costs divided by net fee per settled conversion. Unknown partner terms and revision cost prevent a revenue forecast. No resources provisioned.

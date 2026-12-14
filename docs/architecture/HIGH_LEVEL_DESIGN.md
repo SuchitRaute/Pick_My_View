@@ -1,0 +1,8 @@
+# Architecture and ownership
+A server-rendered discovery shell loads the viewer only on intent. URL state owns filters and shareable session identity. Server data owns rights, revision, provenance and provider mappings. The viewer owns ephemeral camera and GPU resources. Persist pins independently so renderer recovery cannot clear the booking choice.
+
+The Nest modular monolith owns identity, catalogue, venue publication, offers, referrals and audit. PostgreSQL transactions publish a revision pointer only after all assets validate. The current publication pointer is served private, no-store. Hashes identify immutable geometry. Distribution rights determine whether bytes may be cached publicly or require an authorization check at the edge for each request. Read volatile offers separately. Never cache account responses publicly.
+
+The optional AI adapter retrieves bounded verified facts via internal interfaces, returns structured suggestions and cannot mutate bookings. Partner imports run as bounded jobs with deduplication; keep credentials server-side. Extract a worker when asset validation disrupts interactive latency, or ranking when independent compute demand is measured. Keep data ownership and contracts intact. [Diagrams](SYSTEM_DIAGRAMS.md), [database](../database/DATABASE_DESIGN.md).
+
+The same-origin ingress routes /v1 to private Nest. Geometry, observations and redirect authority have separate lifetimes. The [wire contracts](API_ARCHITECTURE.md), [publication transaction](../database/DATABASE_DESIGN.md) and [distribution rules](../three-d/ASSET_PIPELINE.md) own these boundaries.

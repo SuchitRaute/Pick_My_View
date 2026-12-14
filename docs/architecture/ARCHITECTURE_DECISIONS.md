@@ -1,0 +1,22 @@
+# Decision record
+| Decision | Status and reason | Reopen when |
+|---|---|---|
+| ADR-01. Discovery with provider handoff | Confirmed business boundary. Partner owns fulfilment. | Signed inventory/payment scope and operational owner exist. |
+| ADR-02. One backend, shared domain model | Phase 1 baseline. Solo maintenance and revision consistency favor a monolith. | Measured isolation or scaling constraint. |
+| ADR-03. Original cinema first | Recommendation. Bounded scene and rights simplify demonstration. | Founder chooses an alternative or obtains better licensed assets. |
+| ADR-04. Display-driven viewer with adaptive quality | Confirmed. One clock supports fast panels, reduced motion and constrained fallbacks. | Physical tests change per-tier budgets. |
+| ADR-05. WebGPU enhancement and tested WebGL2 path | Planned. Shared assets with per-backend visual qualification. | Device loss, shader parity or XR gates fail. |
+| ADR-06. Grounded ranking before ML | Planned. Explainable filters can operate without training data. | Consented observations and offline gains justify training. |
+
+Record date, evidence, consequences, superseded decision and affected documents on change. Update project context and acceptance criteria in the same change.
+
+## Phase 1 review decisions · 14 December 2026
+
+| ID | Accepted design and rationale | Consequence and review trigger |
+|---|---|---|
+| ADR-07 | Same-origin ingress with private Nest, guest mutation sessions and per-session idempotency. Anonymous discovery stays lightweight. | Guest sessions cannot count people. Review with identity and CSRF tests in Phase 3. |
+| ADR-08 | Separate immutable geometry, current publication and independent perishable offer observations. Each has a different authority and lifetime. | More than one read. Check revision before composing. Review cache behavior in Phase 4. |
+| ADR-09 | One versioned publication pointer per session plus immutable history and grant-aware transactions. | Retry conditional publication and outbox effects. Verify both withdrawal race orders in Phase 5. |
+| ADR-10 | Distribution rights govern access even for identical bytes. Derivatives inherit all restrictions. | Restricted delivery needs online rights checks. Revisit only with contract evidence and withdrawal drills. |
+
+These decisions refine ADR-01/02/05 without superseding them. Their owners are the [API](API_ARCHITECTURE.md), [database](../database/DATABASE_DESIGN.md) and [asset pipeline](../three-d/ASSET_PIPELINE.md).
