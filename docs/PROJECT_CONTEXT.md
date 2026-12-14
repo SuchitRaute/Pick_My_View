@@ -21,3 +21,7 @@ Phase 2.2 checkpoint 1 · 14 December 2026. The founder approved the design syst
 ## Phase 2.2 implementation checkpoint · 14 December 2026
 
 Resume found clean main at 2c9ab25, including the components and showcase beyond 5fecb84. Shared JSX tests, seat labels, modal focus return, local asset notices, the stadium masthead and both browser suites are now in place. Eight unit/contract/component tests passed. Both theme journeys passed locally. Next action at this checkpoint is a fresh lockfile install and verification of the committed tree. [Design and screenshots](design/PHASE_02_02.md)
+
+## Phase 2.4 resume · 15 December 2026
+
+The [resume instruction](prompts/PHASE_02_04_RESUME.md) arrived with a clean local main at `397b496`. That commit holds the [acceptance record and twelve production screenshots](design/PHASE_02_04.md) for implementation `b8bfb48`, which was also the GitHub main tip at intake. The outstanding task was to publish the evidence checkpoint. Phase 2.5 requires founder approval.
