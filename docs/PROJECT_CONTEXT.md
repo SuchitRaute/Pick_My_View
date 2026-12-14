@@ -9,3 +9,5 @@
 **Persistent records.** This file owns session handoff. The [tracker](../founder/PROJECT_PROGRESS.md) owns project status, the [backlog](roadmap/PROJECT_BACKLOG.md) owns pending tasks, the [roadmap](roadmap/DEVELOPMENT_ROADMAP.md) owns sequencing and the [ADR register](architecture/ARCHITECTURE_DECISIONS.md) owns decisions. Both accounts inspect status, HEAD/log and diffs before editing. A separate clone requires approved transfer.
 
 **Ongoing and next action.** The founder approved 2.1 in the [implementation prompt](prompts/PHASE_02_01_APPROVAL.md). Its sixteen recovered files are now tracked, the production build succeeds and the quality evidence is recorded in the foundation report. Await explicit Phase 2.2 approval. Both accounts resume on main using the documentation commit immediately after 142d8d0.
+
+Phase 2.2 checkpoint 1 · 14 December 2026. The founder approved the design system. The existing two palettes now have named spacing, typography, border, motion and domain colors. The three licensed variable fonts are bundled locally. Six baseline and contrast tests passed. Next checkpoint: reusable components, studio integration and preview.

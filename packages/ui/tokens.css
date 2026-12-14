@@ -11,15 +11,44 @@
   --glacier: #22d3ee;
   --cloud: #f8fafc;
   --silver: #94a3b8;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --radius-control: 0.5rem;
+  --radius-panel: 1rem;
+  --border: #667085;
+  --line: #c8d1df;
+  --link: var(--electric-blue);
+  --danger: #ae2032;
+  --shadow: 0 8px 28px rgb(16 24 40 / 0.09);
+  --disabled: 0.58;
+  --quick: 140ms;
+  --settle: 220ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --layer-popover: 4;
+  --display: clamp(2.25rem, 5vw, 4.75rem);
+  --title: clamp(1.4rem, 2.4vw, 2.25rem);
+  --caption: 0.875rem;
+  --sports: #147149;
+  --movies: #6e41bf;
+  --entertainment: #a32b76;
+  --railways: #875300;
+  --buses: #a44013;
+  --airlines: #116995;
+  --cruises: #08756a;
   --surface: var(--pearl);
   --background: var(--platinum);
   --text: var(--obsidian);
   --muted: var(--slate);
   --accent: var(--electric-blue);
   --focus: var(--electric-blue);
-  --body: Inter, system-ui, sans-serif;
-  --heading: "Plus Jakarta Sans", var(--body);
-  --metric: "JetBrains Mono", monospace;
+  --body: var(--inter, Inter), system-ui, sans-serif;
+  --heading: var(--jakarta, "Plus Jakarta Sans"), var(--body);
+  --metric: var(--jetbrains, "JetBrains Mono"), monospace;
 }
 .stage,
 [data-theme="cinematic"] {
@@ -28,5 +57,9 @@
   --text: var(--cloud);
   --muted: var(--silver);
   --focus: var(--glacier);
+  --link: var(--glacier);
+  --line: #46556e;
+  --border: var(--silver);
+  --danger: #ffabb4;
   color-scheme: dark;
 }
