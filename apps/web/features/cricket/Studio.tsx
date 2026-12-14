@@ -153,11 +153,15 @@ export default function Studio({
     setCompare(false);
     setNotice(stands[n] + " stand");
   }
+  const recommendationVersion = useRef(0);
   async function recommend() {
+    const version = ++recommendationVersion.current;
+    setSuggest(null);
     setBusy(true);
     setNotice("");
     try {
       const data = await cricketAdapter.recommend(text, prefs);
+      if (version !== recommendationVersion.current) return;
       setSuggest(data);
       setPrefs(data.preferences);
       setNotice(
@@ -166,11 +170,12 @@ export default function Studio({
           : "No adjacent seats match every filter. Change a preference to try again.",
       );
     } catch {
+      if (version !== recommendationVersion.current) return;
       setNotice(
         "Could not rank seats. Check the budget and group size, then try again.",
       );
     } finally {
-      setBusy(false);
+      if (version === recommendationVersion.current) setBusy(false);
     }
   }
   async function redirect(s: Seat) {
@@ -499,6 +504,8 @@ export default function Studio({
               </p>
               <button
                 onClick={() => {
+                  action.current++;
+                  setHandoff(false);
                   setPin(active);
                   select(pair);
                   setStand(pair.stand);
@@ -534,6 +541,12 @@ export default function Studio({
             </p>
           </div>
           <form
+            onChange={() => {
+              recommendationVersion.current++;
+              setSuggest(null);
+              setBusy(false);
+              setNotice("");
+            }}
             onSubmit={(e) => {
               e.preventDefault();
               void recommend();

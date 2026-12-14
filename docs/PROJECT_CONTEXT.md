@@ -41,3 +41,5 @@ Phase 2.5 is authorized by the [15 December attachment](prompts/PHASE_02_05_APPR
 2.5.7 adds wrapping touch controls, landscape sizing and a supported-browser fullscreen toggle. Graphics failures retain the pair in the studio shell with manual retry. The final milestone exercises the production journey, device loss and render traces.
 
 **Phase 2.5 browser acceptance, 15 December.** Resume on main at the acceptance commit immediately after aa309d4. See the [measurements, screenshots, reproduction steps and remaining limitations](design/PHASE_02_05.md). Next decision is explicit founder approval for 2.6.
+
+Phase 2.6 authorized at 8cab809. The [sports audit](design/PHASE_02_06.md) tracks findings, verification and cross-domain readiness.

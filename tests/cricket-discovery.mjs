@@ -31,7 +31,8 @@ export async function cricketJourney(browser, origin) {
           stage,
         );
       }
-      await page.goto(origin + "/cricket");
+      await page.goto(origin + "/");
+      await page.locator('a[href="/cricket"]').first().click();
       await page.waitForLoadState("networkidle");
       const bytes = await page.evaluate(() =>
         performance
@@ -71,6 +72,12 @@ export async function cricketJourney(browser, origin) {
       await button("Cinematic Dark").click();
       await button("Recommend seats").click();
       await page.locator(".suggestions button").first().waitFor();
+      await page.getByRole("spinbutton", { name: /Budget per seat/ }).fill("1");
+      assert.equal(await page.locator(".suggestions button").count(), 0);
+      await button("Recommend seats").click();
+      await page.getByText(/No adjacent seats match/).waitFor();
+      await page.reload();
+      await page.getByRole("heading", { name: "Compare your seats" }).waitFor();
       await capture("comparison");
       await page
         .getByRole("button", { name: /Continue to mock partner/ })
@@ -80,6 +87,12 @@ export async function cricketJourney(browser, origin) {
         .getByRole("heading", { name: "Partner handoff preview" })
         .waitFor();
       await capture("handoff");
+      await page.goBack();
+      await page.getByRole("heading", { name: "Compare your seats" }).waitFor();
+      await page.goForward();
+      await page
+        .getByRole("heading", { name: "Partner handoff preview" })
+        .waitFor();
       await page.getByRole("link", { name: "Return to stadium" }).click();
       await page.getByRole("heading", { name: "Compare your seats" }).waitFor();
       assert.equal(
