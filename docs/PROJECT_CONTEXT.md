@@ -29,3 +29,5 @@ The [resume instruction](prompts/PHASE_02_04_RESUME.md) arrived with a clean loc
 Phase 2.5 is authorized by the [15 December attachment](prompts/PHASE_02_05_APPROVAL.md). Follow the [sequential milestone checklist](design/PHASE_02_05.md) from baseline 7111125.
 
 2.5.2 geometry adds 128 instanced aisle steps between the eight stands and corrects the near/far stripe edges. Seat coordinates and obstacle bounds retain their existing layout revision. Next milestone is picking and selection feedback.
+
+2.5.3 interaction highlights the hovered and selected decks, enables overview pan and cancels picking after a drag, pointer cancellation or multi-touch. The DOM list still selects the same seat. Next is camera navigation.

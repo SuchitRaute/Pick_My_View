@@ -9,6 +9,7 @@ import { type Seat, seats } from "../../../../packages/cricket/model";
 type Props = {
   seat: Seat | null;
   pair: Seat | null;
+  section: number | null;
   onSeat: (s: Seat) => void;
   onStand: (i: number) => void;
   onFail: () => void;
@@ -69,18 +70,28 @@ export default function Viewer(props: Props) {
         ray.setFromCamera(mouse, camera);
         return ray.intersectObjects([seatMesh, backs, ...decks], false)[0];
       }
-      let downX = 0,
-        downY = 0;
+      const contacts = new Set<number>();
+      let tap: { id: number; x: number; y: number } | null = null;
+      let hovered: number | null = null;
       function down(e: PointerEvent) {
-        downX = e.clientX;
-        downY = e.clientY;
+        contacts.add(e.pointerId);
+        tap =
+          contacts.size === 1 && e.button === 0
+            ? { id: e.pointerId, x: e.clientX, y: e.clientY }
+            : null;
+      }
+      function cancel(e: PointerEvent) {
+        contacts.delete(e.pointerId);
+        tap = null;
+        hovered = null;
       }
       function up(e: PointerEvent) {
-        if (
-          latest.current.seat ||
-          Math.hypot(e.clientX - downX, e.clientY - downY) > 5
-        )
-          return;
+        const select =
+          tap &&
+          tap.id === e.pointerId &&
+          Math.hypot(e.clientX - tap.x, e.clientY - tap.y) <= 5;
+        cancel(e);
+        if (!select || latest.current.seat) return;
         const result = hit(e);
         if (!result) return;
         if (result.instanceId !== undefined)
@@ -89,10 +100,19 @@ export default function Viewer(props: Props) {
           latest.current.onStand(result.object.userData.stand);
       }
       function hover(e: PointerEvent) {
-        if (!latest.current.seat && !e.buttons)
-          renderer.domElement.style.cursor = hit(e) ? "pointer" : "grab";
+        if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 5)
+          tap = null;
+        if (latest.current.seat || e.buttons) return;
+        const result = hit(e);
+        hovered =
+          result?.instanceId !== undefined
+            ? seats[result.instanceId].stand
+            : (result?.object.userData.stand ?? null);
+        renderer.domElement.style.cursor = result ? "pointer" : "grab";
       }
       const canvas = renderer.domElement;
+      canvas.addEventListener("pointercancel", cancel);
+      canvas.addEventListener("pointerleave", cancel);
       canvas.addEventListener("pointerdown", down);
       canvas.addEventListener("pointerup", up);
       canvas.addEventListener("pointermove", hover);
@@ -119,6 +139,11 @@ export default function Viewer(props: Props) {
         sample = 0,
         slow = 0,
         fast = 0;
+      const deckMaterials = decks.map((deck, index) => {
+        const mesh = deck as T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
+        if (index > 0) mesh.material = mesh.material.clone();
+        return mesh.material;
+      });
       const draw = (now: number) => {
         const dt = last ? Math.min(0.08, (now - last) / 1000) : 0;
         last = now;
@@ -181,6 +206,16 @@ export default function Viewer(props: Props) {
           controls.update();
           from.copy(dest);
         } else controls.update();
+        deckMaterials.forEach((mat, i) =>
+          mat.emissive.setHex(
+            i === hovered
+              ? 0x12567a
+              : i === latest.current.section
+                ? 0x143965
+                : 0,
+          ),
+        );
+        controls.enablePan = !seat;
         const split = !!(seat && pair);
         const panel = split ? Math.floor(width / 2) : width;
         camera.aspect = panel / height;
@@ -209,6 +244,8 @@ export default function Viewer(props: Props) {
         void renderer.setAnimationLoop(null);
         observer.disconnect();
         controls.dispose();
+        canvas.removeEventListener("pointercancel", cancel);
+        canvas.removeEventListener("pointerleave", cancel);
         canvas.removeEventListener("pointerdown", down);
         canvas.removeEventListener("pointerup", up);
         canvas.removeEventListener("pointermove", hover);

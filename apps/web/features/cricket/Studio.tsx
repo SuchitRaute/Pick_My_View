@@ -237,6 +237,7 @@ export default function Studio({
               <StandMap stand={stand} onStand={changeStand} />
             ) : (
               <Viewer
+                section={open ? stand : null}
                 seat={active}
                 pair={pair}
                 onSeat={pick}
