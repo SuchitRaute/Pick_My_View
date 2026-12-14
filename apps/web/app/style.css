@@ -3,6 +3,7 @@
 @source "../features";
 @source "../../../packages/ui";
 @import "../../../packages/ui/tokens.css";
+@import "../../../packages/ui/components.css";
 * {
   box-sizing: border-box;
 }
@@ -243,4 +244,124 @@ aside > p {
 }
 .assistant form > label {
   display: grid;
+}
+
+.seat-studio {
+  color: var(--text);
+  background: var(--background);
+  min-height: 100vh;
+}
+.seat-studio header {
+  border-bottom: 1px solid var(--line);
+}
+.seat-studio header span,
+.provenance {
+  font-size: var(--caption);
+}
+.seat-studio .mast {
+  padding-block: clamp(2rem, 4vw, 4rem);
+  align-items: end;
+}
+.seat-studio .mast p:first-child {
+  font-weight: 650;
+  color: var(--link);
+}
+.seat-studio .provenance {
+  border-inline-start: 3px solid var(--tangerine);
+  padding-inline-start: 0.8rem;
+}
+.seat-studio .brand {
+  color: var(--link);
+}
+.stage,
+.panel,
+aside {
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+.stage .toolbar {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.7rem;
+}
+.map {
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: repeating-radial-gradient(
+    ellipse at center,
+    var(--surface) 0 7%,
+    var(--background) 7.4% 9%
+  );
+  overflow: hidden;
+}
+.oval {
+  background: repeating-linear-gradient(90deg, #12594f 0 9%, #104d45 9% 18%);
+  border: 2px solid var(--glacier);
+  inset: 17%;
+  box-shadow: 0 0 0 6px var(--deep-slate);
+}
+.oval:before {
+  content: "";
+  width: 12%;
+  height: 50%;
+  position: absolute;
+  transform: rotate(9deg);
+  background: #bc9f72;
+  border: 2px solid var(--pearl);
+  opacity: 0.8;
+}
+.oval span {
+  position: relative;
+  background: var(--deep-slate);
+  color: var(--cloud);
+  border-radius: 0.25rem;
+  padding: 0.2rem 0.5rem;
+  font-size: var(--caption);
+}
+.map button {
+  border-color: var(--border);
+  font-size: var(--caption);
+  padding-inline: 0.5rem;
+}
+.map button[aria-pressed="true"] {
+  background: var(--glacier);
+  color: var(--midnight);
+  font-weight: 700;
+}
+.seatgrid button svg {
+  display: inline;
+  vertical-align: middle;
+}
+.seat-studio aside > p,
+.panel article > p {
+  max-width: 65ch;
+  color: var(--muted);
+}
+.seat-studio .panel,
+.seat-studio aside {
+  border: 1px solid var(--line);
+}
+.seat-studio .assistant {
+  background: var(--background);
+  color: var(--text);
+}
+.seat-studio .assistant form {
+  max-width: 46rem;
+}
+.seat-studio h1 {
+  font-size: var(--display);
+}
+@media (max-width: 22rem) {
+  .map button {
+    font-size: 0.75rem;
+    padding-inline: 0.15rem;
+  }
+  .seat-studio {
+    padding: 0.75rem;
+  }
+}
+@theme {
+  --breakpoint-xs: 22rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-2xl: 90rem;
 }

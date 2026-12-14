@@ -23,7 +23,15 @@ import { cricketAdapter } from "./adapter";
 import type { Suggestions as ResponseData } from "../../../../packages/contracts/cricket";
 import { Facts, money } from "./SeatFacts";
 import { StandMap } from "./StandMap";
+import { ScanEye, Moon, Sun } from "lucide-react";
+import { IconButton } from "../../../../packages/ui/controls";
+import {
+  Comparison,
+  SeatButton,
+  ViewControls,
+} from "../../../../packages/ui/content";
 export default function Studio() {
+  const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false),
     [map, setMap] = useState(true),
     [stand, setStand] = useState(0),
@@ -148,12 +156,21 @@ export default function Studio() {
   const pair = compare && pin && active?.id !== pin.id ? pin : null;
   const inRow = seats.filter((s) => s.stand === stand && s.row === row);
   return (
-    <main>
+    <main className="seat-studio" data-theme={dark ? "cinematic" : "ocean"}>
       <header>
         <a href="/" className="brand">
-          <i aria-hidden="true">◉</i> PickMyView
+          <ScanEye aria-hidden="true" /> PickMyView
         </a>
-        <span>Cricket seat studio</span>
+        <div className="pm-row">
+          <span>Cricket seat studio</span>
+          <IconButton
+            label="Cinematic Dark"
+            aria-pressed={dark}
+            onClick={() => setDark(!dark)}
+          >
+            {dark ? <Sun /> : <Moon />}
+          </IconButton>
+        </div>
       </header>
       <section className="mast">
         <div>
@@ -177,20 +194,13 @@ export default function Studio() {
                   ? label(active)
                   : "Stadium overview"}
             </strong>
-            <div>
-              <button
-                aria-pressed={!map}
-                onClick={() => {
-                  error3d(false);
-                  setMap(false);
-                }}
-              >
-                3D view
-              </button>
-              <button aria-pressed={map} onClick={() => setMap(true)}>
-                2D map
-              </button>
-            </div>
+            <ViewControls
+              map={map}
+              onChange={(next) => {
+                if (!next) error3d(false);
+                setMap(next);
+              }}
+            />
           </div>
           <div ref={preview} className="view">
             {map ? (
@@ -285,15 +295,15 @@ export default function Studio() {
               <h3>Choose a seat</h3>
               <div className="seatgrid">
                 {inRow.map((s) => (
-                  <button
+                  <SeatButton
                     key={s.id}
-                    disabled={!offers[s.id]?.available}
-                    aria-label={"Seat " + label(s)}
-                    aria-pressed={active?.id === s.id}
-                    onClick={() => pick(s)}
+                    available={Boolean(offers[s.id]?.available)}
+                    label={"Seat " + label(s)}
+                    selected={active?.id === s.id}
+                    onSelect={() => pick(s)}
                   >
                     {s.number}
-                  </button>
+                  </SeatButton>
                 ))}
               </div>
               {active && (
@@ -340,9 +350,9 @@ export default function Studio() {
         {notice}
       </p>
       {active && (
-        <section className="panel">
+        <section className="panel" data-theme={pair ? "cinematic" : undefined}>
           <h2>{pair ? "Compare your seats" : "Your seat view"}</h2>
-          <div className="comparison">
+          <Comparison>
             {[active, ...(pair ? [pair] : [])].map((s) => (
               <article key={s.id}>
                 <h3>{label(s)}</h3>
@@ -366,7 +376,7 @@ export default function Studio() {
                 </button>
               </article>
             ))}
-          </div>
+          </Comparison>
           <details>
             <summary>How the estimated score works</summary>
             <p>
@@ -379,7 +389,7 @@ export default function Studio() {
         </section>
       )}
       {open && (
-        <section className="panel assistant">
+        <section className="panel assistant" data-theme="cinematic">
           <div>
             <p className="kicker">Seat assistant</p>
             <h2>Find seats together</h2>
