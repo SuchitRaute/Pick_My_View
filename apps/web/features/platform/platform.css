@@ -60,6 +60,7 @@
   font-weight: 600;
 }
 .head-actions .member-link {
+  white-space: nowrap;
   color: var(--link);
   padding: 0.45rem 0.9rem;
   border: 1px solid var(--line);
@@ -620,10 +621,11 @@
 }
 @media (max-width: 40rem) {
   .head-actions {
-    gap: 0.6rem;
+    gap: 0.25rem;
   }
   .head-inner {
     min-height: 3.8rem;
+    gap: 0.4rem;
   }
   .head-actions > .member-link {
     padding: 0.3rem 0.5rem;
@@ -720,7 +722,7 @@
     margin-block: 1.35rem;
   }
 }
-@media (max-width: 23rem) {
+@media (max-width: 24rem) {
   .head-actions > a[aria-label="Favorites"] {
     display: none;
   }

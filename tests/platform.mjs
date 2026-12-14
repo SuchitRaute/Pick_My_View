@@ -210,6 +210,24 @@ export async function platformJourney(browser, origin) {
   await heading("Guest profile").waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await visit("/");
+  for (const width of [320, 375, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const memberLink = page.getByRole("link", { name: "Sign in", exact: true });
+    assert.ok(
+      await memberLink.evaluate((link) => {
+        const text = Array.from(link.childNodes).find(
+          (node) => node.textContent === "Sign in",
+        );
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        return (
+          range.getClientRects().length === 1 &&
+          document.documentElement.scrollWidth <= innerWidth
+        );
+      }),
+      "Guest header must fit on one line at " + width,
+    );
+  }
   await shot("mobile-home");
   const menu = page.locator("summary").filter({ hasText: "Navigation menu" });
   await menu.focus();
