@@ -20,3 +20,5 @@ Try explaining each answer with a Wankhede seat comparison before introducing an
 **Phase 2.0 · 14 December 2026.** Two passing tests establish specific facts about the cricket fixture. To claim that a customer can compare seats by keyboard we still need a working build and a recorded keyboard walkthrough. Interview practice: name the exact observation that would support each claim.
 
 Phase 2.1 lesson: a successful build establishes that the page can be assembled. To check usability we opened it at three viewport sizes, entered by keyboard, compared two seats and checked recovery after a failed request. To check reproducibility we used the committed source and its lockfile.
+
+**14 December 2026 · Phase 2.2.** A seat button showed a number while its spoken name used a row and number. Using A2 consistently helps someone identify it visually or by voice. Interview practice: why test both themes during a comparison? A palette change could drop keyboard focus or reset the chosen seat even if each screenshot looks right.

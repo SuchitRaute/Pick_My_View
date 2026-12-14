@@ -18,3 +18,5 @@ Start with a matchgoer comparing two Wankhede stands. Eden Gardens and Narendra 
 Read [Phase 2 explained](PHASE_02_EXPLAINED.md) for the first verification results and the foundation approval decision.
 
 The [Phase 2 explanation](PHASE_02_EXPLAINED.md) now includes the studio build repair and the browser verification workflow.
+
+See the [Phase 2.2 studio and component screenshots](../docs/design/PHASE_02_02.md#visual-evidence) alongside the [Phase 2 explanation](PHASE_02_EXPLAINED.md).

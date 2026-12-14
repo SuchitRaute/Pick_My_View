@@ -48,7 +48,14 @@ try {
     if (children.some((child) => child.exitCode !== null))
       throw new Error("Server exited during startup");
     try {
-      ready = (await fetch(origin + "/v1/matches")).ok;
+      ready =
+        (
+          await fetch(
+            "http://127.0.0.1:" +
+              (process.env.PICKMYVIEW_API_PORT ?? 4101) +
+              "/v1/matches",
+          )
+        ).ok && (await fetch(origin + "/v1/matches")).ok;
     } catch {
       ready = false;
     }
@@ -76,7 +83,17 @@ try {
         .filter((r) => new URL(r.name).pathname.endsWith(".js"))
         .reduce((sum, r) => sum + r.encodedBodySize, 0),
     );
-    console.log("Cold studio JS encoded bytes", width, bytes);
+    const timing = await page.evaluate(() => ({
+      fcpMs: Math.round(
+        performance.getEntriesByName("first-contentful-paint")[0]?.startTime ??
+          0,
+      ),
+      fontBytes: performance
+        .getEntriesByType("resource")
+        .filter((r) => new URL(r.name).pathname.endsWith(".woff2"))
+        .reduce((n, r) => n + r.encodedBodySize, 0),
+    }));
+    console.log("Cold studio", { width, jsBytes: bytes, ...timing });
     assert.ok(
       bytes > 0 && bytes <= 220 * 1024,
       "Cold studio exceeds JS budget",
@@ -97,14 +114,65 @@ try {
     await seats.nth(1).click();
     await page.getByRole("button", { name: /Compare with/ }).click();
     await page.getByRole("heading", { name: "Compare your seats" }).waitFor();
+    const theme = page.getByRole("button", { name: "Cinematic Dark" });
+    const pairBefore = await page.locator(".comparison").innerText();
+    const selectedBefore = await page
+      .locator(".seatgrid [aria-pressed=true]")
+      .getAttribute("aria-label");
+    const scripts = () =>
+      page.evaluate(() =>
+        performance
+          .getEntriesByType("resource")
+          .filter((r) => new URL(r.name).pathname.endsWith(".js"))
+          .map((r) => r.name),
+      );
+    const before = await scripts();
+    await theme.focus();
+    await page.keyboard.press("Space");
+    assert.equal(
+      await page.locator("main").getAttribute("data-theme"),
+      "cinematic",
+    );
+    assert.ok(await theme.evaluate((el) => el === document.activeElement));
+    assert.equal(await page.locator(".comparison").innerText(), pairBefore);
+    assert.equal(
+      await page
+        .locator(".seatgrid [aria-pressed=true]")
+        .getAttribute("aria-label"),
+      selectedBefore,
+    );
+    assert.equal(
+      await page
+        .getByRole("button", { name: "2D map" })
+        .getAttribute("aria-pressed"),
+      "true",
+    );
+    await page.waitForLoadState("networkidle");
+    assert.deepEqual(await scripts(), before);
+    if (width === 1366) {
+      await page.evaluate(() => scrollTo(0, 0));
+      await page.screenshot({ path: "test-results/studio-cinematic.png" });
+    }
     const audit = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
     assert.deepEqual(
       audit.violations.map((v) => ({
         id: v.id,
         targets: v.nodes.map((n) => n.target),
       })),
+      [],
+    );
+    await theme.click();
+    if (width === 1366) {
+      await page.evaluate(() => scrollTo(0, 0));
+      await page.screenshot({ path: "test-results/studio-ocean.png" });
+    }
+    const oceanAudit = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    assert.deepEqual(
+      oceanAudit.violations.map((v) => [v.id, v.nodes.map((n) => n.html)]),
       [],
     );
     await page.screenshot({
@@ -121,7 +189,8 @@ try {
     assert.deepEqual(errors, []);
     await context.close();
   }
-  const page = await browser.newPage();
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 } });
+  assert.equal((await page.goto(origin + "/design-system")).status(), 404);
   await page.route("**/v1/matches", (r) =>
     r.fulfill({ status: 503, body: "unavailable" }),
   );
@@ -130,6 +199,48 @@ try {
   await page.unroute("**/v1/matches");
   await page.getByRole("button", { name: "Retry match data" }).click();
   await page.getByRole("button", { name: "Explore match" }).click();
+  await page
+    .getByRole("button", { name: /^Seat / })
+    .and(page.locator(":enabled"))
+    .first()
+    .click();
+  const standTargets = await page
+    .locator(".map button")
+    .evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const r = button.getBoundingClientRect();
+        const map = button.parentElement.getBoundingClientRect();
+        return (
+          r.width >= 24 &&
+          r.height >= 24 &&
+          r.left >= map.left &&
+          r.right <= map.right &&
+          r.top >= map.top &&
+          r.bottom <= map.bottom
+        );
+      }),
+    );
+  assert.equal(standTargets.length, 8);
+  assert.ok(
+    standTargets.every(Boolean),
+    "Every stand target fits the small mobile map",
+  );
+  const chosen = page.locator(".seatgrid [aria-pressed=true]");
+  const chosenName = await chosen.getAttribute("aria-label");
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "gpu", {
+      value: undefined,
+      configurable: true,
+    });
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+      if (kind.startsWith("webgl")) return null;
+      return original.call(this, kind, ...args);
+    };
+  });
+  await page.getByRole("button", { name: "3D view" }).click();
+  await page.getByText("Graphics unavailable · stand map").waitFor();
+  assert.equal(await chosen.getAttribute("aria-label"), chosenName);
   console.log(
     "Responsive, keyboard, comparison, handoff, accessibility and retry checks passed",
   );

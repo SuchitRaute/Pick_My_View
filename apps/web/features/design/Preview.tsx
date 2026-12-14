@@ -39,6 +39,7 @@ import {
 import { Toast } from "../../../../packages/ui/toast";
 import "./preview.css";
 function ContactControls() {
+  const [action, setAction] = useState("");
   const [email, setEmail] = useState(""),
     [error, setError] = useState(""),
     [password, setPassword] = useState("");
@@ -93,6 +94,22 @@ function ContactControls() {
       <Button type="submit" variant="primary">
         Check email format
       </Button>
+      <fieldset className="pm-stack">
+        <legend>Account actions</legend>
+        <div className="pm-row">
+          {["Continue with Google", "Explore as a guest", "Reset password"].map(
+            (label) => (
+              <Button
+                key={label}
+                onClick={() => setAction(label + " selected in this preview.")}
+              >
+                {label}
+              </Button>
+            ),
+          )}
+        </div>
+        <p role="status">{action}</p>
+      </fieldset>
     </form>
   );
 }
@@ -126,6 +143,7 @@ export default function Preview() {
         ]}
       />
       <div className="pm-lead">
+        <div className="pm-lead-image" aria-hidden="true" />
         <div>
           <h1>Design system</h1>
           <p>
@@ -158,7 +176,7 @@ export default function Preview() {
           ].map((color) => (
             <div key={color}>
               <i style={{ background: `var(--${color})` }} />
-              <small>{color}</small>
+              <small>{color.replaceAll("-", " ")}</small>
             </div>
           ))}
         </div>
@@ -347,7 +365,9 @@ export default function Preview() {
         </div>
       </section>
       <section id="feedback">
-        <SectionHeading title="Feedback" />
+        <SectionHeading title="Feedback">
+          Preview a notification with your device motion preference.
+        </SectionHeading>
         <div className="pm-stack">
           <Skeleton label="Loading venue preview" />
           <Progress label="Preview loading" value={60} />

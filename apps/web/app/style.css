@@ -318,6 +318,7 @@ aside {
   font-size: var(--caption);
 }
 .map button {
+  white-space: nowrap;
   border-color: var(--border);
   font-size: var(--caption);
   padding-inline: 0.5rem;
@@ -364,4 +365,55 @@ aside {
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
   --breakpoint-2xl: 90rem;
+}
+
+/* The still comes from the existing illustrative bowl and needs no renderer. */
+.seat-studio .studio-mast {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-block: var(--space-6);
+  padding: clamp(1.25rem, 4vw, 4rem);
+  min-height: clamp(14rem, 23vw, 23rem);
+  border-radius: var(--radius-panel);
+  background: var(--midnight);
+  color: var(--cloud);
+}
+.studio-mast::before,
+.pm-lead-image {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  inset-inline-start: auto;
+  width: min(65%, 48rem);
+  background:
+    linear-gradient(90deg, var(--midnight), transparent 70%),
+    url("/design/stadium-study.jpg") center 53% / cover no-repeat;
+  opacity: 0.74;
+}
+.seat-studio .studio-mast p:first-child {
+  color: var(--glacier);
+}
+.studio-mast h1 {
+  max-width: 11ch;
+}
+.seat-studio .studio-mast .provenance {
+  background: var(--midnight);
+  color: var(--cloud);
+  padding: var(--space-2) var(--space-3);
+}
+body:has(main[data-theme="cinematic"]) {
+  background: var(--midnight);
+}
+@media (max-width: 48rem) {
+  .seat-studio .studio-mast {
+    align-items: start;
+    flex-direction: column;
+  }
+  .studio-mast::before,
+  .pm-lead-image {
+    width: 100%;
+    opacity: 0.38;
+  }
 }

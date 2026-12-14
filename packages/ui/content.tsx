@@ -117,6 +117,7 @@ export function SeatButton({
 }) {
   return (
     <button
+      className="pm-seat"
       type="button"
       aria-label={label + (available ? "" : " · unavailable")}
       disabled={!available}

@@ -130,8 +130,9 @@ export const seats: Seat[] = stands.flatMap((_, stand) =>
     };
   }),
 );
-export const label = (s: Seat) =>
-  stands[s.stand] + " · " + String.fromCharCode(65 + s.row) + s.number;
+export const seatNumber = (s: Seat) =>
+  String.fromCharCode(65 + s.row) + s.number;
+export const label = (s: Seat) => stands[s.stand] + " · " + seatNumber(s);
 export type Preferences = {
   budget: number;
   party: number;

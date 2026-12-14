@@ -68,20 +68,16 @@ export function Overlay({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null),
-    trigger = useRef<HTMLSpanElement>(null),
     id = useId();
   return (
     <>
-      <span ref={trigger}>
-        <Button aria-haspopup="dialog" onClick={() => ref.current?.showModal()}>
-          {label}
-        </Button>
-      </span>
+      <Button aria-haspopup="dialog" onClick={() => ref.current?.showModal()}>
+        {label}
+      </Button>
       <dialog
         ref={ref}
         className={drawer ? "pm-overlay pm-drawer" : "pm-overlay"}
         aria-labelledby={id}
-        onClose={() => trigger.current?.querySelector("button")?.focus()}
       >
         <div className="pm-row">
           <h2 id={id}>{title}</h2>
@@ -117,14 +113,16 @@ export function Tooltip({ label, text }: { label: string; text: string }) {
   const id = useId(),
     [open, setOpen] = useState(false);
   return (
-    <span className="pm-tip">
+    <span
+      className="pm-tip"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
       <Button
         variant="tertiary"
         aria-describedby={id}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
         onClick={() => setOpen(true)}
         onKeyDown={(e) => {
           if (e.key === "Escape") setOpen(false);

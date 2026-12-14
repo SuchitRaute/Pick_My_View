@@ -19,3 +19,11 @@ The missing file contained the intended layout styles only as an import in code.
 **Evidence and next decision.** Five tests passed. A fresh checkout built successfully and Chrome completed the demo journey at three widths. Physical phones and screen-reader walkthroughs still need their own evidence. The founder now decides whether to start Phase 2.2.
 
 Phase 2.2 checkpoint 1 · 14 December 2026. The founder approved the design system. The existing two palettes now have named spacing, typography, border, motion and domain colors. The three licensed variable fonts are bundled locally. Six baseline and contrast tests passed. Next checkpoint: reusable components, studio integration and preview.
+
+## Phase 2.2 · The same seat in two themes
+
+Pick seat A2, pin it and select A3. Switching to Cinematic Dark keeps the two seats side by side. Both screens use the same controls. A visitor can try the 2D map without downloading the interactive stadium. The stadium picture, prices and visibility scores are illustrative.
+
+The private development catalogue lets the team try a form error, open a drawer by keyboard, and compare both palettes before building a new page. A Google or guest button there demonstrates the design. Account services belong to a later phase.
+
+**Interview question.** How would you prove the customer kept their seat? Record its identifier and pinned comparison, switch themes, then check both values, the focused button and the list of downloaded scripts. That is part of the production browser test. A real phone and a person using a screen reader still need their own walkthroughs. [Actual screenshots](../docs/design/PHASE_02_02.md#visual-evidence)

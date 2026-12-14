@@ -32,3 +32,7 @@ The founder approved Electric Ocean for discovery and Cinematic Dark for immersi
 ## ADR-13 · Reproducible frontend foundation · 14 December 2026
 
 Adopt the existing npm lockfile for the recovered prototype. A package-manager migration would change the dependency graph during build recovery. Use a replaceable same-origin demo adapter with runtime-validated responses, shared CSS variables for both themes, and 2D-first loading. Review npm versus pnpm when workspace packaging has a concrete need. [Foundation](FRONTEND_FOUNDATION.md)
+
+## ADR-14 · Shared seat controls and theme ownership · 14 December 2026
+
+Keep interaction state in the studio, use subtree-scoped CSS tokens for both palettes and compose the component catalogue on a development-only route. This lets a visitor switch palettes during a comparison without remounting the scene or downloading the 3D engine. Serve the existing illustrative still and licensed fonts locally. [Implementation and inventory](../design/PHASE_02_02.md)

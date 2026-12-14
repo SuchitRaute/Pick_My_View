@@ -6,6 +6,7 @@ import {
   label,
   match,
   rows,
+  seatNumber,
   seats,
   stands,
   type Seat,
@@ -172,11 +173,11 @@ export default function Studio() {
           </IconButton>
         </div>
       </header>
-      <section className="mast">
+      <section className="mast studio-mast">
         <div>
           <p>Mumbai · Cricket</p>
           <h1>Wankhede Stadium</h1>
-          <p>Experience Before You Book.</p>
+          <p>Explore the stands and compare your view of the pitch.</p>
         </div>
         <div className="provenance">
           Original stadium study
@@ -302,7 +303,7 @@ export default function Studio() {
                     selected={active?.id === s.id}
                     onSelect={() => pick(s)}
                   >
-                    {s.number}
+                    {seatNumber(s)}
                   </SeatButton>
                 ))}
               </div>

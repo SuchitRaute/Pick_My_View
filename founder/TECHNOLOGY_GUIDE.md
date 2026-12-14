@@ -33,3 +33,5 @@ For your first exercise, explain how a price can go stale while the seat's coord
 **Phase 2.0 example.** The TypeScript check accepted both projects. The webpack production build then found a missing CSS file. Keep both checks in the development workflow because they answer different questions.
 
 Phase 2.1 uses Tailwind/PostCSS for the stylesheet build, CSS variables for shared themes, Zod Mini for incoming API shapes, ESLint/Prettier for code checks and Playwright/axe for browser evidence. Tests run against the local simulated provider.
+
+**Design tokens.** A token gives a visual choice a shared name. For example, the focus ring uses the same name on both screens. Its color changes from blue to cyan so keyboard users can see which control will respond. The app serves its three fonts locally and loads the 3D library only when requested.

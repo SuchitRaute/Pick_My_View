@@ -287,3 +287,31 @@ input {
     transition-duration: 0s !important;
   }
 }
+
+.pm-seat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+}
+.pm-seat:disabled {
+  text-decoration: line-through;
+}
+
+/* Swap the palette together so intermediate colors cannot obscure labels. */
+.seat-studio header .pm-icon svg {
+  animation: pm-enter var(--quick) var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pm-skeleton {
+    animation: pm-loading var(--settle) var(--ease) both;
+  }
+  @keyframes pm-loading {
+    from {
+      opacity: var(--disabled);
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
