@@ -417,3 +417,29 @@ body:has(main[data-theme="cinematic"]) {
     opacity: 0.38;
   }
 }
+
+.camera-controls {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.camera-controls button,
+.camera-controls select {
+  min-height: 44px;
+}
+.stage:fullscreen {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  background: var(--surface, #101828);
+}
+.stage:fullscreen .view {
+  flex: 1;
+  min-height: 160px;
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .stage .view {
+    height: 62svh;
+  }
+}

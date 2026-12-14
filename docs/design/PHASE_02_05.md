@@ -22,3 +22,5 @@ Milestones track F08-F10, F17-F21 and N01/N08/N09/N12. Blender exchange uses met
 2.5.5 centralizes score weights and shows each factor's signed contribution to the difference between the selected and pinned seats. Swap perspectives exchanges the two anchors. Added deterministic score, camera and manifest regression tests. Next is GPU workload and measurement.
 
 2.5.6 skips GPU submissions for unchanged idle views, supports manual resolution ceilings and exposes an opt-in 48-frame graphicsTrace benchmark. It records frame intervals, draw calls, triangles, renderer-tracked bytes and initialization time. Next is mobile recovery.
+
+2.5.7 adds wrapping touch controls, landscape sizing and a supported-browser fullscreen toggle. Graphics failures retain the pair in the studio shell with manual retry. The final milestone exercises the production journey, device loss and render traces.

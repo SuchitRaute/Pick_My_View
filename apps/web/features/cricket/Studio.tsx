@@ -46,6 +46,10 @@ export default function Studio({
 }) {
   const initial = seats.find((s) => s.id === initialSeat && s.available);
   const initialPinned = seats.find((s) => s.id === initialPin && s.available);
+  const [fullscreenAvailable, setFullscreenAvailable] = useState(false);
+  useEffect(() => {
+    setFullscreenAvailable(document.fullscreenEnabled);
+  }, []);
   const [overview, setOverview] = useState(false);
   const [reset, setReset] = useState(0);
   const [quality, setQuality] = useState<"auto" | "low" | "high">("auto");
@@ -268,13 +272,31 @@ export default function Studio({
             )}
           </div>
           {!map && (
-            <div className="caption">
+            <div className="caption camera-controls">
               <button onClick={() => setOverview(!overview)}>
                 {overview ? "Return to selection" : "Stadium overview"}
               </button>
               <button onClick={() => setReset((n) => n + 1)}>
                 Reset camera
               </button>
+              {fullscreenAvailable && (
+                <button
+                  onClick={async () => {
+                    try {
+                      if (document.fullscreenElement)
+                        await document.exitFullscreen();
+                      else
+                        await preview.current
+                          ?.closest("section")
+                          ?.requestFullscreen();
+                    } catch {
+                      setNotice("Fullscreen is unavailable in this window.");
+                    }
+                  }}
+                >
+                  Toggle fullscreen
+                </button>
+              )}
               <label>
                 Graphics{" "}
                 <select
@@ -305,7 +327,7 @@ export default function Studio({
                 ? "Graphics unavailable · stand map"
                 : map
                   ? "Choose a stand on the map"
-                  : active
+                  : active && !overview
                     ? "Drag to look around at eye level"
                     : "Drag to rotate · scroll or pinch to zoom"}
             </span>
