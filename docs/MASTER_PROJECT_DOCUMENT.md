@@ -116,3 +116,5 @@ The [Phase 2.2 design system](design/PHASE_02_02.md) records the shared componen
 [Core platform frontend](design/PHASE_02_03.md) · [Phase 2.3 approval](prompts/PHASE_02_03_APPROVAL.md) · [Resume instruction](prompts/PHASE_02_03_RESUME.md).
 
 [Phase 2.4 cricket frontend and acceptance evidence](design/PHASE_02_04.md) · Wankhede supports seat comparison and a simulated handoff. The next approval gate is 2.5.
+
+[Phase 2.5 immersive prototype and browser evidence](design/PHASE_02_05.md)

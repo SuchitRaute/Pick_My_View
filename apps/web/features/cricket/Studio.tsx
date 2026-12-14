@@ -231,11 +231,15 @@ export default function Studio({
         <section className="stage" aria-label="Stadium preview">
           <div className="toolbar">
             <strong>
-              {pair
-                ? "Seat comparison"
-                : active
-                  ? label(active)
-                  : "Stadium overview"}
+              {overview && !map
+                ? "Stadium overview"
+                : pair
+                  ? "Seat comparison"
+                  : active
+                    ? label(active)
+                    : open && !map
+                      ? stands[stand] + " stand"
+                      : "Stadium overview"}
             </strong>
             <ViewControls
               map={map}
@@ -251,6 +255,7 @@ export default function Studio({
             ) : (
               <Viewer
                 section={open && !overview ? stand : null}
+                selected={active}
                 quality={quality}
                 reset={reset}
                 fov={fov}
@@ -477,7 +482,7 @@ export default function Studio({
           {pair && active && (
             <>
               <p>
-                {label(active)} compared with {label(pair)} � weighted score
+                {label(active)} compared with {label(pair)} · weighted score
                 differences in points:{" "}
                 {factorKeys
                   .map(
@@ -489,7 +494,7 @@ export default function Studio({
                         weights[key]
                       ).toFixed(1),
                   )
-                  .join(" � ")}
+                  .join(" · ")}
                 .
               </p>
               <button

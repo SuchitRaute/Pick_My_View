@@ -1,3 +1,4 @@
+import { immersiveJourney } from "./immersive.mjs";
 import { cricketJourney } from "./cricket-discovery.mjs";
 import { platformJourney } from "./platform.mjs";
 import assert from "node:assert/strict";
@@ -69,6 +70,7 @@ try {
     channel: process.env.PMV_BROWSER_CHANNEL || undefined,
   });
   await mkdir("test-results", { recursive: true });
+  await immersiveJourney(browser, origin);
   await cricketJourney(browser, origin);
   await platformJourney(browser, origin);
   for (const width of [390, 768, 1366]) {

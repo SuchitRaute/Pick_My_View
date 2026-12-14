@@ -12,6 +12,7 @@ import { type Seat, seats } from "../../../../packages/cricket/model";
 
 type Props = {
   seat: Seat | null;
+  selected: Seat | null;
   pair: Seat | null;
   quality: "auto" | "low" | "high";
   reset: number;
@@ -124,6 +125,49 @@ export default function Viewer(props: Props) {
         renderer.domElement.style.cursor = result ? "pointer" : "grab";
       }
       const canvas = renderer.domElement;
+      canvas.tabIndex = 0;
+      canvas.setAttribute(
+        "aria-label",
+        "Stadium camera. Arrow keys rotate. Plus and minus zoom in the overview.",
+      );
+      function cameraKey(e: KeyboardEvent) {
+        if (!controls.enabled || e.altKey || e.ctrlKey || e.metaKey) return;
+        const offset = camera.position.clone().sub(controls.target);
+        const spherical = new T.Spherical().setFromVector3(offset);
+        switch (e.key) {
+          case "ArrowLeft":
+            spherical.theta -= 0.12;
+            break;
+          case "ArrowRight":
+            spherical.theta += 0.12;
+            break;
+          case "ArrowUp":
+            spherical.phi -= 0.1;
+            break;
+          case "ArrowDown":
+            spherical.phi += 0.1;
+            break;
+          case "+":
+          case "=":
+            if (!controls.enableZoom) return;
+            spherical.radius *= 0.9;
+            break;
+          case "-":
+            if (!controls.enableZoom) return;
+            spherical.radius /= 0.9;
+            break;
+          default:
+            return;
+        }
+        e.preventDefault();
+        spherical.makeSafe();
+        camera.position
+          .copy(controls.target)
+          .add(offset.setFromSpherical(spherical));
+        controls.update();
+        dirty = true;
+      }
+      canvas.addEventListener("keydown", cameraKey);
       canvas.addEventListener("pointercancel", cancel);
       canvas.addEventListener("pointerleave", cancel);
       canvas.addEventListener("pointerdown", down);
@@ -162,6 +206,12 @@ export default function Viewer(props: Props) {
         if (index > 0) mesh.material = mesh.material.clone();
         return mesh.material;
       });
+      const indicator = new T.Mesh(
+        new T.RingGeometry(1.1, 1.45, 24),
+        new T.MeshBasicMaterial({ color: 0xff6534, side: T.DoubleSide }),
+      );
+      indicator.rotation.x = -Math.PI / 2;
+      scene.add(indicator);
       const intervals: number[] = [];
       let previousProps: Props | undefined,
         previousHover: number | null = null;
@@ -274,6 +324,10 @@ export default function Viewer(props: Props) {
           ),
         );
         controls.enablePan = !seat;
+        const selected = latest.current.selected;
+        indicator.visible = !!selected && !seat;
+        if (indicator.visible && selected)
+          indicator.position.set(...selected.position);
         const split = !!(seat && pair);
         const panel = split ? Math.floor(width / 2) : width;
         camera.aspect = panel / height;
@@ -324,6 +378,7 @@ export default function Viewer(props: Props) {
         void renderer.setAnimationLoop(null);
         observer.disconnect();
         controls.dispose();
+        canvas.removeEventListener("keydown", cameraKey);
         canvas.removeEventListener("pointercancel", cancel);
         canvas.removeEventListener("pointerleave", cancel);
         canvas.removeEventListener("pointerdown", down);
@@ -358,7 +413,7 @@ export default function Viewer(props: Props) {
     <div
       className="canvas"
       ref={host}
-      role="img"
+      role="group"
       aria-label="Illustrative cricket stadium. Use the seat controls for keyboard navigation."
     />
   );

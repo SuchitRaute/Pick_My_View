@@ -49,3 +49,7 @@ Open Indian cricket from Sports. Filter the sample cup to Mumbai, open the match
 ## Phase 2.5 immersive study
 
 The studio builds an original practice stadium in metres. Its asset revision ties each chair to the same seat in the list. Interview question: how can a guest keep comparing after a GPU failure? The shell retains both seat IDs while the viewer is replaced by the map.
+
+Pick East A2 and open 3D. The eye position comes from that row and seat in a practice layout. Pin A2, choose A3, compare, then swap perspectives. Both halves use the same lens. Virtual lines from each eye to the field explain how much a modelled rail blocks. Field visibility supplies 60 of the possible 100 points. Distance and viewing angles supply the rest.
+
+One shared chair shape is drawn many times. Holding the camera still saves GPU submissions. The extra 3D download starts when you open the viewer. The [six pictures and measurements](../docs/design/PHASE_02_05.md) show what Chrome tested. A phone-sized window cannot measure phone heat or battery life. Interview question: why can a fast average feel uneven? One slow frame interrupts movement, so we report the slow end of the frame times as well.

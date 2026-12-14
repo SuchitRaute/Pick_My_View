@@ -21,3 +21,5 @@ For Phase 2 use the complete [prototype exit checklist](PHASE_2_HANDOFF.md), inc
 **Phase 2.3** · Seven domain entries, search, favorites, simulated account flows and Wankhede studio navigation are implemented at `ba9985a`. The mobile header correction and regression check follow at `a263f5f`. Next decision is explicit founder approval for 2.4. [Phase 2.3 acceptance](../design/PHASE_02_03.md)
 
 [Phase 2.4 cricket frontend and acceptance evidence](../design/PHASE_02_04.md) · Wankhede supports seat comparison and a simulated handoff. The next approval gate is 2.5.
+
+Phase 2.5 has [browser acceptance evidence](../design/PHASE_02_05.md). Physical mid-range mobile, sustained load, screen-reader and 120-240 Hz display qualification remain open. Phase 2.6 requires founder approval.

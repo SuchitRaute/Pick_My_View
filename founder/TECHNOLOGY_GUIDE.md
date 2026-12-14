@@ -45,3 +45,5 @@ A discovery URL carries the city and search text. Browser Back can reopen the sa
 The studio reads the seat and pinned comparison from the URL. It checks their layout version and the IDs against the fixture before displaying them. The discovery form also uses the URL so city, stadium and budget filters can be reopened.
 
 Three.js turns shapes into GPU draw commands. The studio loads it when the guest requests 3D.
+
+The same practice stadium can render with WebGPU or WebGL2. A GLB bundles geometry and materials for inspection in modelling tools. The offline exporter keeps that tooling out of the customer's page download.

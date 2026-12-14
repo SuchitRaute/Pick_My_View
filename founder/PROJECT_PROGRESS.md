@@ -30,3 +30,5 @@ Phase 2.2 checkpoint 1 · 14 December 2026. The founder approved the design syst
 **15 December handover.** The tested cricket code is at `b8bfb48`. Its [report and screenshots](../docs/design/PHASE_02_04.md) were saved at `397b496`. The [resume request](../docs/prompts/PHASE_02_04_RESUME.md) authorized publishing the handover. The next decision is founder approval for Phase 2.5.
 
 Phase 2.5 started from 7111125. Rendering architecture is the first milestone. See the [live checklist](../docs/design/PHASE_02_05.md).
+
+Phase 2.5 passed its browser prototype checks. [Six screenshots and measured results](../docs/design/PHASE_02_05.md) are available. The founder decides whether to authorize 2.6.

@@ -54,3 +54,5 @@ The [subphase gates](../roadmap/PHASE_02_VERIFICATION.md) add frontline demo evi
 [Phase 2.3 evidence](../design/PHASE_02_03.md) covers the frontend simulations for F01–F02, guest discovery, search and seven domain entries for F03–F05, plus studio regression coverage for F17. Production identity, catalogue and assistive-technology acceptance retain the gates above.
 
 [Phase 2.4](../design/PHASE_02_04.md) records fixture-level evidence for F03–F05, F07, F10–F14 and F17. CR01–CR03 retain the existing model and provider limitations.
+
+Phase 2.5 prototype evidence for F08-F10, F17-F21 and N01/N08/N09/N12 is in the [immersive acceptance record](../design/PHASE_02_05.md). Production geometry, rights and hardware qualification retain their existing gates.
