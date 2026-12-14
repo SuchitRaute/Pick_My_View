@@ -1,3 +1,4 @@
+import { platformJourney } from "./platform.mjs";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { mkdir } from "node:fs/promises";
@@ -67,6 +68,7 @@ try {
     channel: process.env.PMV_BROWSER_CHANNEL || undefined,
   });
   await mkdir("test-results", { recursive: true });
+  await platformJourney(browser, origin);
   for (const width of [390, 768, 1366]) {
     const context = await browser.newContext({
       viewport: { width, height: 900 },
@@ -75,7 +77,7 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(origin);
+    await page.goto(origin + "/studio");
     await page.waitForLoadState("networkidle");
     const bytes = await page.evaluate(() =>
       performance
@@ -194,7 +196,7 @@ try {
   await page.route("**/v1/matches", (r) =>
     r.fulfill({ status: 503, body: "unavailable" }),
   );
-  await page.goto(origin);
+  await page.goto(origin + "/studio");
   await page.getByText(/Match service unavailable/).waitFor();
   await page.unroute("**/v1/matches");
   await page.getByRole("button", { name: "Retry match data" }).click();
@@ -238,9 +240,30 @@ try {
       return original.call(this, kind, ...args);
     };
   });
+  const loadedScripts = () =>
+    page.evaluate(() =>
+      performance
+        .getEntriesByType("resource")
+        .map((entry) => entry.name)
+        .filter((url) => new URL(url).pathname.endsWith(".js")),
+    );
+  const mapScripts = new Set(await loadedScripts());
   await page.getByRole("button", { name: "3D view" }).click();
   await page.getByText("Graphics unavailable · stand map").waitFor();
   assert.equal(await chosen.getAttribute("aria-label"), chosenName);
+  const viewerScripts = (await loadedScripts()).filter(
+    (url) => !mapScripts.has(url),
+  );
+  assert.ok(
+    viewerScripts.length,
+    "Activating the viewer should load additional code",
+  );
+  await page.goto(origin);
+  await page.waitForLoadState("networkidle");
+  assert.ok(
+    (await loadedScripts()).every((url) => !viewerScripts.includes(url)),
+    "Discovery must not request the viewer scripts",
+  );
   console.log(
     "Responsive, keyboard, comparison, handoff, accessibility and retry checks passed",
   );

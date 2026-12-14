@@ -138,7 +138,7 @@ export default function Preview() {
       </header>
       <Breadcrumbs
         items={[
-          { label: "Seat studio", href: "/" },
+          { label: "Seat studio", href: "/studio" },
           { label: "Design system" },
         ]}
       />

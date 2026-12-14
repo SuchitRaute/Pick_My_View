@@ -17,7 +17,7 @@ export default async function Booking({
           here. No ticket, reservation or payment has been created.
         </p>
       )}
-      <a href="/">Return to stadium</a>
+      <a href="/studio">Return to stadium</a>
     </main>
   );
 }

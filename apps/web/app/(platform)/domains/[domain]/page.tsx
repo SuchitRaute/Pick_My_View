@@ -1,0 +1,42 @@
+import { notFound } from "next/navigation";
+import {
+  category,
+  categories,
+  discovery,
+} from "../../../../features/platform/catalogue";
+import {
+  Intro,
+  DomainNav,
+  SearchForm,
+  Cards,
+} from "../../../../features/platform/Explore";
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ domain: string }>;
+}) {
+  const key = (await params).domain;
+  return { title: (category(key)?.name ?? "Category") + " · PickMyView" };
+}
+export function generateStaticParams() {
+  return categories.map((d) => ({ domain: d.slug }));
+}
+export default async function Domain({
+  params,
+}: {
+  params: Promise<{ domain: string }>;
+}) {
+  const { domain } = await params;
+  const d = category(domain);
+  if (!d) notFound();
+  return (
+    <main id="content" className="wrap subpage">
+      <DomainNav active={domain} />
+      <Intro title={d.name}>
+        Explore the {d.name.toLowerCase()} demo collection.
+      </Intro>
+      <SearchForm domain={domain} />
+      <Cards items={discovery({ domain, q: "", city: "" })} />
+    </main>
+  );
+}

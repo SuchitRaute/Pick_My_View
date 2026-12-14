@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./style.css";
 import { body, headings, metrics } from "./fonts";
 export const metadata: Metadata = {
-  title: "PickMyView · Wankhede seat studio",
+  title: "PickMyView · Experience before you book",
   description:
-    "Experience your seat before you book. Explore an original cricket stadium study in Mumbai.",
+    "Explore experiences across India and compare your view in the illustrative Wankhede seat studio.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

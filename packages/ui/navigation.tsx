@@ -27,9 +27,11 @@ export function Breadcrumbs({
 }
 export function DisclosureMenu({
   label,
+  icon,
   children,
 }: {
   label: string;
+  icon?: ReactNode;
   children: ReactNode;
 }) {
   const root = useRef<HTMLDetailsElement>(null);
@@ -44,7 +46,10 @@ export function DisclosureMenu({
         }
       }}
     >
-      <summary>{label}</summary>
+      <summary>
+        {icon}
+        {icon ? <span className="sr-only">{label}</span> : label}
+      </summary>
       <nav
         aria-label={label}
         onClick={() => {
