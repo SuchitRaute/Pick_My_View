@@ -1,0 +1,32 @@
+:root {
+  --electric-blue: #0057ff;
+  --tangerine: #ff6534;
+  --electric-cyan: #00c9e8;
+  --pearl: #fff;
+  --platinum: #f5f7fa;
+  --obsidian: #101828;
+  --slate: #475467;
+  --midnight: #080f1f;
+  --deep-slate: #162033;
+  --glacier: #22d3ee;
+  --cloud: #f8fafc;
+  --silver: #94a3b8;
+  --surface: var(--pearl);
+  --background: var(--platinum);
+  --text: var(--obsidian);
+  --muted: var(--slate);
+  --accent: var(--electric-blue);
+  --focus: var(--electric-blue);
+  --body: Inter, system-ui, sans-serif;
+  --heading: "Plus Jakarta Sans", var(--body);
+  --metric: "JetBrains Mono", monospace;
+}
+.stage,
+[data-theme="cinematic"] {
+  --background: var(--midnight);
+  --surface: var(--deep-slate);
+  --text: var(--cloud);
+  --muted: var(--silver);
+  --focus: var(--glacier);
+  color-scheme: dark;
+}

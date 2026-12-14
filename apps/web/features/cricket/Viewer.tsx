@@ -1,0 +1,231 @@
+"use client";
+import { useEffect, useRef } from "react";
+import * as T from "three/webgpu";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { buildStadium } from "../../../../packages/renderer/stadium";
+import { type Seat, seats } from "../../../../packages/cricket/model";
+
+type Props = {
+  seat: Seat | null;
+  pair: Seat | null;
+  onSeat: (s: Seat) => void;
+  onStand: (i: number) => void;
+  onFail: () => void;
+};
+export default function Viewer(props: Props) {
+  const host = useRef<HTMLDivElement>(null),
+    latest = useRef(props);
+  useEffect(() => {
+    latest.current = props;
+  }, [props]);
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    let disposed = false,
+      cleanup = () => {};
+    async function start(container: HTMLDivElement) {
+      const renderer = new T.WebGPURenderer({ antialias: true, alpha: false });
+      try {
+        await renderer.init();
+      } catch {
+        renderer.dispose();
+        throw Error("Graphics unavailable");
+      }
+      if (disposed) {
+        renderer.dispose();
+        return;
+      }
+      const { scene, seatMesh, backs, decks } = buildStadium();
+      container.appendChild(renderer.domElement);
+      const camera = new T.PerspectiveCamera(53, 1, 0.08, 2000),
+        other = camera.clone();
+      camera.position.set(119, 103, 126);
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enablePan = false;
+      controls.maxPolarAngle = Math.PI * 0.48;
+      controls.target.set(0, 1, 0);
+      controls.minDistance = 40;
+      controls.maxDistance = 350;
+      controls.update();
+      const ray = new T.Raycaster(),
+        mouse = new T.Vector2();
+      function hit(e: PointerEvent) {
+        const r = renderer.domElement.getBoundingClientRect();
+        mouse.set(
+          (2 * (e.clientX - r.left)) / r.width - 1,
+          1 - (2 * (e.clientY - r.top)) / r.height,
+        );
+        ray.setFromCamera(mouse, camera);
+        return ray.intersectObjects([seatMesh, backs, ...decks], false)[0];
+      }
+      let downX = 0,
+        downY = 0;
+      function down(e: PointerEvent) {
+        downX = e.clientX;
+        downY = e.clientY;
+      }
+      function up(e: PointerEvent) {
+        if (
+          latest.current.seat ||
+          Math.hypot(e.clientX - downX, e.clientY - downY) > 5
+        )
+          return;
+        const result = hit(e);
+        if (!result) return;
+        if (result.instanceId !== undefined)
+          latest.current.onSeat(seats[result.instanceId]);
+        else if (typeof result.object.userData.stand === "number")
+          latest.current.onStand(result.object.userData.stand);
+      }
+      function hover(e: PointerEvent) {
+        if (!latest.current.seat && !e.buttons)
+          renderer.domElement.style.cursor = hit(e) ? "pointer" : "grab";
+      }
+      const canvas = renderer.domElement;
+      canvas.addEventListener("pointerdown", down);
+      canvas.addEventListener("pointerup", up);
+      canvas.addEventListener("pointermove", hover);
+      let width = 1,
+        height = 1,
+        scale = Math.min(window.devicePixelRatio, 1.5);
+      const resize = () => {
+        width = Math.max(1, container.clientWidth);
+        height = Math.max(1, container.clientHeight);
+        renderer.setPixelRatio(scale);
+        renderer.setSize(width, height);
+      };
+      const observer = new ResizeObserver(resize);
+      observer.observe(container);
+      resize();
+      const dest = new T.Vector3(),
+        target = new T.Vector3(),
+        from = new T.Vector3(),
+        lookFrom = new T.Vector3(),
+        forward = new T.Vector3();
+      let prev = "initial",
+        elapsed = 1,
+        last = 0,
+        sample = 0,
+        slow = 0,
+        fast = 0;
+      const draw = (now: number) => {
+        const dt = last ? Math.min(0.08, (now - last) / 1000) : 0;
+        last = now;
+        if (document.hidden) return;
+        if (dt > 0.035) slow++;
+        if (dt < 0.013) fast++;
+        if (++sample === 120) {
+          const next =
+            slow > 60
+              ? Math.max(0.65, scale - 0.15)
+              : fast > 110
+                ? Math.min(1.5, window.devicePixelRatio, scale + 0.05)
+                : scale;
+          if (next !== scale) {
+            scale = next;
+            resize();
+          }
+          sample = slow = fast = 0;
+        }
+        const { seat, pair } = latest.current,
+          key = seat?.id ?? "overview";
+        if (key !== prev) {
+          from.copy(camera.position);
+          lookFrom.copy(controls.target);
+          elapsed = window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? 1
+            : 0;
+          dest.set(
+            ...(seat
+              ? seat.position
+              : ([119, 103, 126] as [number, number, number])),
+          );
+          target.set(0, seat ? 0.15 : 1, 0);
+          // Orbit around a point a few centimetres ahead of the eye, allowing seated 360-degree inspection.
+          if (seat) target.sub(dest).normalize().multiplyScalar(0.04).add(dest);
+          controls.minDistance = seat ? 0.039 : 40;
+          controls.maxDistance = seat ? 0.041 : 350;
+          controls.maxPolarAngle = seat ? Math.PI - 0.02 : Math.PI * 0.48;
+          controls.enableZoom = !seat;
+          prev = key;
+        }
+        if (elapsed < 1 || !controls.enabled) {
+          elapsed = Math.min(1, elapsed + dt / 0.65);
+          const t = elapsed * elapsed * (3 - 2 * elapsed);
+          controls.enabled = false;
+          camera.position.lerpVectors(from, dest, t);
+          controls.target.lerpVectors(lookFrom, target, t);
+          camera.lookAt(controls.target);
+          if (elapsed === 1) {
+            controls.enabled = true;
+            controls.update();
+          }
+        } else if (
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          from.distanceTo(dest) > 0
+        ) {
+          camera.position.copy(dest);
+          controls.target.copy(target);
+          controls.update();
+          from.copy(dest);
+        } else controls.update();
+        const split = !!(seat && pair);
+        const panel = split ? Math.floor(width / 2) : width;
+        camera.aspect = panel / height;
+        camera.updateProjectionMatrix();
+        renderer.setScissorTest(split);
+        renderer.setViewport(0, 0, panel, height);
+        renderer.setScissor(0, 0, panel, height);
+        renderer.render(scene, camera);
+        if (split && seat && pair) {
+          other.position.set(...pair.position);
+          camera.getWorldDirection(forward);
+          // Apply the same relative yaw around the pitch for both seat anchors.
+          const yaw =
+            Math.atan2(pair.position[0], pair.position[2]) -
+            Math.atan2(seat.position[0], seat.position[2]);
+          forward.applyAxisAngle(new T.Vector3(0, 1, 0), yaw);
+          other.lookAt(forward.add(other.position));
+          other.aspect = (width - panel) / height;
+          other.updateProjectionMatrix();
+          renderer.setViewport(panel, 0, width - panel, height);
+          renderer.setScissor(panel, 0, width - panel, height);
+          renderer.render(scene, other);
+        }
+      };
+      cleanup = () => {
+        void renderer.setAnimationLoop(null);
+        observer.disconnect();
+        controls.dispose();
+        canvas.removeEventListener("pointerdown", down);
+        canvas.removeEventListener("pointerup", up);
+        canvas.removeEventListener("pointermove", hover);
+        scene.traverse((o) => {
+          if (o instanceof T.Mesh) {
+            o.geometry.dispose();
+            for (const m of [o.material].flat()) m.dispose();
+          }
+        });
+        renderer.dispose();
+        canvas.remove();
+      };
+      await renderer.setAnimationLoop(draw);
+    }
+    start(el).catch(() => {
+      if (!disposed) latest.current.onFail();
+    });
+    return () => {
+      disposed = true;
+      cleanup();
+    };
+  }, []);
+  return (
+    <div
+      className="canvas"
+      ref={host}
+      role="img"
+      aria-label="Illustrative cricket stadium. Use the seat controls for keyboard navigation."
+    />
+  );
+}

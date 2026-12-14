@@ -1,0 +1,43 @@
+{
+  "name": "pickmyview",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/local.mjs",
+    "build": "tsc -p apps/api && next build apps/web --webpack",
+    "start": "node scripts/local.mjs --production",
+    "test": "tsx --tsconfig apps/web/tsconfig.json --test tests/*.test.ts",
+    "typecheck": "tsc -p apps/api --noEmit && tsc -p apps/web --noEmit",
+    "lint": "eslint apps packages scripts tests",
+    "format": "prettier --check apps packages scripts tests eslint.config.mjs",
+    "smoke": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11",
+    "@nestjs/core": "^11",
+    "@nestjs/platform-express": "^11",
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19",
+    "reflect-metadata": "^0.2",
+    "rxjs": "^7",
+    "three": "^0.184.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.184.0",
+    "eslint": "10.17.0",
+    "playwright": "^1",
+    "postcss": "8.5.35",
+    "prettier": "3.10.3",
+    "tailwindcss": "4.3.5",
+    "tsx": "^4",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "8.75.0"
+  }
+}

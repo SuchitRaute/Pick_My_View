@@ -12,3 +12,6 @@ playwright-report/
 test-results/
 *.log
 *.blend1
+
+next-env.d.ts
+*.tsbuildinfo

@@ -1,0 +1,486 @@
+"use client";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+import {
+  columns,
+  label,
+  match,
+  rows,
+  seats,
+  stands,
+  type Seat,
+  type Preferences,
+} from "../../../../packages/cricket/model";
+const Viewer = dynamic(() => import("./Viewer"), {
+  ssr: false,
+  loading: () => (
+    <div className="loading" role="status">
+      Preparing stadium view…
+    </div>
+  ),
+});
+import { cricketAdapter } from "./adapter";
+import type { Suggestions as ResponseData } from "../../../../packages/contracts/cricket";
+import { Facts, money } from "./SeatFacts";
+import { StandMap } from "./StandMap";
+export default function Studio() {
+  const [open, setOpen] = useState(false),
+    [map, setMap] = useState(true),
+    [stand, setStand] = useState(0),
+    [row, setRow] = useState(0);
+  const [active, select] = useState<Seat | null>(null),
+    [pin, setPin] = useState<Seat | null>(null),
+    [compare, setCompare] = useState(false);
+  const [notice, setNotice] = useState(""),
+    [graphicsError, error3d] = useState(false);
+  const [text, request] = useState(""),
+    [prefs, setPrefs] = useState<Preferences>({
+      budget: 3000,
+      party: 1,
+      shade: false,
+      access: false,
+    });
+  const [suggest, setSuggest] = useState<ResponseData | null>(null),
+    [busy, setBusy] = useState(false);
+  const [catalog, setCatalog] = useState(false),
+    [retry, setRetry] = useState(0);
+  const [offers, setOffers] = useState<
+    Record<string, { id: string; price: number; available: boolean }>
+  >({});
+  const [handoff, setHandoff] = useState(false);
+  const action = useRef(0),
+    preview = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let live = true;
+    cricketAdapter
+      .hasMatch()
+      .then((found) => {
+        if (live) {
+          setCatalog(found);
+          if (!found) setNotice("No practice match is available.");
+        }
+      })
+      .catch(() => {
+        if (live)
+          setNotice("Match service unavailable. Retry to load the demo.");
+      });
+    return () => {
+      live = false;
+    };
+  }, [retry]);
+  useEffect(() => {
+    let live = true;
+    setOffers({});
+    cricketAdapter
+      .offers(stand)
+      .then((items) => {
+        if (live) setOffers(items);
+      })
+      .catch(() => {
+        if (live) setNotice("Seat offers unavailable. Retry to reload.");
+      });
+    return () => {
+      live = false;
+    };
+  }, [stand, retry]);
+  function pick(s: Seat) {
+    action.current++;
+    setHandoff(false);
+    if (!s.available) {
+      setNotice("That demo seat is unavailable.");
+      return;
+    }
+    setOpen(true);
+    select(s);
+    setStand(s.stand);
+    setRow(s.row);
+    setCompare(false);
+    setNotice("Selected " + label(s));
+  }
+  function changeStand(n: number) {
+    action.current++;
+    setHandoff(false);
+    setOpen(true);
+    setStand(n);
+    setRow(0);
+    select(null);
+    setCompare(false);
+    setNotice(stands[n] + " stand");
+  }
+  async function recommend() {
+    setBusy(true);
+    setNotice("");
+    try {
+      const data = await cricketAdapter.recommend(text, prefs);
+      setSuggest(data);
+      setPrefs(data.preferences);
+      setNotice(
+        data.items.length
+          ? "Suggestions ready. Choose any seat."
+          : "No adjacent seats match every filter. Change a preference to try again.",
+      );
+    } catch {
+      setNotice(
+        "Could not rank seats. Check the budget and group size, then try again.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function redirect(s: Seat) {
+    const token = ++action.current;
+    setHandoff(true);
+    try {
+      const destination = await cricketAdapter.destination(s.id);
+      if (token !== action.current) return;
+      if (destination) window.location.assign(destination);
+      else
+        setNotice(
+          "Booking provider unavailable. Your selection is saved on this page.",
+        );
+    } catch {
+      if (token === action.current)
+        setNotice("Handoff unavailable. Please try again.");
+    } finally {
+      if (token === action.current) setHandoff(false);
+    }
+  }
+  const pair = compare && pin && active?.id !== pin.id ? pin : null;
+  const inRow = seats.filter((s) => s.stand === stand && s.row === row);
+  return (
+    <main>
+      <header>
+        <a href="/" className="brand">
+          <i aria-hidden="true">◉</i> PickMyView
+        </a>
+        <span>Cricket seat studio</span>
+      </header>
+      <section className="mast">
+        <div>
+          <p>Mumbai · Cricket</p>
+          <h1>Wankhede Stadium</h1>
+          <p>Experience Before You Book.</p>
+        </div>
+        <div className="provenance">
+          Original stadium study
+          <br />
+          <small>Synthetic layout, prices and availability</small>
+        </div>
+      </section>
+      <div className="studio">
+        <section className="stage" aria-label="Stadium preview">
+          <div className="toolbar">
+            <strong>
+              {pair
+                ? "Seat comparison"
+                : active
+                  ? label(active)
+                  : "Stadium overview"}
+            </strong>
+            <div>
+              <button
+                aria-pressed={!map}
+                onClick={() => {
+                  error3d(false);
+                  setMap(false);
+                }}
+              >
+                3D view
+              </button>
+              <button aria-pressed={map} onClick={() => setMap(true)}>
+                2D map
+              </button>
+            </div>
+          </div>
+          <div ref={preview} className="view">
+            {map ? (
+              <StandMap stand={stand} onStand={changeStand} />
+            ) : (
+              <Viewer
+                seat={active}
+                pair={pair}
+                onSeat={pick}
+                onStand={changeStand}
+                onFail={() => {
+                  setMap(true);
+                  error3d(true);
+                }}
+              />
+            )}
+            {pair && !map && (
+              <div className="splitLabels">
+                <span>{label(active!)}</span>
+                <span>{label(pair)}</span>
+              </div>
+            )}
+          </div>
+          <div className="caption">
+            <span>
+              {graphicsError
+                ? "Graphics unavailable · stand map"
+                : map
+                  ? "Choose a stand on the map"
+                  : active
+                    ? "Drag to look around at eye level"
+                    : "Drag to rotate · scroll or pinch to zoom"}
+            </span>
+            {active && (
+              <button onClick={() => changeStand(stand)}>
+                Back to overview
+              </button>
+            )}
+          </div>
+        </section>
+        <aside>
+          <p className="kicker">Practice fixture</p>
+          <h2>{match.title}</h2>
+          <p>
+            Choose a stand and row to inspect a seat before the simulated
+            booking handoff.
+          </p>
+          {!open ? (
+            <button
+              className="primary"
+              disabled={!catalog}
+              onClick={() => setOpen(true)}
+            >
+              Explore match
+            </button>
+          ) : (
+            <>
+              <div className="fields">
+                <label>
+                  Stand
+                  <select
+                    value={stand}
+                    onChange={(e) => changeStand(Number(e.target.value))}
+                  >
+                    {stands.map((n, i) => (
+                      <option key={n} value={i}>
+                        {n}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Row
+                  <select
+                    value={row}
+                    onChange={(e) => {
+                      setRow(+e.target.value);
+                      select(null);
+                      setCompare(false);
+                      action.current++;
+                      setHandoff(false);
+                    }}
+                  >
+                    {Array.from({ length: rows }, (_, i) => (
+                      <option key={i} value={i}>
+                        {String.fromCharCode(65 + i)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <h3>Choose a seat</h3>
+              <div className="seatgrid">
+                {inRow.map((s) => (
+                  <button
+                    key={s.id}
+                    disabled={!offers[s.id]?.available}
+                    aria-label={"Seat " + label(s)}
+                    aria-pressed={active?.id === s.id}
+                    onClick={() => pick(s)}
+                  >
+                    {s.number}
+                  </button>
+                ))}
+              </div>
+              {active && (
+                <>
+                  <h3>{label(active)}</h3>
+                  <p className="price">
+                    {money(active.price)} <small>per demo seat</small>
+                  </p>
+                  <div className="actions">
+                    <button
+                      onClick={() => {
+                        setPin(active);
+                        setCompare(false);
+                        setNotice(
+                          "Pinned " + label(active) + ". Choose another seat.",
+                        );
+                      }}
+                    >
+                      Pin for comparison
+                    </button>
+                    {pin && (
+                      <button
+                        disabled={pin.id === active.id}
+                        onClick={() => {
+                          setCompare(true);
+                        }}
+                      >
+                        Compare with {label(pin)}
+                      </button>
+                    )}
+                  </div>
+                </>
+              )}
+            </>
+          )}
+          {(!catalog || !Object.keys(offers).length) && (
+            <button onClick={() => setRetry((n) => n + 1)}>
+              Retry match data
+            </button>
+          )}
+        </aside>
+      </div>
+      <p role="status" className="notice">
+        {notice}
+      </p>
+      {active && (
+        <section className="panel">
+          <h2>{pair ? "Compare your seats" : "Your seat view"}</h2>
+          <div className="comparison">
+            {[active, ...(pair ? [pair] : [])].map((s) => (
+              <article key={s.id}>
+                <h3>{label(s)}</h3>
+                <Facts s={s} />
+                <p>
+                  {s.view.visiblePercent}% of field samples have a clear line of
+                  sight.{" "}
+                  {s.shade
+                    ? "The fixture models overhead cover."
+                    : "This seat is open to the sky."}{" "}
+                  {s.view.obstructions.length
+                    ? "Some sightlines intersect stadium structure."
+                    : ""}
+                </p>
+                <button
+                  className="primary"
+                  disabled={handoff}
+                  onClick={() => redirect(s)}
+                >
+                  Continue to mock partner · {label(s)}
+                </button>
+              </article>
+            ))}
+          </div>
+          <details>
+            <summary>How the estimated score works</summary>
+            <p>
+              Field visibility contributes 60%, distance 18%, horizontal angle
+              12% and elevation angle 10%. Each ray tests modelled rails,
+              pillars and roof. Shade and price affect recommendations
+              separately. These model estimates have no real-seat verification.
+            </p>
+          </details>
+        </section>
+      )}
+      {open && (
+        <section className="panel assistant">
+          <div>
+            <p className="kicker">Seat assistant</p>
+            <h2>Find seats together</h2>
+            <p>
+              Filter the demo by per-person budget, party size and seating
+              needs. You can always pick a different seat.
+            </p>
+          </div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void recommend();
+            }}
+          >
+            <label>
+              Your request
+              <input
+                value={text}
+                maxLength={320}
+                placeholder="Shaded seats for a family of 3 under ₹3,000"
+                onChange={(e) => request(e.target.value)}
+              />
+            </label>
+            <div className="fields">
+              <label>
+                Budget per seat (₹)
+                <input
+                  required
+                  type="number"
+                  min="1"
+                  max="100000"
+                  value={prefs.budget}
+                  onChange={(e) =>
+                    setPrefs({ ...prefs, budget: +e.target.value })
+                  }
+                />
+              </label>
+              <label>
+                Adjacent seats
+                <input
+                  required
+                  type="number"
+                  min="1"
+                  max="8"
+                  value={prefs.party}
+                  onChange={(e) =>
+                    setPrefs({ ...prefs, party: +e.target.value })
+                  }
+                />
+              </label>
+            </div>
+            <div className="checks">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={prefs.shade}
+                  onChange={(e) =>
+                    setPrefs({ ...prefs, shade: e.target.checked })
+                  }
+                />{" "}
+                Covered
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={prefs.access}
+                  onChange={(e) =>
+                    setPrefs({ ...prefs, access: e.target.checked })
+                  }
+                />{" "}
+                Step-free
+              </label>
+            </div>
+            <button className="primary" disabled={busy}>
+              {busy ? "Finding matches…" : "Recommend seats"}
+            </button>
+          </form>
+          {suggest && (
+            <div className="suggestions">
+              <h3>{suggest.mode}</h3>
+              {suggest.items.map((r) => (
+                <button
+                  key={r.id}
+                  onClick={() => pick(seats.find((s) => s.id === r.id)!)}
+                >
+                  {r.reason}
+                  <small>
+                    {r.group
+                      .map((id) => label(seats.find((s) => s.id === id)!))
+                      .join(" / ")}
+                  </small>
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+      <footer>
+        PickMyView · Mumbai stadium study · {stands.length} synthetic stands ·{" "}
+        {rows} rows per stand · {columns} seats per row
+      </footer>
+    </main>
+  );
+}
