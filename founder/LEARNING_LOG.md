@@ -22,3 +22,7 @@ Try explaining each answer with a Wankhede seat comparison before introducing an
 Phase 2.1 lesson: a successful build establishes that the page can be assembled. To check usability we opened it at three viewport sizes, entered by keyboard, compared two seats and checked recovery after a failed request. To check reproducibility we used the committed source and its lockfile.
 
 **14 December 2026 · Phase 2.2.** A seat button showed a number while its spoken name used a row and number. Using A2 consistently helps someone identify it visually or by voice. Interview practice: why test both themes during a comparison? A palette change could drop keyboard focus or reset the chosen seat even if each screenshot looks right.
+
+## Phase 2.3 · Proving a customer journey
+
+A test for a form error found two alerts because the framework also announces page changes. Checking the alert inside the form confirms the visitor gets the intended message. A mobile screenshot also showed a clipped search hint. We shortened it and used the shared menu control so Escape takes a keyboard user back to the opener. Interview exercise: save a match as a guest, try the demo account, and explain which data survives reload and sign-out. [Screens and tests](../docs/design/PHASE_02_03.md)

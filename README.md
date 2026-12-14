@@ -5,3 +5,5 @@
 Phase 1 covers planning, research, requirements analysis and system design. The [completion report](docs/PHASE_1_COMPLETION_REPORT.md) maps the 22 deliverables and records prior local prototype work. Phase 2.0 verification is complete. Phase 2.1 setup and quality checks are in the [frontend foundation guide](docs/architecture/FRONTEND_FOUNDATION.md). Start with the [founder guide](founder/README.md), [technical index](docs/MASTER_PROJECT_DOCUMENT.md) or [handover](docs/PROJECT_CONTEXT.md).
 
 The [Phase 2.2 design system](docs/design/PHASE_02_02.md) includes both studio screenshots, component inventory and clean-checkout results.
+
+The [Phase 2.3 platform report](docs/design/PHASE_02_03.md) covers discovery across seven domains, tab-local demo accounts and the cricket studio at `/studio`. It includes the production screenshots and verification results.

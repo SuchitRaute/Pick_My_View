@@ -1,6 +1,6 @@
 # Session handover · 14 December 2026
 
-**Current handover.** Phase 2.2 passed 18/18 mandatory gates from a fresh local worktree at `68e493d` on `main`. See the [acceptance record and screenshots](design/PHASE_02_02.md#acceptance-record--14-december-2026). The local handover commit immediately following that implementation contains the final documentation. Await the founder's explicit Phase 2.3 decision.
+**Current handover · Phase 2.3.** On `main`, the Phase 2.2 handover `66acc81` was followed by platform implementation `ba9985a` and the mobile header correction `a263f5f`. The documentation commit immediately following `a263f5f` holds the [acceptance results and Chrome screenshots](design/PHASE_02_03.md). Discovery is at `/`, the studio at `/studio`, and all account operations use sample data. Both accounts can resume by inspecting the local branch and the [founder tracker](../founder/PROJECT_PROGRESS.md). The next action belongs to the founder: review the evidence and decide whether to authorize 2.4.
 
 ## Earlier foundation and recovery records
 

@@ -29,3 +29,13 @@ The private development catalogue lets the team try a form error, open a drawer 
 **Interview question.** How would you prove the customer kept their seat? Record its identifier and pinned comparison, switch themes, then check both values, the focused button and the list of downloaded scripts. That is part of the production browser test. A real phone and a person using a screen reader still need their own walkthroughs. [Actual screenshots](../docs/design/PHASE_02_02.md#visual-evidence)
 
 **Verified outcome.** A separate clean folder built the same code and passed the phase checks. The first page downloaded 149.1 KiB of compressed JavaScript against an allowance of 220 KiB. The next decision belongs to the founder. [Results and limitations](../docs/design/PHASE_02_02.md#acceptance-record--14-december-2026)
+
+## Phase 2.3 · From discovery to a saved seat experience
+
+On the homepage, save Matchday at Wankhede using the heart. Search for Wankhede in Mumbai, open its studio and compare the seats. You can also browse cinema, entertainment and the four travel categories. Their catalogue entries explain the planned experiences. Only Wankhede has the interactive seat studio.
+
+Try a demo account in the same tab. Choose the supplied sample details and complete the verification screen. Open your profile to see that your saved experience is still there. Change the seat preference, reload and sign out. The preference survives the reload and signing out clears it together with your favorites. Booking history stays empty because this journey creates no reservation.
+
+**Interview lesson.** To show that a demo sign-in stays local, watch the browser’s network requests while pressing Sign in and inspect what the tab stored. The Chrome test found zero requests during that step and exactly three stored fields. The read-only sample controls let visitors practise without sharing their own details.
+
+The next founder decision is whether to authorize the cricket module in 2.4. Field checks on phones and screen-reader walkthroughs are still pending. [Test results and screenshots](../docs/design/PHASE_02_03.md)

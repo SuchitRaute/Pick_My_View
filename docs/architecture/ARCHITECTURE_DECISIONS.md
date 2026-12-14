@@ -36,3 +36,7 @@ Adopt the existing npm lockfile for the recovered prototype. A package-manager m
 ## ADR-14 · Shared seat controls and theme ownership · 14 December 2026
 
 Keep interaction state in the studio, use subtree-scoped CSS tokens for both palettes and compose the component catalogue on a development-only route. This lets a visitor switch palettes during a comparison without remounting the scene or downloading the 3D engine. Serve the existing illustrative still and licensed fonts locally. [Implementation and inventory](../design/PHASE_02_02.md)
+
+## ADR-15 · Discovery routes and sample accounts · 14 December 2026
+
+Serve the fixture catalogue and URL-backed search in a shared route group. This gives every domain a linkable entry and lets browser Back restore the search. Keep the studio at `/studio` so exploring the catalogue can defer the viewer. Only supplied sample identities can drive the account forms. A validated tab-local record holds demo membership, favorite IDs and a seat preference, allowing guest picks to survive the demo sign-in. Real identity, sessions and booking records keep their later phase owners. [Platform evidence](../design/PHASE_02_03.md)

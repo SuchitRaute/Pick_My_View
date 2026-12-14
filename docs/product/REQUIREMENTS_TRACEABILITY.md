@@ -50,3 +50,5 @@ Use the [performance thresholds and workloads](../three-d/PERFORMANCE_BUDGET.md)
 The [subphase gates](../roadmap/PHASE_02_VERIFICATION.md) add frontline demo evidence for F03–F05 (2.3), F07 and F10–F11 (2.4), F08–F10 and F17–F21 (2.5–2.6), F13–F14 and F22 (2.8), and F12 (2.9). N01, N08, N09 and N12 guide qualification in 2.5–2.10. Authorized integrations, measured hardware coverage and production release checks keep their original phase owners.
 
 [Phase 2.2 evidence](../design/PHASE_02_02.md) contributes keyboard, contrast and reflow observations to N09, illustrative fallback to N08, and a cold-shell byte measurement to N12. Their broader acceptance checks and the physical N01 gate remain open.
+
+[Phase 2.3 evidence](../design/PHASE_02_03.md) covers the frontend simulations for F01–F02, guest discovery, search and seven domain entries for F03–F05, plus studio regression coverage for F17. Production identity, catalogue and assistive-technology acceptance retain the gates above.

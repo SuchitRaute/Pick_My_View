@@ -1,6 +1,6 @@
 # Phase 2.2 design system
 
-The cricket studio at `/` is the production reference. Run `npm ci` and `npm run dev`, then visit `/design-system` on the local server for the interactive inventory. The production showcase URL returns 404. Run `npm run showcase` against the development server. For production verification, stop the development launcher, build and run `npm run smoke`. Use Playwright Chromium or set `PMV_BROWSER_CHANNEL=chrome`. [Approved scope](../prompts/PHASE_02_02_APPROVAL.md) · [Resume policy](../prompts/PHASE_02_02_RESUME.md)
+The cricket studio was the homepage in Phase 2.2. In Phase 2.3 its production route is `/studio`. Run `npm ci` and `npm run dev`, then visit `/design-system` on the local server for the interactive inventory. The production showcase URL returns 404. Run `npm run showcase` against the development server. For production verification, stop the development launcher, build and run `npm run smoke`. Use Playwright Chromium or set `PMV_BROWSER_CHANNEL=chrome`. [Approved scope](../prompts/PHASE_02_02_APPROVAL.md) · [Resume policy](../prompts/PHASE_02_02_RESUME.md)
 
 ## Identity and tokens
 
