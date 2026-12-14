@@ -1,6 +1,6 @@
 # Technology guide
 
-The stack is a plan. Phase 1 uses Markdown and Git. The numbered roadmap says when the other tools earn their place. Each row gives the tool's job, its neighbour in the system, and a small subject worth learning before using it. [Professional stack decision](../architecture/TECH_STACK.md)
+The stack is a plan. Phase 1 uses Markdown and Git. The numbered roadmap says when the other tools earn their place. Each row gives the tool's job, its neighbour in the system, and a small subject worth learning before using it. [Professional stack decision](../docs/architecture/TECH_STACK.md)
 
 | Technology | What it does and why we chose it | Where it connects | Learn first |
 |---|---|---|---|

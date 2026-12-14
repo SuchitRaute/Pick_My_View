@@ -86,13 +86,13 @@ Phase 2 develops the shell. Phases 5–7 build and benchmark the viewer. Phase 1
 - [PERFORMANCE_BUDGET.md](three-d/PERFORMANCE_BUDGET.md)
 - [SEAT_VIEW_SYSTEM.md](three-d/SEAT_VIEW_SYSTEM.md)
 
-## founder
+## Founder documentation at the project root
 
-- [LEARNING_LOG.md](founder/LEARNING_LOG.md)
-- [PHASE_01_EXPLAINED.md](founder/PHASE_01_EXPLAINED.md)
-- [PROJECT_PROGRESS.md](founder/PROJECT_PROGRESS.md)
-- [README.md](founder/README.md)
-- [TECHNOLOGY_GUIDE.md](founder/TECHNOLOGY_GUIDE.md)
+- [LEARNING_LOG.md](../founder/LEARNING_LOG.md)
+- [PHASE_01_EXPLAINED.md](../founder/PHASE_01_EXPLAINED.md)
+- [PROJECT_PROGRESS.md](../founder/PROJECT_PROGRESS.md)
+- [README.md](../founder/README.md)
+- [TECHNOLOGY_GUIDE.md](../founder/TECHNOLOGY_GUIDE.md)
 
 ## prompts
 

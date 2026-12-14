@@ -32,3 +32,7 @@ The confirmed amendments include:
 Update AGENTS.md to ensure all future master prompts, amendments, architectural decisions and development progress are preserved within the repository.
 Do not stop the remaining technical work because the original prompt is temporarily unavailable. Mark historical prompt reconciliation as pending until I provide the exact original text.
 Continue from the current progress, preserve existing work and do not begin Phase 2 without my approval.
+
+## Founder documentation location · 14 December 2026
+
+The founder requested a root-level `founder/` directory for all five guides and future phase explanations. This location supersedes the paths quoted in the archived completion prompt. The verified Phase 1 score stays at 94.1%.

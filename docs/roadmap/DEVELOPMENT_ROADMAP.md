@@ -18,4 +18,4 @@ Estimates are focused developer-weeks, excluding approvals, studies and partner 
 
 Trial failures change the supported tier, workload, release scope or schedule. Retain the full seven-domain roadmap.
 
-For Phase 2 use the complete [prototype exit checklist](PHASE_2_HANDOFF.md), including screen-reader and back navigation, source labels and the 220 KiB compressed shell gate. Record actual outcomes in the [progress tracker](../founder/PROJECT_PROGRESS.md).
+For Phase 2 use the complete [prototype exit checklist](PHASE_2_HANDOFF.md), including screen-reader and back navigation, source labels and the 220 KiB compressed shell gate. Record actual outcomes in the [progress tracker](../../founder/PROJECT_PROGRESS.md).

@@ -15,6 +15,6 @@ Begin only after the founder approves Phase 2 and chooses the fixture direction.
 | Accessible route | Repeat using a screen reader with canvas disabled. Hear both unit labels, selection, evidence status, error and recovery. Verify visible focus, logical order, sufficient contrast, 200% zoom/reflow and reduced-motion navigation. Record browser/assistive technology and applicable WCAG 2.2 AA findings. Resolve core-task failures. |
 | Failure and truthfulness | Exercise empty, offline, slow, stale, obstructed and unknown-access fixtures. Both prices show currency and observation status. Name the fixture provider and scope on the simulated path; expired mapping exposes no destination. |
 | Budget | Measure all initial route JavaScript for cold production-build discovery, compressed with the recorded transfer encoding, excluding deferred viewer code. Pass at ≤220 KiB. Archive build, route, bytes and trace. Viewer device and FPS qualification belongs to Phases 5–7/10. |
-| Handover | Record results for AT-F17 and AT-N09, open findings, fixture/build revision and founder walkthrough. Update progress, learning log and Phase 2 explanation. |
+| Handover | Record results for AT-F17 and AT-N09, open findings, fixture/build revision and founder walkthrough. Update the [progress tracker](../../founder/PROJECT_PROGRESS.md) and [learning log](../../founder/LEARNING_LOG.md). Add `founder/PHASE_02_EXPLAINED.md` to the root-level [founder guide](../../founder/README.md). |
 
 This checklist owns the Phase 2 exit used by the roadmap, backlog and testing plan.

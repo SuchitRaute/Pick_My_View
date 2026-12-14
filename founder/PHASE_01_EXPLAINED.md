@@ -55,7 +55,7 @@ The server checks the venue and role before accepting an edit. A separate review
 
 ## Where the files fit
 
-The [master index](../MASTER_PROJECT_DOCUMENT.md) links the individual files. These are the reading groups and the job of each document.
+The [master index](../docs/MASTER_PROJECT_DOCUMENT.md) links the individual files. These are the reading groups and the job of each document.
 
 | Folder | Documents and their jobs |
 |---|---|

@@ -8,7 +8,7 @@ Start with the story of one seat choice, then follow it into the engineering doc
 | See what actually exists and what happens next | [Twelve-phase progress tracker](PROJECT_PROGRESS.md) |
 | Understand a tool name from the architecture | [Technology guide](TECHNOLOGY_GUIDE.md) |
 | Practise explaining a design choice | [Learning log](LEARNING_LOG.md) |
-| Check exact requirements and owners | [Professional master index](../MASTER_PROJECT_DOCUMENT.md) |
-| Resume from another account | [Persistent handover](../PROJECT_CONTEXT.md) |
+| Check exact requirements and owners | [Professional master index](../docs/MASTER_PROJECT_DOCUMENT.md) |
+| Resume from another account | [Persistent handover](../docs/PROJECT_CONTEXT.md) |
 
 A design describes how we intend to build something. A result records what someone ran and observed. Phase 1 delivered the design. Each later phase will add its own explanation and evidence here.
