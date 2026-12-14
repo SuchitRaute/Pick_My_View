@@ -9,7 +9,10 @@ export function Facts({ s }: { s: Seat }) {
   return (
     <dl className="facts">
       {Object.entries({
-        "Demo price": money(s.price),
+        "Demo price": money(s.price) + " · synthetic layout fixture",
+        "Demo availability": s.available
+          ? "Available in the layout fixture"
+          : "Unavailable in the layout fixture",
         "Estimated visibility": s.view.score + " / 100",
         "Playing area visible": s.view.visiblePercent + "%",
         "Pitch distance": s.view.distance.toFixed(1) + " m",

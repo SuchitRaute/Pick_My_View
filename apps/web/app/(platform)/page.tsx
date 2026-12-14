@@ -93,6 +93,7 @@ export default function Home() {
         <div className="section-line">
           <div>
             <h2>Trending in Indian cricket</h2>
+            <a href="/cricket">Browse cricket fixtures</a>
             <p>A curated demo collection across three cricket cities.</p>
           </div>
         </div>

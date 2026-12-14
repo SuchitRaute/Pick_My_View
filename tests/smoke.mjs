@@ -1,3 +1,4 @@
+import { cricketJourney } from "./cricket-discovery.mjs";
 import { platformJourney } from "./platform.mjs";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -68,6 +69,7 @@ try {
     channel: process.env.PMV_BROWSER_CHANNEL || undefined,
   });
   await mkdir("test-results", { recursive: true });
+  await cricketJourney(browser, origin);
   await platformJourney(browser, origin);
   for (const width of [390, 768, 1366]) {
     const context = await browser.newContext({

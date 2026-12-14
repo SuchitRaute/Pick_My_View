@@ -2,6 +2,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import {
+  revision,
   columns,
   label,
   match,
@@ -31,15 +32,38 @@ import {
   SeatButton,
   ViewControls,
 } from "../../../../packages/ui/content";
-export default function Studio() {
+export default function Studio({
+  initialSeat,
+  initialPin,
+  initialCompare,
+}: {
+  initialSeat: string;
+  initialPin: string;
+  initialCompare: boolean;
+}) {
+  const initial = seats.find((s) => s.id === initialSeat && s.available);
+  const initialPinned = seats.find((s) => s.id === initialPin && s.available);
   const [dark, setDark] = useState(false);
-  const [open, setOpen] = useState(false),
+  const [open, setOpen] = useState(Boolean(initial)),
     [map, setMap] = useState(true),
-    [stand, setStand] = useState(0),
-    [row, setRow] = useState(0);
-  const [active, select] = useState<Seat | null>(null),
-    [pin, setPin] = useState<Seat | null>(null),
-    [compare, setCompare] = useState(false);
+    [stand, setStand] = useState(initial?.stand ?? 0),
+    [row, setRow] = useState(initial?.row ?? 0);
+  const [active, select] = useState<Seat | null>(initial ?? null),
+    [pin, setPin] = useState<Seat | null>(initialPinned ?? null),
+    [compare, setCompare] = useState(
+      initialCompare && Boolean(initial && initialPinned),
+    );
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    for (const key of ["revision", "seat", "pin", "compare"])
+      url.searchParams.delete(key);
+    if (active || pin) url.searchParams.set("revision", revision);
+    if (active) url.searchParams.set("seat", active.id);
+    if (pin) url.searchParams.set("pin", pin.id);
+    if (compare) url.searchParams.set("compare", "1");
+    if (url.href !== window.location.href)
+      window.history.replaceState(window.history.state, "", url);
+  }, [active, pin, compare]);
   const [notice, setNotice] = useState(""),
     [graphicsError, error3d] = useState(false);
   const [text, request] = useState(""),
@@ -142,8 +166,13 @@ export default function Studio() {
     try {
       const destination = await cricketAdapter.destination(s.id);
       if (token !== action.current) return;
-      if (destination) window.location.assign(destination);
-      else
+      if (destination) {
+        const url = new URL(destination, window.location.origin);
+        const other = s.id === pin?.id ? active : pin;
+        if (other && other.id !== s.id) url.searchParams.set("pin", other.id);
+        if (compare) url.searchParams.set("compare", "1");
+        window.location.assign(url);
+      } else
         setNotice(
           "Booking provider unavailable. Your selection is saved on this page.",
         );
@@ -163,7 +192,7 @@ export default function Studio() {
           <ScanEye aria-hidden="true" /> PickMyView
         </a>
         <div className="pm-row">
-          <span>Cricket seat studio</span>
+          <a href="/cricket">Cricket discovery</a>
           <IconButton
             label="Cinematic Dark"
             aria-pressed={dark}

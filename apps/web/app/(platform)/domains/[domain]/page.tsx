@@ -35,6 +35,11 @@ export default async function Domain({
       <Intro title={d.name}>
         Explore the {d.name.toLowerCase()} demo collection.
       </Intro>
+      {domain === "sports" && (
+        <a className="action" href="/cricket">
+          Explore Indian cricket
+        </a>
+      )}
       <SearchForm domain={domain} />
       <Cards items={discovery({ domain, q: "", city: "" })} />
     </main>

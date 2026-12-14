@@ -1,11 +1,17 @@
-import { seats, label } from "../../../../packages/cricket/model";
+import { seats, revision, label } from "../../../../packages/cricket/model";
 export default async function Booking({
   searchParams,
 }: {
-  searchParams: Promise<{ seat?: string }>;
+  searchParams: Promise<{ seat?: string; pin?: string; compare?: string }>;
 }) {
-  const { seat } = await searchParams,
+  const { seat, pin, compare } = await searchParams,
     s = seats.find((v) => v.id === seat && v.available);
+  const query = new URLSearchParams({ revision });
+  if (s) query.set("seat", s.id);
+  if (seats.some((v) => v.id === pin && v.available)) {
+    query.set("pin", pin!);
+    if (compare === "1") query.set("compare", "1");
+  }
   return (
     <main className="receipt">
       <a href="/">PickMyView</a>
@@ -17,7 +23,7 @@ export default async function Booking({
           here. No ticket, reservation or payment has been created.
         </p>
       )}
-      <a href="/studio">Return to stadium</a>
+      <a href={"/studio?" + query}>Return to stadium</a>
     </main>
   );
 }

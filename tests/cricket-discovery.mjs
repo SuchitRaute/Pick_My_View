@@ -1,0 +1,97 @@
+import assert from "node:assert/strict";
+import AxeBuilder from "@axe-core/playwright";
+export async function cricketJourney(browser, origin) {
+  for (const width of [390, 1366]) {
+    const ctx = await browser.newContext({
+      viewport: { width, height: 900 },
+      reducedMotion: "reduce",
+    });
+    try {
+      const page = await ctx.newPage();
+      page.setDefaultTimeout(8000);
+      const button = (name) => page.getByRole("button", { name, exact: true });
+      async function capture(stage) {
+        await page.evaluate(() => document.fonts.ready);
+        assert.ok(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          stage,
+        );
+        await page.screenshot({
+          path: "test-results/cricket-" + width + "-" + stage + ".png",
+          fullPage: true,
+        });
+        const result = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+          .analyze();
+        assert.deepEqual(
+          result.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+          [],
+          stage,
+        );
+      }
+      await page.goto(origin + "/cricket");
+      await page.waitForLoadState("networkidle");
+      const bytes = await page.evaluate(() =>
+        performance
+          .getEntriesByType("resource")
+          .filter((r) => new URL(r.name).pathname.endsWith(".js"))
+          .reduce((n, r) => n + r.encodedBodySize, 0),
+      );
+      console.log("Cold cricket discovery", { width, bytes });
+      assert.ok(bytes > 0 && bytes <= 220 * 1024);
+      await capture("discovery");
+      await page
+        .getByRole("combobox", { name: /^City/ })
+        .selectOption("Mumbai");
+      await button("Apply filters").click();
+      assert.equal(
+        await page
+          .getByRole("link", { name: "Match details", exact: true })
+          .count(),
+        1,
+      );
+      await button("Save Matchday at Wankhede").click();
+      await page
+        .getByRole("link", { name: "Match details", exact: true })
+        .click();
+      await capture("match");
+      await page.getByRole("link", { name: "Explore venue" }).click();
+      await capture("venue");
+      await page.getByLabel("Stadium section").selectOption("East");
+      await button("Show seats").click();
+      await capture("section");
+      const seat = page.getByRole("link", { name: "A2", exact: true });
+      await seat.focus();
+      await page.keyboard.press("Enter");
+      await button("Pin for comparison").click();
+      await button("Seat East · A3").click();
+      await button("Compare with East · A2").click();
+      await button("Cinematic Dark").click();
+      await button("Recommend seats").click();
+      await page.locator(".suggestions button").first().waitFor();
+      await capture("comparison");
+      await page
+        .getByRole("button", { name: /Continue to mock partner/ })
+        .first()
+        .click();
+      await page
+        .getByRole("heading", { name: "Partner handoff preview" })
+        .waitFor();
+      await capture("handoff");
+      await page.getByRole("link", { name: "Return to stadium" }).click();
+      await page.getByRole("heading", { name: "Compare your seats" }).waitFor();
+      assert.equal(
+        await button("Seat East · A3").getAttribute("aria-pressed"),
+        "true",
+      );
+      for (const id of ["eden", "narendra"]) {
+        await page.goto(origin + "/cricket/" + id + "/venue");
+        await page.getByText(/accessible routes await verification/).waitFor();
+      }
+    } finally {
+      await ctx.close();
+    }
+  }
+}
