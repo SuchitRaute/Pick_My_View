@@ -45,3 +45,7 @@ The next founder decision is whether to authorize the cricket module in 2.4. Fie
 Open Indian cricket from Sports. Filter the sample cup to Mumbai, open the match and choose the East stand. Select A2, pin it, and compare it with A3. Ask for seats within a sample budget. Continue to the simulated partner and use Return to stadium to see the comparison again. Both the price and the availability come from a synthetic fixture. Kolkata and Ahmedabad have venue and match details. Their layouts still need venue evidence.
 
 **Interview lesson.** A seat number can mean something different after a layout changes. The link contains the layout version as well as the selected seats. The studio only restores IDs that belong to its supported version. [Production screenshots and checks](../docs/design/PHASE_02_04.md)
+
+## Phase 2.5 immersive study
+
+The studio builds an original practice stadium in metres. Its asset revision ties each chair to the same seat in the list. Interview question: how can a guest keep comparing after a GPU failure? The shell retains both seat IDs while the viewer is replaced by the map.

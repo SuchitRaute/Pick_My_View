@@ -44,3 +44,5 @@ Serve the fixture catalogue and URL-backed search in a shared route group. This 
 ## ADR-16 · Cricket discovery and selection links · 14 December 2026
 
 Use validated server-rendered practice fixtures for the three venues. Only Wankhede links to the existing interactive layout. Carry the selected and pinned seat IDs with the revision in the studio URL so reload and browser history can reconstruct a comparison. Keep handoff destinations restricted by the existing adapter. [Cricket acceptance](../design/PHASE_02_04.md)
+
+Phase 2.5 retains imperative Three.js inside the lazy viewer. The studio owns selections independently of the GPU. Losing a context returns to the map and the 3D switch creates a fresh renderer. This keeps the existing WebGL fallback and one animation clock.

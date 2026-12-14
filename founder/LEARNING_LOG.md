@@ -30,3 +30,5 @@ A test for a form error found two alerts because the framework also announces pa
 ## Phase 2.4 · Test the return trip
 
 A handoff test should return to the stadium and check both seat IDs. The browser journey caught a phone layout problem after recommendations appeared. Repeating the full journey also verified the guest could still compare the same pair after returning.
+
+15 December: The seat list owns the selection. A failed graphics device can be replaced without rebuilding the guest journey.

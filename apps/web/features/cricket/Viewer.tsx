@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import * as T from "three/webgpu";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { stadiumAsset } from "../../../../packages/renderer/asset";
 import { buildStadium } from "../../../../packages/renderer/stadium";
 import { type Seat, seats } from "../../../../packages/cricket/model";
 
@@ -24,7 +25,11 @@ export default function Viewer(props: Props) {
     let disposed = false,
       cleanup = () => {};
     async function start(container: HTMLDivElement) {
-      const renderer = new T.WebGPURenderer({ antialias: true, alpha: false });
+      const renderer = new T.WebGPURenderer({
+        antialias: true,
+        alpha: false,
+        forceWebGL: !window.isSecureContext || !("gpu" in navigator),
+      });
       try {
         await renderer.init();
       } catch {
@@ -37,6 +42,12 @@ export default function Viewer(props: Props) {
       }
       const { scene, seatMesh, backs, decks } = buildStadium();
       container.appendChild(renderer.domElement);
+      renderer.domElement.dataset.revision = stadiumAsset.revision;
+      const lost = () => {
+        if (!disposed) latest.current.onFail();
+      };
+      renderer.onDeviceLost = lost;
+      renderer.domElement.addEventListener("webglcontextlost", lost);
       const camera = new T.PerspectiveCamera(53, 1, 0.08, 2000),
         other = camera.clone();
       camera.position.set(119, 103, 126);
@@ -201,12 +212,18 @@ export default function Viewer(props: Props) {
         canvas.removeEventListener("pointerdown", down);
         canvas.removeEventListener("pointerup", up);
         canvas.removeEventListener("pointermove", hover);
+        canvas.removeEventListener("webglcontextlost", lost);
+        const geometries = new Set<T.BufferGeometry>();
+        const materials = new Set<T.Material>();
         scene.traverse((o) => {
-          if (o instanceof T.Mesh) {
-            o.geometry.dispose();
-            for (const m of [o.material].flat()) m.dispose();
+          if (o instanceof T.InstancedMesh) o.dispose();
+          if (o instanceof T.Mesh || o instanceof T.Line) {
+            geometries.add(o.geometry);
+            for (const m of [o.material].flat()) materials.add(m);
           }
         });
+        geometries.forEach((geometry) => geometry.dispose());
+        materials.forEach((m) => m.dispose());
         renderer.dispose();
         canvas.remove();
       };

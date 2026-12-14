@@ -1,0 +1,14 @@
+# Wankhede immersive prototype
+
+| Milestone | Evidence or remaining work |
+|---|---|
+| 2.5.1 Architecture | Dynamic studio import, one Three.js WebGPU/WebGL renderer, validated procedural asset revision, loss notification to the accessible map and GPU resource disposal. Browser recovery test due at integration. |
+| 2.5.2 Geometry | Field, pitch, stands, seats, rail, pillar and roof exist. Check access passages and geometry alignment. |
+| 2.5.3 Interaction | Existing raycasting, map and seat list. Add section and selection feedback and gesture protection. |
+| 2.5.4 Cameras | Eye anchors and split projection exist. Verify section camera, reset and reduced motion. |
+| 2.5.5 Visibility | Existing ray model and suggestions. Validate weights and explain comparison differences. |
+| 2.5.6 GPU | Existing instancing and adaptive resolution. Add idle rendering, controls and measurements. |
+| 2.5.7 Mobile | Existing responsive studio and 2D map. Verify touch and state recovery. |
+| 2.5.8 Acceptance | Run all 17 gates and archive reviewed production captures. |
+
+Milestones track F08-F10, F17-F21 and N01/N08/N09/N12. Blender exchange uses metres and glTF Y-up. The runtime uses original procedural assets. A surveyed asset requires rights and revision validation before import.

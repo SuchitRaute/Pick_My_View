@@ -25,3 +25,5 @@ Resume found clean main at 2c9ab25, including the components and showcase beyond
 ## Phase 2.4 resume · 15 December 2026
 
 The [resume instruction](prompts/PHASE_02_04_RESUME.md) arrived with a clean local main at `397b496`. That commit holds the [acceptance record and twelve production screenshots](design/PHASE_02_04.md) for implementation `b8bfb48`, which was also the GitHub main tip at intake. The outstanding task was to publish the evidence checkpoint. Phase 2.5 requires founder approval.
+
+Phase 2.5 is authorized by the [15 December attachment](prompts/PHASE_02_05_APPROVAL.md). Follow the [sequential milestone checklist](design/PHASE_02_05.md) from baseline 7111125.

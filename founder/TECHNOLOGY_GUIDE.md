@@ -43,3 +43,5 @@ A discovery URL carries the city and search text. Browser Back can reopen the sa
 ## Phase 2.4 · Revision-bound selection
 
 The studio reads the seat and pinned comparison from the URL. It checks their layout version and the IDs against the fixture before displaying them. The discovery form also uses the URL so city, stadium and budget filters can be reopened.
+
+Three.js turns shapes into GPU draw commands. The studio loads it when the guest requests 3D.
