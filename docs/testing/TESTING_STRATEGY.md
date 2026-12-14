@@ -13,3 +13,5 @@
 Definition of Done requires mapped [acceptance tests](../product/REQUIREMENTS_TRACEABILITY.md), reviewed changes and accessible error paths, immutable evidence for performance claims, updated context and a rollback path. Block release for unlicensed geometry, falsely verified stock, incorrect seat identity, critical security findings or broken core keyboard flow. Mark unavailable device configurations unqualified. Triage a perf regression against the same scene, internal resolution, build mode and power profile.
 
 For Phase 2 use the complete [prototype exit checklist](../roadmap/PHASE_2_HANDOFF.md), including screen-reader and back navigation, source labels and the 220 KiB compressed shell gate. Record actual outcomes in the [progress tracker](../../founder/PROJECT_PROGRESS.md).
+
+The cricket extension adds AT-F19–AT-F22 for seated rotation, visible fraction, comparison deltas and contiguous groups. At the later pilot record both the fraction of users who finish unaided and elapsed time from match selection to the provider screen. The proposed 60-second target and study of approximately ten first-time users describe future evidence.

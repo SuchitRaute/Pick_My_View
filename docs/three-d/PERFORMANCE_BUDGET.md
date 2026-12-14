@@ -4,12 +4,12 @@ All figures are candidate budgets for Phases 5–7 and 10. No viewer or benchmar
 
 | Reference class and test scene | Refresh / target FPS | Single-frame period (ms) | Draw calls / visible triangles maximum | GPU resources / incremental JS heap MiB | First interactive section compressed MB |
 |---|---|---|---|---|---|
-| Entry Android, 4 GB, 720p, cinema back row then panorama | 60 / adaptive 30–60 | 33.33 or 16.67 | 55 / 100k | 96 / 55 | 1.5 |
-| Standard mobile/tablet, 6 GB, 900p internal ceiling, cinema aisle | 60 / 60 | 16.67 | 85 / 220k | 160 / 80 | 2.5 |
-| Integrated desktop, 1080p, cinema and stadium section | 60 / 60 | 16.67 | 110 / 400k | 240 / 110 | 3 |
+| Entry Android, 4 GB, 720p, stadium back row then panorama | 60 / adaptive 30–60 | 33.33 or 16.67 | 55 / 100k | 96 / 55 | 1.5 |
+| Standard mobile/tablet, 6 GB, 900p internal ceiling, stadium aisle | 60 / 60 | 16.67 | 85 / 220k | 160 / 80 | 2.5 |
+| Integrated desktop, 1080p, stadium section and bowl overview | 60 / 60 | 16.67 | 110 / 400k | 240 / 110 | 3 |
 | Flagship mobile, 1080p ceiling, warm cabin and aisle traversal | 90 or 120 / 90–120 | 11.11 or 8.33 | 85 / 240k | 220 / 90 | 2.5 |
 | Discrete desktop, 1440p output, stadium bowl then near seats | 120 or 144 / preferred 120–144 | 8.33 or 6.94 | 160 / 800k | 480 / 140 | 5 |
-| Enthusiast desktop, 1080p, fixed cinema route then dense bowl stress | 165 or 240 / stretch 165–240 | 6.06 or 4.17 | 100 / 450k | 420 / 120 | 4 |
+| Enthusiast desktop, 1080p, fixed stadium route then dense bowl stress | 165 or 240 / stretch 165–240 | 6.06 or 4.17 | 100 / 450k | 420 / 120 | 4 |
 | Standalone XR, runtime eye buffers, two-eye seat inspection | runtime-supported 90 or 120 / 90–120 native | 11.11 or 8.33 | 90 / 250k per eye | 240 / 90 total | 2.5 |
 
 Specify actual device, GPU, driver, browser and resolution before interpreting results. GPU resource budget is estimated allocated bytes including mipmaps, multisampling, depth and staging. JS heap is additional to the shell. For XR record both eye dimensions, native vs reprojected frames and compositor load. For mobile record unplugged state and 20-minute sustained performance. Browser emulation cannot qualify a hardware tier.

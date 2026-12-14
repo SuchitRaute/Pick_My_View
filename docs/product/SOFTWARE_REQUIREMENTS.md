@@ -33,3 +33,12 @@ Functional IDs describe customer and operator behavior. N-series IDs define cros
 | N10 | Localization | Format currency and session-local time from structured fields. |
 | N11 | Observability | Correlate errors and phase timings with sanitized request IDs. |
 | N12 | Network | Honor compressed tier limits and data-saving preference. |
+
+## Cricket requirements
+
+| ID | Capability | Requirement |
+|---|---|---|
+| F19 | Seated look-around | Turn through 360° from the seat eye point, reset to the pitch and retain selection in 2D. |
+| F20 | Visibility evidence | Report visible field percentage, obstruction types, distance, angles, score version and evidence coverage. Missing geometry yields unknown. |
+| F21 | Smart comparison | Compare score factors and independent offer facts across two seats. Align posture, light and lens. Suppress deltas for incompatible revisions or score versions. |
+| F22 | Party search | Interpret party size, price basis, shade and access requirements, confirm ambiguous filters and explain eligible contiguous groups. Allow manual selection. |

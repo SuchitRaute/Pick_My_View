@@ -10,3 +10,5 @@ Inspected D:/Projects from PowerShell. It contains unrelated projects; only Pick
 | Missing from PATH | pnpm, Docker, Blender CLI, psql and turbo. This does not establish whether desktop applications exist elsewhere. |
 
 Session tool inventory exposes Context7 (library resolution/query exercised), web research (exercised), Figma, Blender, Playwright, Chrome DevTools, Postman and Sentry tools. Advertised interfaces do not verify an authenticated account, browser, running Blender bridge or a production project. No dedicated GitHub or PostgreSQL MCP surfaced in this session. No paid account, secret value, external publication or install was needed. Recheck prerequisites at the relevant phase.
+
+**Recovery update, 14 December 2026.** The table above records the earlier workspace. The current checkout has a local Git history, Next/Nest/Three declarations, TypeScript configs and an npm lockfile. The [completion report](../PHASE_1_COMPLETION_REPORT.md) inventories the prototype. Browser automation, Blender and deployment connectors were unnecessary for this documentation correction.

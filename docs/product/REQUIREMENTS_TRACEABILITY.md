@@ -34,4 +34,13 @@ The phase owner implements and records the test linked here. Physical-device evi
 | N11 | Observability | 3/10 | AT-N11 | Inject a cold-load failure. Correlate browser, API and asset timings by sanitized request ID and revision. Audit captured fields for zero cookies, raw queries, personal IDs or provider secrets. |
 | N12 | Network | 5/10 | AT-N12 | At both network profiles verify bytes and milestones against the tier budgets, including list/poster ≤3 s at 2 Mbps. Under data saver capture zero speculative requests; selected detail loads on explicit intent. |
 
-Use the [performance thresholds and workloads](../three-d/PERFORMANCE_BUDGET.md), [privacy lifecycle](../security/PRIVACY_REQUIREMENTS.md), [publication rules](../database/DATABASE_DESIGN.md) and [Phase 2 walkthrough](../roadmap/PHASE_2_HANDOFF.md) as test inputs. Attach observed output, fixture/build revision, environment and pass/fail to each executed check. All thirty checks await their assigned implementation phases.
+Use the [performance thresholds and workloads](../three-d/PERFORMANCE_BUDGET.md), [privacy lifecycle](../security/PRIVACY_REQUIREMENTS.md), [publication rules](../database/DATABASE_DESIGN.md) and [Phase 2 walkthrough](../roadmap/PHASE_2_HANDOFF.md) as test inputs. Attach observed output, fixture/build revision, environment and pass/fail to each executed check. All checks await their assigned implementation phases.
+
+## Cricket acceptance criteria for future execution
+
+| Requirement | Feature | Phase | Test ID | Acceptance check |
+|---|---|---|---|---|
+| F19 | Seated panorama | 6 | AT-F19 | One full yaw turn returns to the initial heading within 1°, with unchanged eye point and selection. Keyboard reset restores pitch view. 2D retains the unit. |
+| F20 | Field visibility | 5–6 | AT-F20 | For known clear and fully blocked reference targets return 100% and 0% visible respectively. Adding an obstacle never increases visibility. Missing coverage returns unknown. Archive algorithm and geometry revisions. |
+| F21 | Comparison | 6 | AT-F21 | Swapping A/B reverses signed differences and preserves factor values. Unequal score versions suppress the delta. Unknown price or shade remains unknown on its own side. |
+| F22 | Group search | 9 | AT-F22 | Exclude groups crossing an aisle or missing a required access, shade or current offer fact. Confirm ambiguous per-seat versus group budgets. Every accepted explanation references current facts for every member. Manual selection remains available. |

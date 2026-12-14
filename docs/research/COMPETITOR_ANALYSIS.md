@@ -17,3 +17,5 @@ Public evidence establishes examples, not complete inventories. AI ranking, per-
 | Royal Caribbean and Burgess, international | Cruise-line deck browsing and yacht charter tours/enquiries. [Deck plans](https://www.royalcaribbean.com/cruise-ships/deck-plans), [yacht example](https://www.burgessyachts.com/en/charter-a-yacht/yachts-for-charter/dream-00005603) | Cabin assignment and whole-vessel charter need different handoffs. |
 
 Test the narrower opportunity of accessible, India-first side-by-side seat comparisons with explicit accuracy and source labels. No exclusivity or competitive superiority has been demonstrated.
+
+For cricket, District was a named ticket purchase channel for the 2026 IPL playoffs. Compare its event-to-ticket journey with PickMyView’s planned stand-to-eye-level comparison. Per-seat coverage, API access and a commercial relationship with PickMyView remain unverified. [IPL announcement](https://www.iplt20.com/news/article/tata-ipl-2026-playoffs-tickets-to-go-live-from-may-20)

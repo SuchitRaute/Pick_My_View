@@ -1,7 +1,7 @@
 # Provider decision gates
 | Domain | Candidate permission and mapping | Safe initial experience |
 |---|---|---|
-| Movies, sports, entertainment | Exhibitor, promoter or ticketing partner authorizes event URL, identifiers, marks and licensed layout for that performance. | Fictional show and local handoff explanation. |
+| Movies, sports, entertainment | Exhibitor, promoter or ticketing partner authorizes event URL, identifiers, marks and licensed layout for that performance. | Cricket match discovery with evidence labels and a local handoff explanation while authorization is unavailable. |
 | Railways | Confirm applicable IRCTC arrangement, permitted links, data fields and allocation language. [Published agent rules](https://contents.irctc.co.in/en/Rules%20%26%20Regulations%20for%20the%20Agents.pdf) | Coach education and berth preference only. |
 | Buses | Operator or authorized aggregator maps dated service, deck and seat labels. | Sample seater/sleeper layout. |
 | Airlines | Carrier or distributor grants access, matches offer and cabin revision. [Amadeus FAQ](https://admin.developers.amadeus.com/self-service/apis-docs/guides/developer-guides/faq/) | Cabin comparison with aircraft-change disclosure. |

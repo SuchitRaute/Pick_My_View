@@ -1,11 +1,11 @@
-# Experience Before You Book
-A seat label conveys position but leaves the customer to infer viewing angle, obstruction and distance. PickMyView lets an Indian moviegoer inspect two seats at eye level and follow an authorized provider link. The same experience extends to spectators comparing stands and travellers comparing cabins. Venue managers need reproducible, licensed representations and a way to retire stale layouts.
+# Experience Your Seat Before You Book
+A seat label conveys position but leaves the customer to infer viewing angle, obstruction and distance. PickMyView lets an Indian cricket spectator inspect two seats at eye level and follow an authorized provider link. The same experience extends to moviegoers comparing screen angles and travellers comparing cabins. Venue managers need reproducible, licensed representations and a way to retire stale layouts.
 
 The initial advantage to test is the combination of calibrated comparison, provenance and an accessible lightweight path. Commercial objectives are qualified provider referrals and a repeatable venue publication process. Prioritize comparison and truthful status over account creation. [MVP decision](MVP_SCOPE.md) and [seven-domain requirements](DOMAIN_SPECIFICATION.md).
 
 | User story | Observable acceptance |
 |---|---|
-| As a moviegoer I want to compare viewing angles before choosing. | Two distinct IDs remain visible with matching posture/FOV and explicit accuracy labels. |
+| As a matchgoer I want to compare viewing angles before choosing. | Two distinct IDs remain visible with matching posture/FOV and explicit accuracy labels. |
 | As a mobile customer I want a usable screen while the scene loads. | Seat list works before high-detail geometry and after decoder failure. |
 | As a customer I want to know what happens after selection. | Provider, price timestamp and booking scope are visible before handoff. |
 | As an operator I need to correct a moved rail. | Published revision changes atomically and affected views require review. |

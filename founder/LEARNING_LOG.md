@@ -13,4 +13,6 @@
 | Accessible architecture | Selection belongs to the shell. List, scene and fallback can share the same choice. | How can someone finish the task with the canvas disabled? |
 | Reproducible handover | Commit the reviewed documents, link their evidence and distinguish a design claim from an executed test. | How would the other account verify what changed? |
 
-Try explaining each answer with the fictional cinema before introducing another domain. After each future phase, add a dated section with the actual change, one observed result, one trade-off and one interview question. The [tracker](PROJECT_PROGRESS.md) records which phases have evidence.
+Try explaining each answer with a Wankhede seat comparison before introducing another domain. After each future phase, add a dated section with the actual change, one observed result, one trade-off and one interview question. The [tracker](PROJECT_PROGRESS.md) records which phases have evidence.
+
+**14 December 2026.** A seat can have a clear view of the wicket while a rail hides part of the outfield. Explain the visible percentage first, then the score, which also weights distance and angle. Interview question: what should the comparison show when the survey omitted the rail? The obstruction evidence and resulting score should read unknown.

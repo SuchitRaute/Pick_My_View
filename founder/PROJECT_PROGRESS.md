@@ -1,11 +1,11 @@
 # Project progress · 14 December 2026
 
-Only Phase 1 has delivered work. Each later row identifies its first dependency and observable next result. The [numbered roadmap](../docs/roadmap/DEVELOPMENT_ROADMAP.md) owns estimates and the [handoff](../docs/roadmap/PHASE_2_HANDOFF.md) owns the prototype exit.
+Phase 1 documentation is complete for founder review. A pre-existing, untracked cricket prototype was recovered by reading its files. Runtime status is unverified. Each later row identifies its first dependency and observable next result. The [numbered roadmap](../docs/roadmap/DEVELOPMENT_ROADMAP.md) owns estimates and the [handoff](../docs/roadmap/PHASE_2_HANDOFF.md) owns the prototype exit.
 
 | Phase and status | Completed | Pending or dependency | Next step and evidence |
 |---|---|---|---|
-| 1 · Design ready for review | Product, architecture, quality gates, founder guides and audit | Founder holds the historical prompt; sign-off outstanding | Reconcile exact text and record decision |
-| 2 · Awaiting authorization | Design brief only | Founder approval and demo direction | Synthetic discovery-to-compare walkthrough with accessible fallback and measured bundle |
+| 1 · Design ready for review | Product, architecture, quality gates, founder guides and audit | Founder holds the historical prompt; sign-off outstanding | Review the 22 design deliverables and record the Phase 2 decision |
+| 2 · Awaiting authorization | Wankhede brief and pre-existing prototype files | Explicit founder approval | Synthetic discovery-to-compare walkthrough with accessible fallback and measured bundle |
 | 3 · Planned backend | Design only | Stable fixture contracts | Verify sessions, role denial, migrations and restore |
 | 4 · Planned discovery | Design only | Catalogue schema | Test local dates, pagination and independent stale offers |
 | 5 · Planned models | Pipeline design only | Rights-cleared geometry and browser shell | Publish one calibrated model and record baseline device traces |
@@ -19,4 +19,4 @@ Only Phase 1 has delivered work. Each later row identifies its first dependency 
 
 For each handover record the branch/commit, changed requirement IDs, actual checks, open decisions and the next permitted action in context. Another account on this machine can verify the same HEAD. A separate checkout needs an explicitly approved transfer.
 
-The [Phase 1 audit](../docs/PHASE_1_COMPLETION_REPORT.md) records **94.1% verified (16/17)**. Both accounts maintain this tracker and future phase explanations in the root-level `founder/` directory.
+The [current completion report](../docs/PHASE_1_COMPLETION_REPORT.md) maps 22 design activities. The historical 16/17 audit used an earlier rubric. Both accounts maintain this tracker and future phase explanations in the root-level `founder/` directory.

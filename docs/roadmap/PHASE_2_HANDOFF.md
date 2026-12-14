@@ -1,5 +1,5 @@
 # Phase 2 design and frontend brief
-Start from the [MVP decision](../product/MVP_SCOPE.md) and [wireframes](../design/UI_UX_GUIDELINES.md). Proposed fixture: one Indian city, one fictional cinema, one dated show, two sections, two price bands, one obstructed view and one unknown accessibility field. Use synthetic identifiers and explicit demo labels. Founder can replace the proposed starting domain before committing to production artwork.
+Start from the [MVP decision](../product/MVP_SCOPE.md) and [wireframes](../design/UI_UX_GUIDELINES.md). First review the preserved Wankhede prototype against these contracts. Plan for one dated match, two comparable choices, an obstruction and an unknown access field. Label all illustrative states. Use existing local material only within its documented scope.
 
 Build the discovery, session detail, list selection, A/B tray and unavailable/authorized-fixture handoff states. Use a poster or original still at the viewer boundary. Include empty, slow, offline, stale and reduced-motion cases. A change of session must invalidate incompatible pins. Share strict typed fixture contracts with the later API. Keep the actual renderer, live provider, account backend and AI in their assigned phases.
 
@@ -7,7 +7,7 @@ Exit on a keyboard and touch walkthrough, 200% zoom and phone layout check, read
 
 ## Single exit checklist for the fixture prototype
 
-Begin only after the founder approves Phase 2 and chooses the fixture direction. Use the proposed fictional Indian cinema unless the founder selects another domain. Keep fixture handoff local with no external booking side effects.
+Begin only after explicit founder approval for Phase 2. Use the confirmed Wankhede-first direction. Keep fixture handoff local with no external booking side effects.
 
 | Walkthrough | Pass evidence |
 |---|---|

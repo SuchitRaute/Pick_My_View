@@ -12,3 +12,5 @@ Start with the story of one seat choice, then follow it into the engineering doc
 | Resume from another account | [Persistent handover](../docs/PROJECT_CONTEXT.md) |
 
 A design describes how we intend to build something. A result records what someone ran and observed. Phase 1 delivered the design. Each later phase will add its own explanation and evidence here.
+
+Start with a matchgoer comparing two Wankhede stands. Eden Gardens and Narendra Modi Stadium follow in the same MVP. The [completion report](../docs/PHASE_1_COMPLETION_REPORT.md) records the design decisions, existing prototype files and later permissions.

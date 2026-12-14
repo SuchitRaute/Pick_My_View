@@ -1,6 +1,6 @@
 # Venue asset publication
 
-Start with a self-authored fictional auditorium. Record creator, reference origin, grant scope, territory, expiry and permitted derivatives. Photogrammetry, signage, sponsor marks, liveries and likenesses need separate clearance. Block export when licence or site access is unresolved.
+For the cricket MVP begin with licensed stadium references when development is authorized. Record creator, reference origin, grant scope, territory, expiry and permitted derivatives. Photogrammetry, signage, sponsor marks, liveries and likenesses need separate clearance. Block export when licence or site access is unresolved.
 
 | Stage | Artifact and quality gate |
 |---|---|

@@ -3,7 +3,7 @@
 |---|---|---|
 | ADR-01. Discovery with provider handoff | Confirmed business boundary. Partner owns fulfilment. | Signed inventory/payment scope and operational owner exist. |
 | ADR-02. One backend, shared domain model | Phase 1 baseline. Solo maintenance and revision consistency favor a monolith. | Measured isolation or scaling constraint. |
-| ADR-03. Original cinema first | Recommendation. Bounded scene and rights simplify demonstration. | Founder chooses an alternative or obtains better licensed assets. |
+| ADR-03. Original cinema first | Superseded by ADR-11. Bounded scene and rights simplify demonstration. | Founder chooses an alternative or obtains better licensed assets. |
 | ADR-04. Display-driven viewer with adaptive quality | Confirmed. One clock supports fast panels, reduced motion and constrained fallbacks. | Physical tests change per-tier budgets. |
 | ADR-05. WebGPU enhancement and tested WebGL2 path | Planned. Shared assets with per-backend visual qualification. | Device loss, shader parity or XR gates fail. |
 | ADR-06. Grounded ranking before ML | Planned. Explainable filters can operate without training data. | Consented observations and offline gains justify training. |
@@ -20,3 +20,7 @@ Record date, evidence, consequences, superseded decision and affected documents 
 | ADR-10 | Distribution rights govern access even for identical bytes. Derivatives inherit all restrictions. | Restricted delivery needs online rights checks. Revisit only with contract evidence and withdrawal drills. |
 
 These decisions refine ADR-01/02/05 without superseding them. Their owners are the [API](API_ARCHITECTURE.md), [database](../database/DATABASE_DESIGN.md) and [asset pipeline](../three-d/ASSET_PIPELINE.md).
+
+## ADR-11 · Cricket MVP · 14 December 2026
+
+The founder chose Wankhede first, with Eden Gardens and Narendra Modi Stadium in the initial MVP. This supersedes ADR-03. Reuse the shared seven-domain revision, selection and referral contracts. Each ground needs its own pitch targets, licensed obstacles, anchors and event mapping because bowl geometry and event installations differ. Phase 1 designs these interfaces. Explicit founder approval gates Phase 2. [MVP scope](../product/MVP_SCOPE.md)

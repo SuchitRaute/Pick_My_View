@@ -27,3 +27,5 @@ The stack is a plan. Phase 1 uses Markdown and Git. The numbered roadmap says wh
 | Docker, optional AWS hosting and Sentry-compatible monitoring | Docker provides repeatable local services, AWS could host an approved deployment, and monitoring links errors to releases. | Later work includes database restore drills, sanitized traces and explicit launch approval. | Container volumes, least privilege, redaction and rollback. |
 
 For your first exercise, explain how a price can go stale while the seat's coordinates remain valid. That one example connects the frontend, API, database, cache and user-visible labels.
+
+**What the recovered files tell us.** The local prototype declares Next.js, Nest and Three.js and includes an npm lockfile. A lockfile records selected dependencies. It cannot tell us whether the application passed a build or its viewer matches Wankhede. The future team will check those separately.

@@ -1,13 +1,13 @@
 # Phase 1 explained through one seat choice
 
-Imagine comparing front-left A2 with rear-centre J8 at a cinema in India. The map tells you where they are. Our question is what the screen would look like from each seat and how much confidence to place in that preview. Phase 1 delivered the plans, boundaries and tests for answering that question. You can read them today. A visitor cannot yet open a working viewer or buy a ticket through PickMyView.
+Imagine comparing two seats at Wankhede. Both face the pitch, but a rail may hide part of the outfield from one. A matchgoer needs to see that difference before continuing to the ticket provider. Phase 1 describes how the team will show it and what evidence will be required. A2 and J8 below are teaching examples. Eden Gardens and Narendra Modi Stadium are the other MVP venues. Existing local prototype files were inspected, and their runtime status is unverified.
 
 ## Why we did the planning work
 
 | Work completed | Decision it makes possible |
 |---|---|
 | Describe the customer, India-first launch and seven types of venue/vehicle | Choose a manageable first experiment while keeping the later product coherent. |
-| Compare existing booking flows and define an original cinema fixture | Test whether side-by-side views help without borrowing a real venue or claiming demand. |
+| Compare existing booking flows and define the cricket spectator journey | Test whether side-by-side views help without borrowing a real venue or claiming demand. |
 | Design the web screens, data model, service calls and fallback seat list | Keep A2 selected even if the graphics device fails or a customer uses a screen reader. |
 | Define the 3D camera, asset rights and performance budgets | Decide when a picture is accurate enough to publish and when a device can sustain a particular frame rate. |
 | Design partner, AI and security boundaries | Know who may assert a price, approve a model or confirm a sale. |
@@ -45,7 +45,7 @@ A possible business model is an agreed fee for a confirmed referral conversion o
 
 ## What makes the view credible?
 
-Think of placing a camera at a spectator's eyes. Its height, direction and lens all matter. Artists would build an original or licensed model in Blender, measure its scale, preserve the railings and mark each seat's eye point. The browser would load a coarse section first, then nearby detail. To compare A2 with J8 it would keep posture, lens and lighting matched. A railing that blocks the screen must still block it at low detail. A real verified view needs surveyed references and independent review. Cinematic transitions would follow an aisle and finish exactly at the anchor. Reduced motion can jump directly there.
+Think of placing a camera at a spectator's eyes. Its height, direction and lens all matter. Artists would build an original or licensed model in Blender, measure its scale, preserve the railings and mark each seat's eye point. The browser would load a coarse section first, then nearby detail. To compare A2 with J8 it would keep posture, lens and lighting matched. A railing that blocks the pitch must still block it at low detail. A real verified view needs surveyed references and independent review. Cinematic transitions would follow an aisle and finish exactly at the anchor. Reduced motion can jump directly there.
 
 FPS means pictures displayed per second. At 120 FPS there are about 8.33 milliseconds per picture. At 240 FPS there are about 4.17. The intended desktop experience is 120–144 FPS, with up to 240 on capable hardware. One clock follows the display. Auto lowers resolution or distant detail when work takes too long and restores detail slowly when there is room. WebGPU is the preferred eligible graphics path; WebGL2 provides a tested fallback, followed by a still/list if graphics fail. The design forbids a universal 60 FPS cap. It takes real-device traces to know what a particular scene achieves.
 
@@ -71,7 +71,7 @@ The [master index](../docs/MASTER_PROJECT_DOCUMENT.md) links the individual file
 
 ## Lessons from the audit
 
-A file count hid a weak check: removing a comparison pin proved nothing about whether two views used the same lens. The new test checks both. We separated slowly changing geometry from rapidly expiring offers. We also wrote down which publication wins a race and when an edge cache must deny a licensed image. The two accounts had no committed history to compare; the handover now uses a reviewed local baseline and a tracker. The founder will supply the original conversation for historical reconciliation.
+A file count hid a weak check: removing a comparison pin proved nothing about whether two views used the same lens. The revised acceptance criterion covers both. We separated slowly changing geometry from rapidly expiring offers. We also wrote down which publication wins a race and when an edge cache must deny a licensed image. The two accounts had no committed history to compare; the handover now uses a reviewed local baseline and a tracker. The founder will supply the original conversation for historical reconciliation.
 
 Study one complete path before memorising the stack. Trace A2 from click to database to camera, then ask what should happen if the price expires or the operator withdraws the model. The [technology guide](TECHNOLOGY_GUIDE.md) connects each tool to that path.
 
@@ -81,7 +81,7 @@ After explicit approval, Phase 2 will build a responsive fixture-based discovery
 
 | Interview question | A concise answer |
 |---|---|
-| Why start with one original cinema? | Repeated seats and one screen let us test the core decision with manageable art and rights costs. |
+| Why start with Wankhede? | The founder chose it as the first ground. A complete journey there teaches us which parts we can reuse and which measurements each stadium needs. |
 | Why keep the seat choice outside the viewer? | The list and comparison survive a renderer crash, device change or canvas-free session. |
 | What does atomic publication mean? | Readers get a complete approved edition. A failed upload cannot expose half of the new edition. |
 | Why store price separately? | A new quote can expire in a minute while A2's position stays the same for months. |

@@ -1,7 +1,7 @@
 # PickMyView master project document
-Experience Before You Book. The India-first platform lets customers discover a dated session, explore a layout, compare seats and continue to an authorized provider. The shell owns selection. Providers own ticket fulfilment. Every price, view and access claim carries evidence or a clear demo/unknown label.
+Experience Your Seat Before You Book. The India-first platform lets customers discover a dated session, explore a layout, compare seats and continue to an authorized provider. The shell owns selection. Providers own ticket fulfilment. Every price, view and access claim carries evidence or a clear demo/unknown label.
 
-The recommended vertical slice is one original cinema. The shared revision model supports all seven confirmed domains. Build a modular monolith, relational catalogue and immutable streamed scene assets. Keep the list usable without a GPU. Drive active rendering from the display or XR runtime and qualify desktop, mobile and headset budgets separately. Preferred desktop target is 120–144 FPS with a 240 FPS stretch target. The product has no measured frame rate yet.
+The cricket MVP starts with Wankhede Stadium and includes Eden Gardens and Narendra Modi Stadium. The shared revision model supports all seven confirmed domains. Build a modular monolith, relational catalogue and immutable streamed scene assets. Keep the list usable without a GPU. Drive active rendering from the display or XR runtime and qualify desktop, mobile and headset budgets separately. Preferred desktop target is 120–144 FPS with a 240 FPS stretch target. The product has no measured frame rate yet.
 
 Phase 2 develops the shell. Phases 5–7 build and benchmark the viewer. Phase 10 repeats qualification on release candidates. Venue rights, provider authorization, measured hardware coverage and privacy review govern commercial launch. Detailed ownership and decisions are indexed below.
 
@@ -100,3 +100,7 @@ Phase 2 develops the shell. Phases 5–7 build and benchmark the viewer. Phase 1
 - [PHASE_01_AUDIT_REQUIREMENTS.md](prompts/PHASE_01_AUDIT_REQUIREMENTS.md)
 - [PHASE_01_COMPLETION_PROMPT.md](prompts/PHASE_01_COMPLETION_PROMPT.md)
 - [PHASE_01_MASTER_PROMPT.md](prompts/PHASE_01_MASTER_PROMPT.md)
+
+## Cricket correction · 14 December 2026
+
+[Founder correction](prompts/PHASE_01_CORRECTION.md) · [Master Resume Work Prompt](prompts/PHASE_01_RESUME.md) · [Cricket delivery gates](roadmap/CRICKET_DELIVERY.md). The [completion report](PHASE_1_COMPLETION_REPORT.md) maps all 22 design activities.
