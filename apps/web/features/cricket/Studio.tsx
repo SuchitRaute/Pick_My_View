@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import {
   revision,
   columns,
+  factorKeys,
+  factorNames,
+  weights,
   label,
   match,
   rows,
@@ -436,13 +439,46 @@ export default function Studio({
               </article>
             ))}
           </Comparison>
+          {pair && active && (
+            <>
+              <p>
+                {label(active)} compared with {label(pair)} � weighted score
+                differences in points:{" "}
+                {factorKeys
+                  .map(
+                    (key) =>
+                      factorNames[key] +
+                      " " +
+                      (
+                        (active.view.factors[key] - pair.view.factors[key]) *
+                        weights[key]
+                      ).toFixed(1),
+                  )
+                  .join(" � ")}
+                .
+              </p>
+              <button
+                onClick={() => {
+                  setPin(active);
+                  select(pair);
+                  setStand(pair.stand);
+                  setRow(pair.row);
+                  setOverview(false);
+                }}
+              >
+                Swap perspectives
+              </button>
+            </>
+          )}
           <details>
             <summary>How the estimated score works</summary>
             <p>
-              Field visibility contributes 60%, distance 18%, horizontal angle
-              12% and elevation angle 10%. Each ray tests modelled rails,
-              pillars and roof. Shade and price affect recommendations
-              separately. These model estimates have no real-seat verification.
+              {factorKeys
+                .map((key) => factorNames[key] + " " + weights[key] + "%")
+                .join(", ")}
+              . Each ray tests modelled rails, pillars and roof. Shade and price
+              affect recommendations separately. These model estimates have no
+              real-seat verification.
             </p>
           </details>
         </section>

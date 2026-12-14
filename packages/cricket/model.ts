@@ -61,6 +61,19 @@ for (let x = -60; x <= 60; x += 6)
     if ((x / 62) ** 2 + (z / 51) ** 2 <= 1) targets.push([x, 0.12, z]);
   }
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
+export const weights = {
+  field: 60,
+  distance: 18,
+  angle: 12,
+  elevation: 10,
+} as const;
+export const factorNames = {
+  field: "field visibility",
+  distance: "pitch distance",
+  angle: "horizontal angle",
+  elevation: "elevation angle",
+} as const;
+export const factorKeys = Object.keys(weights) as (keyof typeof weights)[];
 export function visibility(position: Point, blockers = obstacles) {
   const [x, y, z] = position;
   const horizontal = Math.hypot(x, z);
@@ -81,11 +94,7 @@ export function visibility(position: Point, blockers = obstacles) {
     elevation: clamp(1 - Math.abs(vertical - 12) / 28),
   };
   const score = Math.round(
-    100 *
-      (0.6 * factors.field +
-        0.18 * factors.distance +
-        0.12 * factors.angle +
-        0.1 * factors.elevation),
+    factorKeys.reduce((sum, key) => sum + weights[key] * factors[key], 0),
   );
   return {
     score,
