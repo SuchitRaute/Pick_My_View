@@ -27,3 +27,5 @@ Resume found clean main at 2c9ab25, including the components and showcase beyond
 The [resume instruction](prompts/PHASE_02_04_RESUME.md) arrived with a clean local main at `397b496`. That commit holds the [acceptance record and twelve production screenshots](design/PHASE_02_04.md) for implementation `b8bfb48`, which was also the GitHub main tip at intake. The outstanding task was to publish the evidence checkpoint. Phase 2.5 requires founder approval.
 
 Phase 2.5 is authorized by the [15 December attachment](prompts/PHASE_02_05_APPROVAL.md). Follow the [sequential milestone checklist](design/PHASE_02_05.md) from baseline 7111125.
+
+2.5.2 geometry adds 128 instanced aisle steps between the eight stands and corrects the near/far stripe edges. Seat coordinates and obstacle bounds retain their existing layout revision. Next milestone is picking and selection feedback.

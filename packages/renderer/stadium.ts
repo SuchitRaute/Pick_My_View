@@ -54,7 +54,7 @@ export function buildStadium() {
         -l,
         0.11,
         a,
-        l,
+        r,
         0.11,
         b,
         l,
@@ -66,11 +66,10 @@ export function buildStadium() {
         -r,
         0.11,
         b,
-        l,
+        r,
         0.11,
         b,
       );
-      vertices[vertices.length - 14] = r;
     }
     const geometry = new T.BufferGeometry();
     geometry.setAttribute(
@@ -174,6 +173,26 @@ export function buildStadium() {
     deck.userData.stand = stand;
     decks.push(deck);
   }
+  // An open radial stair in each gap links the concourse to the seating rows.
+  const steps = new T.InstancedMesh(
+    new T.BoxGeometry(2.2, 0.64, 0.96),
+    material(0xcabda6),
+    stands.length * rows * 2,
+  );
+  for (let section = 0; section < stands.length; section++) {
+    const angle = ((section + 0.5) * Math.PI) / 4;
+    for (let step = 0; step < rows * 2; step++) {
+      obj.position.set(
+        Math.sin(angle) * (72.6 + step * 0.85),
+        2.53 + step * 0.64,
+        Math.cos(angle) * (61.6 + step * 0.85),
+      );
+      obj.rotation.y = angle;
+      obj.updateMatrix();
+      steps.setMatrixAt(section * rows * 2 + step, obj.matrix);
+    }
+  }
+  scene.add(steps);
   for (const b of obstacles) {
     const size = b.max.map((x, i) => x - b.min[i]),
       mid = b.max.map((x, i) => (x + b.min[i]) / 2);

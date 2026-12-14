@@ -12,3 +12,5 @@
 | 2.5.8 Acceptance | Run all 17 gates and archive reviewed production captures. |
 
 Milestones track F08-F10, F17-F21 and N01/N08/N09/N12. Blender exchange uses metres and glTF Y-up. The runtime uses original procedural assets. A surveyed asset requires rights and revision validation before import.
+
+2.5.2 geometry adds 128 instanced aisle steps between the eight stands and corrects the near/far stripe edges. Seat coordinates and obstacle bounds retain their existing layout revision. Next milestone is picking and selection feedback.
