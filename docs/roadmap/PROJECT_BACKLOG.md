@@ -19,3 +19,5 @@ For Phase 2 use the complete [prototype exit checklist](PHASE_2_HANDOFF.md), inc
 **Phase 2.2 complete.** Implementation `68e493d` passed the 18 design-system gates. The next action is founder review of the [acceptance record](../design/PHASE_02_02.md#acceptance-record--14-december-2026) before authorizing 2.3. Physical devices, assistive technology, geometry and renderer qualification remain with their existing roadmap owners.
 
 **Phase 2.3** · Seven domain entries, search, favorites, simulated account flows and Wankhede studio navigation are implemented at `ba9985a`. The mobile header correction and regression check follow at `a263f5f`. Next decision is explicit founder approval for 2.4. [Phase 2.3 acceptance](../design/PHASE_02_03.md)
+
+[Phase 2.4 cricket frontend and acceptance evidence](../design/PHASE_02_04.md) · Wankhede supports seat comparison and a simulated handoff. The next approval gate is 2.5.

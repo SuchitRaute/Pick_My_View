@@ -1,6 +1,8 @@
 # Session handover · 14 December 2026
 
-**Current handover · Phase 2.3.** On `main`, the Phase 2.2 handover `66acc81` was followed by platform implementation `ba9985a` and the mobile header correction `a263f5f`. The documentation commit immediately following `a263f5f` holds the [acceptance results and Chrome screenshots](design/PHASE_02_03.md). Discovery is at `/`, the studio at `/studio`, and all account operations use sample data. Both accounts can resume by inspecting the local branch and the [founder tracker](../founder/PROJECT_PROGRESS.md). The next action belongs to the founder: review the evidence and decide whether to authorize 2.4.
+**Current handover · Phase 2.4.** The founder approved the Indian cricket module in the [14 December attachment](prompts/PHASE_02_04_APPROVAL.md). Implementation `b8bfb48` on `main` connects three practice fixtures to venue discovery and the Wankhede seat journey. The following documentation checkpoint contains the [acceptance record](design/PHASE_02_04.md). Next decision: founder authorization for 2.5.
+
+**Earlier handover · Phase 2.3.** On `main`, the Phase 2.2 handover `66acc81` was followed by platform implementation `ba9985a` and the mobile header correction `a263f5f`. The documentation commit immediately following `a263f5f` holds the [acceptance results and Chrome screenshots](design/PHASE_02_03.md). Discovery is at `/`, the studio at `/studio`, and all account operations use sample data. Both accounts can resume by inspecting the local branch and the [founder tracker](../founder/PROJECT_PROGRESS.md). The next action belongs to the founder: review the evidence and decide whether to authorize 2.4.
 
 ## Earlier foundation and recovery records
 

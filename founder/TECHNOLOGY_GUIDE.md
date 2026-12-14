@@ -39,3 +39,7 @@ Phase 2.1 uses Tailwind/PostCSS for the stylesheet build, CSS variables for shar
 ## Phase 2.3 · Filters and browser storage
 
 A discovery URL carries the city and search text. Browser Back can reopen the same results. Session storage lets a tab remember a short list of known experience IDs, a demo membership flag and a seat preference across page reloads. The account form keeps the sample password and verification code out of that record. [Platform implementation](../docs/design/PHASE_02_03.md)
+
+## Phase 2.4 · Revision-bound selection
+
+The studio reads the seat and pinned comparison from the URL. It checks their layout version and the IDs against the fixture before displaying them. The discovery form also uses the URL so city, stadium and budget filters can be reopened.

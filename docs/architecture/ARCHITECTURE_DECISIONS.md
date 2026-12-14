@@ -40,3 +40,7 @@ Keep interaction state in the studio, use subtree-scoped CSS tokens for both pal
 ## ADR-15 · Discovery routes and sample accounts · 14 December 2026
 
 Serve the fixture catalogue and URL-backed search in a shared route group. This gives every domain a linkable entry and lets browser Back restore the search. Keep the studio at `/studio` so exploring the catalogue can defer the viewer. Only supplied sample identities can drive the account forms. A validated tab-local record holds demo membership, favorite IDs and a seat preference, allowing guest picks to survive the demo sign-in. Real identity, sessions and booking records keep their later phase owners. [Platform evidence](../design/PHASE_02_03.md)
+
+## ADR-16 · Cricket discovery and selection links · 14 December 2026
+
+Use validated server-rendered practice fixtures for the three venues. Only Wankhede links to the existing interactive layout. Carry the selected and pinned seat IDs with the revision in the studio URL so reload and browser history can reconstruct a comparison. Keep handoff destinations restricted by the existing adapter. [Cricket acceptance](../design/PHASE_02_04.md)

@@ -26,3 +26,7 @@ Phase 2.1 lesson: a successful build establishes that the page can be assembled.
 ## Phase 2.3 · Proving a customer journey
 
 A test for a form error found two alerts because the framework also announces page changes. Checking the alert inside the form confirms the visitor gets the intended message. A mobile screenshot also showed a clipped search hint. We shortened it and used the shared menu control so Escape takes a keyboard user back to the opener. Interview exercise: save a match as a guest, try the demo account, and explain which data survives reload and sign-out. [Screens and tests](../docs/design/PHASE_02_03.md)
+
+## Phase 2.4 · Test the return trip
+
+A handoff test should return to the stadium and check both seat IDs. The browser journey caught a phone layout problem after recommendations appeared. Repeating the full journey also verified the guest could still compare the same pair after returning.

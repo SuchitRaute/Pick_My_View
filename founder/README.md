@@ -22,3 +22,5 @@ The [Phase 2 explanation](PHASE_02_EXPLAINED.md) now includes the studio build r
 See the [Phase 2.2 studio and component screenshots](../docs/design/PHASE_02_02.md#visual-evidence) alongside the [Phase 2 explanation](PHASE_02_EXPLAINED.md).
 
 [Try the Phase 2.3 customer journey](PHASE_02_EXPLAINED.md#phase-23--from-discovery-to-a-saved-seat-experience) or [view the actual desktop and mobile screens](../docs/design/PHASE_02_03.md#production-screenshots).
+
+[Follow the Phase 2.4 cricket journey](PHASE_02_EXPLAINED.md#phase-24--choose-a-cricket-seat).

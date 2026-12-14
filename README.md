@@ -7,3 +7,5 @@ Phase 1 covers planning, research, requirements analysis and system design. The 
 The [Phase 2.2 design system](docs/design/PHASE_02_02.md) includes both studio screenshots, component inventory and clean-checkout results.
 
 The [Phase 2.3 platform report](docs/design/PHASE_02_03.md) covers discovery across seven domains, tab-local demo accounts and the cricket studio at `/studio`. It includes the production screenshots and verification results.
+
+The [Indian cricket module](docs/design/PHASE_02_04.md) starts at `/cricket` and links match discovery to the Wankhede seat studio.

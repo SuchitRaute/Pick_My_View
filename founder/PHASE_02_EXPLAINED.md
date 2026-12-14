@@ -39,3 +39,9 @@ Try a demo account in the same tab. Choose the supplied sample details and compl
 **Interview lesson.** To show that a demo sign-in stays local, watch the browser’s network requests while pressing Sign in and inspect what the tab stored. The Chrome test found zero requests during that step and exactly three stored fields. The read-only sample controls let visitors practise without sharing their own details.
 
 The next founder decision is whether to authorize the cricket module in 2.4. Field checks on phones and screen-reader walkthroughs are still pending. [Test results and screenshots](../docs/design/PHASE_02_03.md)
+
+## Phase 2.4 · Choose a cricket seat
+
+Open Indian cricket from Sports. Filter the sample cup to Mumbai, open the match and choose the East stand. Select A2, pin it, and compare it with A3. Ask for seats within a sample budget. Continue to the simulated partner and use Return to stadium to see the comparison again. Both the price and the availability come from a synthetic fixture. Kolkata and Ahmedabad have venue and match details. Their layouts still need venue evidence.
+
+**Interview lesson.** A seat number can mean something different after a layout changes. The link contains the layout version as well as the selected seats. The studio only restores IDs that belong to its supported version. [Production screenshots and checks](../docs/design/PHASE_02_04.md)

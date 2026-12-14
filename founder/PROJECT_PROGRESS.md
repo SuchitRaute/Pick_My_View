@@ -1,11 +1,11 @@
 # Project progress · 14 December 2026
 
-Phase 1 documentation and Phase 2.1 through 2.3 are complete. The recovered source is tracked and its production build passed from a fresh checkout. Each later row identifies its first dependency and observable next result. The [numbered roadmap](../docs/roadmap/DEVELOPMENT_ROADMAP.md) owns estimates and the [handoff](../docs/roadmap/PHASE_2_HANDOFF.md) owns the prototype exit.
+Phase 1 documentation and Phase 2.1 through 2.4 are complete. The recovered source is tracked and its production build passed from a fresh checkout. Each later row identifies its first dependency and observable next result. The [numbered roadmap](../docs/roadmap/DEVELOPMENT_ROADMAP.md) owns estimates and the [handoff](../docs/roadmap/PHASE_2_HANDOFF.md) owns the prototype exit.
 
 | Phase and status | Completed | Pending or dependency | Next step and evidence |
 |---|---|---|---|
 | 1 · Design ready for review | Product, architecture, quality gates, founder guides and audit | Founder holds the historical prompt; sign-off outstanding | Review the 22 design deliverables and record the Phase 2 decision |
-| 2 · Core frontend verified | Discovery, seven categories and sample account journeys verified at `a263f5f` | Founder decision on 2.4 | Review the [Phase 2.3 results and screenshots](../docs/design/PHASE_02_03.md) |
+| 2 · Cricket frontend verified | Three venue entries and the Wankhede comparison journey at `b8bfb48` | Founder decision on 2.5 | Review the [cricket results and screenshots](../docs/design/PHASE_02_04.md) |
 | 3 · Planned backend | Design only | Stable fixture contracts | Verify sessions, role denial, migrations and restore |
 | 4 · Planned discovery | Design only | Catalogue schema | Test local dates, pagination and independent stale offers |
 | 5 · Planned models | Pipeline design only | Rights-cleared geometry and browser shell | Publish one calibrated model and record baseline device traces |
