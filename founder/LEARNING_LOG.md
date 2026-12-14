@@ -16,3 +16,5 @@
 Try explaining each answer with a Wankhede seat comparison before introducing another domain. After each future phase, add a dated section with the actual change, one observed result, one trade-off and one interview question. The [tracker](PROJECT_PROGRESS.md) records which phases have evidence.
 
 **14 December 2026.** A seat can have a clear view of the wicket while a rail hides part of the outfield. Explain the visible percentage first, then the score, which also weights distance and angle. Interview question: what should the comparison show when the survey omitted the rail? The obstruction evidence and resulting score should read unknown.
+
+**Phase 2.0 · 14 December 2026.** Two passing tests establish specific facts about the cricket fixture. To claim that a customer can compare seats by keyboard we still need a working build and a recorded keyboard walkthrough. Interview practice: name the exact observation that would support each claim.

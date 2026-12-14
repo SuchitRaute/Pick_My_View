@@ -1,5 +1,5 @@
 # PickMyView master project document
-Experience Your Seat Before You Book. The India-first platform lets customers discover a dated session, explore a layout, compare seats and continue to an authorized provider. The shell owns selection. Providers own ticket fulfilment. Every price, view and access claim carries evidence or a clear demo/unknown label.
+Experience Before You Book. The India-first platform lets customers discover a dated session, explore a layout, compare seats and continue to an authorized provider. The shell owns selection. Providers own ticket fulfilment. Every price, view and access claim carries evidence or a clear demo/unknown label.
 
 The cricket MVP starts with Wankhede Stadium and includes Eden Gardens and Narendra Modi Stadium. The shared revision model supports all seven confirmed domains. Build a modular monolith, relational catalogue and immutable streamed scene assets. Keep the list usable without a GPU. Drive active rendering from the display or XR runtime and qualify desktop, mobile and headset budgets separately. Preferred desktop target is 120–144 FPS with a 240 FPS stretch target. The product has no measured frame rate yet.
 
@@ -104,3 +104,7 @@ Phase 2 develops the shell. Phases 5–7 build and benchmark the viewer. Phase 1
 ## Cricket correction · 14 December 2026
 
 [Founder correction](prompts/PHASE_01_CORRECTION.md) · [Master Resume Work Prompt](prompts/PHASE_01_RESUME.md) · [Cricket delivery gates](roadmap/CRICKET_DELIVERY.md). The [completion report](PHASE_1_COMPLETION_REPORT.md) maps all 22 design activities.
+
+## Phase 2 verification
+
+[Subphase report and backlog](roadmap/PHASE_02_VERIFICATION.md) · [Founder explanation](../founder/PHASE_02_EXPLAINED.md) · [Master prompt](prompts/PHASE_02_MASTER_PROMPT.md) · [Continuation instruction](prompts/PHASE_02_CONTINUATION.md).

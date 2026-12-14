@@ -29,3 +29,5 @@ The stack is a plan. Phase 1 uses Markdown and Git. The numbered roadmap says wh
 For your first exercise, explain how a price can go stale while the seat's coordinates remain valid. That one example connects the frontend, API, database, cache and user-visible labels.
 
 **What the recovered files tell us.** The local prototype declares Next.js, Nest and Three.js and includes an npm lockfile. A lockfile records selected dependencies. It cannot tell us whether the application passed a build or its viewer matches Wankhede. The future team will check those separately.
+
+**Phase 2.0 example.** The TypeScript check accepted both projects. The webpack production build then found a missing CSS file. Keep both checks in the development workflow because they answer different questions.

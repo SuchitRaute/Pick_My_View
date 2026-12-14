@@ -24,3 +24,7 @@ These decisions refine ADR-01/02/05 without superseding them. Their owners are t
 ## ADR-11 · Cricket MVP · 14 December 2026
 
 The founder chose Wankhede first, with Eden Gardens and Narendra Modi Stadium in the initial MVP. This supersedes ADR-03. Reuse the shared seven-domain revision, selection and referral contracts. Each ground needs its own pitch targets, licensed obstacles, anchors and event mapping because bowl geometry and event installations differ. Phase 1 designs these interfaces. Explicit founder approval gates Phase 2. [MVP scope](../product/MVP_SCOPE.md)
+
+## ADR-12 · Phase 2 frontend scope and identity · 14 December 2026
+
+The founder approved Electric Ocean for discovery and Cinematic Dark for immersive routes. Both themes share semantic controls, focus rules and shell-owned selection. Use the master prompt’s palettes and typography when 2.2 is approved. A lightweight fictional 3D feasibility study now belongs to 2.5; production viewer qualification remains in Phases 5–7. Six domain demos follow the cricket audit individually. These changes accommodate early journey validation while preserving rights, provider and renderer boundaries. [Verification and gates](../roadmap/PHASE_02_VERIFICATION.md)

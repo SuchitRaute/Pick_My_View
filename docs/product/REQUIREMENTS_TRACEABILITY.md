@@ -44,3 +44,7 @@ Use the [performance thresholds and workloads](../three-d/PERFORMANCE_BUDGET.md)
 | F20 | Field visibility | 5–6 | AT-F20 | For known clear and fully blocked reference targets return 100% and 0% visible respectively. Adding an obstacle never increases visibility. Missing coverage returns unknown. Archive algorithm and geometry revisions. |
 | F21 | Comparison | 6 | AT-F21 | Swapping A/B reverses signed differences and preserves factor values. Unequal score versions suppress the delta. Unknown price or shade remains unknown on its own side. |
 | F22 | Group search | 9 | AT-F22 | Exclude groups crossing an aisle or missing a required access, shade or current offer fact. Confirm ambiguous per-seat versus group budgets. Every accepted explanation references current facts for every member. Manual selection remains available. |
+
+## Phase 2 verification and prototype ownership
+
+The [subphase gates](../roadmap/PHASE_02_VERIFICATION.md) add frontline demo evidence for F03–F05 (2.3), F07 and F10–F11 (2.4), F08–F10 and F17–F21 (2.5–2.6), F13–F14 and F22 (2.8), and F12 (2.9). N01, N08, N09 and N12 guide qualification in 2.5–2.10. Authorized integrations, measured hardware coverage and production release checks keep their original phase owners.

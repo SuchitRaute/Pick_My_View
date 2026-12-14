@@ -1,4 +1,6 @@
 # Phase 2 design and frontend brief
+
+The [Phase 2.0 report](PHASE_02_VERIFICATION.md) owns the approved sequence, design identity and explicit founder gates. The following Phase 1 brief records the minimum UI exit criteria.
 Start from the [MVP decision](../product/MVP_SCOPE.md) and [wireframes](../design/UI_UX_GUIDELINES.md). First review the preserved Wankhede prototype against these contracts. Plan for one dated match, two comparable choices, an obstruction and an unknown access field. Label all illustrative states. Use existing local material only within its documented scope.
 
 Build the discovery, session detail, list selection, A/B tray and unavailable/authorized-fixture handoff states. Use a poster or original still at the viewer boundary. Include empty, slow, offline, stale and reduced-motion cases. A change of session must invalidate incompatible pins. Share strict typed fixture contracts with the later API. Keep the actual renderer, live provider, account backend and AI in their assigned phases.
