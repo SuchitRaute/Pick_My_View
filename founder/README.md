@@ -16,3 +16,5 @@ A design describes how we intend to build something. A result records what someo
 Start with a matchgoer comparing two Wankhede stands. Eden Gardens and Narendra Modi Stadium follow in the same MVP. The [completion report](../docs/PHASE_1_COMPLETION_REPORT.md) records the design decisions, existing prototype files and later permissions.
 
 Read [Phase 2 explained](PHASE_02_EXPLAINED.md) for the first verification results and the foundation approval decision.
+
+The [Phase 2 explanation](PHASE_02_EXPLAINED.md) now includes the studio build repair and the browser verification workflow.

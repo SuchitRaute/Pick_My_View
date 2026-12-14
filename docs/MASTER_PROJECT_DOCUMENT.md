@@ -108,3 +108,5 @@ Phase 2 develops the shell. Phases 5–7 build and benchmark the viewer. Phase 1
 ## Phase 2 verification
 
 [Subphase report and backlog](roadmap/PHASE_02_VERIFICATION.md) · [Founder explanation](../founder/PHASE_02_EXPLAINED.md) · [Master prompt](prompts/PHASE_02_MASTER_PROMPT.md) · [Continuation instruction](prompts/PHASE_02_CONTINUATION.md).
+
+The [frontend foundation](architecture/FRONTEND_FOUNDATION.md) records source ownership, toolchain and repeatable checks. The [Phase 2.1 approval](prompts/PHASE_02_01_APPROVAL.md) is the founder attachment received 14 December 2026.

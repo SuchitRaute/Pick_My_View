@@ -31,3 +31,5 @@ For your first exercise, explain how a price can go stale while the seat's coord
 **What the recovered files tell us.** The local prototype declares Next.js, Nest and Three.js and includes an npm lockfile. A lockfile records selected dependencies. It cannot tell us whether the application passed a build or its viewer matches Wankhede. The future team will check those separately.
 
 **Phase 2.0 example.** The TypeScript check accepted both projects. The webpack production build then found a missing CSS file. Keep both checks in the development workflow because they answer different questions.
+
+Phase 2.1 uses Tailwind/PostCSS for the stylesheet build, CSS variables for shared themes, Zod Mini for incoming API shapes, ESLint/Prettier for code checks and Playwright/axe for browser evidence. Tests run against the local simulated provider.

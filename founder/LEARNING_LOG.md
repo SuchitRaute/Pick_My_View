@@ -18,3 +18,5 @@ Try explaining each answer with a Wankhede seat comparison before introducing an
 **14 December 2026.** A seat can have a clear view of the wicket while a rail hides part of the outfield. Explain the visible percentage first, then the score, which also weights distance and angle. Interview question: what should the comparison show when the survey omitted the rail? The obstruction evidence and resulting score should read unknown.
 
 **Phase 2.0 · 14 December 2026.** Two passing tests establish specific facts about the cricket fixture. To claim that a customer can compare seats by keyboard we still need a working build and a recorded keyboard walkthrough. Interview practice: name the exact observation that would support each claim.
+
+Phase 2.1 lesson: a successful build establishes that the page can be assembled. To check usability we opened it at three viewport sizes, entered by keyboard, compared two seats and checked recovery after a failed request. To check reproducibility we used the committed source and its lockfile.

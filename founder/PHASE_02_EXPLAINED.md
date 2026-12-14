@@ -9,3 +9,11 @@ Before building a new homepage we checked what the two accounts already share. T
 **Interview question: why keep fake offers behind an adapter?** The adapter gives the page a predictable way to request a price and its source. Later a provider can supply those fields through the backend. An expired offer should still look expired on the same screen.
 
 **Next decision.** Review the [technical report](../docs/roadmap/PHASE_02_VERIFICATION.md) and decide whether to authorize the foundation repair. The Wankhede prototype source is still local and untracked. The roadmap preserves all three cricket venues, the other six domains and later real-user validation.
+
+## Phase 2.1 · Foundation repair
+
+The studio now opens with a small stand map. Select a row and two seats to compare their illustrative views. The 3D engine loads when the visitor chooses 3D. Keyboard users can enter the studio and work with the same seat buttons. The browser checks walk through a comparison, the local provider simulation and recovery after the match list fails.
+
+The missing file contained the intended layout styles only as an import in code. We supplied the actual styles and made the existing source part of Git. A lockfile records the exact packages another developer needs. The adapter checks incoming information, so an unexpected seat or destination cannot be used as a valid suggestion or booking link. Interview question: how would you tell whether an improvement made the first page lighter? Open a fresh production page and measure the compressed JavaScript it actually transfers before any 3D interaction.
+
+**Evidence and next decision.** Five tests passed. A fresh checkout built successfully and Chrome completed the demo journey at three widths. Physical phones and screen-reader walkthroughs still need their own evidence. The founder now decides whether to start Phase 2.2.

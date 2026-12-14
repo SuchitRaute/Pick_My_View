@@ -1,11 +1,11 @@
 # Project progress · 14 December 2026
 
-Phase 1 documentation is complete for founder review. A pre-existing, untracked cricket prototype was recovered by reading its files. The baseline passed two cricket tests and strict type checks. A missing stylesheet blocks the production build. Each later row identifies its first dependency and observable next result. The [numbered roadmap](../docs/roadmap/DEVELOPMENT_ROADMAP.md) owns estimates and the [handoff](../docs/roadmap/PHASE_2_HANDOFF.md) owns the prototype exit.
+Phase 1 documentation and the Phase 2.1 foundation are complete. The recovered source is tracked and its production build passed from a fresh checkout. Each later row identifies its first dependency and observable next result. The [numbered roadmap](../docs/roadmap/DEVELOPMENT_ROADMAP.md) owns estimates and the [handoff](../docs/roadmap/PHASE_2_HANDOFF.md) owns the prototype exit.
 
 | Phase and status | Completed | Pending or dependency | Next step and evidence |
 |---|---|---|---|
 | 1 · Design ready for review | Product, architecture, quality gates, founder guides and audit | Founder holds the historical prompt; sign-off outstanding | Review the 22 design deliverables and record the Phase 2 decision |
-| 2 · Verification complete | Phase 2.0 report, prototype inspection and baseline checks | Founder approval for 2.1 | Restore production build, then verify frontend foundation |
+| 2 · Foundation verified | 2.1 tracked the prototype, restored the build and passed ten gates | Explicit approval for 2.2 | Review design-system scope and component showcase |
 | 3 · Planned backend | Design only | Stable fixture contracts | Verify sessions, role denial, migrations and restore |
 | 4 · Planned discovery | Design only | Catalogue schema | Test local dates, pagination and independent stale offers |
 | 5 · Planned models | Pipeline design only | Rights-cleared geometry and browser shell | Publish one calibrated model and record baseline device traces |

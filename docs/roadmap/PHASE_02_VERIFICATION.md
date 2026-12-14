@@ -74,3 +74,5 @@ Studio currently loads a viewer by default and imports the cricket fixture into 
 The mock redirect accepts a specific local destination. Provider authorization, revision checks, tenant scope and expiry remain server responsibilities. Production AI, real mappings, geometry certification, commercial launch and hardware performance claims remain separate. The build failure blocks runtime UX qualification. Its repair requires 2.1 approval. The 2.0 verification criteria have documentary evidence; product acceptance and founder approval remain open.
 
 **Handover files.** Created this report, the archived master prompt and the Phase 2 founder explanation. Updated project context, navigation, decision register, requirements traceability and founder progress, learning and technology guides. The local milestone commit identifies the exact diff. Next proposed subphase: 2.1 foundation.
+
+**Subsequent checkpoint.** The [foundation report](../architecture/FRONTEND_FOUNDATION.md) records the approved Phase 2.1 repair and verification.

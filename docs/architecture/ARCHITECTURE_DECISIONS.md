@@ -28,3 +28,7 @@ The founder chose Wankhede first, with Eden Gardens and Narendra Modi Stadium in
 ## ADR-12 · Phase 2 frontend scope and identity · 14 December 2026
 
 The founder approved Electric Ocean for discovery and Cinematic Dark for immersive routes. Both themes share semantic controls, focus rules and shell-owned selection. Use the master prompt’s palettes and typography when 2.2 is approved. A lightweight fictional 3D feasibility study now belongs to 2.5; production viewer qualification remains in Phases 5–7. Six domain demos follow the cricket audit individually. These changes accommodate early journey validation while preserving rights, provider and renderer boundaries. [Verification and gates](../roadmap/PHASE_02_VERIFICATION.md)
+
+## ADR-13 · Reproducible frontend foundation · 14 December 2026
+
+Adopt the existing npm lockfile for the recovered prototype. A package-manager migration would change the dependency graph during build recovery. Use a replaceable same-origin demo adapter with runtime-validated responses, shared CSS variables for both themes, and 2D-first loading. Review npm versus pnpm when workspace packaging has a concrete need. [Foundation](FRONTEND_FOUNDATION.md)
