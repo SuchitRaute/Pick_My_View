@@ -35,3 +35,5 @@ Phase 2.5 is authorized by the [15 December attachment](prompts/PHASE_02_05_APPR
 2.5.4 adds a section camera, matched lens presets, camera reset and overview/return without clearing the pair. Section travel follows elapsed time. Eye-level changes cut directly to the synthetic anchor to avoid flying through the canopy. Reduced motion snaps every pose. Next is comparison scoring.
 
 2.5.5 centralizes score weights and shows each factor's signed contribution to the difference between the selected and pinned seats. Swap perspectives exchanges the two anchors. Added deterministic score, camera and manifest regression tests. Next is GPU workload and measurement.
+
+2.5.6 skips GPU submissions for unchanged idle views, supports manual resolution ceilings and exposes an opt-in 48-frame graphicsTrace benchmark. It records frame intervals, draw calls, triangles, renderer-tracked bytes and initialization time. Next is mobile recovery.

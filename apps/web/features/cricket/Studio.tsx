@@ -48,6 +48,7 @@ export default function Studio({
   const initialPinned = seats.find((s) => s.id === initialPin && s.available);
   const [overview, setOverview] = useState(false);
   const [reset, setReset] = useState(0);
+  const [quality, setQuality] = useState<"auto" | "low" | "high">("auto");
   const [fov, setFov] = useState(53);
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(Boolean(initial)),
@@ -246,6 +247,7 @@ export default function Studio({
             ) : (
               <Viewer
                 section={open && !overview ? stand : null}
+                quality={quality}
                 reset={reset}
                 fov={fov}
                 seat={overview ? null : active}
@@ -273,6 +275,17 @@ export default function Studio({
               <button onClick={() => setReset((n) => n + 1)}>
                 Reset camera
               </button>
+              <label>
+                Graphics{" "}
+                <select
+                  value={quality}
+                  onChange={(e) => setQuality(e.target.value as typeof quality)}
+                >
+                  <option value="auto">Auto</option>
+                  <option value="low">Low</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
               <label>
                 Lens{" "}
                 <select

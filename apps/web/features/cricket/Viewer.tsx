@@ -13,6 +13,7 @@ import { type Seat, seats } from "../../../../packages/cricket/model";
 type Props = {
   seat: Seat | null;
   pair: Seat | null;
+  quality: "auto" | "low" | "high";
   reset: number;
   fov: number;
   section: number | null;
@@ -32,10 +33,16 @@ export default function Viewer(props: Props) {
     let disposed = false,
       cleanup = () => {};
     async function start(container: HTMLDivElement) {
+      const started = performance.now();
+      const params = new URLSearchParams(location.search);
+      const measure = params.get("graphicsTrace") === "1";
       const renderer = new T.WebGPURenderer({
         antialias: true,
         alpha: false,
-        forceWebGL: !window.isSecureContext || !("gpu" in navigator),
+        forceWebGL:
+          params.get("backend") === "webgl" ||
+          !window.isSecureContext ||
+          !("gpu" in navigator),
       });
       try {
         await renderer.init();
@@ -125,7 +132,12 @@ export default function Viewer(props: Props) {
       let width = 1,
         height = 1,
         scale = Math.min(window.devicePixelRatio, 1.5);
+      let dirty = true;
+      controls.addEventListener("change", () => {
+        dirty = true;
+      });
       const resize = () => {
+        dirty = true;
         width = Math.max(1, container.clientWidth);
         height = Math.max(1, container.clientHeight);
         renderer.setPixelRatio(scale);
@@ -150,13 +162,46 @@ export default function Viewer(props: Props) {
         if (index > 0) mesh.material = mesh.material.clone();
         return mesh.material;
       });
+      const intervals: number[] = [];
+      let previousProps: Props | undefined,
+        previousHover: number | null = null;
+      let loadMs = 0;
+      const axis = new T.Vector3(0, 1, 0);
       const draw = (now: number) => {
+        if (document.hidden) {
+          last = 0;
+          dirty = true;
+          return;
+        }
+        const tracing = measure && intervals.length < 48;
+        if (
+          !dirty &&
+          previousProps === latest.current &&
+          previousHover === hovered &&
+          elapsed >= 1 &&
+          !tracing
+        ) {
+          last = 0;
+          return;
+        }
+        const interval = last ? now - last : 0;
+        if (tracing && interval > 0) intervals.push(interval);
+        if (previousProps?.quality !== latest.current.quality) {
+          scale = Math.min(
+            window.devicePixelRatio,
+            latest.current.quality === "low" ? 0.75 : 1.5,
+          );
+          resize();
+        }
+        previousProps = latest.current;
+        previousHover = hovered;
+        dirty = false;
         const dt = last ? Math.min(0.08, (now - last) / 1000) : 0;
         last = now;
-        if (document.hidden) return;
+
         if (dt > 0.035) slow++;
         if (dt < 0.013) fast++;
-        if (++sample === 120) {
+        if (latest.current.quality === "auto" && dt > 0 && ++sample === 120) {
           const next =
             slow > 60
               ? Math.max(0.65, scale - 0.15)
@@ -244,13 +289,35 @@ export default function Viewer(props: Props) {
           const yaw =
             Math.atan2(pair.position[0], pair.position[2]) -
             Math.atan2(seat.position[0], seat.position[2]);
-          forward.applyAxisAngle(new T.Vector3(0, 1, 0), yaw);
+          forward.applyAxisAngle(axis, yaw);
           other.lookAt(forward.add(other.position));
           other.aspect = (width - panel) / height;
           other.updateProjectionMatrix();
           renderer.setViewport(panel, 0, width - panel, height);
           renderer.setScissor(panel, 0, width - panel, height);
           renderer.render(scene, other);
+        }
+        if (measure) {
+          if (!loadMs) loadMs = performance.now() - started;
+          if (intervals.length === 48 && !canvas.dataset.trace) {
+            const sorted = [...intervals].sort((a, b) => a - b);
+            canvas.dataset.trace = JSON.stringify({
+              samples: 48,
+              backend:
+                renderer.coordinateSystem === T.WebGLCoordinateSystem
+                  ? "WebGL2"
+                  : "WebGPU",
+              loadMs,
+              dpr: scale,
+              fps: 48000 / intervals.reduce((s, n) => s + n, 0),
+              p50: sorted[23],
+              p95: sorted[45],
+              p99: sorted[47],
+              drawCalls: renderer.info.render.drawCalls,
+              triangles: renderer.info.render.triangles,
+              memoryBytes: renderer.info.memory.total,
+            });
+          }
         }
       };
       cleanup = () => {
