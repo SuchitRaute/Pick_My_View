@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import * as T from "three/webgpu";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import {
+  fieldInclination,
   sectionPose,
   travelFraction,
 } from "../../../../packages/renderer/camera";
@@ -36,7 +37,9 @@ export default function Viewer(props: Props) {
     async function start(container: HTMLDivElement) {
       const started = performance.now();
       const params = new URLSearchParams(location.search);
-      const measure = params.get("graphicsTrace") === "1";
+      const traceMode = params.get("graphicsTrace");
+      const sustained = traceMode === "sustained";
+      const measure = sustained || traceMode === "1";
       const renderer = new T.WebGPURenderer({
         antialias: true,
         alpha: false,
@@ -55,6 +58,7 @@ export default function Viewer(props: Props) {
         renderer.dispose();
         return;
       }
+      const initialized = performance.now();
       const { scene, seatMesh, backs, decks } = buildStadium();
       container.appendChild(renderer.domElement);
       renderer.domElement.dataset.revision = stadiumAsset.revision;
@@ -215,15 +219,19 @@ export default function Viewer(props: Props) {
       const intervals: number[] = [];
       let previousProps: Props | undefined,
         previousHover: number | null = null;
-      let loadMs = 0;
-      const axis = new T.Vector3(0, 1, 0);
+      let loadMs = 0,
+        firstSubmitMs = 0,
+        firstIntervalMs = 0,
+        warmUntil = 0,
+        measuredMs = 0;
+      const direction = new T.Spherical();
       const draw = (now: number) => {
         if (document.hidden) {
           last = 0;
           dirty = true;
           return;
         }
-        const tracing = measure && intervals.length < 48;
+        const tracing = measure && !canvas.dataset.trace;
         if (
           !dirty &&
           previousProps === latest.current &&
@@ -235,7 +243,13 @@ export default function Viewer(props: Props) {
           return;
         }
         const interval = last ? now - last : 0;
-        if (tracing && interval > 0) intervals.push(interval);
+        if (tracing && interval > 0) {
+          if (!firstIntervalMs) firstIntervalMs = interval;
+          if (!sustained || last >= warmUntil) {
+            intervals.push(interval);
+            measuredMs += interval;
+          }
+        }
         if (previousProps?.quality !== latest.current.quality) {
           scale = Math.min(
             window.devicePixelRatio,
@@ -250,7 +264,7 @@ export default function Viewer(props: Props) {
         last = now;
 
         if (dt > 0.035) slow++;
-        if (dt < 0.013) fast++;
+        if (dt > 0 && dt < 0.013) fast++;
         if (latest.current.quality === "auto" && dt > 0 && ++sample === 120) {
           const next =
             slow > 60
@@ -335,6 +349,7 @@ export default function Viewer(props: Props) {
         renderer.setScissorTest(split);
         renderer.setViewport(0, 0, panel, height);
         renderer.setScissor(0, 0, panel, height);
+        const submitStart = measure && !loadMs ? performance.now() : 0;
         renderer.render(scene, camera);
         if (split && seat && pair) {
           other.position.set(...pair.position);
@@ -343,7 +358,12 @@ export default function Viewer(props: Props) {
           const yaw =
             Math.atan2(pair.position[0], pair.position[2]) -
             Math.atan2(seat.position[0], seat.position[2]);
-          forward.applyAxisAngle(axis, yaw);
+          direction.setFromVector3(forward);
+          direction.theta += yaw;
+          direction.phi +=
+            fieldInclination(seat.position) - fieldInclination(pair.position);
+          direction.makeSafe();
+          forward.setFromSpherical(direction);
           other.lookAt(forward.add(other.position));
           other.aspect = (width - panel) / height;
           other.updateProjectionMatrix();
@@ -352,21 +372,33 @@ export default function Viewer(props: Props) {
           renderer.render(scene, other);
         }
         if (measure) {
-          if (!loadMs) loadMs = performance.now() - started;
-          if (intervals.length === 48 && !canvas.dataset.trace) {
+          if (!loadMs) {
+            const submitted = performance.now();
+            loadMs = submitted - started;
+            firstSubmitMs = submitted - submitStart;
+            warmUntil = now + 1500;
+          }
+          if (
+            tracing &&
+            (sustained ? measuredMs >= 30000 : intervals.length === 48)
+          ) {
             const sorted = [...intervals].sort((a, b) => a - b);
             canvas.dataset.trace = JSON.stringify({
-              samples: 48,
+              samples: intervals.length,
+              measuredMs,
+              initMs: initialized - started,
+              firstSubmitMs,
+              firstIntervalMs,
               backend:
                 renderer.coordinateSystem === T.WebGLCoordinateSystem
                   ? "WebGL2"
                   : "WebGPU",
               loadMs,
               dpr: scale,
-              fps: 48000 / intervals.reduce((s, n) => s + n, 0),
-              p50: sorted[23],
-              p95: sorted[45],
-              p99: sorted[47],
+              fps: (1000 * intervals.length) / measuredMs,
+              p50: sorted[Math.ceil(sorted.length * 0.5) - 1],
+              p95: sorted[Math.ceil(sorted.length * 0.95) - 1],
+              p99: sorted[Math.ceil(sorted.length * 0.99) - 1],
               drawCalls: renderer.info.render.drawCalls,
               triangles: renderer.info.render.triangles,
               memoryBytes: renderer.info.memory.total,

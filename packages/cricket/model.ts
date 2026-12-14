@@ -125,13 +125,16 @@ export const seats: Seat[] = stands.flatMap((_, stand) =>
     const row = Math.floor(index / columns),
       number = (index % columns) + 1,
       position = eye(stand, row, number);
+    let cachedView: Seat["view"] | undefined;
     return {
       id: stand + "-" + row + "-" + number,
       stand,
       row,
       number,
       position,
-      view: visibility(position),
+      get view() {
+        return (cachedView ??= visibility(position));
+      },
       price: 1400 + row * 125 + stand * 75,
       shade: stand === 0 && row >= 3,
       stepFree: row === 0,
