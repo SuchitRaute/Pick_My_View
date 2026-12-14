@@ -1,11 +1,11 @@
 # Project progress · 14 December 2026
 
-Phase 1 documentation and the Phase 2.1 foundation are complete. The recovered source is tracked and its production build passed from a fresh checkout. Each later row identifies its first dependency and observable next result. The [numbered roadmap](../docs/roadmap/DEVELOPMENT_ROADMAP.md) owns estimates and the [handoff](../docs/roadmap/PHASE_2_HANDOFF.md) owns the prototype exit.
+Phase 1 documentation, the Phase 2.1 foundation and the Phase 2.2 design system are complete. The recovered source is tracked and its production build passed from a fresh checkout. Each later row identifies its first dependency and observable next result. The [numbered roadmap](../docs/roadmap/DEVELOPMENT_ROADMAP.md) owns estimates and the [handoff](../docs/roadmap/PHASE_2_HANDOFF.md) owns the prototype exit.
 
 | Phase and status | Completed | Pending or dependency | Next step and evidence |
 |---|---|---|---|
 | 1 · Design ready for review | Product, architecture, quality gates, founder guides and audit | Founder holds the historical prompt; sign-off outstanding | Review the 22 design deliverables and record the Phase 2 decision |
-| 2 · Foundation verified | 2.1 tracked the prototype, restored the build and passed ten gates | Explicit approval for 2.2 | Review design-system scope and component showcase |
+| 2 · Design system verified | Both palettes and the cricket journey passed the 2.2 checks at 68e493d | Founder decision on 2.3 | Review the two studio screenshots and acceptance record |
 | 3 · Planned backend | Design only | Stable fixture contracts | Verify sessions, role denial, migrations and restore |
 | 4 · Planned discovery | Design only | Catalogue schema | Test local dates, pagination and independent stale offers |
 | 5 · Planned models | Pipeline design only | Rights-cleared geometry and browser shell | Publish one calibrated model and record baseline device traces |
@@ -24,3 +24,5 @@ The [current completion report](../docs/PHASE_1_COMPLETION_REPORT.md) maps 22 de
 Phase 2.2 checkpoint 1 · 14 December 2026. The founder approved the design system. The existing two palettes now have named spacing, typography, border, motion and domain colors. The three licensed variable fonts are bundled locally. Six baseline and contrast tests passed. Next checkpoint: reusable components, studio integration and preview.
 
 **2.2 implementation checkpoint.** The existing studio and component catalogue now share tested controls and both palettes. Eight tests and both browser journeys passed locally. A fresh install is the remaining reproducibility check. [Design evidence](../docs/design/PHASE_02_02.md)
+
+**2.2 verified at 68e493d.** All 18 mandatory gates passed, including the fresh install. The next action is founder review for 2.3. [Acceptance record](../docs/design/PHASE_02_02.md#acceptance-record--14-december-2026)

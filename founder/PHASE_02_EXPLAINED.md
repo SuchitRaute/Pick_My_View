@@ -27,3 +27,5 @@ Pick seat A2, pin it and select A3. Switching to Cinematic Dark keeps the two se
 The private development catalogue lets the team try a form error, open a drawer by keyboard, and compare both palettes before building a new page. A Google or guest button there demonstrates the design. Account services belong to a later phase.
 
 **Interview question.** How would you prove the customer kept their seat? Record its identifier and pinned comparison, switch themes, then check both values, the focused button and the list of downloaded scripts. That is part of the production browser test. A real phone and a person using a screen reader still need their own walkthroughs. [Actual screenshots](../docs/design/PHASE_02_02.md#visual-evidence)
+
+**Verified outcome.** A separate clean folder built the same code and passed the phase checks. The first page downloaded 149.1 KiB of compressed JavaScript against an allowance of 220 KiB. The next decision belongs to the founder. [Results and limitations](../docs/design/PHASE_02_02.md#acceptance-record--14-december-2026)
