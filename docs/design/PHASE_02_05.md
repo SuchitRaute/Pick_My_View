@@ -16,3 +16,5 @@ Milestones track F08-F10, F17-F21 and N01/N08/N09/N12. Blender exchange uses met
 2.5.2 geometry adds 128 instanced aisle steps between the eight stands and corrects the near/far stripe edges. Seat coordinates and obstacle bounds retain their existing layout revision. Next milestone is picking and selection feedback.
 
 2.5.3 interaction highlights the hovered and selected decks, enables overview pan and cancels picking after a drag, pointer cancellation or multi-touch. The DOM list still selects the same seat. Next is camera navigation.
+
+2.5.4 adds a section camera, matched lens presets, camera reset and overview/return without clearing the pair. Section travel follows elapsed time. Eye-level changes cut directly to the synthetic anchor to avoid flying through the canopy. Reduced motion snaps every pose. Next is comparison scoring.

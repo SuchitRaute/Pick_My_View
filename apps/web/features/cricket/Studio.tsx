@@ -43,6 +43,9 @@ export default function Studio({
 }) {
   const initial = seats.find((s) => s.id === initialSeat && s.available);
   const initialPinned = seats.find((s) => s.id === initialPin && s.available);
+  const [overview, setOverview] = useState(false);
+  const [reset, setReset] = useState(0);
+  const [fov, setFov] = useState(53);
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(Boolean(initial)),
     [map, setMap] = useState(true),
@@ -125,6 +128,7 @@ export default function Studio({
     }
     setOpen(true);
     select(s);
+    setOverview(false);
     setStand(s.stand);
     setRow(s.row);
     setCompare(false);
@@ -135,6 +139,7 @@ export default function Studio({
     setHandoff(false);
     setOpen(true);
     setStand(n);
+    setOverview(false);
     setRow(0);
     select(null);
     setCompare(false);
@@ -237,8 +242,10 @@ export default function Studio({
               <StandMap stand={stand} onStand={changeStand} />
             ) : (
               <Viewer
-                section={open ? stand : null}
-                seat={active}
+                section={open && !overview ? stand : null}
+                reset={reset}
+                fov={fov}
+                seat={overview ? null : active}
                 pair={pair}
                 onSeat={pick}
                 onStand={changeStand}
@@ -248,13 +255,34 @@ export default function Studio({
                 }}
               />
             )}
-            {pair && !map && (
+            {pair && !overview && !map && (
               <div className="splitLabels">
                 <span>{label(active!)}</span>
                 <span>{label(pair)}</span>
               </div>
             )}
           </div>
+          {!map && (
+            <div className="caption">
+              <button onClick={() => setOverview(!overview)}>
+                {overview ? "Return to selection" : "Stadium overview"}
+              </button>
+              <button onClick={() => setReset((n) => n + 1)}>
+                Reset camera
+              </button>
+              <label>
+                Lens{" "}
+                <select
+                  value={fov}
+                  onChange={(e) => setFov(Number(e.target.value))}
+                >
+                  <option value={43}>Narrow</option>
+                  <option value={53}>Standard</option>
+                  <option value={65}>Wide</option>
+                </select>
+              </label>
+            </div>
+          )}
           <div className="caption">
             <span>
               {graphicsError
@@ -265,7 +293,7 @@ export default function Studio({
                     ? "Drag to look around at eye level"
                     : "Drag to rotate · scroll or pinch to zoom"}
             </span>
-            {active && (
+            {active && map && (
               <button onClick={() => changeStand(stand)}>
                 Back to overview
               </button>

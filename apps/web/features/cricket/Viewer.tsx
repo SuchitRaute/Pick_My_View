@@ -2,6 +2,10 @@
 import { useEffect, useRef } from "react";
 import * as T from "three/webgpu";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import {
+  sectionPose,
+  travelFraction,
+} from "../../../../packages/renderer/camera";
 import { stadiumAsset } from "../../../../packages/renderer/asset";
 import { buildStadium } from "../../../../packages/renderer/stadium";
 import { type Seat, seats } from "../../../../packages/cricket/model";
@@ -9,6 +13,8 @@ import { type Seat, seats } from "../../../../packages/cricket/model";
 type Props = {
   seat: Seat | null;
   pair: Seat | null;
+  reset: number;
+  fov: number;
   section: number | null;
   onSeat: (s: Seat) => void;
   onStand: (i: number) => void;
@@ -163,8 +169,9 @@ export default function Viewer(props: Props) {
           }
           sample = slow = fast = 0;
         }
-        const { seat, pair } = latest.current,
-          key = seat?.id ?? "overview";
+        const { seat, pair, section, reset, fov } = latest.current,
+          key = [seat?.id ?? section ?? "overview", reset].join("/");
+        camera.fov = other.fov = fov;
         if (key !== prev) {
           from.copy(camera.position);
           lookFrom.copy(controls.target);
@@ -172,23 +179,37 @@ export default function Viewer(props: Props) {
             .matches
             ? 1
             : 0;
+          const sectionCamera =
+            section !== null && !seat ? sectionPose(section) : null;
           dest.set(
-            ...(seat
-              ? seat.position
-              : ([119, 103, 126] as [number, number, number])),
+            ...(seat?.position ??
+              sectionCamera?.position ??
+              ([119, 103, 126] as const)),
           );
-          target.set(0, seat ? 0.15 : 1, 0);
+          target.set(
+            ...(sectionCamera?.target ?? ([0, seat ? 0.15 : 1, 0] as const)),
+          );
+          // Cut to/from the eye anchor to avoid travelling through deck and canopy geometry.
+          const cut =
+            seat !== null || controls.minDistance < 1 || elapsed === 1;
           // Orbit around a point a few centimetres ahead of the eye, allowing seated 360-degree inspection.
           if (seat) target.sub(dest).normalize().multiplyScalar(0.04).add(dest);
-          controls.minDistance = seat ? 0.039 : 40;
+          controls.minDistance = seat ? 0.039 : sectionCamera ? 8 : 40;
           controls.maxDistance = seat ? 0.041 : 350;
           controls.maxPolarAngle = seat ? Math.PI - 0.02 : Math.PI * 0.48;
           controls.enableZoom = !seat;
+          if (cut) {
+            elapsed = 1;
+            camera.position.copy(dest);
+            controls.target.copy(target);
+            controls.enabled = true;
+            controls.update();
+          }
           prev = key;
         }
         if (elapsed < 1 || !controls.enabled) {
           elapsed = Math.min(1, elapsed + dt / 0.65);
-          const t = elapsed * elapsed * (3 - 2 * elapsed);
+          const t = travelFraction(elapsed * 0.65);
           controls.enabled = false;
           camera.position.lerpVectors(from, dest, t);
           controls.target.lerpVectors(lookFrom, target, t);
@@ -197,14 +218,6 @@ export default function Viewer(props: Props) {
             controls.enabled = true;
             controls.update();
           }
-        } else if (
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-          from.distanceTo(dest) > 0
-        ) {
-          camera.position.copy(dest);
-          controls.target.copy(target);
-          controls.update();
-          from.copy(dest);
         } else controls.update();
         deckMaterials.forEach((mat, i) =>
           mat.emissive.setHex(
