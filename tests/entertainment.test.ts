@@ -22,3 +22,23 @@ test("fixture sessions isolate reserved inventory, zones and passes", () => {
   );
   assert.equal(liveEvent.safeParse({ ...e, sessions: [s, s] }).success, false);
 });
+import { programme } from "../packages/entertainment/search";
+import { readDemo } from "../apps/web/features/platform/demo";
+test("programme combines filters within a session and restores only known favorites", () => {
+  const q = { city: "Goa", kind: "Standing", date: "2026-12-20", max: "500" };
+  assert.deepEqual(
+    programme(q).map((p) => p.event.id),
+    ["river-radio"],
+  );
+  assert.equal(programme({ ...q, min: "501" }).length, 0);
+  assert.equal(programme({ q: "paper" }).length, 1);
+  assert.deepEqual(
+    readDemo(
+      JSON.stringify({
+        member: false,
+        saved: ["event-paper-cities", "event-missing"],
+      }),
+    ).saved,
+    ["event-paper-cities"],
+  );
+});

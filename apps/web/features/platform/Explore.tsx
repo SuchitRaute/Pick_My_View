@@ -72,7 +72,11 @@ export function PlatformHeader() {
               {categories.map((d) => (
                 <a
                   key={d.slug}
-                  href={d.slug === "movies" ? "/movies" : "/domains/" + d.slug}
+                  href={
+                    d.slug === "movies" || d.slug === "entertainment"
+                      ? "/" + d.slug
+                      : "/domains/" + d.slug
+                  }
                 >
                   {d.name}
                 </a>
@@ -115,7 +119,11 @@ export function DomainNav({ active }: { active?: string }) {
           <a
             aria-current={active === d.slug ? "page" : undefined}
             key={d.slug}
-            href={d.slug === "movies" ? "/movies" : "/domains/" + d.slug}
+            href={
+              d.slug === "movies" || d.slug === "entertainment"
+                ? "/" + d.slug
+                : "/domains/" + d.slug
+            }
           >
             <Icon
               size={20}
