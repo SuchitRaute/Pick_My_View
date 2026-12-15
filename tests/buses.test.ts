@@ -37,3 +37,19 @@ test("pickup and drop belong to this service and affect local timetable", () => 
   assert.equal(t.depart, t.bus.depart + 15);
   assert.match(moment(t.date, t.arrive), /20 Dec/);
 });
+import { interior } from "../packages/buses/interior";
+test("changing service revision clears selected positions and comparisons", () => {
+  const s = interior("moon", {})!,
+    id = s.places[0].id;
+  const q = { revision: s.revision, chosen: id, view: id, pin: id };
+  assert.deepEqual(interior("moon", q)?.selected, [id]);
+  assert.deepEqual(
+    interior("moon", { ...q, date: "2026-12-20" })?.selected,
+    [],
+  );
+  assert.deepEqual(
+    interior("moon", { ...q, chosen: id + "," + id })?.selected,
+    [],
+  );
+  assert.equal(interior("moon", { deck: "2" }), null);
+});
