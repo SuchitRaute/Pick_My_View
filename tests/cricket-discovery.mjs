@@ -79,6 +79,33 @@ export async function cricketJourney(browser, origin) {
       await page.reload();
       await page.getByRole("heading", { name: "Compare your seats" }).waitFor();
       await capture("comparison");
+      if (width === 1366) {
+        let release;
+        const barrier = new Promise((ok) => {
+          release = ok;
+        });
+        await page.route(
+          "**/v1/handoff/**",
+          async (route) => {
+            await barrier;
+            await route.continue();
+          },
+          { times: 1 },
+        );
+        const pending = page.waitForRequest("**/v1/handoff/**");
+        await page
+          .getByRole("button", { name: /Continue to mock partner/ })
+          .first()
+          .click();
+        await pending;
+        await button("Swap perspectives").click();
+        const settled = page.waitForLoadState("networkidle");
+        release();
+        await settled;
+        await page.waitForLoadState("networkidle");
+        assert.equal(new URL(page.url()).pathname, "/studio");
+        await button("Swap perspectives").click();
+      }
       await page
         .getByRole("button", { name: /Continue to mock partner/ })
         .first()

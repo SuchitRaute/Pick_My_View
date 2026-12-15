@@ -33,3 +33,33 @@ test("offers are revision-bound and handoff is restricted to the selected local 
     destination,
   );
 });
+
+test("recommendations bind a contiguous affordable party to the same revision", async () => {
+  const preferences = { budget: 3000, party: 2, shade: false, access: false };
+  const item = {
+    id: "2-0-2",
+    group: ["2-0-2", "2-0-3"],
+    reason: "Synthetic pair",
+  };
+  const response = {
+    source: "demo",
+    mode: "demo",
+    revision,
+    preferences,
+    items: [item],
+  };
+  const read = (body: unknown) => demo(body).recommend("", preferences);
+  assert.deepEqual((await read(response)).items, [item]);
+  for (const group of [
+    ["2-0-3", "2-0-4"],
+    ["2-0-2", "2-0-2"],
+    ["2-0-2", "2-0-4"],
+    ["2-0-2"],
+  ]) {
+    await assert.rejects(read({ ...response, items: [{ ...item, group }] }));
+  }
+  await assert.rejects(read({ ...response, revision: "older" }));
+  await assert.rejects(
+    read({ ...response, preferences: { ...preferences, budget: 1 } }),
+  );
+});

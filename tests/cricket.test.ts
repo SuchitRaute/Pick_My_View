@@ -43,3 +43,13 @@ test("budget, access, shade and party size apply to every unit", () => {
   assert.deepEqual(rank({ ...preferences, budget: 50 }), []);
   assert.deepEqual(rank({ ...preferences, access: true }), []);
 });
+
+test("invalid geometry and party inputs never produce a score or suggested group", () => {
+  for (const n of [NaN, Infinity, -Infinity])
+    assert.throws(() => visibility([0, n, 60]), RangeError);
+  for (const party of [0, -1, 0.5, 9])
+    assert.deepEqual(
+      rank({ party, budget: 3000, shade: false, access: false }),
+      [],
+    );
+});

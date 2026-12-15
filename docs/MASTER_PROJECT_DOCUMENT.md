@@ -1,7 +1,7 @@
 # PickMyView master project document
 Experience Before You Book. The India-first platform lets customers discover a dated session, explore a layout, compare seats and continue to an authorized provider. The shell owns selection. Providers own ticket fulfilment. Every price, view and access claim carries evidence or a clear demo/unknown label.
 
-The cricket MVP starts with Wankhede Stadium and includes Eden Gardens and Narendra Modi Stadium. The shared revision model supports all seven confirmed domains. Build a modular monolith, relational catalogue and immutable streamed scene assets. Keep the list usable without a GPU. Drive active rendering from the display or XR runtime and qualify desktop, mobile and headset budgets separately. Preferred desktop target is 120–144 FPS with a 240 FPS stretch target. The product has no measured frame rate yet.
+The cricket MVP starts with Wankhede Stadium and includes Eden Gardens and Narendra Modi Stadium. The shared revision model supports all seven confirmed domains. Build a modular monolith, relational catalogue and immutable streamed scene assets. Keep the list usable without a GPU. Drive active rendering from the display or XR runtime and qualify desktop, mobile and headset budgets separately. Preferred desktop target is 120–144 FPS with a 240 FPS stretch target. The sports prototype has desktop-hosted browser callback measurements. Physical-device frame-rate qualification remains open.
 
 Phase 2 develops the shell. Phases 5–7 build and benchmark the viewer. Phase 10 repeats qualification on release candidates. Venue rights, provider authorization, measured hardware coverage and privacy review govern commercial launch. Detailed ownership and decisions are indexed below.
 
@@ -118,3 +118,5 @@ The [Phase 2.2 design system](design/PHASE_02_02.md) records the shared componen
 [Phase 2.4 cricket frontend and acceptance evidence](design/PHASE_02_04.md) · Wankhede supports seat comparison and a simulated handoff. The next approval gate is 2.5.
 
 [Phase 2.5 immersive prototype and browser evidence](design/PHASE_02_05.md)
+
+[Phase 2.6 sports quality audit and cross-domain readiness](design/PHASE_02_06.md)

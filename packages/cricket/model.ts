@@ -75,6 +75,8 @@ export const factorNames = {
 } as const;
 export const factorKeys = Object.keys(weights) as (keyof typeof weights)[];
 export function visibility(position: Point, blockers = obstacles) {
+  if (position.length !== 3 || !position.every(Number.isFinite))
+    throw new RangeError("Expected three finite seat coordinates");
   const [x, y, z] = position;
   const horizontal = Math.hypot(x, z);
   const distance = Math.hypot(horizontal, y);
@@ -153,6 +155,15 @@ export type Preferences = {
 };
 export function rank(preferences: Preferences) {
   const groups: { seat: Seat; group: string[]; merit: number }[] = [];
+  if (
+    !Number.isInteger(preferences.party) ||
+    preferences.party < 1 ||
+    preferences.party > 8 ||
+    !Number.isInteger(preferences.budget) ||
+    preferences.budget < 1 ||
+    preferences.budget > 100000
+  )
+    return groups;
   for (let start = 0; start < seats.length; start++) {
     const group = seats.slice(start, start + preferences.party),
       first = group[0];

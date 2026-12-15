@@ -34,3 +34,5 @@ A handoff test should return to the stadium and check both seat IDs. The browser
 15 December: The seat list owns the selection. A failed graphics device can be replaced without rebuilding the guest journey.
 
 Phase 2.5: Chrome lost the graphics context on purpose, returned to the map and restored both seats on retry. Frame averages alone concealed startup delays of roughly 98-196 ms in the two short traces.
+
+Phase 2.6: A recommendation can arrive after the guest changes their budget. Counting edits lets the screen discard an older answer. Interview question: how would you test that? Hold a response, change the selection, deliver it and check which seat the guest sees.

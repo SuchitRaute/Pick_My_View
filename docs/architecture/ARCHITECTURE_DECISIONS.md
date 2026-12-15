@@ -46,3 +46,5 @@ Serve the fixture catalogue and URL-backed search in a shared route group. This 
 Use validated server-rendered practice fixtures for the three venues. Only Wankhede links to the existing interactive layout. Carry the selected and pinned seat IDs with the revision in the studio URL so reload and browser history can reconstruct a comparison. Keep handoff destinations restricted by the existing adapter. [Cricket acceptance](../design/PHASE_02_04.md)
 
 Phase 2.5 retains imperative Three.js inside the lazy viewer. The studio owns selections independently of the GPU. Losing a context returns to the map and the 3D switch creates a fresh renderer. This keeps the existing WebGL fallback and one animation clock.
+
+Phase 2.6 keeps direct cuts for the eye camera and adjusts the second view relative to its own pitch-centre elevation. Suggestions carry the layout revision across the service boundary. Cross-domain UI reuse stays separate from cricket geometry and ranking. [Audit rationale](../design/PHASE_02_06.md)

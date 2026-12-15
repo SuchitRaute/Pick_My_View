@@ -11,7 +11,7 @@ import {
   type Preferences,
 } from "../../../../packages/cricket/model";
 
-const knownSeats = new Set(seats.map((seat) => seat.id));
+const knownSeats = new Map(seats.map((seat) => [seat.id, seat]));
 export function createCricketAdapter(request: typeof fetch) {
   async function read(path: string, init?: RequestInit): Promise<unknown> {
     const response = await request("/v1/" + path, {
@@ -49,14 +49,32 @@ export function createCricketAdapter(request: typeof fetch) {
           body: JSON.stringify({ text, preferences, revision }),
         }),
       );
+      const prefs = data.preferences;
       if (
-        data.items.some(
-          (item) =>
-            !knownSeats.has(item.id) ||
-            item.group.some((id) => !knownSeats.has(id)),
-        )
+        data.revision !== revision ||
+        data.items.some((item) => {
+          const first = knownSeats.get(item.id);
+          return (
+            !first ||
+            item.group[0] !== item.id ||
+            item.group.length !== prefs.party ||
+            item.group.some((id, i) => {
+              const seat = knownSeats.get(id);
+              return (
+                !seat ||
+                !seat.available ||
+                seat.stand !== first.stand ||
+                seat.row !== first.row ||
+                seat.number !== first.number + i ||
+                seat.price > prefs.budget ||
+                (prefs.shade && !seat.shade) ||
+                (prefs.access && !seat.stepFree)
+              );
+            })
+          );
+        })
       )
-        throw new Error("Unrecognized seat");
+        throw new Error("Suggestions do not match this layout and party");
       return data;
     },
     async destination(id: string) {

@@ -82,6 +82,7 @@ class CricketController {
       interpreted = await interpret(b.text, base);
     const confirmed = preferences(interpreted ?? parseRequest(b.text, base));
     return {
+      revision,
       source: "demo",
       mode: interpreted
         ? "Local language model with rule-based ranking"

@@ -26,3 +26,5 @@ See the [Phase 2.2 studio and component screenshots](../docs/design/PHASE_02_02.
 [Follow the Phase 2.4 cricket journey](PHASE_02_EXPLAINED.md#phase-24--choose-a-cricket-seat).
 
 The [immersive prototype checklist](../docs/design/PHASE_02_05.md) tracks the eight Phase 2.5 milestones.
+
+The [sports quality audit](../docs/design/PHASE_02_06.md) explains what was checked before considering the next booking domain.

@@ -72,12 +72,19 @@ export async function immersiveJourney(browser, origin) {
         audit.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
         [],
       );
+      await canvas.focus();
       await canvas.evaluate((el) => {
         const ext = el.getContext("webgl2")?.getExtension("WEBGL_lose_context");
         if (!ext) throw Error("Context-loss extension unavailable");
         ext.loseContext();
       });
       await page.getByText("Graphics unavailable · stand map").waitFor();
+      assert.equal(
+        await page
+          .locator(".map [aria-pressed=true]")
+          .evaluate((el) => el === document.activeElement),
+        true,
+      );
       if (width === 1366) await capture("fallback");
       await button("3D view").click();
       await stage.locator("canvas").waitFor();

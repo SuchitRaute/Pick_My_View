@@ -17,6 +17,7 @@ export const offerPage = z.object({
   ),
 });
 export const suggestions = z.object({
+  revision: id,
   source: z.literal("demo"),
   mode: z.string(),
   preferences: z.object({
@@ -25,7 +26,15 @@ export const suggestions = z.object({
     shade: z.boolean(),
     access: z.boolean(),
   }),
-  items: z.array(z.object({ id, group: z.array(id), reason: z.string() })),
+  items: z
+    .array(
+      z.object({
+        id,
+        group: z.array(id).check(z.minLength(1), z.maxLength(8)),
+        reason: z.string(),
+      }),
+    )
+    .check(z.maxLength(3)),
 });
 export const referral = z.object({
   source: z.literal("demo"),

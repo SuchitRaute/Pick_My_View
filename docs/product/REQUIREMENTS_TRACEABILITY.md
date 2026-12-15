@@ -56,3 +56,5 @@ The [subphase gates](../roadmap/PHASE_02_VERIFICATION.md) add frontline demo evi
 [Phase 2.4](../design/PHASE_02_04.md) records fixture-level evidence for F03–F05, F07, F10–F14 and F17. CR01–CR03 retain the existing model and provider limitations.
 
 Phase 2.5 prototype evidence for F08-F10, F17-F21 and N01/N08/N09/N12 is in the [immersive acceptance record](../design/PHASE_02_05.md). Production geometry, rights and hardware qualification retain their existing gates.
+
+Phase 2.6 audit evidence for F08-F10, F17-F21, N01/N08/N09/N12 includes stale result rejection, camera alignment, recovery focus and sustained WebGL2 sampling. [Audit report](../design/PHASE_02_06.md)

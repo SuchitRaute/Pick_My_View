@@ -79,6 +79,7 @@ aside,
   min-width: 0;
 }
 .stage {
+  align-self: start;
   background: var(--background);
   color: var(--text);
 }

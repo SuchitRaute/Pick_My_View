@@ -32,3 +32,5 @@ Phase 2.2 checkpoint 1 · 14 December 2026. The founder approved the design syst
 Phase 2.5 started from 7111125. Rendering architecture is the first milestone. See the [live checklist](../docs/design/PHASE_02_05.md).
 
 Phase 2.5 passed its browser prototype checks. [Six screenshots and measured results](../docs/design/PHASE_02_05.md) are available. The founder decides whether to authorize 2.6.
+
+Phase 2.6 sports audit: journey and stale actions at 181627d, camera and sustained measurements at d7ad364, followed by the acceptance checkpoint on main. The final browser check confirmed the preview now ends just below its controls, removing 262 px of empty space. See the [18-gate report](../docs/design/PHASE_02_06.md). Phase 2.7 awaits approval.

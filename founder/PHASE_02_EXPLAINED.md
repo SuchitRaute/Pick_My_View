@@ -53,3 +53,9 @@ The studio builds an original practice stadium in metres. Its asset revision tie
 Pick East A2 and open 3D. The eye position comes from that row and seat in a practice layout. Pin A2, choose A3, compare, then swap perspectives. Both halves use the same lens. Virtual lines from each eye to the field explain how much a modelled rail blocks. Field visibility supplies 60 of the possible 100 points. Distance and viewing angles supply the rest.
 
 One shared chair shape is drawn many times. Holding the camera still saves GPU submissions. The extra 3D download starts when you open the viewer. The [six pictures and measurements](../docs/design/PHASE_02_05.md) show what Chrome tested. A phone-sized window cannot measure phone heat or battery life. Interview question: why can a fast average feel uneven? One slow frame interrupts movement, so we report the slow end of the frame times as well.
+
+## Phase 2.6 sports quality audit
+
+Try comparing two rows at different heights. Both cameras now start by looking toward the same point on the pitch. If you lower your budget, the old suggested group disappears. Losing 3D while using the keyboard takes focus to your stand on the map. The web app also checks that a suggested party fits the layout version, budget and requested seats.
+
+The team measured the first image separately from half a minute of rendering. The phone-sized test ran on a Windows computer. Real phone heat, battery use and screen-reader speech need separate checks. The other six domains can reuse saved items, buttons and comparison layouts. They need their own layouts, prices and comfort rules. [Results and examples](../docs/design/PHASE_02_06.md)

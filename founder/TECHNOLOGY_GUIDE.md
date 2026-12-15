@@ -47,3 +47,5 @@ The studio reads the seat and pinned comparison from the URL. It checks their la
 Three.js turns shapes into GPU draw commands. The studio loads it when the guest requests 3D.
 
 The same practice stadium can render with WebGPU or WebGL2. A GLB bundles geometry and materials for inspection in modelling tools. The offline exporter keeps that tooling out of the customer's page download.
+
+A frame interval measures the time between browser callbacks. The first image can take longer because the graphics backend sets up resources. A sustained trace samples frames after warm-up. It still needs a named device and workload.

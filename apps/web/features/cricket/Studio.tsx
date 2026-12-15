@@ -62,7 +62,8 @@ export default function Studio({
   const [active, select] = useState<Seat | null>(initial ?? null),
     [pin, setPin] = useState<Seat | null>(initialPinned ?? null),
     [compare, setCompare] = useState(
-      initialCompare && Boolean(initial && initialPinned),
+      initialCompare &&
+        Boolean(initial && initialPinned && initial.id !== initialPinned.id),
     );
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -92,8 +93,17 @@ export default function Studio({
     Record<string, { id: string; price: number; available: boolean }>
   >({});
   const [handoff, setHandoff] = useState(false);
+  const recoverFocus = useRef(false);
   const action = useRef(0),
     preview = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (map && graphicsError && recoverFocus.current) {
+      preview.current
+        ?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')
+        ?.focus();
+      recoverFocus.current = false;
+    }
+  }, [map, graphicsError]);
   useEffect(() => {
     let live = true;
     cricketAdapter
@@ -269,6 +279,9 @@ export default function Studio({
                 onSeat={pick}
                 onStand={changeStand}
                 onFail={() => {
+                  recoverFocus.current = Boolean(
+                    preview.current?.contains(document.activeElement),
+                  );
                   setMap(true);
                   error3d(true);
                 }}
@@ -422,6 +435,8 @@ export default function Studio({
                   <div className="actions">
                     <button
                       onClick={() => {
+                        action.current++;
+                        setHandoff(false);
                         setPin(active);
                         setCompare(false);
                         setNotice(
@@ -435,6 +450,8 @@ export default function Studio({
                       <button
                         disabled={pin.id === active.id}
                         onClick={() => {
+                          action.current++;
+                          setHandoff(false);
                           setCompare(true);
                         }}
                       >
