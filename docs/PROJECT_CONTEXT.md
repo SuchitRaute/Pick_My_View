@@ -53,3 +53,5 @@ Phase 2.6 camera and performance checkpoint: matched elevation corrected and two
 Phase 2.7.1 starts at ecb16ba. The [Movies record](design/PHASE_02_07_01.md) tracks the authorized cinema milestones.
 
 Movies discovery, film details and screening filters now share guest favorites with the platform. Next milestone is the auditorium journey.
+
+The cinema seat map, comparison, group recommendation and simulated receipt are implemented. The remaining gates are production browser verification, clean reproduction and founder handover.
