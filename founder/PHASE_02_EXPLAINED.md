@@ -59,3 +59,11 @@ One shared chair shape is drawn many times. Holding the camera still saves GPU s
 Try comparing two rows at different heights. Both cameras now start by looking toward the same point on the pitch. If you lower your budget, the old suggested group disappears. Losing 3D while using the keyboard takes focus to your stand on the map. The web app also checks that a suggested party fits the layout version, budget and requested seats.
 
 The team measured the first image separately from half a minute of rendering. The phone-sized test ran on a Windows computer. Real phone heat, battery use and screen-reader speech need separate checks. The other six domains can reuse saved items, buttons and comparison layouts. They need their own layouts, prices and comfort rules. [Results and examples](../docs/design/PHASE_02_06.md)
+
+## Phase 2.7.1 · Choose cinema seats
+
+Open Movies from the homepage. Find *Harbour After Dark*, choose Mumbai and pick a screening. Each fictional cinema describes its screen width, row count, seats per row and centre aisle. The page uses those figures to draw numbered seats. Select B4, pin its view and select D5 to compare how large the screen looks. A heart saves a film to the same guest favorites list used for sports.
+
+The visibility score adds four contributions. Distance can earn 30 points, horizontal alignment 25, vertical angle 20 and screen span 25. The breakdown shows where each seat gains or loses points in this practice model. Price and legroom are separate details. Ask for an accessible group of two and the demo checks for a wheelchair space next to its companion, in the same row and within budget.
+
+The summary adds the selected seats' demonstration prices. Returning restores the pair. A different screening starts a fresh selection. All films, people, listings, prices and layouts are fictional. Future work needs real operator data and measured rooms. Interview question: why use the same lens when comparing two seats? Otherwise a change in zoom could be mistaken for a change in the view. [Screenshots and verification](../docs/design/PHASE_02_07_01.md)

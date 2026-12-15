@@ -28,3 +28,5 @@ See the [Phase 2.2 studio and component screenshots](../docs/design/PHASE_02_02.
 The [immersive prototype checklist](../docs/design/PHASE_02_05.md) tracks the eight Phase 2.5 milestones.
 
 The [sports quality audit](../docs/design/PHASE_02_06.md) explains what was checked before considering the next booking domain.
+
+[Try the Movies journey and see its production evidence](../docs/design/PHASE_02_07_01.md).

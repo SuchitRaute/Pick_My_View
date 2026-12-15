@@ -1,3 +1,4 @@
+import { moviesJourney } from "./movies.mjs";
 import { immersiveJourney } from "./immersive.mjs";
 import { cricketJourney } from "./cricket-discovery.mjs";
 import { platformJourney } from "./platform.mjs";
@@ -268,6 +269,7 @@ try {
     (await loadedScripts()).every((url) => !viewerScripts.includes(url)),
     "Discovery must not request the viewer scripts",
   );
+  await moviesJourney(browser, origin, viewerScripts);
   console.log(
     "Responsive, keyboard, comparison, handoff, accessibility and retry checks passed",
   );

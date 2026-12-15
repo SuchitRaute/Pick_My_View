@@ -92,7 +92,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 53%;
+  object-position: center 18%;
   z-index: -2;
 }
 .film-hero:after {
@@ -296,4 +296,23 @@
   .film-card-body {
     padding: 0.8rem 1rem;
   }
+}
+.film-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.film-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.14;
+}
+.film-poster img {
+  object-position: 70% center;
+}
+.movie-detail p + p,
+.movie-detail .movie-actions {
+  margin-top: 0.75rem;
 }

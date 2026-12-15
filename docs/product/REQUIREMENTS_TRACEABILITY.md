@@ -58,3 +58,5 @@ The [subphase gates](../roadmap/PHASE_02_VERIFICATION.md) add frontline demo evi
 Phase 2.5 prototype evidence for F08-F10, F17-F21 and N01/N08/N09/N12 is in the [immersive acceptance record](../design/PHASE_02_05.md). Production geometry, rights and hardware qualification retain their existing gates.
 
 Phase 2.6 audit evidence for F08-F10, F17-F21, N01/N08/N09/N12 includes stale result rejection, camera alignment, recovery focus and sustained WebGL2 sampling. [Audit report](../design/PHASE_02_06.md)
+
+The [Movies prototype](../design/PHASE_02_07_01.md) exercises F03–F05 for city, film and dated screening discovery, F07/F17/F18 for selectable layouts and recovery, F10/F21 for matched comparisons, and F22 for budgeted adjacent parties. F13–F14 end at a local demonstration receipt. N08/N09/N12 evidence covers keyboard interaction, rendering without a GPU and measured route bytes. Cinema screen angles are illustrative inputs to later geometry qualification.

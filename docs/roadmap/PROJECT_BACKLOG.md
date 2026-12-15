@@ -25,3 +25,5 @@ For Phase 2 use the complete [prototype exit checklist](PHASE_2_HANDOFF.md), inc
 Phase 2.5 has [browser acceptance evidence](../design/PHASE_02_05.md). Physical mid-range mobile, sustained load, screen-reader and 120-240 Hz display qualification remain open. Phase 2.6 requires founder approval.
 
 Phase 2.6 completed desktop-hosted sustained viewport traces. Physical-device sustained load, high-refresh displays and screen-reader walkthroughs remain open. Phase 2.7 requires founder approval. [Sports audit](../design/PHASE_02_06.md)
+
+Movies qualification still needs operator-authorized listings and seat availability, surveyed auditorium dimensions and obstructions, accessibility verification, physical-phone and voice-output testing, and an approved provider handoff. Phase 2.7.2 Entertainment requires separate founder approval.

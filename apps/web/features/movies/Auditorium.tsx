@@ -1,6 +1,17 @@
 "use client";
 import { useState, useSyncExternalStore, useRef, useEffect } from "react";
-import { Armchair, Monitor, Ticket, Pin, Accessibility } from "lucide-react";
+import {
+  Armchair,
+  Monitor,
+  Ticket,
+  Pin,
+  Accessibility,
+  Check,
+  X,
+  Sofa,
+  Star,
+  Users,
+} from "lucide-react";
 import { Price } from "../../../../packages/ui/content";
 import type { Hall, Show } from "../../../../packages/contracts/movies";
 import {
@@ -161,6 +172,7 @@ export function Auditorium({
   }, [state.summary]);
   function update(next: Selection) {
     const url = new URL(location.href);
+    url.search = new URL(back, location.origin).search;
     encodeSelection(url.searchParams, show, next);
     history.pushState(null, "", url.pathname + url.search);
     window.dispatchEvent(new Event("pmv-seat"));
@@ -187,7 +199,7 @@ export function Auditorium({
             Demo booking summary
           </h2>
           <p>
-            {hall.area}, {hall.city} · {hall.hall} · {time} IST
+            {title} · {hall.cinema}, {hall.city} · {hall.hall} · {time} IST
           </p>
           <ul>
             {chosen.map((s) => (
@@ -269,25 +281,19 @@ export function Auditorium({
                             title={seatLabel(s)}
                             onClick={() => update(toggleSeat(state, s))}
                           >
-                            <span aria-hidden>{s.column}</span>
-                            <small aria-hidden>
-                              {!s.available ? (
-                                "×"
-                              ) : state.chosen.includes(s.id) ? (
-                                "✓"
-                              ) : pin?.id === s.id ? (
-                                "⚑"
-                              ) : s.kind === "Wheelchair space" ? (
-                                <Accessibility size={12} />
-                              ) : s.kind === "Companion" ? (
-                                "C"
-                              ) : s.kind === "Premium" ? (
-                                "P"
-                              ) : s.kind === "Recliner" ? (
-                                "R"
-                              ) : (
-                                "·"
+                            <span>{s.id}</span>
+                            <small aria-hidden="true">
+                              {!s.available && <X size={12} />}
+                              {state.chosen.includes(s.id) && (
+                                <Check size={12} />
                               )}
+                              {pin?.id === s.id && <Pin size={12} />}
+                              {s.kind === "Wheelchair space" && (
+                                <Accessibility size={12} />
+                              )}
+                              {s.kind === "Companion" && <Users size={12} />}
+                              {s.kind === "Premium" && <Star size={12} />}
+                              {s.kind === "Recliner" && <Sofa size={12} />}
                             </small>
                           </button>
                         ))}
@@ -300,10 +306,26 @@ export function Auditorium({
                   </div>
                 </div>
               </div>
-              <p className="chair-key">
-                ✓ Selected · × Unavailable · P Premium · R Recliner · C
-                Companion · ⚑ Pinned · Dashed outline recommended
-              </p>
+              <div className="chair-key">
+                {[
+                  [Check, "Selected"],
+                  [X, "Unavailable"],
+                  [Star, "Premium"],
+                  [Sofa, "Recliner"],
+                  [Accessibility, "Wheelchair space"],
+                  [Users, "Companion"],
+                  [Pin, "Pinned"],
+                ].map((entry) => {
+                  const [Icon, label] = entry as [typeof Check, string];
+                  return (
+                    <span key={label}>
+                      <Icon size={14} aria-hidden />
+                      {label}
+                    </span>
+                  );
+                })}
+                <span>Dashed outline: recommended</span>
+              </div>
             </section>
             <aside className="chair-order">
               <Armchair />
@@ -367,6 +389,7 @@ export function Auditorium({
               <label>
                 Preference
                 <select
+                  aria-label="Preference"
                   value={priority}
                   onChange={(e) => setPriority(e.target.value as Priority)}
                 >
@@ -378,6 +401,7 @@ export function Auditorium({
               <label>
                 Party size
                 <select
+                  aria-label="Party size"
                   value={party}
                   onChange={(e) => setParty(Number(e.target.value))}
                 >
@@ -398,7 +422,11 @@ export function Auditorium({
               </label>
               <label>
                 Distance preference
-                <select value={zone} onChange={(e) => setZone(e.target.value)}>
+                <select
+                  aria-label="Distance preference"
+                  value={zone}
+                  onChange={(e) => setZone(e.target.value)}
+                >
                   {["Any", "Front", "Middle", "Back"].map((z) => (
                     <option key={z}>{z}</option>
                   ))}

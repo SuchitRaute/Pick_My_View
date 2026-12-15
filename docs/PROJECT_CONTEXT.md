@@ -55,3 +55,7 @@ Phase 2.7.1 starts at ecb16ba. The [Movies record](design/PHASE_02_07_01.md) tra
 Movies discovery, film details and screening filters now share guest favorites with the platform. Next milestone is the auditorium journey.
 
 The cinema seat map, comparison, group recommendation and simulated receipt are implemented. The remaining gates are production browser verification, clean reproduction and founder handover.
+
+## Movies verification handover · 15 December 2026
+
+The founder supplied the [verbatim resume attachment](prompts/PHASE_02_07_01_RESUME.md) on 15 December 2026. Intake was main at dbfed55, with the final browser harness and UI fixes staged. Both accounts must follow the permanent [D-drive storage policy](../AGENTS.md#permanent-project-storage) and record actual storage use at every handover. The [acceptance record](design/PHASE_02_07_01.md) owns the final gate evidence. Entertainment requires separate founder approval.

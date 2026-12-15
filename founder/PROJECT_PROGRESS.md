@@ -36,3 +36,5 @@ Phase 2.5 passed its browser prototype checks. [Six screenshots and measured res
 Phase 2.6 sports audit: journey and stale actions at 181627d, camera and sustained measurements at d7ad364, followed by the acceptance checkpoint on main. The final browser check confirmed the preview now ends just below its controls, removing 262 px of empty space. See the [18-gate report](../docs/design/PHASE_02_06.md). Phase 2.7 awaits approval.
 
 Phase 2.7.1 begins with four fictional films and dated showtimes across Mumbai and Bengaluru. [Movies checkpoint](../docs/design/PHASE_02_07_01.md)
+
+**15 December 2026 · Movies.** The production journey restored saved films and seat comparisons after reload and returned from the practice receipt. All 25 automated tests passed in a fresh D-drive copy. The [20-gate acceptance record and eight screenshots](../docs/design/PHASE_02_07_01.md#final-prototype-verification--15-december-2026) document what was checked. Entertainment awaits founder approval.

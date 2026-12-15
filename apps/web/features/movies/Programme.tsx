@@ -27,7 +27,7 @@ function select(
   return (
     <label>
       {label}
-      <select name={name} defaultValue={f[name] ?? ""}>
+      <select aria-label={label} name={name} defaultValue={f[name] ?? ""}>
         <option value="">All</option>
         {values.map((s) => (
           <option key={s} value={s}>
@@ -137,7 +137,15 @@ function FiltersForm({ f, film }: { f: Filters; film?: Film }) {
     </form>
   );
 }
-function Poster({ m, priority = false }: { m: Film; priority?: boolean }) {
+function Poster({
+  m,
+  priority = false,
+  wide = false,
+}: {
+  m: Film;
+  priority?: boolean;
+  wide?: boolean;
+}) {
   return (
     <Image
       src={"/movies/" + m.id + ".webp"}
@@ -145,7 +153,11 @@ function Poster({ m, priority = false }: { m: Film; priority?: boolean }) {
       width={768}
       height={512}
       priority={priority}
-      sizes="(max-width: 600px) 85vw, 32vw"
+      sizes={
+        wide
+          ? "(max-width: 1400px) 94vw, 1280px"
+          : "(max-width: 650px) 94vw, 32vw"
+      }
     />
   );
 }
@@ -188,7 +200,7 @@ export function Programme({ query }: { query: Query }) {
   return (
     <>
       <section className="film-hero">
-        <Poster m={featured} priority />
+        <Poster m={featured} priority wide />
         <div>
           <span>Featured film</span>
           <h1>{featured.title}</h1>
@@ -259,6 +271,9 @@ export function FilmPage({ film: m, query }: { film: Film; query: Query }) {
         ← Movie programme
       </a>
       <section className="movie-detail">
+        <div aria-hidden="true" className="film-backdrop">
+          <Poster m={m} />
+        </div>
         <div className="film-poster">
           <Poster m={m} priority />
         </div>
@@ -326,6 +341,9 @@ export function FilmPage({ film: m, query }: { film: Film; query: Query }) {
                       </strong>
                       <p>
                         {s.language} · {s.format} · From {rupees(s.base)}
+                        <br />
+                        {h.rows * h.columns - s.unavailable.length} demo seats
+                        available
                       </p>
                       <a
                         className="film-text-link"
