@@ -75,7 +75,8 @@ export function PlatformHeader() {
                   href={
                     d.slug === "movies" ||
                     d.slug === "entertainment" ||
-                    d.slug === "railways"
+                    d.slug === "railways" ||
+                    d.slug === "buses"
                       ? "/" + d.slug
                       : "/domains/" + d.slug
                   }
@@ -124,7 +125,8 @@ export function DomainNav({ active }: { active?: string }) {
             href={
               d.slug === "movies" ||
               d.slug === "entertainment" ||
-              d.slug === "railways"
+              d.slug === "railways" ||
+              d.slug === "buses"
                 ? "/" + d.slug
                 : "/domains/" + d.slug
             }

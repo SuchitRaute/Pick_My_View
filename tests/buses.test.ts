@@ -16,3 +16,17 @@ test("bus fixtures have unique position anchors, valid decks and overnight dates
   assert.match(moment("2026-12-19", 1800), /20 Dec/);
   assert.throws(() => moment("bad", 0));
 });
+import { search } from "../packages/buses/search";
+test("bus search validates dates, filters actual positions and orders matching fares", () => {
+  assert.equal(search({ from: "Delhi", to: "Delhi" }).valid, false);
+  assert.equal(search({ date: "invalid" }).valid, false);
+  assert.equal(
+    search({ climate: "Non-AC", sort: "Price" }).results[0].b.id,
+    "mesa",
+  );
+  assert.equal(
+    search({ access: "Accessible position", kind: "Sleeper" }).results.length,
+    0,
+  );
+  assert.equal(search({ budget: "1" }).results.length, 0);
+});

@@ -1,0 +1,186 @@
+.bus {
+  padding-bottom: 3rem;
+}
+.bus h1,
+.bus h2,
+.bus h3 {
+  line-height: 1.12;
+  margin: 0.4em 0;
+}
+.bus h1 {
+  font-size: clamp(2.7rem, 6vw, 5.8rem);
+  letter-spacing: -0.065em;
+}
+.bus h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+.bus p {
+  margin: 0.6rem 0;
+}
+.bus-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.25rem, 4vw, 3.4rem);
+  min-height: 15rem;
+  color: #fff;
+  background: radial-gradient(
+    ellipse at 90% 100%,
+    #52676b,
+    #223647 58%,
+    #101e2d
+  );
+  border-radius: 1.2rem;
+  display: grid;
+  grid-template-columns: 1fr 40%;
+  align-items: center;
+}
+.bus-hero p,
+.bus-meta,
+.bus small {
+  font-family: var(--mono, monospace);
+  font-size: 0.82rem;
+}
+.bus-hero p {
+  color: #ffb181;
+  letter-spacing: 0.14em;
+}
+.bus-art {
+  position: relative;
+  background: linear-gradient(
+    174deg,
+    #dfe7dd 58%,
+    #f97316 58% 70%,
+    #bd481a 70%
+  );
+  border-radius: 1.4rem 3.4rem 0.7rem 0.6rem;
+  height: 7.5rem;
+  transform: rotate(-3deg);
+  box-shadow: 0 0.65rem 0 #122635;
+}
+.bus-window {
+  position: absolute;
+  inset: 12% 5% 42%;
+  border-radius: 0.55rem 2.3rem 0.35rem 0.35rem;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 19%, #0e2633 19% 20%),
+    linear-gradient(150deg, #b1d4dc, #365367 65%);
+}
+.bus-art i {
+  position: absolute;
+  bottom: -1rem;
+  left: 13%;
+  width: 2.3rem;
+  aspect-ratio: 1;
+  background: #a8b6b5;
+  border: 0.7rem solid #0f202d;
+  border-radius: 50%;
+}
+.bus-art i + i {
+  left: 77%;
+}
+.bus-panel,
+.bus-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  padding: clamp(0.9rem, 2vw, 1.6rem);
+  margin: 0.8rem 0;
+}
+.bus-form,
+.bus-links {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.bus-form details {
+  width: 100%;
+}
+.bus-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.bus input,
+.bus select {
+  max-width: 100%;
+  min-height: 44px;
+}
+.bus summary {
+  cursor: pointer;
+  padding: 0.4rem 0;
+}
+.bus-form details .bus-form {
+  margin-top: 0.8rem;
+}
+.bus button,
+.bus-links a,
+.bus-action {
+  min-height: 44px;
+}
+.bus-links a,
+.bus-action {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.55rem;
+  padding: 0.4rem 0.85rem;
+}
+.bus .bus-action {
+  background: #0057ff;
+  color: white;
+  font-weight: 700;
+}
+.bus-links a {
+  border: 1px solid var(--border);
+}
+.bus-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-left: 4px solid #f97316;
+}
+.bus-card > div:last-child {
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  gap: 0.4rem;
+}
+.bus-card h3 {
+  font-size: 1.6rem;
+}
+.bus .save-exp {
+  position: static;
+  float: none;
+}
+.bus :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.bus :is(a, button, select, input) {
+  scroll-margin: 4rem;
+}
+@media (max-width: 600px) {
+  .bus-hero {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+  .bus-art {
+    height: 4.5rem;
+    width: 76%;
+    justify-self: end;
+    margin-bottom: 0.6rem;
+  }
+  .bus-form > label {
+    flex: 1 1 8rem;
+  }
+  .bus-card {
+    display: block;
+  }
+  .bus-card > div:last-child {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}
