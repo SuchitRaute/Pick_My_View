@@ -20,3 +20,5 @@ Begin only after explicit founder approval for Phase 2. Use the confirmed Wankhe
 | Handover | Record results for AT-F17 and AT-N09, open findings, fixture/build revision and founder walkthrough. Update the [progress tracker](../../founder/PROJECT_PROGRESS.md) and [learning log](../../founder/LEARNING_LOG.md). Add `founder/PHASE_02_EXPLAINED.md` to the root-level [founder guide](../../founder/README.md). |
 
 This checklist owns the Phase 2 exit used by the roadmap, backlog and testing plan.
+
+Before authorizing Phase 3, verify actual flagship stadium rendering, overview, first-person seat perspective, camera controls, switching, mobile interaction and visual evidence. Resolve foundational prototype gaps and retain the detailed Phase 5–7 roadmap. [Immersive and storage gate](../architecture/LOCAL_STORAGE.md)

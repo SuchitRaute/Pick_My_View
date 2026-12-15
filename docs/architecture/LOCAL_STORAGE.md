@@ -1,0 +1,30 @@
+# Local storage budget
+
+The founder approved a combined ceiling of 48,000,000,000 bytes across all seven domains and twelve phases on 15 December 2026. Plan ordinary work below 43 GB. Keep 5 GB for emergencies. Use decimal GB. Both accounts apply this policy at every resume, installation, asset conversion, build and clean verification. [Founder instruction](../prompts/PHASE_02_07_03_RESUME.md)
+
+| Planning allocation | GB |
+| --- | ---: |
+| Source, Git and documentation | 2 |
+| Dependencies and development tools | 5 |
+| Geometry and textures | 20 |
+| Models and datasets | 5 |
+| Databases and test data | 3 |
+| Builds, caches and temporary files | 5 |
+| Evidence and backups | 3 |
+| Emergency reserve | 5 |
+
+Record the reason for reallocating between categories. Below 35 GB, monitor normally. At 35 GB inspect duplication. At 40 GB review upcoming peaks and remove verified obsolete generated files. At 43 GB restrict growth and optimize before downloads. At 48 GB stop growth and ask the founder for an alternative.
+
+## Windows preflight
+
+From the repository root, dot-source `./scripts/storage-env.ps1` in each new shell. The script verifies D-drive paths in a Node child. Playwright launches temporary profiles under TEMP and loads browser binaries from the dedicated browsers directory. Check the actual npm cache with `npm.cmd config get cache`. Verify process access before installing or running browsers. Keep machine-specific data in D:/DevStorage/PickMyView and source in D:/Projects/PickMyView.
+
+Run `python -B scripts/storage-audit.py --peak-bytes 0` for a snapshot. Before growth, supply an upper estimate including overlapping old and new outputs, extracted downloads, caches, recordings and temporary checkouts. Proceed only after a successful audit and a volume free-space check. Use targeted checks between major milestones. Record before, after and highest observed usage. A sampled maximum cannot establish the instantaneous peak.
+
+The audit reads Windows file allocation sizes across hidden and ordinary files, charging hard links to the first root encountered. Provide --extra-root for each additional authorized project location. Shared external caches require identifying attributable files or charging the full dedicated directory. Links to unmeasured roots stop the audit. File-system metadata, alternate data streams and unrelated global tool installations are outside this measurement. Concurrent writes can change a snapshot.
+
+Review generated cleanup targets by resolved path and ownership. Preserve source, Git history, unique originals and acceptance evidence. Prefer reusable geometry, instancing, shared materials, validated texture and mesh compression, model deduplication and on-demand loading. Compare asset appearance, decoding cost and recommendation accuracy before accepting optimizations. Obtain founder approval for remote dependencies, uploads, spending or a material trade-off. Keep remote usage separately documented.
+
+## Immersive acceptance
+
+Before Phase 3, demonstrate the cricket overview, eye-level seat view, camera control, seat switching and mobile interaction with actual visual evidence. Preserve accessible fallback and reduced motion. Phase 5 owns detailed models, Phase 6 realistic first-person views, and Phase 7 immersive 360-degree and VR interaction. Railway schematics illustrate prototype geometry. All seven domains retain the immersive roadmap.
