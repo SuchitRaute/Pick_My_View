@@ -42,3 +42,66 @@ test("programme combines filters within a session and restores only known favori
     ["event-paper-cities"],
   );
 });
+import {
+  recommend,
+  resolveSelection,
+  sight,
+} from "../packages/entertainment/selection";
+test("stage score is bounded and symmetric; rejects invalid geometry", () => {
+  for (const event of events)
+    for (const o of event.sessions[0].options)
+      if (o.kind === "Reserved") {
+        const v = sight(o, event.stage.width);
+        assert.ok(v.score >= 0 && v.score <= 100);
+        assert.deepEqual(v, sight(o, event.stage.width));
+        assert.equal(
+          v.score,
+          sight({ ...o, x: -o.x }, event.stage.width).score,
+        );
+        assert.throws(() => sight({ ...o, depth: NaN }, 12));
+      }
+});
+test("each admission invalidates incompatible quantities, receipts, pins and sessions", () => {
+  for (const e of [events[0], events[1], events[5]]) {
+    const raw = new URLSearchParams(),
+      base = resolveSelection(e, raw),
+      o = base.session.options[0];
+    raw.set("scope", base.scope);
+    raw.set("pick", o.id);
+    raw.set("pin", o.id);
+    const selected = resolveSelection(e, raw);
+    assert.ok(selected.allowed);
+    raw.set("receipt", selected.stamp);
+    assert.ok(resolveSelection(e, raw).summary);
+    if (e.kind !== "Reserved") {
+      for (const qty of ["-1", "1.5", "999", "NaN"]) {
+        raw.set("qty", qty);
+        assert.equal(resolveSelection(e, raw).allowed, false);
+      }
+      raw.set("qty", "2");
+      assert.equal(resolveSelection(e, raw).summary, false);
+    }
+    raw.set("session", "slot-2");
+    assert.equal(resolveSelection(e, raw).chosen.length, 0);
+    assert.equal(resolveSelection(e, raw).pin, undefined);
+    raw.set("session", "slot-1");
+    raw.set("pick", "wrong");
+    assert.equal(resolveSelection(e, raw).allowed, false);
+  }
+});
+test("recommendations respect seating blocks, access, stock and changed session budgets", () => {
+  for (const e of events) {
+    const opts = e.sessions[0].options;
+    assert.deepEqual(recommend(opts, "Budget", 1, 2, e.stage.width), []);
+    const choice = recommend(opts, "Accessible", 1500, 2, e.stage.width);
+    assert.ok(choice[0]?.accessible);
+    if (choice[0].kind === "Reserved") {
+      assert.equal(choice.length, 2);
+      assert.ok(choice[1].kind === "Reserved" && choice[1].companion);
+    }
+  }
+  assert.equal(
+    recommend(events[5].sessions[1].options, "Premium", 1500, 2, 12).length,
+    0,
+  );
+});
