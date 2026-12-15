@@ -1,3 +1,4 @@
+import { savedFilm } from "../../../../packages/movies/titles";
 import { experience } from "./catalogue";
 export type DemoState = {
   member: boolean;
@@ -29,7 +30,8 @@ export function readDemo(raw: string | null): DemoState {
         ...new Set(
           value.saved.filter(
             (id): id is string =>
-              typeof id === "string" && Boolean(experience(id)),
+              typeof id === "string" &&
+              Boolean(experience(id) || savedFilm(id)),
           ),
         ),
       ],

@@ -51,3 +51,5 @@ Phase 2.6 camera and performance checkpoint: matched elevation corrected and two
 **Phase 2.6 handover, 15 December.** Resume main at the sports acceptance commit following d7ad364. The [audit](design/PHASE_02_06.md) records all eight activities, defects, security boundaries, production evidence and the next decision. Physical qualification is open. Phase 2.7 awaits explicit approval.
 
 Phase 2.7.1 starts at ecb16ba. The [Movies record](design/PHASE_02_07_01.md) tracks the authorized cinema milestones.
+
+Movies discovery, film details and screening filters now share guest favorites with the platform. Next milestone is the auditorium journey.

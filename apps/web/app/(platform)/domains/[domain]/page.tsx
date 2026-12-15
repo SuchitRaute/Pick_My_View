@@ -40,6 +40,11 @@ export default async function Domain({
           Explore Indian cricket
         </a>
       )}
+      {domain === "movies" && (
+        <a className="action" href="/movies">
+          Explore movies and showtimes
+        </a>
+      )}
       <SearchForm domain={domain} />
       <Cards items={discovery({ domain, q: "", city: "" })} />
     </main>

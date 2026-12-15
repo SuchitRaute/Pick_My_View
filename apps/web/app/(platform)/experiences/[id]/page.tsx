@@ -48,6 +48,9 @@ export default async function Detail({
             Sample catalogue entry. No live inventory or booking is available.
           </p>
           <div className="detail-links">
+            {e.domain === "movies" && (
+              <a href="/movies">Explore movies and showtimes</a>
+            )}
             {e.domain === "sports" && (
               <a href={"/cricket/" + e.id}>Cricket match details</a>
             )}

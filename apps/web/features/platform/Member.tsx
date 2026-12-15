@@ -2,7 +2,8 @@
 import { useSyncExternalStore } from "react";
 import { Heart, UserRound } from "lucide-react";
 import { blank, readDemo, type DemoState } from "./demo";
-import { catalogue, experience } from "./catalogue";
+import { savedFilm } from "../../../../packages/movies/titles";
+import { experience } from "./catalogue";
 const key = "pickmyview.demo.v1";
 let memory: string | null = null;
 function snapshot() {
@@ -42,7 +43,7 @@ export function Save({ id }: { id: string }) {
     <button
       type="button"
       className="save-exp"
-      aria-label={"Save " + experience(id)?.title}
+      aria-label={"Save " + (experience(id)?.title ?? savedFilm(id)?.title)}
       aria-pressed={selected}
       onClick={() =>
         changeDemo((s) => ({
@@ -62,13 +63,23 @@ export function Saved() {
   return (
     <div className="saved-list">
       {saved.length ? (
-        catalogue
-          .filter((item) => saved.includes(item.id))
+        saved
+          .flatMap<{ id: string; title: string; city: string; href: string }>(
+            (id) => {
+              const film = savedFilm(id);
+              const item = experience(id);
+              return film
+                ? [{ id, title: film.title, city: "Movie", href: film.href }]
+                : item
+                  ? [{ ...item, href: "/experiences/" + id }]
+                  : [];
+            },
+          )
           .map((item) => (
             <article key={item.id}>
               <div>
                 <small>{item.city}</small>
-                <a href={"/experiences/" + item.id}>{item.title}</a>
+                <a href={item.href}>{item.title}</a>
               </div>
               <Save id={item.id} />
             </article>
