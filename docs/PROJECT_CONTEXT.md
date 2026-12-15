@@ -62,3 +62,4 @@ The founder supplied the [verbatim resume attachment](prompts/PHASE_02_07_01_RES
 Phase 2.7.2 began on main at 0099eb7. The founder attachment of 15 December 2026 is archived in docs/prompts/PHASE_02_07_02_APPROVAL.md. See [Entertainment verification](design/PHASE_02_07_02.md). The permanent D-drive storage policy applies to both accounts.
 The Entertainment programme, fixture filters and saved-event restoration follow the admission contracts at 6338022. Ticket selection is the next milestone.
 Ticket selection now supports reserved seats, standing zones and timed passes. Production browser, accessibility, payload and clean-checkout evidence follow.
+Phase 2.7.2 handover · Resume main at the acceptance commit following a04bc18. [Final results and nine screenshots](design/PHASE_02_07_02.md#final-results--15-december-2026) cover all 24 gates. Both accounts must continue using D-drive storage. The next scope decision is explicit founder authorization for Railways.

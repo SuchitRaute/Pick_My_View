@@ -13,6 +13,12 @@
   overflow: hidden;
 }
 .live-hero > div {
+  min-height: inherit;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
   padding: clamp(1.3rem, 5vw, 4rem);
   background: linear-gradient(90deg, #080f1fea, #080f1f99 70%, transparent);
   width: 100%;

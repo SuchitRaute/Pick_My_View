@@ -38,3 +38,4 @@ Phase 2.6 sports audit: journey and stale actions at 181627d, camera and sustain
 Phase 2.7.1 begins with four fictional films and dated showtimes across Mumbai and Bengaluru. [Movies checkpoint](../docs/design/PHASE_02_07_01.md)
 
 **15 December 2026 · Movies.** The production journey restored saved films and seat comparisons after reload and returned from the practice receipt. All 25 automated tests passed in a fresh D-drive copy. The [20-gate acceptance record and eight screenshots](../docs/design/PHASE_02_07_01.md#final-prototype-verification--15-december-2026) document what was checked. Entertainment awaits founder approval.
+15 December 2026 · Entertainment passed the clean production checks and all three ticket journeys. All 31 automated tests passed. The heaviest measured Entertainment page used 159.2 KiB of initial JavaScript. [Nine screenshots and gate evidence](../docs/design/PHASE_02_07_02.md). Railways awaits founder approval.

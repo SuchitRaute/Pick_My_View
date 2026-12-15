@@ -38,3 +38,4 @@ Phase 2.5: Chrome lost the graphics context on purpose, returned to the map and 
 Phase 2.6: A recommendation can arrive after the guest changes their budget. Counting edits lets the screen discard an older answer. Interview question: how would you test that? Hold a response, change the selection, deliver it and check which seat the guest sees.
 
 **Movies.** A seat number alone cannot identify a booking choice. B4 at a Friday matinee and B4 at a Saturday evening show can have different prices and availability. Interview question: what should happen to a Friday selection after someone changes to Saturday? Check the screening and layout version before showing any seats or price.
+Entertainment interview lesson: a ticket can grant entry without assigning a position. Ask what the ticket actually promises before choosing which controls and measurements to show.

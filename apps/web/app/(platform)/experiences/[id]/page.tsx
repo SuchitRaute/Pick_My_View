@@ -51,6 +51,9 @@ export default async function Detail({
             {e.domain === "movies" && (
               <a href="/movies">Explore movies and showtimes</a>
             )}
+            {e.domain === "entertainment" && (
+              <a href="/entertainment">Explore live events</a>
+            )}
             {e.domain === "sports" && (
               <a href={"/cricket/" + e.id}>Cricket match details</a>
             )}

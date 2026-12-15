@@ -1,3 +1,4 @@
+import { entertainmentJourney } from "./entertainment.mjs";
 import { moviesJourney } from "./movies.mjs";
 import { immersiveJourney } from "./immersive.mjs";
 import { cricketJourney } from "./cricket-discovery.mjs";
@@ -270,6 +271,7 @@ try {
     "Discovery must not request the viewer scripts",
   );
   await moviesJourney(browser, origin, viewerScripts);
+  await entertainmentJourney(browser, origin, viewerScripts);
   console.log(
     "Responsive, keyboard, comparison, handoff, accessibility and retry checks passed",
   );

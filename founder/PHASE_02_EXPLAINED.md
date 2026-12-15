@@ -67,3 +67,13 @@ Open Movies from the homepage. Find *Harbour After Dark*, choose Mumbai and pick
 The visibility score adds four contributions. Distance can earn 30 points, horizontal alignment 25, vertical angle 20 and screen span 25. The breakdown shows where each seat gains or loses points in this practice model. Price and legroom are separate details. Ask for an accessible group of two and the demo checks for a wheelchair space next to its companion, in the same row and within budget.
 
 The summary adds the selected seats' demonstration prices. Returning restores the pair. A different screening starts a fresh selection. All films, people, listings, prices and layouts are fictional. Future work needs real operator data and measured rooms. Interview question: why use the same lens when comparing two seats? Otherwise a change in zoom could be mistaken for a change in the view. [Screenshots and verification](../docs/design/PHASE_02_07_01.md)
+
+## Phase 2.7.2 · Choosing a live event ticket
+
+Open Entertainment from the home page. Save a fictional event with the same heart used for films. Narrow the programme by city, date, artist, admission type or budget. The programme and prices are examples.
+
+At *Afterlight Assembly*, choose a section and select A1. Pin it, then select another chair to compare stage views. The model gives up to 20 points for distance, 18 for horizontal angle, 12 for vertical angle, 20 for seeing the whole stage at a comfortable size, 10 for elevation and 20 for a clear sightline. These are prototype weights. The model keeps price, step-free access and comfort separate. The centre aisle splits each row, so a group recommendation stays on one side.
+
+At *River Radio Weekend*, choose a standing area and quantity. Front rail and the main field describe different distance ranges. Guests move within each area, so an exact personal view would be misleading. At *The Print Room*, choose a session and compare what each pass includes. The gallery does not assign a viewing position.
+
+The summary lists the chosen tickets and demonstration total. Returning restores the selection. Changing sessions clears the previous choices, pin and receipt. All destinations stay in the app. The stage drawings use ordinary browser layout and the sports viewer loads separately. Interview question: how would you catch a stale ticket summary? Change the quantity or session in the URL, reload, and check that the old receipt no longer appears. [Production checks](../docs/design/PHASE_02_07_02.md)

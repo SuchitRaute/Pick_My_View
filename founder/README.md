@@ -30,3 +30,4 @@ The [immersive prototype checklist](../docs/design/PHASE_02_05.md) tracks the ei
 The [sports quality audit](../docs/design/PHASE_02_06.md) explains what was checked before considering the next booking domain.
 
 [Try the Movies journey and see its production evidence](../docs/design/PHASE_02_07_01.md).
+[Explore reserved seats, standing zones and session passes](../docs/design/PHASE_02_07_02.md)

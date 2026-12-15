@@ -52,11 +52,15 @@ function Hero({
   );
 }
 export function Discovery({ query }: { query: Query }) {
-  const list = programme(query);
+  const list = programme(query).filter(
+    ({ event }) =>
+      field(query, "collection") !== "trending" ||
+      ["river-radio", "paper-cities"].includes(event.id),
+  );
   const filter = (k: (typeof filterKeys)[number]) => (
     <label key={k}>
       {labels[k]}
-      <select name={k} defaultValue={field(query, k)}>
+      <select aria-label={labels[k]} name={k} defaultValue={field(query, k)}>
         <option value="">All</option>
         {Array.from(new Set(events.map((e) => e[k]))).map((v) => (
           <option key={v}>{v}</option>
@@ -121,7 +125,11 @@ export function Discovery({ query }: { query: Query }) {
             ))}
             <label>
               Sort by
-              <select name="sort" defaultValue={field(query, "sort")}>
+              <select
+                aria-label="Sort by"
+                name="sort"
+                defaultValue={field(query, "sort")}
+              >
                 <option>Date</option>
                 <option>Price</option>
                 <option>Title</option>
@@ -144,12 +152,7 @@ export function Discovery({ query }: { query: Query }) {
       </h2>
       {!list.length && <a href="/entertainment">Reset event filters</a>}
       <div className="live-grid">
-        {(field(query, "collection") === "trending"
-          ? list.filter((x) =>
-              ["river-radio", "paper-cities"].includes(x.event.id),
-            )
-          : list
-        ).map(({ event: e, starts, price }) => (
+        {list.map(({ event: e, starts, price }) => (
           <article key={e.id}>
             <div className={"live-art poster-" + e.id} aria-hidden="true">
               {e.category}

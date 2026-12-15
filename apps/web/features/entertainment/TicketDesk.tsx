@@ -1,6 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { Check, Pin, Accessibility, Star } from "lucide-react";
+import { Check, Pin, Accessibility, Users, X, Star } from "lucide-react";
 import type {
   LiveEvent,
   Option,
@@ -36,7 +36,14 @@ function View({ option: o, width }: { option: Option; width: number }) {
       ) : o.kind === "Standing" ? (
         <>
           <div className="live-stageview">
-            <span>{o.direction}</span>
+            <span
+              style={{
+                width: Math.min(85, 700 / o.near) + "%",
+                left: o.direction === "Side of stage" ? "68%" : "50%",
+              }}
+            >
+              Stage
+            </span>
           </div>
           <p>
             Zone estimate · {o.near}–{o.far} m from stage · {o.direction}
@@ -62,6 +69,7 @@ function SeatView({
     <>
       <div
         className="live-stageview"
+        role="img"
         aria-label="Illustrative stage projection"
       >
         <span
@@ -109,6 +117,13 @@ export function TicketDesk({ event: e }: { event: LiveEvent }) {
     opts = session.options;
   function update(changes: Record<string, string>, reset = false) {
     const next = reset ? new URLSearchParams() : new URLSearchParams(query);
+    if (
+      next.get("scope") !== scope ||
+      (next.has("session") && next.get("session") !== session.id)
+    ) {
+      for (const key of ["pick", "active", "pin", "qty"]) next.delete(key);
+      next.set("session", session.id);
+    }
     next.set("scope", scope);
     next.delete("receipt");
     for (const [k, v] of Object.entries(changes)) {
@@ -176,6 +191,7 @@ export function TicketDesk({ event: e }: { event: LiveEvent }) {
           <label>
             Session
             <select
+              aria-label="Session"
               value={session.id}
               onChange={(ev) =>
                 update(
@@ -200,6 +216,7 @@ export function TicketDesk({ event: e }: { event: LiveEvent }) {
             <label>
               Section
               <select
+                aria-label="Section"
                 value={section ?? ""}
                 onChange={(ev) => update({ section: ev.target.value })}
               >
@@ -232,9 +249,9 @@ export function TicketDesk({ event: e }: { event: LiveEvent }) {
                   disabled={!o.stock}
                   aria-pressed={picked}
                   aria-label={[
-                    o.label,
-                    o.access,
-                    money(o.price),
+                    o.kind === "Reserved"
+                      ? [o.label, o.access, money(o.price)].join(", ")
+                      : o.label + " " + o.access + " · " + money(o.price),
                     !o.stock ? "Unavailable" : "",
                     recommended ? "Recommended" : "",
                     pin?.id === o.id ? "Pinned" : "",
@@ -260,9 +277,9 @@ export function TicketDesk({ event: e }: { event: LiveEvent }) {
                   {o.premium && <Star size={13} />}{" "}
                   {o.kind === "Reserved" ? (
                     o.companion ? (
-                      "C"
+                      <Users aria-hidden size={13} />
                     ) : !o.stock ? (
-                      "×"
+                      <X aria-hidden size={13} />
                     ) : (
                       ""
                     )
@@ -279,7 +296,7 @@ export function TicketDesk({ event: e }: { event: LiveEvent }) {
           <p>
             Entry left · Exit right.{" "}
             {e.kind === "Reserved"
-              ? "Centre aisle · C companion · star premium · × unavailable · dashed recommended."
+              ? "Centre aisle · paired-person icon companion · star premium · × unavailable · dashed recommended."
               : "Standing positions vary within each area."}
           </p>
         )}
@@ -316,6 +333,7 @@ export function TicketDesk({ event: e }: { event: LiveEvent }) {
           <label>
             Preference
             <select
+              aria-label="Preference"
               value={pref}
               onChange={(ev) =>
                 update({
@@ -332,6 +350,7 @@ export function TicketDesk({ event: e }: { event: LiveEvent }) {
           <label>
             Party size
             <select
+              aria-label="Party size"
               value={party}
               onChange={(ev) => update({ party: ev.target.value })}
             >
@@ -388,6 +407,7 @@ export function TicketDesk({ event: e }: { event: LiveEvent }) {
           <label>
             Ticket quantity{" "}
             <select
+              aria-label="Ticket quantity"
               value={s.qty}
               onChange={(ev) => update({ qty: ev.target.value })}
             >

@@ -105,3 +105,16 @@ test("recommendations respect seating blocks, access, stock and changed session 
     0,
   );
 });
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import Loading from "../apps/web/app/(platform)/entertainment/loading";
+import Recovery from "../apps/web/app/(platform)/entertainment/error";
+test("live programme provides loading status and safe retry destination", () => {
+  assert.match(renderToStaticMarkup(createElement(Loading)), /role="status"/);
+  const error = renderToStaticMarkup(
+    createElement(Recovery, { reset: () => {} }),
+  );
+  assert.match(error, /role="alert"/);
+  assert.match(error, /Try again/);
+  assert.match(error, /href="\/entertainment"/);
+});
