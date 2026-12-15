@@ -5,6 +5,8 @@ import {
   arrivalDate,
   fare,
   layout,
+  validateLayout,
+  diagramAnchor,
   comfort,
   suggest,
   classes,
@@ -21,6 +23,12 @@ test("archetypes and preference scores respect tiers, bays and bounded inputs", 
   assert.equal(layout("1A").filter((p) => p.bay === 3).length, 2);
   for (const c of classes) {
     const ps = layout(c);
+    const positions = ps.map((p) => {
+      const a = diagramAnchor(c, p);
+      return [a.bay, a.column, a.tier].join("/");
+    });
+    assert.equal(new Set(positions).size, ps.length);
+    assert.throws(() => validateLayout(c, [ps[0], ps[0]]));
     assert.equal(ps.length, new Set(ps.map((p) => p.id)).size);
     for (const p of ps)
       for (const pref of prefs) {
@@ -41,6 +49,10 @@ test("station pairs, date, class filters and fare sorting use matching offers", 
   assert.equal(search({ from: "CSMT", to: "CSMT" }).valid, false);
   assert.equal(search({ date: "invalid" }).valid, false);
   assert.equal(search({ from: "PUNE", to: "CSMT" }).results.length, 1);
+  assert.equal(
+    search({ from: "mumbai csmt", to: "pune", pref: "" }).results.length,
+    3,
+  );
   assert.equal(search({ class: "EC", max: "500" }).results.length, 0);
   assert.equal(search({ sort: "Lowest fare" }).results[0].lowest, 120);
 });
@@ -65,4 +77,5 @@ test("essential access filters every group member and receipts expire on changed
   assert.equal(journey(t, { ...choice, class: "CC" }), null);
   assert.equal(journey(t, { ...choice, budget: "1" })!.stamp, "");
   assert.equal(journey(t, { party: "7" }), null);
+  assert.equal(journey(t, { access: "unknown" }), null);
 });

@@ -3,6 +3,7 @@ import {
   dates,
   layout,
   matches,
+  comfort,
   prefs,
   trains,
   type Pref,
@@ -15,12 +16,21 @@ export const arg = (q: Query, k: string, d = "") =>
     : q[k] === undefined
       ? d
       : "";
+function station(value: string) {
+  const text = value.toLowerCase();
+  return (
+    Object.entries(stations).find(
+      ([code, name]) =>
+        code.toLowerCase() === text || name.toLowerCase() === text,
+    )?.[0] ?? value
+  );
+}
 export function search(q: Query) {
-  const from = arg(q, "from", "CSMT"),
-    to = arg(q, "to", "PUNE"),
+  const from = station(arg(q, "from", "CSMT")),
+    to = station(arg(q, "to", "PUNE")),
     date = arg(q, "date", dates[0]),
     code = arg(q, "class"),
-    pref = arg(q, "pref", "Balanced") as Pref;
+    pref = (arg(q, "pref") || "Balanced") as Pref;
   const valid =
     Object.hasOwn(stations, from) &&
     Object.hasOwn(stations, to) &&
@@ -54,6 +64,17 @@ export function search(q: Query) {
         : [];
     });
   const rank = (x: (typeof results)[number]) => {
+    if (!arg(q, "sort") && pref === "Budget") return x.lowest;
+    if (!arg(q, "sort") && pref === "Best value")
+      return -Math.max(
+        ...x.offers.map(
+          (o) =>
+            Math.max(
+              ...layout(o.code).map((p) => comfort(p, "Balanced").score),
+            ) /
+            (o.base + 15),
+        ),
+      );
     switch (arg(q, "sort")) {
       case "Lowest fare":
         return x.lowest;

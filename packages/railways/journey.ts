@@ -8,10 +8,12 @@ export function journey(t: Train, q: Query) {
     compatible = arg(q, "scope") === scope;
   const count = Number(arg(q, "party", "1")),
     pref = prefs.find((p) => p === arg(q, "pref", "Balanced")),
-    essential = arg(q, "access") === "Level access",
+    access = arg(q, "access", "Any"),
+    essential = access === "Level access",
     budget = Number(arg(q, "budget", "3000"));
   if (
     !pref ||
+    (access !== "Any" && !essential) ||
     !Number.isInteger(count) ||
     count < 1 ||
     count > 6 ||

@@ -146,6 +146,57 @@ export type Place = (Seat | Berth) & {
   space: number;
   nearDoor: boolean;
 };
+export function validateLayout(code: ClassCode, places: Place[]) {
+  const seated = ["CC", "EC", "2S", "EV"].includes(code);
+  const valid = places.every(
+    (p) =>
+      p.id.startsWith(code + "-") &&
+      Number.isInteger(p.bay) &&
+      p.bay > 0 &&
+      Number.isInteger(p.column) &&
+      p.column > 0 &&
+      (seated
+        ? p.kind === "Seat" &&
+          ["Window", "Aisle", "Middle"].includes(p.position) &&
+          p.level === 0
+        : p.kind === (code === "1A" ? "Cabin" : "Berth") &&
+          [
+            "Lower",
+            "Middle berth",
+            "Upper",
+            "Side lower",
+            "Side upper",
+          ].includes(p.position) &&
+          (p.position !== "Middle berth" ||
+            ["3A", "3E", "SL"].includes(code)) &&
+          (code !== "1A" || !p.position.startsWith("Side")) &&
+          p.level ===
+            (p.position.toLowerCase().includes("upper")
+              ? 2
+              : p.position === "Middle berth"
+                ? 1
+                : 0)),
+  );
+  if (
+    !valid ||
+    !places.length ||
+    new Set(places.map((p) => p.id)).size !== places.length
+  )
+    throw Error("Invalid coach layout");
+  return places;
+}
+// Unitless diagram coordinates. A later calibrated coach can map these anchors
+// to metres while keeping the same accommodation IDs and travel direction.
+export function diagramAnchor(code: ClassCode, p: Place) {
+  const tiers = ["3A", "3E", "SL"].includes(code) ? 3 : 2;
+  const column =
+    p.kind === "Seat"
+      ? p.column + Number(p.column > 2)
+      : p.position.startsWith("Side")
+        ? 4
+        : Math.ceil(p.column / tiers);
+  return { column, bay: p.bay, tier: p.level, direction: p.direction };
+}
 export function layout(code: ClassCode): Place[] {
   const seated = ["CC", "EC", "2S", "EV"].includes(code);
   const positions: Berth["position"][] =
@@ -214,10 +265,13 @@ export function layout(code: ClassCode): Place[] {
       });
     }
   }
-  return places;
+  return validateLayout(code, places);
 }
 export const prefs = [
   "Balanced",
+  "Best value",
+  "Premium travel",
+  "Panoramic window",
   "Window",
   "Aisle",
   "Lower",
@@ -235,6 +289,10 @@ export const prefs = [
 export type Pref = (typeof prefs)[number];
 export function matches(p: Place, pref: Pref) {
   switch (pref) {
+    case "Premium travel":
+      return p.space === 1;
+    case "Panoramic window":
+      return p.id.startsWith("EV-") && p.window;
     case "Window":
       return p.window;
     case "Aisle":

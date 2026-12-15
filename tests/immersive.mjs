@@ -6,6 +6,14 @@ export async function immersiveJourney(browser, origin) {
       viewport: { width, height: 850 },
       reducedMotion: "reduce",
       hasTouch: width === 390,
+      ...(width === 1366 && process.env.PMV_RECORD_CRICKET
+        ? {
+            recordVideo: {
+              dir: process.env.PMV_RECORD_CRICKET,
+              size: { width: 800, height: 500 },
+            },
+          }
+        : {}),
     });
     try {
       const page = await ctx.newPage();

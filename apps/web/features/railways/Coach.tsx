@@ -1,6 +1,7 @@
 import { journey } from "../../../../packages/railways/journey";
 import {
   classNames,
+  diagramAnchor,
   clock,
   arrivalDate,
   comfort,
@@ -147,12 +148,20 @@ export function Coach({
             <strong>
               {offer.code === "1A" ? (b === 3 ? "Coupe" : "Cabin") : "Bay"} {b}
             </strong>
-            <div className="rail-bay">
+            <div
+              className="rail-bay"
+              data-kind={s.places[0].kind}
+              data-class={offer.code}
+            >
               {s.places
                 .filter((p) => p.bay === b)
                 .map((p) => (
                   <a
                     className="rail-place"
+                    style={{
+                      gridColumn: diagramAnchor(offer.code, p).column,
+                      gridRow: p.kind === "Seat" ? 1 : 3 - p.level,
+                    }}
                     key={p.id}
                     aria-current={p.id === s.active?.id}
                     href={s.link({ view: p.id }, "#preview")}
@@ -228,6 +237,13 @@ export function Coach({
           )}
         </Controls>
         <h3>Demo recommendation</h3>
+        {(s.pref === "Budget" || s.pref === "Best value") && (
+          <p>
+            Every position in this class has the same fare. Compare trains by{" "}
+            {s.pref === "Budget" ? "lowest fare" : "balanced comfort per rupee"}{" "}
+            in the timetable.
+          </p>
+        )}
         {s.suggestion.length ? (
           <>
             <p>

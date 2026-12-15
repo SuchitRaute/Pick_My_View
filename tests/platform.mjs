@@ -246,7 +246,8 @@ export async function platformJourney(browser, origin) {
     .getByRole("navigation", { name: "Navigation menu" })
     .getByRole("link", { name: "Railways" })
     .click();
-  await heading("Railways").waitFor();
+  await heading("Inside the coach").waitFor();
+  await page.getByRole("button", { name: "Search trains" }).waitFor();
   await visit("/account/login");
   await shot("mobile-login");
   await audit(page, "mobile login");
