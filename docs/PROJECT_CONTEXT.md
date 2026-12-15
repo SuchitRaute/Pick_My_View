@@ -59,3 +59,4 @@ The cinema seat map, comparison, group recommendation and simulated receipt are 
 ## Movies verification handover · 15 December 2026
 
 The founder supplied the [verbatim resume attachment](prompts/PHASE_02_07_01_RESUME.md) on 15 December 2026. Intake was main at dbfed55, with the final browser harness and UI fixes staged. Both accounts must follow the permanent [D-drive storage policy](../AGENTS.md#permanent-project-storage) and record actual storage use at every handover. The [acceptance record](design/PHASE_02_07_01.md) owns the final gate evidence. Entertainment requires separate founder approval.
+Phase 2.7.2 began on main at 0099eb7. The founder attachment of 15 December 2026 is archived in docs/prompts/PHASE_02_07_02_APPROVAL.md. See [Entertainment verification](design/PHASE_02_07_02.md). The permanent D-drive storage policy applies to both accounts.
