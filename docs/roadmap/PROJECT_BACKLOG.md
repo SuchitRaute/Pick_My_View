@@ -28,3 +28,5 @@ Phase 2.6 completed desktop-hosted sustained viewport traces. Physical-device su
 
 Movies qualification still needs operator-authorized listings and seat availability, surveyed auditorium dimensions and obstructions, accessibility verification, physical-phone and voice-output testing, and an approved provider handoff. Phase 2.7.2 Entertainment requires separate founder approval.
 Entertainment commercial qualification requires partner inventory, surveyed stage layouts and verified accessibility information. Physical-device and spoken screen-reader checks remain open. Railways (2.7.3) awaits founder authorization.
+
+Railway acceptance and evidence are tracked in the [Phase 2.7.3 report](../design/PHASE_02_07_03.md). Before Phase 3, close the [immersive verification gate](PHASE_2_HANDOFF.md). Apply the [storage preflight](../architecture/LOCAL_STORAGE.md) to every phase. Buses awaits founder authorization.

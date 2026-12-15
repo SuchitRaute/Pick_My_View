@@ -77,3 +77,11 @@ At *Afterlight Assembly*, choose a section and select A1. Pin it, then select an
 At *River Radio Weekend*, choose a standing area and quantity. Front rail and the main field describe different distance ranges. Guests move within each area, so an exact personal view would be misleading. At *The Print Room*, choose a session and compare what each pass includes. The gallery does not assign a viewing position.
 
 The summary lists the chosen tickets and demonstration total. Returning restores the selection. Changing sessions clears the previous choices, pin and receipt. All destinations stay in the app. The stage drawings use ordinary browser layout and the sports viewer loads separately. Interview question: how would you catch a stale ticket summary? Change the quantity or session in the URL, reload, and check that the old receipt no longer appears. [Production checks](../docs/design/PHASE_02_07_02.md)
+
+## Phase 2.7.3 · Railways
+
+Try Mumbai CSMT to Pune Junction. Ghat Morning has chairs, while Deccan Night offers sleeping berths and arrives the next day. Pick a position, pin it, and choose a second position to see both schematic views. In AC First Class, a cabin has four illustrative berths and the coupe has two. AC Two Tier has lower and upper berths. Three Tier adds middle berths. Chair Car, Executive Chair Car, Second Sitting and Vistadome use seated layouts.
+
+The Travel Comfort Score combines access, space, privacy, window, aisle and preference match. Choosing reduced climbing gives access more weight. Requiring level access removes upper berths before ranking. For two people, the model looks for two eligible positions in one bay. Every berth in the same class uses the same demonstration base fare, plus ₹15 per person. The provider decides actual allocation. The summary collects no names or payment.
+
+Interview question: what happens if the traveler changes class after pinning a berth? The journey identity changes and the old pin expires. The shared favorites control can still restore the train. [Production evidence and remaining work](../docs/design/PHASE_02_07_03.md)

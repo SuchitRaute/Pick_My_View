@@ -39,3 +39,7 @@ Phase 2.7.1 begins with four fictional films and dated showtimes across Mumbai a
 
 **15 December 2026 · Movies.** The production journey restored saved films and seat comparisons after reload and returned from the practice receipt. All 25 automated tests passed in a fresh D-drive copy. The [20-gate acceptance record and eight screenshots](../docs/design/PHASE_02_07_01.md#final-prototype-verification--15-december-2026) document what was checked. Entertainment awaits founder approval.
 15 December 2026 · Entertainment passed the clean production checks and all three ticket journeys. All 31 automated tests passed. The heaviest measured Entertainment page used 159.2 KiB of initial JavaScript. [Nine screenshots and gate evidence](../docs/design/PHASE_02_07_02.md). Railways awaits founder approval.
+
+15 December 2026 · Railways resumed from 7f6497d. The three practice journeys cover a seat, a sleeper berth and a first-class cabin. The [acceptance record](../docs/design/PHASE_02_07_03.md) tracks checks and outstanding limitations. The founder set a combined local ceiling of 48 GB across all twelve phases.
+
+Railways completed all 32 prototype gates. The largest cold page used 154.5 KiB of JavaScript, and cleanup brought local storage to 2.347 GB. The [acceptance record and cricket walkthrough](../docs/design/PHASE_02_07_03.md) preserve the handover. Main at a760cb7 contains the verified code.

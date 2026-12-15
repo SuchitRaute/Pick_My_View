@@ -123,3 +123,7 @@ The [Phase 2.2 design system](design/PHASE_02_02.md) records the shared componen
 
 [Phase 2.7.1 Movies frontend, evidence and qualification limits](design/PHASE_02_07_01.md)
 [Entertainment admission models, production journeys and evidence](design/PHASE_02_07_02.md)
+
+## Railways and storage governance
+
+[Railway prototype and acceptance evidence](design/PHASE_02_07_03.md) · [Mandatory 48 GB storage policy and immersive roadmap](architecture/LOCAL_STORAGE.md) · [Future phase and resume template](prompts/FUTURE_PHASE_TEMPLATE.md).

@@ -31,3 +31,5 @@ The [sports quality audit](../docs/design/PHASE_02_06.md) explains what was chec
 
 [Try the Movies journey and see its production evidence](../docs/design/PHASE_02_07_01.md).
 [Explore reserved seats, standing zones and session passes](../docs/design/PHASE_02_07_02.md)
+
+[Railway journey, comfort scoring and the storage budget](PHASE_02_EXPLAINED.md#phase-273--railways)
