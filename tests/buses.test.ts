@@ -30,3 +30,10 @@ test("bus search validates dates, filters actual positions and orders matching f
   );
   assert.equal(search({ budget: "1" }).results.length, 0);
 });
+import { trip } from "../packages/buses/trip";
+test("pickup and drop belong to this service and affect local timetable", () => {
+  assert.equal(trip("moon", { pickup: "Delhi Central" }), null);
+  const t = trip("moon", { pickup: "Mumbai East", drop: "Goa South" })!;
+  assert.equal(t.depart, t.bus.depart + 15);
+  assert.match(moment(t.date, t.arrive), /20 Dec/);
+});
