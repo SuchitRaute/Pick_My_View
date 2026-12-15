@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from "react";
 import { Heart, UserRound } from "lucide-react";
 import { blank, readDemo, type DemoState } from "./demo";
+import { savedRail } from "../../../../packages/railways/titles";
 import { savedEvent } from "../../../../packages/entertainment/titles";
 import { savedFilm } from "../../../../packages/movies/titles";
 import { experience } from "./catalogue";
@@ -46,7 +47,10 @@ export function Save({ id }: { id: string }) {
       className="save-exp"
       aria-label={
         "Save " +
-        (experience(id)?.title ?? savedFilm(id)?.title ?? savedEvent(id)?.title)
+        (experience(id)?.title ??
+          savedFilm(id)?.title ??
+          savedEvent(id)?.title ??
+          savedRail(id)?.title)
       }
       aria-pressed={selected}
       onClick={() =>
@@ -70,6 +74,8 @@ export function Saved() {
         saved
           .flatMap<{ id: string; title: string; city: string; href: string }>(
             (id) => {
+              const rail = savedRail(id);
+              if (rail) return [{ id, ...rail, city: "Railways" }];
               const event = savedEvent(id);
               if (event) return [{ id, ...event, city: "Entertainment" }];
               const film = savedFilm(id);

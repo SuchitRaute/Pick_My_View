@@ -1,3 +1,4 @@
+import { savedRail } from "../../../../packages/railways/titles";
 import { savedEvent } from "../../../../packages/entertainment/titles";
 import { savedFilm } from "../../../../packages/movies/titles";
 import { experience } from "./catalogue";
@@ -32,7 +33,12 @@ export function readDemo(raw: string | null): DemoState {
           value.saved.filter(
             (id): id is string =>
               typeof id === "string" &&
-              Boolean(experience(id) || savedFilm(id) || savedEvent(id)),
+              Boolean(
+                experience(id) ||
+                savedFilm(id) ||
+                savedEvent(id) ||
+                savedRail(id),
+              ),
           ),
         ),
       ],

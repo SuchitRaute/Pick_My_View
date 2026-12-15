@@ -73,7 +73,9 @@ export function PlatformHeader() {
                 <a
                   key={d.slug}
                   href={
-                    d.slug === "movies" || d.slug === "entertainment"
+                    d.slug === "movies" ||
+                    d.slug === "entertainment" ||
+                    d.slug === "railways"
                       ? "/" + d.slug
                       : "/domains/" + d.slug
                   }
@@ -120,7 +122,9 @@ export function DomainNav({ active }: { active?: string }) {
             aria-current={active === d.slug ? "page" : undefined}
             key={d.slug}
             href={
-              d.slug === "movies" || d.slug === "entertainment"
+              d.slug === "movies" ||
+              d.slug === "entertainment" ||
+              d.slug === "railways"
                 ? "/" + d.slug
                 : "/domains/" + d.slug
             }

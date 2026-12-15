@@ -1,6 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { Clapperboard, AudioLines, Moon, Sun } from "lucide-react";
+import { Clapperboard, AudioLines, TrainFront, Moon, Sun } from "lucide-react";
 let fallback = false;
 const key = "pmv.movies.dark";
 function snapshot() {
@@ -17,9 +17,11 @@ function subscribe(fn: () => void) {
 export function MovieFrame({
   children,
   entertainment = false,
+  railways = false,
 }: {
   children: React.ReactNode;
   entertainment?: boolean;
+  railways?: boolean;
 }) {
   const dark = useSyncExternalStore(subscribe, snapshot, () => false);
   return (
@@ -30,13 +32,23 @@ export function MovieFrame({
     >
       <div className="wrap">
         <div className="movie-bar">
-          <a href={entertainment ? "/entertainment" : "/movies"}>
-            {entertainment ? (
+          <a
+            href={
+              railways
+                ? "/railways"
+                : entertainment
+                  ? "/entertainment"
+                  : "/movies"
+            }
+          >
+            {railways ? (
+              <TrainFront size={21} />
+            ) : entertainment ? (
               <AudioLines size={21} />
             ) : (
               <Clapperboard size={21} />
             )}{" "}
-            {entertainment ? "Entertainment" : "Movies"}
+            {railways ? "Railways" : entertainment ? "Entertainment" : "Movies"}
           </a>
           <button
             aria-label="Cinematic Dark"

@@ -64,3 +64,4 @@ The Entertainment programme, fixture filters and saved-event restoration follow 
 Ticket selection now supports reserved seats, standing zones and timed passes. Production browser, accessibility, payload and clean-checkout evidence follow.
 Phase 2.7.2 handover · Resume main at the acceptance commit following a04bc18. [Final results and nine screenshots](design/PHASE_02_07_02.md#final-results--15-december-2026) cover all 24 gates. Both accounts must continue using D-drive storage. The next scope decision is explicit founder authorization for Railways.
 Railways authorized on 15 December 2026. Resume from the validated fixture milestone following 7842f18. [Phase report](design/PHASE_02_07_03.md). Both accounts retain the D-drive policy.
+Railway search, train details, accommodation comparison and the local preference summary are implemented. Production verification follows.
