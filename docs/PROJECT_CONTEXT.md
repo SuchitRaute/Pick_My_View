@@ -49,3 +49,5 @@ Phase 2.6 authorized at 8cab809. The [sports audit](design/PHASE_02_06.md) track
 Phase 2.6 camera and performance checkpoint: matched elevation corrected and two 30-second WebGL2 traces recorded. Remaining work is scoring/input boundaries, accessibility recovery, architectural readiness and final gates.
 
 **Phase 2.6 handover, 15 December.** Resume main at the sports acceptance commit following d7ad364. The [audit](design/PHASE_02_06.md) records all eight activities, defects, security boundaries, production evidence and the next decision. Physical qualification is open. Phase 2.7 awaits explicit approval.
+
+Phase 2.7.1 starts at ecb16ba. The [Movies record](design/PHASE_02_07_01.md) tracks the authorized cinema milestones.
