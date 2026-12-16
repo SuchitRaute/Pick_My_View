@@ -43,3 +43,5 @@ Phase 2.7.1 begins with four fictional films and dated showtimes across Mumbai a
 15 December 2026 · Railways resumed from 7f6497d. The three practice journeys cover a seat, a sleeper berth and a first-class cabin. The [acceptance record](../docs/design/PHASE_02_07_03.md) tracks checks and outstanding limitations. The founder set a combined local ceiling of 48 GB across all twelve phases.
 
 Railways completed all 32 prototype gates. The largest cold page used 154.5 KiB of JavaScript, and cleanup brought local storage to 2.347 GB. The [acceptance record and cricket walkthrough](../docs/design/PHASE_02_07_03.md) preserve the handover. Main at a760cb7 contains the verified code.
+
+16 December 2026 · **Phase 2.7.4 Buses.** The first account completed four milestones through a81d940. The resume completed illustrative previews and scoring (20c5702), simulated handoff (4c8d24e), and production quality checks (8a410b4). The acceptance commit immediately following 8a410b4 on main includes the [32-gate report and screenshots](../docs/design/PHASE_02_07_04.md). The founder’s next decision is whether to authorize Airlines.

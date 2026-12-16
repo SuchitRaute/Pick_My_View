@@ -9,3 +9,5 @@ The [Phase 2.2 design system](docs/design/PHASE_02_02.md) includes both studio s
 The [Phase 2.3 platform report](docs/design/PHASE_02_03.md) covers discovery across seven domains, tab-local demo accounts and the cricket studio at `/studio`. It includes the production screenshots and verification results.
 
 The [Indian cricket module](docs/design/PHASE_02_04.md) starts at `/cricket` and links match discovery to the Wankhede seat studio.
+
+The [Bus prototype and production evidence](docs/design/PHASE_02_07_04.md) follow a guest from a fictional timetable through seat or berth comparison to a simulated receipt. Start at `/buses`.

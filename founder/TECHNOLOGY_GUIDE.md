@@ -54,3 +54,5 @@ The cinema preview uses simple projection. Moving farther from the screen makes 
 An admission discriminant is a field that tells the app which ticket rules apply. A reserved seat carries a row and coordinates. A standing area carries a distance range. A timed pass carries dates and included access. The app checks each shape before displaying the fixture.
 
 Railway diagram anchors describe a place by bay, column, tier and travel direction. These synthetic coordinates support later camera placement after geometry verification. The [Windows storage audit](../docs/architecture/LOCAL_STORAGE.md) measures how much disk space the project occupies, including caches and hidden Git files.
+
+A Bus journey revision is a fingerprint of the service, trip and cabin positions. A saved link lets the server rebuild a demo receipt on refresh. If the date or fixture changes, the old selections expire. The server recalculates each price from the current example timetable.

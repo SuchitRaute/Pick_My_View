@@ -127,3 +127,7 @@ The [Phase 2.2 design system](design/PHASE_02_02.md) records the shared componen
 ## Railways and storage governance
 
 [Railway prototype and acceptance evidence](design/PHASE_02_07_03.md) · [Mandatory 48 GB storage policy and immersive roadmap](architecture/LOCAL_STORAGE.md) · [Future phase and resume template](prompts/FUTURE_PHASE_TEMPLATE.md).
+
+## Buses
+
+[Bus accommodation, fare contracts and acceptance evidence](design/PHASE_02_07_04.md) · [Founder resume instruction](prompts/PHASE_02_07_04_RESUME.md).

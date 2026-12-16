@@ -30,3 +30,5 @@ Movies qualification still needs operator-authorized listings and seat availabil
 Entertainment commercial qualification requires partner inventory, surveyed stage layouts and verified accessibility information. Physical-device and spoken screen-reader checks remain open. Railways (2.7.3) awaits founder authorization.
 
 Railway acceptance and evidence are tracked in the [Phase 2.7.3 report](../design/PHASE_02_07_03.md). Before Phase 3, close the [immersive verification gate](PHASE_2_HANDOFF.md). Apply the [storage preflight](../architecture/LOCAL_STORAGE.md) to every phase. Buses awaits founder authorization.
+
+**After Buses.** Await Airlines authorization. Evaluate collision-safe seat entry during the Phase 2 final audit, validate detailed geometry in Phases 5–6 and qualify seated/resting first-person views in Phase 6. Complete mobile look controls, 360-degree and supported VR/WebXR in Phase 7. [Evidence and limitations](../design/PHASE_02_07_04.md)

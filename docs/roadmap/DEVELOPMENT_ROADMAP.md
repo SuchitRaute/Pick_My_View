@@ -21,3 +21,5 @@ Apply Phases 5–11 per venue. Wankhede leads the pilot. Eden Gardens and Narend
 For Phase 2 use the complete [prototype exit checklist](PHASE_2_HANDOFF.md), including screen-reader and back navigation, source labels and the 220 KiB compressed shell gate. Record actual outcomes in the [progress tracker](../../founder/PROJECT_PROGRESS.md).
 
 After the India pilot, evaluate 4D-style effects, crowds/audio and dynamic weather as separate proposals with comfort, licensing and device gates. Phase 7 owns VR qualification. Any direct booking or payment flow requires a separate commercial and operational decision.
+
+The [Bus phase record](../design/PHASE_02_07_04.md) covers lightweight illustrative interiors. Phase 2.7.5 Airlines requires a separate founder decision. The Phase 2 immersive exit gate and Phases 5–7 geometry, first-person and XR gates remain scheduled.

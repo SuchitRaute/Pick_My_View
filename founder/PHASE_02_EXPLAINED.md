@@ -85,3 +85,11 @@ Try Mumbai CSMT to Pune Junction. Ghat Morning has chairs, while Deccan Night of
 The Travel Comfort Score combines access, space, privacy, window, aisle and preference match. Choosing reduced climbing gives access more weight. Requiring level access removes upper berths before ranking. For two people, the model looks for two eligible positions in one bay. Every berth in the same class uses the same demonstration base fare, plus ₹15 per person. The provider decides actual allocation. The summary collects no names or payment.
 
 Interview question: what happens if the traveler changes class after pinning a berth? The journey identity changes and the old pin expires. The shared favorites control can still restore the train. [Production evidence and remaining work](../docs/design/PHASE_02_07_03.md)
+
+## Bus travel
+
+A traveler can choose a fictional coach and stops, inspect a seat or berth, compare two places, and review a demo receipt. For example, two people sharing a double berth select two occupant positions. Each pays the price of their position plus ₹20. Changing the date expires the previous selection.
+
+The drawings show which side of the coach you occupy and whether you sit or rest. A second passenger deck is another floor. An upper berth is a bed above a lower bed on the same floor. The future 3D viewer needs verified dimensions and camera positions for both.
+
+Interview question: can an excellent comfort score override a traveler’s step-free requirement? Every recommended traveler position must satisfy essential access first. Only eligible places enter the ranking. [Tests and production screenshots](../docs/design/PHASE_02_07_04.md)

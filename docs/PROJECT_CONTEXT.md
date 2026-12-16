@@ -1,6 +1,8 @@
-# Session handover · 14 December 2026
+# Session handover
 
-**Current handover · Phase 2.6.** The [sports audit](design/PHASE_02_06.md) records the final clean build, corrected landscape evidence and acceptance checks. Resume on main at the acceptance commit following d7ad364. The next scope decision is founder authorization for 2.7.
+**Current handover · 16 December 2026.** Bus implementation and production journey checks are on main at 8a410b4. The documentation milestone directly following that commit is the Phase 2.7.4 handover. See the [32-gate Bus acceptance report](design/PHASE_02_07_04.md) and [founder progress](../founder/PROJECT_PROGRESS.md). Phase 2.7.5 Airlines awaits founder authorization.
+
+**Historical handover · Phase 2.6.** The [sports audit](design/PHASE_02_06.md) records the final clean build, corrected landscape evidence and acceptance checks. Resume on main at the acceptance commit following d7ad364. The next scope decision is founder authorization for 2.7.
 
 **Earlier handover · Phase 2.4.** The founder approved the Indian cricket module in the [14 December attachment](prompts/PHASE_02_04_APPROVAL.md). Implementation `b8bfb48` on `main` connects three practice fixtures to venue discovery and the Wankhede seat journey. The following documentation checkpoint contains the [acceptance record](design/PHASE_02_04.md). Next decision: founder authorization for 2.5.
 

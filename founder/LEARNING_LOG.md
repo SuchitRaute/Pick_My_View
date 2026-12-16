@@ -41,3 +41,5 @@ Phase 2.6: A recommendation can arrive after the guest changes their budget. Cou
 Entertainment interview lesson: a ticket can grant entry without assigning a position. Ask what the ticket actually promises before choosing which controls and measurements to show.
 
 15 December 2026 · A blank optional preference submitted by the discovery form hid valid trains. A regression test now checks station names and an empty preference together. A browser journey checks selection, comparison, reload and the summary. Storage lesson: estimate space while the old installation and clean verification copy coexist. [Railways evidence](../docs/design/PHASE_02_07_03.md)
+
+16 December 2026 · An accessibility scan caught hard-to-read form controls on the dark coach screen. Screen readers also need the same words visible on each seat link. The corrected map keeps its visible name and supplies row and aisle details in the accessible description. [Bus verification](../docs/design/PHASE_02_07_04.md)
