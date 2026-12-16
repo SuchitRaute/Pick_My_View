@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { CabinScene } from "../../../../features/buses/Preview";
 import { Save } from "../../../../features/platform/Member";
 import {
   cabin,
@@ -65,6 +66,10 @@ export default async function Page({
       </section>
       <section className="bus-panel">
         <h2>Inside the coach</h2>
+        <CabinScene p={places[0]} />
+        <p>
+          Illustrative interior · {places[0].kind} at the front of the coach
+        </p>
         <p>
           {b.layout} · {b.amenities.join(" · ")}
         </p>

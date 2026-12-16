@@ -324,3 +324,28 @@
 .bus:has(#layout) a:not(.bus-action) {
   color: inherit;
 }
+
+.bus:has(#layout) .bus-form :is(input, select, button) {
+  color: #142531;
+  background: #f2f6f7;
+  border: 1px solid #738591;
+}
+@media (max-width: 420px) {
+  .bus-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bus-grid > :is(a, span) {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+}
+
+.bus-scene[data-kind="Recliner"] b {
+  transform: skew(-13deg);
+  height: 52%;
+  border-radius: 25% 30% 12% 5%;
+}
+.bus-scene[data-kind="Double berth"] b {
+  width: 82%;
+  background: linear-gradient(90deg, #334e60 47%, #ba8765 48% 49%, #3d5969 50%);
+}

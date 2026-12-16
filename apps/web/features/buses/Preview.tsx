@@ -6,6 +6,23 @@ import {
 } from "../../../../packages/buses/comfort";
 import { money, type Place } from "../../../../packages/buses/model";
 import type { Interior } from "../../../../packages/buses/interior";
+export function CabinScene({ p }: { p: Place }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="bus-scene"
+      data-side={p.side}
+      data-window={p.window}
+      data-berth={p.kind.includes("berth")}
+      data-level={p.level}
+      data-kind={p.kind}
+    >
+      <i />
+      <b />
+      <span />
+    </div>
+  );
+}
 function View({ p, s, profile }: { p: Place; s: Interior; profile: Profile }) {
   const { score, factors } = comfort(p, s.t.bus.amenities);
   return (
@@ -13,18 +30,7 @@ function View({ p, s, profile }: { p: Place; s: Interior; profile: Profile }) {
       <h3>
         {p.id} · {p.kind}
       </h3>
-      <div
-        aria-hidden="true"
-        className="bus-scene"
-        data-side={p.side}
-        data-window={p.window}
-        data-berth={p.kind.includes("berth")}
-        data-level={p.level}
-      >
-        <i />
-        <b />
-        <span />
-      </div>
+      <CabinScene p={p} />
       <p>
         Illustrative {p.kind.includes("berth") ? "resting" : "forward-facing"}{" "}
         view · {p.row === 1 ? "Front" : p.row === 4 ? "Rear" : "Middle"} · deck{" "}

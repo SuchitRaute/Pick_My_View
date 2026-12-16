@@ -105,6 +105,22 @@ export default async function Page({
           </a>
         ))}
       </nav>
+      <nav className="bus-links" aria-label="Featured services">
+        <strong>Featured services</strong>
+        {[routes[3], routes[6], routes[7]].map(([id, title, from, to]) => (
+          <a
+            key={id}
+            href={
+              "/buses/" +
+              id +
+              "?" +
+              new URLSearchParams({ from, to, date: valid ? date : dates[0] })
+            }
+          >
+            {title} · {to}
+          </a>
+        ))}
+      </nav>
       <section id="results">
         <p className="bus-meta">Demo timetable · 19–21 Dec 2026 · IST</p>
         <h2>
@@ -116,7 +132,7 @@ export default async function Page({
             No matching services. <a href="/buses">Reset bus search</a>
           </p>
         )}
-        {results.map(({ b, price, available }) => (
+        {results.map(({ b, price, available, journey }) => (
           <article className="bus-card" key={b.id}>
             <div>
               <small>
@@ -126,11 +142,12 @@ export default async function Page({
                 <a href={"/buses/" + b.id + "?" + searchParams(q)}>{b.title}</a>
               </h3>
               <p>
-                {moment(date, b.depart)} → {moment(date, b.depart + b.duration)}{" "}
-                IST · {b.duration} min
+                {moment(date, journey.depart)} → {moment(date, journey.arrive)}{" "}
+                IST {journey.arrive >= 1440 ? " · next day" : ""} ·{" "}
+                {journey.arrive - journey.depart} min
               </p>
               <p>
-                {b.boarding[0]} → {b.dropping[0]} · {b.layout} ·{" "}
+                {journey.pickup} → {journey.drop} · {b.layout} ·{" "}
                 {b.amenities.join(" · ")}
               </p>
             </div>

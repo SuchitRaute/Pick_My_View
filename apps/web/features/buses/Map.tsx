@@ -65,6 +65,20 @@ export function InteriorMap({
                 <a
                   key={p.id}
                   style={style}
+                  aria-description={[
+                    p.id,
+                    p.kind,
+                    "row " + p.row,
+                    "deck " + p.deck,
+                    p.window ? "window" : "inner",
+                    p.aisle ? "aisle" : "beside another position",
+                    p.accessible ? "step-free" : "",
+                    selected ? "selected" : "",
+                    recommended.includes(p.id) ? "suggested" : "",
+                    p.id === s.pin?.id ? "pinned" : "",
+                  ]
+                    .filter(Boolean)
+                    .join(", ")}
                   aria-current={p.id === s.active?.id ? "true" : undefined}
                   href={s.href({ view: p.id }, "#view")}
                 >

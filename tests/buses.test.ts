@@ -101,3 +101,31 @@ test("quote requires the exact eligible party and recalculates each berth occupa
     null,
   );
 });
+
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import Loading from "../apps/web/app/(platform)/buses/loading";
+import Recovery from "../apps/web/app/(platform)/buses/error";
+import Missing from "../apps/web/app/(platform)/buses/not-found";
+test("Bus boundaries announce loading and offer retry and local recovery", () => {
+  assert.match(renderToStaticMarkup(createElement(Loading)), /role="status"/);
+  const error = renderToStaticMarkup(
+    createElement(Recovery, { reset: () => {} }),
+  );
+  assert.match(error, /Try again/);
+  for (const html of [error, renderToStaticMarkup(createElement(Missing))])
+    assert.match(html, /href="\/buses"/);
+});
+
+test("search duration and result stops follow the selected boarding and drop", () => {
+  const q = {
+    boarding: "Mumbai East",
+    dropping: "Pune Junction",
+    minutes: "200",
+  };
+  const result = search(q).results.find((r) => r.b.id === "ridge");
+  assert.ok(result);
+  assert.equal(result.journey.arrive - result.journey.depart, 200);
+  assert.equal(result?.journey.pickup, q.boarding);
+  assert.equal(search({ ...q, dropping: "Pune South" }).results.length, 0);
+});

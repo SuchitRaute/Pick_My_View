@@ -1,4 +1,5 @@
 import { buses, cabin, dates, field, type Query } from "./model";
+import { trip } from "./trip";
 import { cities } from "./titles";
 export const filters = {
   climate: ["AC", "Non-AC"],
@@ -66,17 +67,26 @@ export function search(q: Query) {
         valid &&
         b.from === from &&
         b.to === to &&
-        b.duration <= minutes &&
         accepts("climate", [b.ac ? "AC" : "Non-AC"]) &&
         accepts("category", [b.category]) &&
         accepts("operator", [b.operator]) &&
-        accepts("depart", [period(b.depart)]) &&
-        accepts("arrive", [period(b.depart + b.duration)]) &&
         accepts("boarding", b.boarding) &&
         accepts("dropping", b.dropping) &&
         accepts("amenity", b.amenities),
     )
     .flatMap((b) => {
+      const journey = trip(b.id, {
+        date,
+        boarding: q.boarding,
+        dropping: q.dropping,
+      });
+      if (
+        !journey ||
+        journey.arrive - journey.depart > minutes ||
+        !accepts("depart", [period(journey.depart)]) ||
+        !accepts("arrive", [period(journey.arrive)])
+      )
+        return [];
       const options = cabin(b).filter(
         (p) =>
           p.available &&
@@ -91,6 +101,7 @@ export function search(q: Query) {
       return [
         {
           b,
+          journey,
           available: options.length,
           price: Math.min(...options.map((p) => p.price)),
         },
@@ -101,13 +112,13 @@ export function search(q: Query) {
       case "Price":
         return r.price;
       case "Arrival":
-        return r.b.depart + r.b.duration;
+        return r.journey.arrive;
       case "Duration":
-        return r.b.duration;
+        return r.journey.arrive - r.journey.depart;
       case "Most available":
         return -r.available;
       default:
-        return r.b.depart;
+        return r.journey.depart;
     }
   };
   return {
