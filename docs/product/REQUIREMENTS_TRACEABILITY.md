@@ -68,3 +68,5 @@ The [32 Bus prototype acceptance gates](../design/PHASE_02_07_04.md) trace the f
 Airline preliminary gates M1–M5 cover inventory, migration, worktree and application integrity, verified cleanup and final reconciliation. [Individual decisions](../architecture/PHASE_02_07_05_STORAGE.md#migration-decision) · [Airline gates 1–32](../prompts/PHASE_02_07_05_APPROVAL.md#32-mandatory-acceptance-gates).
 
 Airlines exercises F03–F05 for flight discovery, F07–F10 and F17–F22 for cabin selection, comparison and eligible recommendations, F13–F14 for simulated handoff and N08/N09/N12 for keyboard navigation, GPU-independent exploration and measured JavaScript. [Gate evidence](../design/PHASE_02_07_05.md#airline-acceptance)
+
+The [voyage gate register](../design/PHASE_02_07_06.md#acceptance-gates) maps F03–F05 to domestic and international sailings, F07–F10 and F17–F22 to deck exploration, category-specific illustrative previews, comparisons and constrained recommendations, F13–F14 to simulated provider handoff and N08/N09/N12 to accessibility and route-budget checks.

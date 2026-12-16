@@ -100,3 +100,7 @@ One practice project contained a link to the current dependencies on D. The copy
 ### Choosing an Airline seat
 
 A family travelling from Mumbai to Delhi via Bengaluru chooses seats twice because the second flight uses a different aircraft. The app checks that everyone has an eligible place on each leg before it calculates the demonstration total. A saved receipt can be reopened. Changing its seats sends the guest back for review. The cabin pictures are illustrations. An interview example is explaining why two seats across an aisle cannot satisfy a request to sit together. [Screenshots and verification](../docs/design/PHASE_02_07_05.md#airline-acceptance)
+
+### Cruise cabins and yacht seating
+
+A family of four can compare a balcony cabin with a suite, see whether each fits the group and inspect an illustrated view from each deck. A yacht guest can compare a shared lounge with outdoor seating and choose a dining package. The receipt preserves the selected area and shows each charge. It represents a simulation. Accurate views from real vessels still require verified geometry. [Evidence and outstanding work](../docs/design/PHASE_02_07_06.md)

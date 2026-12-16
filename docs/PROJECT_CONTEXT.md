@@ -80,3 +80,7 @@ Railways handover on main follows a760cb7. The clean production suite, 35 automa
 
 16 December 2026 · Airline verification resumed from 3729d39. The archived smoke log ended at the Cabin dropdown. Role-based discovery tests now cover domestic economy, international premium and a connecting group through receipt reload and return. [Gate results and cross-account checkpoint](design/PHASE_02_07_05.md#airline-acceptance) · [Founder resume](prompts/PHASE_02_07_05_AIRLINE_RESUME.md).
 Quality milestone 14a1471 passed the complete production smoke suite and all 48 automated tests from the clean candidate tree. The documentation commit immediately following 14a1471 on main is the Airline handover. [Acceptance decision](design/PHASE_02_07_05.md#clean-verification-and-security)
+
+16 December 2026 · Phase 2.7.6 began from clean e676963 on local and GitHub main. A targeted C audit found no confirmed project-owned cleanup candidate. Cruise and Yacht discovery, deck selection, comparison, deterministic recommendations, session recovery and simulated handoff share one vessel inventory. [Phase gates, storage and handover](design/PHASE_02_07_06.md).
+
+The validated implementation is 6e3015a on main. The evidence commit immediately following it is the two-account handover. Consult the [validation results](design/PHASE_02_07_06.md#validation-results) and inspect Git HEAD before resuming.

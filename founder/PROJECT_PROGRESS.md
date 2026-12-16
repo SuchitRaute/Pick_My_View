@@ -51,3 +51,7 @@ The migration finished with all five gates passed. All nine old project director
 
 16 December 2026 · Airlines now supports three guest journeys, from choosing airports to returning from a simulated receipt. The browser checks include an international premium seat and a group that changes aircraft. [Results and limitations](../docs/design/PHASE_02_07_05.md#airline-acceptance). The founder decides when to begin Cruises and Yachts.
 The clean verification for 14a1471 passed 48 tests and the complete production browser suite. All 32 Airline prototype gates are recorded in the [acceptance decision](../docs/design/PHASE_02_07_05.md#clean-verification-and-security).
+
+16 December 2026 · Cruises and Yachts continued from the verified Airline checkpoint e676963. Four fictional departures cover domestic and international sailings, with two deck plans per vessel. Group fares, preferences and receipt recovery are integrated with the platform. [Acceptance register and validation results](../docs/design/PHASE_02_07_06.md). The next phase awaits a founder decision.
+
+The clean production run for 6e3015a passed 51 tests and the full browser suite. The acceptance commit immediately following it contains the ten screenshots, storage reconciliation and gate decision.

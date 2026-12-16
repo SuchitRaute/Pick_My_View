@@ -23,3 +23,5 @@ Continue from the latest dated entry in [project context](docs/PROJECT_CONTEXT.m
 Resume Phase 2.7.5 from its [verified migration decision](docs/architecture/PHASE_02_07_05_STORAGE.md#migration-decision) and [founder amendment](docs/prompts/PHASE_02_07_05_RESUME.md). Keep the three historical detached worktrees on D and charge the shared C caches through the machine-local inventory.
 
 The Airline implementation and verification follow the [16 December Airline resume](docs/prompts/PHASE_02_07_05_AIRLINE_RESUME.md). Both accounts should consult the [acceptance evidence](docs/design/PHASE_02_07_05.md#airline-acceptance) before further work. Cruises and Yachts requires a separate founder decision.
+
+The [Cruises and Yachts founder instruction](docs/prompts/PHASE_02_07_06_APPROVAL.md) authorizes Phase 2.7.6. Resume either account from the [voyage acceptance record](docs/design/PHASE_02_07_06.md) and verified Git HEAD. The next phase requires explicit founder authorization.

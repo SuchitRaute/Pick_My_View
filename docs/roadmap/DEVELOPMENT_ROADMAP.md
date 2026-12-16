@@ -24,3 +24,5 @@ After the India pilot, evaluate 4D-style effects, crowds/audio and dynamic weath
 
 The [Bus phase record](../design/PHASE_02_07_04.md) covers lightweight illustrative interiors. Phase 2.7.5 Airlines requires a separate founder decision. The Phase 2 immersive exit gate and Phases 5–7 geometry, first-person and XR gates remain scheduled.
 Phase 2.7.5 Airline milestones and evidence are recorded in the [Airline handover](../design/PHASE_02_07_05.md#airline-acceptance).
+
+[Phase 2.7.6](../design/PHASE_02_07_06.md) covers Cruise and Yacht discovery through a simulated receipt. The next phase requires a founder decision.

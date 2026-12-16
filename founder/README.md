@@ -38,3 +38,5 @@ The [sports quality audit](../docs/design/PHASE_02_06.md) explains what was chec
 [Phase 2.7.5 historical storage recovery](../docs/architecture/PHASE_02_07_05_STORAGE.md) records the checks protecting unfinished Cricket work before Airline development.
 
 [Airline guest journeys, screenshots and gate decisions](../docs/design/PHASE_02_07_05.md#airline-acceptance)
+
+[Cruise and Yacht examples, acceptance gates and screenshots](../docs/design/PHASE_02_07_06.md)
