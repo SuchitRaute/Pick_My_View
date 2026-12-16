@@ -327,3 +327,37 @@
 .fare-line dd {
   margin: 0;
 }
+.seat-study:not(.with-window) i {
+  display: none;
+}
+.seat-study.by-aisle {
+  background: linear-gradient(
+    105deg,
+    #395669 0 49%,
+    #647a85 50% 61%,
+    #223b4a 62%
+  );
+}
+.seat-study.middle-seat b {
+  box-shadow:
+    -3rem -0.5rem 0 #486678,
+    3rem -0.5rem 0 #486678;
+}
+.seat-study.suite:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 13%;
+  height: 64%;
+  width: 5%;
+  background: #b5a588;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+.seat-study.premium b {
+  height: 2.2rem;
+  background: #9fc4cd;
+}
+.seat-study.extra-space b,
+.seat-study.extra-space em {
+  left: 24%;
+}

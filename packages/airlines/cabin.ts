@@ -99,6 +99,7 @@ export const interests = [
   "Best value",
   "Budget",
   "Window",
+  "Middle seat",
   "Aisle",
   "Extra legroom",
   "Privacy",
@@ -152,6 +153,8 @@ export function preference(s: Seat, p: Interest) {
   switch (p) {
     case "Window":
       return Number(s.aligned);
+    case "Middle seat":
+      return Number(!s.window && !s.aisle);
     case "Aisle":
       return Number(s.aisle);
     case "Extra legroom":

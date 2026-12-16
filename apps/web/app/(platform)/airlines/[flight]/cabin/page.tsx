@@ -182,7 +182,18 @@ export default async function Cabin({
         <section className="seat-info" id="preview">
           <h2>Seat {view.id}</h2>
           <div
-            className={"seat-study " + (view.lieFlat ? "flat" : "")}
+            className={[
+              "seat-study",
+              view.lieFlat ? "flat" : "",
+              view.aligned
+                ? "with-window"
+                : view.aisle
+                  ? "by-aisle"
+                  : "middle-seat",
+              s.cabin === "First" ? "suite" : "",
+              s.cabin === "Premium economy" ? "premium" : "",
+              view.extra ? "extra-space" : "",
+            ].join(" ")}
             role="img"
             aria-label={
               "Illustrative side profile of " +

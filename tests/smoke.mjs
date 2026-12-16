@@ -1,4 +1,5 @@
 import { entertainmentJourney } from "./entertainment.mjs";
+import { airlineJourney } from "./airlines.mjs";
 import { busJourney } from "./buses.mjs";
 import { railwayJourney } from "./railways.mjs";
 import { moviesJourney } from "./movies.mjs";
@@ -273,6 +274,7 @@ try {
     "Discovery must not request the viewer scripts",
   );
   await moviesJourney(browser, origin, viewerScripts);
+  await airlineJourney(browser, origin, viewerScripts);
   await busJourney(browser, origin, viewerScripts);
   await railwayJourney(browser, origin, viewerScripts);
   await entertainmentJourney(browser, origin, viewerScripts);

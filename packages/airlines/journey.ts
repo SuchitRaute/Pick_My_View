@@ -61,7 +61,8 @@ export function journey(o: Offer, c: Cabin, n: number, q: Query) {
   const url = (update: Record<string, string> = {}, page = "cabin") => {
     const next = new URLSearchParams(params);
     for (const [k, v] of Object.entries(update))
-      v ? next.set(k, v) : next.delete(k);
+      if (v) next.set(k, v);
+      else next.delete(k);
     return "/airlines/" + o.key + "/" + page + "?" + next;
   };
   const complete = chosen.every((list) => list.length === n);
@@ -72,6 +73,10 @@ export function journey(o: Offer, c: Cabin, n: number, q: Query) {
     total = base + supplement + seatFees + fees;
   const receipt = [
     rev,
+    prefs.interest,
+    prefs.budget,
+    Number(prefs.nearDoor),
+    Number(prefs.directAisle),
     ...chosen.map((list) => list.map((s) => s.id).join("-")),
     total,
   ].join(".");

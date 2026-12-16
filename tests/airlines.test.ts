@@ -55,6 +55,11 @@ test("segment identity, preferences and aircraft revision protect a group select
   const o = search({ stops: "connecting" }).results[0];
   const first = journey(o, "Economy", 2, {});
   const best = recommend(first.current, 2, first.prefs);
+  const [middle] = recommend(first.current, 1, {
+    ...first.prefs,
+    interest: "Middle seat",
+  });
+  assert.ok(middle && !middle.window && !middle.aisle);
   assert.equal(best.length, 2);
   assert.equal(best[0].block, best[1].block);
   const ids = best.map((b) => b.id).join(",");
