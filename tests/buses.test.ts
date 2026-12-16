@@ -83,3 +83,21 @@ test("group recommendations respect adjacency, essential access and total per-pe
   );
   assert.equal(preferences({ party: "5" }), null);
 });
+
+import { quote } from "../packages/buses/fare";
+test("quote requires the exact eligible party and recalculates each berth occupant", () => {
+  const s = interior("cedar", {})!;
+  const pair = s.places.filter(
+    (p) => p.row === 1 && p.kind === "Double berth" && !p.level,
+  );
+  const q = { chosen: pair.map((p) => p.id).join(","), revision: s.revision };
+  const profile = preferences({ party: "2" })!;
+  const chosen = interior("cedar", q)!;
+  assert.equal(quote(chosen, profile)?.total, pair[0].price * 2 + 40);
+  assert.equal(quote(chosen, { ...profile, party: 1 }), null);
+  assert.equal(quote(chosen, { ...profile, essential: "Step-free" }), null);
+  assert.equal(
+    quote(interior("cedar", { ...q, date: "2026-12-21" })!, profile),
+    null,
+  );
+});

@@ -1,3 +1,4 @@
+import { quote } from "../../../../../../../packages/buses/fare";
 import { notFound } from "next/navigation";
 import { interior } from "../../../../../../../packages/buses/interior";
 import { type Query, money } from "../../../../../../../packages/buses/model";
@@ -20,6 +21,7 @@ export default async function Page({
   if (!s || !profile) notFound();
   const group = recommend(s.places, s.t.bus.amenities, profile);
   const p = s.active;
+  const fare = quote(s, profile);
   return (
     <>
       <a href={s.details}>← Journey details</a>
@@ -63,6 +65,20 @@ export default async function Page({
       <p id="selection" role="status">
         Selected places · {s.selected.join(", ") || "None"}
       </p>
+      {fare ? (
+        <a
+          className="bus-action"
+          href={"/buses/" + s.t.bus.id + "/handoff?" + s.base}
+        >
+          Review demo handoff · {money(fare.total)}
+        </a>
+      ) : (
+        <p>
+          Select {profile.party} eligible{" "}
+          {profile.party === 1 ? "place" : "places"} within your budget and
+          access preferences to continue.
+        </p>
+      )}
     </>
   );
 }
