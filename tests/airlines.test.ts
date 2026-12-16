@@ -49,3 +49,55 @@ test("discovery binds dates, cabins, return legs, filters and favorite destinati
   assert.match(savedAir("air-flight-CD401")!.href, /from=BOM&to=DXB/);
   assert.equal(savedAir("air-flight-unknown"), undefined);
 });
+import { seats, recommend, score, eligible } from "../packages/airlines/cabin";
+import { journey } from "../packages/airlines/journey";
+test("segment identity, preferences and aircraft revision protect a group selection", () => {
+  const o = search({ stops: "connecting" }).results[0];
+  const first = journey(o, "Economy", 2, {});
+  const best = recommend(first.current, 2, first.prefs);
+  assert.equal(best.length, 2);
+  assert.equal(best[0].block, best[1].block);
+  const ids = best.map((b) => b.id).join(",");
+  const q = { rev: first.rev, seat0: ids, seat1: ids };
+  assert.equal(journey(o, "Economy", 2, q).complete, true);
+  assert.equal(journey(o, "Business", 2, q).complete, false);
+  assert.equal(journey(o, "Economy", 1, q).complete, false);
+  assert.equal(
+    journey(o, "Economy", 2, { ...q, seat0: "1A,1A" }).complete,
+    false,
+  );
+  assert.equal(
+    journey(o, "Economy", 2, { ...q, seat0: "3A,3B" }).complete,
+    false,
+  );
+  assert.equal(
+    journey(o, "Economy", 2, {
+      ...q,
+      segment: "1",
+      pins: "1A,1B",
+      pinSegment: o.legs[0].id,
+    }).pins.length,
+    0,
+  );
+  for (const service of services)
+    for (const leg of segments(service, "2027-01-10"))
+      for (const c of [
+        "Economy",
+        "Premium economy",
+        "Business",
+        "First",
+      ] as const) {
+        const list = seats(leg, c);
+        assert.equal(new Set(list.map((t) => t.id)).size, list.length);
+        for (const t of list) {
+          assert.ok(score(t).total >= 0 && score(t).total <= 100);
+          assert.equal(eligible(t, { ...first.prefs, budget: -1 }), false);
+        }
+      }
+  assert.throws(() => score({ ...best[0], space: NaN }));
+  assert.equal(recommend(first.current, 5, first.prefs).length, 0);
+  assert.equal(
+    recommend(first.current, 2, { ...first.prefs, directAisle: true }).length,
+    0,
+  );
+});

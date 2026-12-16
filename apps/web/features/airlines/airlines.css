@@ -160,3 +160,157 @@
     width: 2.4rem;
   }
 }
+.cabin-room {
+  background: #102536;
+  color: #f2f7fa;
+  border-radius: 1.25rem;
+  padding: clamp(1rem, 3vw, 2.7rem);
+  overflow-wrap: anywhere;
+}
+.air .cabin-room a:not(.air-action) {
+  color: #9cddff;
+}
+.cabin-room h1 {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  margin: 0.7rem 0;
+}
+.cabin-room h2 {
+  color: #fff;
+}
+.cabin-room nav a[aria-current="page"] {
+  font-weight: 800;
+  text-decoration-thickness: 3px;
+}
+.cabin-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(15rem, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+}
+.fuselage {
+  overflow: auto;
+  border: 2px solid #708998;
+  border-radius: 3rem 3rem 1.75rem 1.75rem;
+  background: #1e394a;
+  text-align: center;
+  padding: 1rem 0.5rem;
+  margin: 1rem 0;
+}
+.seat-row {
+  display: flex;
+  justify-content: safe center;
+  gap: 2px;
+  margin: 0.38rem 0;
+}
+.air .seat-row .seat {
+  display: inline-flex;
+  flex: 0 0 clamp(1.7rem, 3.1vw, 2.65rem);
+  min-height: 2.4rem;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.68rem, 1.4vw, 0.93rem);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0.45rem 0.45rem 0.2rem 0.2rem;
+  border: 1px solid #a0bdcb;
+  background: #2d5167;
+  color: white;
+}
+.seat-row .aisle-gap {
+  margin-left: clamp(0.3rem, 0.9vw, 1rem);
+}
+.air .seat-row .selected {
+  background: #0ea5e9;
+  color: #092334;
+}
+.air .seat-row .restricted {
+  background: #22323d;
+  color: #d2dce1;
+  border-style: dashed;
+}
+.prefs {
+  border-block: 1px solid #617887;
+  padding: 0.3rem 0;
+}
+.prefs input[type="checkbox"] {
+  width: 1.15rem;
+  min-height: 1rem;
+}
+.seat-info {
+  min-width: 0;
+  scroll-margin-top: 1rem;
+}
+.seat-study {
+  height: 13rem;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: linear-gradient(165deg, #35546b, #172f41 75%);
+  border-bottom: 1rem solid #557083;
+}
+.seat-study i {
+  position: absolute;
+  width: 3.4rem;
+  height: 4.7rem;
+  top: 1rem;
+  right: 2rem;
+  background: linear-gradient(#69b8df, #e1f3fd);
+  border: 0.45rem solid #9db6c4;
+  border-radius: 2rem;
+}
+.seat-study b,
+.seat-study em {
+  position: absolute;
+  left: 32%;
+  bottom: 1.5rem;
+  height: 1.5rem;
+  width: 32%;
+  border-radius: 0.7rem;
+  background: #61b5d5;
+  box-shadow: 0 0.8rem 0 #253c4b;
+}
+.seat-study em {
+  height: 50%;
+  width: 1.7rem;
+  transform-origin: center bottom;
+  transform: rotate(-18deg);
+  box-shadow: inset -0.4rem 0 #3686aa;
+}
+.seat-study.flat em {
+  height: 46%;
+  transform: rotate(-60deg);
+}
+.comparison {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.comparison article {
+  flex: 1 1 12rem;
+  background: #203a4b;
+  padding: 1rem;
+  border-radius: 0.6rem;
+}
+.cabin-room section {
+  margin-bottom: 1.4rem;
+}
+.cabin-room :focus-visible {
+  outline-color: #ffdf82;
+}
+.cabin-room .air-action {
+  background: #b4e7ff;
+  color: #0d2e45 !important;
+}
+@media (max-width: 760px) {
+  .cabin-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .seat-row .aisle-gap {
+    margin-left: 0.35rem;
+  }
+  .air .seat-row .seat {
+    flex-basis: 1.7rem;
+  }
+  .seat-study {
+    height: 10rem;
+  }
+}
