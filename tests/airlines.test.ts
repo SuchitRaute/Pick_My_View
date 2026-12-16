@@ -101,3 +101,39 @@ test("segment identity, preferences and aircraft revision protect a group select
     0,
   );
 });
+test("a simulated return receipt charges base and cabin once per journey direction", () => {
+  const q = {
+    from: "BOM",
+    to: "DXB",
+    cabin: "Business",
+    trip: "round-trip",
+    passengers: "2",
+  };
+  const o = search(q).offers[0],
+    j = journey(o, "Business", 2, {});
+  const seatsByLeg = Object.fromEntries(
+    o.legs.map((l, i) => [
+      "seat" + i,
+      recommend(seats(l, "Business"), 2, j.prefs)
+        .map((v) => v.id)
+        .join(","),
+    ]),
+  );
+  const full = journey(o, "Business", 2, { ...q, ...seatsByLeg, rev: j.rev });
+  assert.equal(full.complete, true);
+  assert.equal(full.base, (o.outbound.fare + o.inbound!.fare) * 2);
+  assert.equal(full.supplement, 9800 * 2 * 2);
+  assert.equal(full.fees, 150);
+  assert.equal(full.total, full.base + full.supplement + full.seatFees + 150);
+  const restored = Object.fromEntries(
+    new URL(
+      full.url({ receipt: full.receipt }, "handoff"),
+      "https://example.invalid",
+    ).searchParams,
+  );
+  assert.equal(journey(o, "Business", 2, restored).receipt, restored.receipt);
+  assert.notEqual(
+    journey(o, "Business", 2, { ...restored, seat0: "" }).receipt,
+    restored.receipt,
+  );
+});

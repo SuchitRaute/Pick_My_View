@@ -314,3 +314,16 @@
     height: 10rem;
   }
 }
+.fare-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #d1dde2;
+}
+.fare-line:last-child {
+  font-weight: 800;
+}
+.fare-line dd {
+  margin: 0;
+}
