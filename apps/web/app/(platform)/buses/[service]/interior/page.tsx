@@ -2,6 +2,11 @@ import { notFound } from "next/navigation";
 import { interior } from "../../../../../../../packages/buses/interior";
 import { type Query, money } from "../../../../../../../packages/buses/model";
 import { InteriorMap } from "../../../../../features/buses/Map";
+import { Advisor, Comparison } from "../../../../../features/buses/Preview";
+import {
+  preferences,
+  recommend,
+} from "../../../../../../../packages/buses/comfort";
 export default async function Page({
   params,
   searchParams,
@@ -11,7 +16,9 @@ export default async function Page({
 }) {
   const q = await searchParams;
   const s = interior((await params).service, q);
-  if (!s) notFound();
+  const profile = preferences(q);
+  if (!s || !profile) notFound();
+  const group = recommend(s.places, s.t.bus.amenities, profile);
   const p = s.active;
   return (
     <>
@@ -20,7 +27,7 @@ export default async function Page({
       <p>
         {s.t.bus.category} · {s.t.date} · {s.t.pickup} → {s.t.drop}
       </p>
-      <InteriorMap s={s} />
+      <InteriorMap s={s} recommended={group.map((p) => p.id)} />
       {p && (
         <section id="view" className="bus-panel">
           <h2>
@@ -51,7 +58,11 @@ export default async function Page({
           </nav>
         </section>
       )}
-      <p role="status">Selected places · {s.selected.join(", ") || "None"}</p>
+      <Comparison s={s} profile={profile} />
+      <Advisor s={s} profile={profile} group={group} />
+      <p id="selection" role="status">
+        Selected places · {s.selected.join(", ") || "None"}
+      </p>
     </>
   );
 }

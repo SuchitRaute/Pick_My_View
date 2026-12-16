@@ -53,3 +53,33 @@ test("changing service revision clears selected positions and comparisons", () =
   );
   assert.equal(interior("moon", { deck: "2" }), null);
 });
+
+import { comfort, preferences, recommend } from "../packages/buses/comfort";
+test("comfort is bounded with missing amenities and rejects invalid weights", () => {
+  for (const p of buses.flatMap(cabin)) {
+    const score = comfort(p, []).score;
+    assert.ok(Number.isInteger(score) && score >= 0 && score <= 100);
+  }
+  const p = cabin(buses[0])[0];
+  for (const space of [-1, NaN, Infinity])
+    assert.throws(() =>
+      comfort(p, [], { space, rest: 1, privacy: 1, light: 1 }),
+    );
+  assert.throws(() =>
+    comfort(p, [], { space: 0, rest: 0, privacy: 0, light: 0 }),
+  );
+});
+test("group recommendations respect adjacency, essential access and total per-person cost", () => {
+  const s = interior("ridge", {})!;
+  const profile = preferences({ party: "2", essential: "Step-free" })!;
+  const pair = recommend(s.places, [], profile);
+  assert.equal(pair.length, 2);
+  assert.ok(
+    pair.every((p) => p.available && p.accessible && p.side === pair[0].side),
+  );
+  assert.deepEqual(
+    recommend(s.places, [], { ...profile, limit: pair[0].price }),
+    [],
+  );
+  assert.equal(preferences({ party: "5" }), null);
+});
