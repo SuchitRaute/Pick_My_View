@@ -132,3 +132,5 @@ The [Phase 2.2 design system](design/PHASE_02_02.md) records the shared componen
 
 [Bus accommodation, fare contracts and acceptance evidence](design/PHASE_02_07_04.md) · [Founder resume instruction](prompts/PHASE_02_07_04_RESUME.md).
 [Phase 2.7.5 migration and acceptance evidence](architecture/PHASE_02_07_05_STORAGE.md#migration-decision) · [Original Airline scope](prompts/PHASE_02_07_05_APPROVAL.md) · [Founder resume instruction](prompts/PHASE_02_07_05_RESUME.md).
+
+The [Airline acceptance record](design/PHASE_02_07_05.md#airline-acceptance) documents the prototype boundary between an illustrative cabin choice and a future authorized provider transaction.

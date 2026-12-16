@@ -12,3 +12,5 @@ The [Indian cricket module](docs/design/PHASE_02_04.md) starts at `/cricket` and
 
 The [Bus prototype and production evidence](docs/design/PHASE_02_07_04.md) follow a guest from a fictional timetable through seat or berth comparison to a simulated receipt. Start at `/buses`.
 [Phase 2.7.5 storage migration](docs/architecture/PHASE_02_07_05_STORAGE.md#migration-decision) records the verified transfer of the historical worktrees and the inclusive 48 GB budget.
+
+The [Airline prototype acceptance record](docs/design/PHASE_02_07_05.md#airline-acceptance) covers flight discovery, segment-specific cabin exploration and simulated handoff.

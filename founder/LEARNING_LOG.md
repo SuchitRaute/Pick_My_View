@@ -44,3 +44,5 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 
 16 December 2026 · An accessibility scan caught hard-to-read form controls on the dark coach screen. Screen readers also need the same words visible on each seat link. The corrected map keeps its visible name and supplies row and aisle details in the accessible description. [Bus verification](../docs/design/PHASE_02_07_04.md)
 16 December 2026 · A successful data-copy log omitted a directory link. Comparing the entries on both drives caught it. The verification then opened the link itself so checking its permissions and dates could never edit the live dependencies it points to. [Recovery evidence](../docs/architecture/PHASE_02_07_05_STORAGE.md)
+
+16 December 2026 · A browser test timed out at the Cabin field. Looking up the dropdown by its accessible role and name allowed the test to exercise the rest of the journey. Interview lesson: a working build proves compilation, while a production browser journey checks whether a guest can reach and restore a receipt. [Airline verification](../docs/design/PHASE_02_07_05.md#airline-acceptance)

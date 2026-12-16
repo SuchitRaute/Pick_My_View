@@ -21,3 +21,5 @@ Every phase and both accounts must apply the [48 GB local storage policy](docs/a
 
 Continue from the latest dated entry in [project context](docs/PROJECT_CONTEXT.md). The [Bus resume instruction](docs/prompts/PHASE_02_07_04_RESUME.md) applies the permanent storage, security, credit and immersive policies to both accounts.
 Resume Phase 2.7.5 from its [verified migration decision](docs/architecture/PHASE_02_07_05_STORAGE.md#migration-decision) and [founder amendment](docs/prompts/PHASE_02_07_05_RESUME.md). Keep the three historical detached worktrees on D and charge the shared C caches through the machine-local inventory.
+
+The Airline implementation and verification follow the [16 December Airline resume](docs/prompts/PHASE_02_07_05_AIRLINE_RESUME.md). Both accounts should consult the [acceptance evidence](docs/design/PHASE_02_07_05.md#airline-acceptance) before further work. Cruises and Yachts requires a separate founder decision.

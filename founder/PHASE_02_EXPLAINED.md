@@ -96,3 +96,7 @@ Interview question: can an excellent comfort score override a traveler’s step-
 ### Recovering the historical copies
 
 One practice project contained a link to the current dependencies on D. The copy tool skipped that link. Restoring the link preserved how the old project opens while avoiding a second copy of the live dependencies. Five unfinished Cricket files were checked individually across both drives. An interview question to practice is how to prove that a copied working folder preserves unfinished edits. [Storage evidence](../docs/architecture/PHASE_02_07_05_STORAGE.md)
+
+### Choosing an Airline seat
+
+A family travelling from Mumbai to Delhi via Bengaluru chooses seats twice because the second flight uses a different aircraft. The app checks that everyone has an eligible place on each leg before it calculates the demonstration total. A saved receipt can be reopened. Changing its seats sends the guest back for review. The cabin pictures are illustrations. An interview example is explaining why two seats across an aisle cannot satisfy a request to sit together. [Screenshots and verification](../docs/design/PHASE_02_07_05.md#airline-acceptance)

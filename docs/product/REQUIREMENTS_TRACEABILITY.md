@@ -66,3 +66,5 @@ Railways extends F03–F05 to dated station-pair search, F07–F10 and F17–F22
 
 The [32 Bus prototype acceptance gates](../design/PHASE_02_07_04.md) trace the founder’s [numbered requirements](../prompts/PHASE_02_07_04_APPROVAL.md) to fixtures, tests and production evidence. The contract tests exercise time, price, access, revision and occupancy boundaries. Bus diagrams retain relative camera anchors for later geometry verification.
 Airline preliminary gates M1–M5 cover inventory, migration, worktree and application integrity, verified cleanup and final reconciliation. [Individual decisions](../architecture/PHASE_02_07_05_STORAGE.md#migration-decision) · [Airline gates 1–32](../prompts/PHASE_02_07_05_APPROVAL.md#32-mandatory-acceptance-gates).
+
+Airlines exercises F03–F05 for flight discovery, F07–F10 and F17–F22 for cabin selection, comparison and eligible recommendations, F13–F14 for simulated handoff and N08/N09/N12 for keyboard navigation, GPU-independent exploration and measured JavaScript. [Gate evidence](../design/PHASE_02_07_05.md#airline-acceptance)

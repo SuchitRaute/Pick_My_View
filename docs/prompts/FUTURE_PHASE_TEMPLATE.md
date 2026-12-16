@@ -6,3 +6,5 @@ Apply the [storage and immersive acceptance policy](../architecture/LOCAL_STORAG
 
 Record screenshot review, dependency findings, API key protection and individual gate outcomes. Preserve the existing Cricket recording. Carry pending cinematic transitions, verified geometry, seated and resting first-person views and VR/WebXR through each handover. [Permanent founder priorities](PHASE_02_07_04_RESUME.md)
 Check the machine-local storage inventory and all registered worktrees before growth. Include retained shared cache allowances in each measurement. The [migration decision](../architecture/PHASE_02_07_05_STORAGE.md#migration-decision) records the nine D archives and three shared caches.
+
+For the Airline baseline, inspect the [Airline gate record](../design/PHASE_02_07_05.md#airline-acceptance), its referenced commits and the current Git status before deciding what evidence to reuse.

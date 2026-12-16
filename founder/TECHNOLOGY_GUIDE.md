@@ -57,3 +57,5 @@ Railway diagram anchors describe a place by bay, column, tier and travel directi
 
 A Bus journey revision is a fingerprint of the service, trip and cabin positions. A saved link lets the server rebuild a demo receipt on refresh. If the date or fixture changes, the old selections expire. The server recalculates each price from the current example timetable.
 A Windows directory junction points one folder name at another directory. A Git linked worktree has two pointers of its own, one in the checkout and a return address in the main repository. Checking these relationships is part of relocating a working project. [Migration record](../docs/architecture/PHASE_02_07_05_STORAGE.md)
+
+The Airline comfort score uses the same five inputs for every comparison. The recommendation first removes seats outside the budget or essential access needs, then ranks the eligible choices. For example, the highest-scoring seat can still be unsuitable for a passenger who needs a near-door position. [Airline evidence](../docs/design/PHASE_02_07_05.md#airline-acceptance)
