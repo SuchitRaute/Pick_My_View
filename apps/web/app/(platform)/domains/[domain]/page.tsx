@@ -50,6 +50,11 @@ export default async function Domain({
           Explore live events
         </a>
       )}
+      {domain === "cruises" && (
+        <a className="action" href="/cruises">
+          Explore cruises and yachts
+        </a>
+      )}
       {domain === "airlines" && (
         <a className="action" href="/airlines">
           Explore flights and cabins

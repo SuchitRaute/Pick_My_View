@@ -1,0 +1,332 @@
+.sea {
+  color: #142e42;
+  padding-block: 1.8rem 4rem;
+}
+.sea h1,
+.sea h2,
+.sea h3 {
+  letter-spacing: -0.035em;
+  line-height: 1.13;
+}
+.sea h1 {
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+  margin: 0.35em 0;
+}
+.sea h2 {
+  margin: 0 0 0.75rem;
+}
+.sea h3 {
+  margin: 0.45rem 0;
+}
+.sea p {
+  line-height: 1.55;
+}
+.sea section,
+.sea-form {
+  margin: 1.6rem 0;
+}
+.sea-tabs,
+.sea-fields,
+.sea-result {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.sea-tabs {
+  margin-bottom: 1rem;
+}
+.sea a {
+  text-underline-offset: 0.22em;
+}
+.sea-tabs a {
+  padding: 0.65rem 0.9rem;
+}
+.sea-tabs [aria-current="page"] {
+  font-weight: 700;
+  border-bottom: 3px solid currentColor;
+}
+.sea-hero {
+  background: linear-gradient(115deg, #063e49, #10696b);
+  color: white;
+  border-radius: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  overflow: hidden;
+}
+.sea-hero h1 {
+  max-width: 12ch;
+}
+.sea-hero p {
+  max-width: 43ch;
+}
+.sea-emblem {
+  flex: 0 1 35%;
+  min-width: 80px;
+  aspect-ratio: 2;
+  position: relative;
+  border-bottom: 2px solid #95dbda;
+}
+.sea-emblem i,
+.sea-emblem b {
+  position: absolute;
+  background: #d3eeea;
+}
+.sea-emblem i {
+  width: 100%;
+  height: 31%;
+  bottom: 6%;
+  clip-path: polygon(0 5%, 100% 0, 83% 100%, 10% 100%);
+}
+.sea-emblem b {
+  bottom: 39%;
+  left: 15%;
+  width: 66%;
+  height: 40%;
+  background: repeating-linear-gradient(0deg, #d4efeb 0 18%, #538481 18% 30%);
+  clip-path: polygon(
+    0 100%,
+    15% 42%,
+    32% 42%,
+    40% 0,
+    65% 0,
+    65% 27%,
+    80% 27%,
+    100% 100%
+  );
+}
+.sea-emblem.yacht b {
+  height: 82%;
+  width: 50%;
+  left: 33%;
+  background: #d4efeb;
+  clip-path: polygon(60% 0, 59% 100%, 0 100%, 60% 0, 100% 100%, 66% 100%);
+}
+.sea-form,
+.sea-pair article,
+.sea-result,
+.sea-fare {
+  background: white;
+  border: 1px solid #b9cdcf;
+  border-radius: 0.85rem;
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+.sea-fields {
+  align-items: end;
+  margin: 1rem 0;
+}
+.sea-fields label {
+  flex: 1 1 9rem;
+  min-width: 0;
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+.sea-fields input,
+.sea-fields select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.55rem;
+  border: 1px solid #607780;
+  background: white;
+  color: #142e42;
+  border-radius: 0.45rem;
+  font: inherit;
+}
+.sea-form summary {
+  cursor: pointer;
+  padding: 0.65rem 0;
+}
+.sea button:not(.save),
+.sea .sea-action {
+  display: inline-block;
+  background: #075c60;
+  color: white;
+  border: 0;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  padding: 0.8rem 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sea-form button {
+  display: block !important;
+  margin-top: 1rem;
+}
+.sea-result {
+  margin: 0.65rem 0;
+  justify-content: space-between;
+}
+.sea-result strong {
+  display: block;
+  margin-bottom: 0.45rem;
+}
+.sea-result h3 {
+  font-size: 1.45rem;
+}
+.sea-result p {
+  margin: 0.3rem 0;
+}
+.sea-deck {
+  background: #102939;
+  color: #f0fafb;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 1rem;
+}
+.sea-deck a {
+  color: #b3f6ed;
+}
+.sea-deck .sea-action {
+  background: #b4eee5;
+  color: #153840;
+}
+.sea-layout,
+.sea-pair {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr);
+  gap: 1.5rem;
+}
+.sea-layout section {
+  margin: 0;
+}
+.sea-plan {
+  border: 2px solid #88a6ad;
+  border-radius: 48% 48% 14% 14% / 14% 14% 8% 8%;
+  padding: 1rem;
+  display: grid;
+  gap: 0.6rem;
+  text-align: center;
+  background: #1b3c4d;
+}
+.sea-plan a {
+  display: grid;
+  align-content: center;
+  padding: 0.7rem;
+  background: #254d5e;
+  border: 1px solid #89a5ae;
+  border-radius: 0.5rem;
+  color: white;
+  text-decoration: none;
+}
+.sea-plan [aria-current="true"] {
+  outline: 3px solid #a7f2df;
+}
+.sea-preview {
+  margin: 0;
+}
+.sea-scene {
+  position: relative;
+  height: clamp(9rem, 18vw, 16rem);
+  overflow: hidden;
+  border: 8px solid #385460;
+  background: linear-gradient(
+    176deg,
+    #aeceda 0%,
+    #f1dfb9 51%,
+    #3c8290 52%,
+    #0c4f5a 78%,
+    #c69b69 79%
+  );
+}
+.sea-scene i,
+.sea-scene b,
+.sea-scene em {
+  position: absolute;
+}
+.sea-scene.room {
+  background: linear-gradient(120deg, #987855, #ddc7a1 65%, #ad8960);
+}
+.sea-scene.room i,
+.sea-scene.window i,
+.sea-scene.lounge i {
+  background: #e8d8bb;
+  border: 9px solid #7e6758;
+  border-radius: 18px 25px 4px 4px;
+  width: 56%;
+  height: 32%;
+  bottom: -2%;
+  left: 4%;
+}
+.sea-scene.window,
+.sea-scene.lounge {
+  border-width: 12px 28px;
+}
+.sea-scene.obstructed b {
+  background: #546b71;
+  width: 8%;
+  height: 100%;
+  left: 69%;
+}
+.sea-scene.balcony b,
+.sea-scene.rail b {
+  bottom: 15%;
+  height: 18%;
+  width: 100%;
+  border-top: 7px solid #dce5dd;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 18%,
+    #c2cfca 18% 19%
+  );
+}
+.sea-scene.table i {
+  background: #ad855c;
+  border-radius: 50%;
+  width: 72%;
+  height: 35%;
+  bottom: -6%;
+  left: 14%;
+}
+.sea-preview figcaption {
+  padding: 0.5rem 0;
+}
+.sea-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sea-fare {
+  max-width: 38rem;
+}
+.sea-fare div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem;
+  border-bottom: 1px solid #c4d8d8;
+}
+.sea-fare div:last-child {
+  font-weight: bold;
+}
+.sea :focus-visible {
+  outline: 3px solid #b24b09;
+  outline-offset: 3px;
+}
+.sea-deck :focus-visible {
+  outline-color: #ffe18f;
+}
+@media (max-width: 660px) {
+  .sea-layout,
+  .sea-pair {
+    grid-template-columns: 1fr;
+  }
+  .sea-hero {
+    align-items: end;
+  }
+  .sea-hero h1 {
+    font-size: 2.4rem;
+  }
+  .sea-plan {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sea-plan > small {
+    grid-column: 1/-1;
+  }
+  .sea-fields label {
+    flex-basis: 42%;
+  }
+  .sea-result {
+    align-items: start;
+  }
+}

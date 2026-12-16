@@ -1,4 +1,5 @@
 import { entertainmentJourney } from "./entertainment.mjs";
+import { voyageJourneys } from "./voyages.mjs";
 import { airlineJourney } from "./airlines.mjs";
 import { busJourney } from "./buses.mjs";
 import { railwayJourney } from "./railways.mjs";
@@ -275,6 +276,7 @@ try {
   );
   await moviesJourney(browser, origin, viewerScripts);
   await airlineJourney(browser, origin, viewerScripts);
+  await voyageJourneys(browser, origin, viewerScripts);
   await busJourney(browser, origin, viewerScripts);
   await railwayJourney(browser, origin, viewerScripts);
   await entertainmentJourney(browser, origin, viewerScripts);

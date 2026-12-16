@@ -3,6 +3,7 @@ import { useSyncExternalStore } from "react";
 import { Heart, UserRound } from "lucide-react";
 import { blank, readDemo, type DemoState } from "./demo";
 import { savedRail } from "../../../../packages/railways/titles";
+import { savedVoyage } from "../../../../packages/voyages/catalogue";
 import { savedAir } from "../../../../packages/airlines/titles";
 import { savedBus } from "../../../../packages/buses/titles";
 import { savedEvent } from "../../../../packages/entertainment/titles";
@@ -54,7 +55,8 @@ export function Save({ id }: { id: string }) {
           savedEvent(id)?.title ??
           savedRail(id)?.title ??
           savedBus(id)?.title ??
-          savedAir(id)?.title)
+          savedAir(id)?.title ??
+          savedVoyage(id)?.title)
       }
       aria-pressed={selected}
       onClick={() =>
@@ -79,6 +81,9 @@ export function Saved() {
           .flatMap<{ id: string; title: string; city: string; href: string }>(
             (id) => {
               const rail = savedRail(id);
+              const voyage = savedVoyage(id);
+              if (voyage)
+                return [{ id, ...voyage, city: "Cruises and Yachts" }];
               const flight = savedAir(id);
               if (flight) return [{ id, ...flight, city: "Airlines" }];
               const bus = savedBus(id);
