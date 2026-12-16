@@ -1,4 +1,5 @@
 import { savedRail } from "../../../../packages/railways/titles";
+import { savedAir } from "../../../../packages/airlines/titles";
 import { savedBus } from "../../../../packages/buses/titles";
 import { savedEvent } from "../../../../packages/entertainment/titles";
 import { savedFilm } from "../../../../packages/movies/titles";
@@ -39,7 +40,8 @@ export function readDemo(raw: string | null): DemoState {
                 savedFilm(id) ||
                 savedEvent(id) ||
                 savedRail(id) ||
-                savedBus(id),
+                savedBus(id) ||
+                savedAir(id),
               ),
           ),
         ),

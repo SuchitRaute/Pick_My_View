@@ -1,0 +1,162 @@
+.air {
+  padding-block: 2rem 4rem;
+  color: #132b42;
+}
+.air h1,
+.air h2,
+.air h3 {
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+}
+.air h2 {
+  margin: 1.25rem 0 0.7rem;
+}
+.air p {
+  line-height: 1.55;
+}
+.sky {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: linear-gradient(112deg, #12324a, #164d72 66%, #397da1);
+  color: white;
+  border-radius: 1.5rem;
+  padding: clamp(1.5rem, 5vw, 5rem);
+  overflow: hidden;
+}
+.sky h1 {
+  font-size: clamp(2.3rem, 6vw, 5.4rem);
+  max-width: 11ch;
+  margin: 0;
+}
+.sky p {
+  max-width: 41ch;
+  margin-bottom: 0;
+}
+.porthole {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(5.6rem, 20vw, 15rem);
+  aspect-ratio: 0.78;
+  border-radius: 48%;
+  border: 0.65rem solid #c6d4db;
+  outline: 3px solid #203e53;
+  background: linear-gradient(
+    165deg,
+    #3389c0 30%,
+    #a9e0f5 58%,
+    #fff 62%,
+    #b7d1dc 67%,
+    #5c91af
+  );
+  box-shadow: inset 0 4px 10px #255274;
+  color: #163d5b;
+}
+.air-panel {
+  background: white;
+  border: 1px solid #cbd9df;
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  margin: 1rem 0;
+}
+.air-fields,
+.air-links,
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.9rem;
+}
+.air-fields {
+  margin: 1rem 0;
+}
+.air label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+.air input,
+.air select,
+.air button,
+.air-action {
+  font: inherit;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  min-height: 2.75rem;
+}
+.air input,
+.air select {
+  min-width: 0;
+  max-width: 100%;
+  color: #132b42;
+  background: white;
+  border: 1px solid #738794;
+}
+.air button,
+.air-action {
+  cursor: pointer;
+}
+.air-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #075779;
+  color: white !important;
+  font-weight: 700;
+  border: 0;
+}
+.air summary {
+  cursor: pointer;
+  padding: 0.65rem 0;
+  font-weight: 700;
+}
+.air-links {
+  margin: 1rem 0 2rem;
+}
+.air-links a,
+.air a:not(.air-action) {
+  color: #075779;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.offer {
+  justify-content: space-between;
+  align-items: center;
+}
+.offer h3 {
+  font-size: clamp(1.1rem, 2vw, 1.65rem);
+  margin: 0.6rem 0;
+}
+.offer p {
+  margin: 0.35rem 0;
+}
+.offer button {
+  margin-left: 0.5rem;
+}
+.air :focus-visible {
+  outline: 3px solid #a65500;
+  outline-offset: 3px;
+}
+.air .swap {
+  border: 1px solid #768b9a;
+  background: white;
+  color: #12324a;
+}
+@media (max-width: 620px) {
+  .sky {
+    gap: 0.7rem;
+  }
+  .air-fields > label {
+    flex: 1 1 8rem;
+  }
+  .air input,
+  .air select {
+    width: 100%;
+  }
+  .porthole svg {
+    width: 2.4rem;
+  }
+}

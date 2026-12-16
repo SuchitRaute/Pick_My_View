@@ -50,6 +50,11 @@ export default async function Domain({
           Explore live events
         </a>
       )}
+      {domain === "airlines" && (
+        <a className="action" href="/airlines">
+          Explore flights and cabins
+        </a>
+      )}
       <SearchForm domain={domain} />
       {domain === "buses" && (
         <a className="action" href="/buses">

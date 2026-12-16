@@ -30,3 +30,22 @@ test("fictional flights use real instants across midnight and validated cabin co
   assert.deepEqual(configuration("A380", "Business"), [1, 2, 1]);
   assert.equal(configuration("737", "First"), undefined);
 });
+import { search } from "../packages/airlines/search";
+import { savedAir } from "../packages/airlines/titles";
+test("discovery binds dates, cabins, return legs, filters and favorite destinations", () => {
+  assert.equal(search({ from: "Mumbai", to: "BOM" }).valid, false);
+  assert.equal(search({ passengers: "1.5" }).valid, false);
+  assert.equal(
+    search({ trip: "round-trip", returnDate: "2027-01-01" }).valid,
+    false,
+  );
+  assert.equal(search({ stops: "connecting" }).results[0].legs.length, 2);
+  assert.ok(search({ trip: "round-trip" }).results.every((o) => o.inbound));
+  assert.ok(
+    search({ sort: "price" }).results[0].perPerson <=
+      search({ sort: "price" }).results[1].perPerson,
+  );
+  assert.equal(search({ price: "1" }).results.length, 0);
+  assert.match(savedAir("air-flight-CD401")!.href, /from=BOM&to=DXB/);
+  assert.equal(savedAir("air-flight-unknown"), undefined);
+});
