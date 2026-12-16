@@ -43,12 +43,14 @@ def measure(roots):
     categories = Counter()
     def fail(error):
         raise error
-    for root in roots:
-        for directory, dirs, files in os.walk(root, onerror=fail):
+    # Legacy build trees can exceed MAX_PATH after a verified cross-volume copy.
+    extended = [Path("\\\\?\\" + str(root)) for root in roots]
+    for root, walk_root in zip(roots, extended):
+        for directory, dirs, files in os.walk(walk_root, onerror=fail):
             for name in list(dirs) + files:
                 path = Path(directory, name)
                 if path.is_symlink() or path.is_junction():
-                    if not any(path.resolve().is_relative_to(r) for r in roots):
+                    if not any(path.resolve().is_relative_to(r) for r in extended):
                         raise ValueError(f"Include linked storage root for {path}")
                     if name in dirs:
                         dirs.remove(name)
@@ -67,7 +69,7 @@ def measure(roots):
                     data = StandardInfo()
                     if not info(handle, 1, ctypes.byref(data), ctypes.sizeof(data)):
                         raise ctypes.WinError(ctypes.get_last_error(), str(path))
-                    parts = path.relative_to(root).parts
+                    parts = path.relative_to(walk_root).parts
                     totals[str(root / parts[0])] += data.allocation
                     categories[category(parts)] += data.allocation
                 finally:
@@ -83,7 +85,14 @@ if __name__ == "__main__":
     if args.peak_bytes < 0:
         parser.error("Expected nonnegative peak growth in bytes")
     roots = [Path("D:/Projects/PickMyView"), Path("D:/DevStorage/PickMyView"), *args.extra_root]
-    totals, categories = measure([p.resolve(strict=True) for p in roots])
+    # A machine-local inventory keeps shared historical caches in routine preflights.
+    inventory = roots[1] / "storage-extra-roots.json"
+    if inventory.exists():
+        entries = json.loads(inventory.read_text(encoding="utf-8-sig"))
+        if not isinstance(entries, list) or not all(isinstance(p, str) and Path(p).is_absolute() for p in entries):
+            raise ValueError("Invalid machine-local storage root inventory")
+        roots.extend(Path(p) for p in entries)
+    totals, categories = measure(list(dict.fromkeys(p.resolve(strict=True) for p in roots)))
     used = sum(totals.values())
     projected = used + args.peak_bytes
     free = shutil.disk_usage(roots[0]).free

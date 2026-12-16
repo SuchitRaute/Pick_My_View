@@ -1,6 +1,8 @@
 # Session handover
 
-**Current handover · 16 December 2026.** Bus implementation and production journey checks are on main at 8a410b4. The documentation milestone directly following that commit is the Phase 2.7.4 handover. See the [32-gate Bus acceptance report](design/PHASE_02_07_04.md) and [founder progress](../founder/PROJECT_PROGRESS.md). Phase 2.7.5 Airlines awaits founder authorization.
+**Current handover · 16 December 2026.** Phase 2.7.5 is authorized. Resume the [storage migration](architecture/PHASE_02_07_05_STORAGE.md) from main at 8822f95 and the [founder amendment](prompts/PHASE_02_07_05_RESUME.md). The live junction in the Phase 2.0 archive has been restored. The five storage gates precede Airline implementation.
+
+**Historical Bus handover · 16 December 2026.** Bus implementation and production journey checks are on main at 8a410b4. The documentation milestone directly following that commit is the Phase 2.7.4 handover. See the [32-gate Bus acceptance report](design/PHASE_02_07_04.md) and [founder progress](../founder/PROJECT_PROGRESS.md). Phase 2.7.5 Airlines awaits founder authorization.
 
 **Historical handover · Phase 2.6.** The [sports audit](design/PHASE_02_06.md) records the final clean build, corrected landscape evidence and acceptance checks. Resume on main at the acceptance commit following d7ad364. The next scope decision is founder authorization for 2.7.
 
@@ -73,3 +75,5 @@ Railway search, train details, accommodation comparison and the local preference
 Intake on main at 7f6497d included uncommitted layout validation, station-name lookup and preference work. Both accounts use the [verbatim founder amendment](prompts/PHASE_02_07_03_RESUME.md) and [48 GB storage preflight](architecture/LOCAL_STORAGE.md). The [Railways acceptance record](design/PHASE_02_07_03.md) owns production evidence and limitations. Buses requires explicit founder authorization.
 
 Railways handover on main follows a760cb7. The clean production suite, 35 automated tests and all three railway journeys passed. The storage policy was pushed at 96cea8d. See the [32-gate decision and measured storage](design/PHASE_02_07_03.md#acceptance-decision). Next decision is founder authorization for Buses.
+
+16 December 2026 · Phase 2.7.5.0 passed M1–M5. All nine verified historical directories and all three registered worktrees now reside on D. Main retains the Bus baseline and the unfinished Cricket changes remain only in the detached worktree. Next milestone is 2.7.5.1 Airline architecture. [Storage decision](architecture/PHASE_02_07_05_STORAGE.md#migration-decision)

@@ -11,3 +11,4 @@ The [Phase 2.3 platform report](docs/design/PHASE_02_03.md) covers discovery acr
 The [Indian cricket module](docs/design/PHASE_02_04.md) starts at `/cricket` and links match discovery to the Wankhede seat studio.
 
 The [Bus prototype and production evidence](docs/design/PHASE_02_07_04.md) follow a guest from a fictional timetable through seat or berth comparison to a simulated receipt. Start at `/buses`.
+[Phase 2.7.5 storage migration](docs/architecture/PHASE_02_07_05_STORAGE.md#migration-decision) records the verified transfer of the historical worktrees and the inclusive 48 GB budget.

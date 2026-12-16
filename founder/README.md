@@ -35,3 +35,4 @@ The [sports quality audit](../docs/design/PHASE_02_06.md) explains what was chec
 [Railway journey, comfort scoring and the storage budget](PHASE_02_EXPLAINED.md#phase-273--railways)
 
 [Buses explained](PHASE_02_EXPLAINED.md#bus-travel) · [Production evidence](../docs/design/PHASE_02_07_04.md).
+[Phase 2.7.5 historical storage recovery](../docs/architecture/PHASE_02_07_05_STORAGE.md) records the checks protecting unfinished Cricket work before Airline development.

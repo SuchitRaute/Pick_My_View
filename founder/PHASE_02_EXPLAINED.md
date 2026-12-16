@@ -93,3 +93,6 @@ A traveler can choose a fictional coach and stops, inspect a seat or berth, comp
 The drawings show which side of the coach you occupy and whether you sit or rest. A second passenger deck is another floor. An upper berth is a bed above a lower bed on the same floor. The future 3D viewer needs verified dimensions and camera positions for both.
 
 Interview question: can an excellent comfort score override a traveler’s step-free requirement? Every recommended traveler position must satisfy essential access first. Only eligible places enter the ranking. [Tests and production screenshots](../docs/design/PHASE_02_07_04.md)
+### Recovering the historical copies
+
+One practice project contained a link to the current dependencies on D. The copy tool skipped that link. Restoring the link preserved how the old project opens while avoiding a second copy of the live dependencies. Five unfinished Cricket files were checked individually across both drives. An interview question to practice is how to prove that a copied working folder preserves unfinished edits. [Storage evidence](../docs/architecture/PHASE_02_07_05_STORAGE.md)
