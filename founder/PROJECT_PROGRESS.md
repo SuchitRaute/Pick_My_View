@@ -55,3 +55,5 @@ The clean verification for 14a1471 passed 48 tests and the complete production b
 16 December 2026 · Cruises and Yachts continued from the verified Airline checkpoint e676963. Four fictional departures cover domestic and international sailings, with two deck plans per vessel. Group fares, preferences and receipt recovery are integrated with the platform. [Acceptance register and validation results](../docs/design/PHASE_02_07_06.md). The next phase awaits a founder decision.
 
 The clean production run for 6e3015a passed 51 tests and the full browser suite. The acceptance commit immediately following it contains the ten screenshots, storage reconciliation and gate decision.
+
+16 December 2026 · The founder froze the seven-domain scope after b02c51d to prioritize platform maturity. The [strategy and phase mapping](../docs/MASTER_PROJECT_DOCUMENT.md#foundation-first-strategy) govern future planning. Phase 2.8 is next and awaits approval.

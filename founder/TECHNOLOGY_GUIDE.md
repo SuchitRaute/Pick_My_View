@@ -61,3 +61,5 @@ A Windows directory junction points one folder name at another directory. A Git 
 The Airline comfort score uses the same five inputs for every comparison. The recommendation first removes seats outside the budget or essential access needs, then ranks the eligible choices. For example, the highest-scoring seat can still be unsuitable for a passenger who needs a near-door position. [Airline evidence](../docs/design/PHASE_02_07_05.md#airline-acceptance)
 
 The voyage ranker uses simple rules. It first discards areas that are unavailable, over budget, too small or incompatible with essential access. A phrase such as “quiet family ocean view” then earns points for matching traits. The guest can see the score, charge and location together. [Rules and examples](../docs/design/PHASE_02_07_06.md#implementation)
+
+The [foundation-first strategy](../docs/MASTER_PROJECT_DOCUMENT.md#foundation-first-strategy) maps frontend, backend, intelligence, immersive and production outcomes to the numbered roadmap.

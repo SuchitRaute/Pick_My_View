@@ -3,7 +3,7 @@ Use Domain → Category → Event/service → Dated session → Layout revision 
 
 | Domain | Example categories | Geometry and selection semantics |
 |---|---|---|
-| Sports | Cricket, football, basketball, baseball, tennis, kabaddi, later motorsport | Bowl → stand → row/seat. Assess boundary, pitch or track segment and rails. |
+| Cricket | Cricket matches at approved venues | Bowl → stand → row/seat. Assess boundary, pitch and rails. |
 | Movies | Regional shows, multiplex, premium, IMAX where licensed | Auditorium → row/seat. Measure angle to screen corners. |
 | Entertainment | Concert, comedy, theatre, festival | Stage configuration per session, seated or standing zone. Standing has no exact seat anchor. |
 | Railways | Coach, sleeper, premium service | Coach → bay → berth. Upper/lower posture and allocation rules apply. |

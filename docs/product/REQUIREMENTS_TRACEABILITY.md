@@ -70,3 +70,5 @@ Airline preliminary gates M1–M5 cover inventory, migration, worktree and appli
 Airlines exercises F03–F05 for flight discovery, F07–F10 and F17–F22 for cabin selection, comparison and eligible recommendations, F13–F14 for simulated handoff and N08/N09/N12 for keyboard navigation, GPU-independent exploration and measured JavaScript. [Gate evidence](../design/PHASE_02_07_05.md#airline-acceptance)
 
 The [voyage gate register](../design/PHASE_02_07_06.md#acceptance-gates) maps F03–F05 to domestic and international sailings, F07–F10 and F17–F22 to deck exploration, category-specific illustrative previews, comparisons and constrained recommendations, F13–F14 to simulated provider handoff and N08/N09/N12 to accessibility and route-budget checks.
+
+**Scope acceptance, 16 December 2026.** For discovery F03–F05, verify that navigation, catalogue filters and category badges expose exactly the seven approved domains. The sports slug selects only Cricket fixtures. Phase 12 planning must use this same boundary. Historical phase acceptance results remain attached to their original commits. [Scope authority](../MASTER_PROJECT_DOCUMENT.md#foundation-first-strategy)

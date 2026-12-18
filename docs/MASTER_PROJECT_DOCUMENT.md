@@ -134,3 +134,17 @@ The [Phase 2.2 design system](design/PHASE_02_02.md) records the shared componen
 [Phase 2.7.5 migration and acceptance evidence](architecture/PHASE_02_07_05_STORAGE.md#migration-decision) · [Original Airline scope](prompts/PHASE_02_07_05_APPROVAL.md) · [Founder resume instruction](prompts/PHASE_02_07_05_RESUME.md).
 
 The [Airline acceptance record](design/PHASE_02_07_05.md#airline-acceptance) documents the prototype boundary between an illustrative cabin choice and a future authorized provider transaction.
+
+## Foundation-first strategy
+
+On 16 December 2026 the founder froze active scope at **Cricket, Movies, Entertainment, Railways, Buses, Airlines and Cruises & Yachts**. Platform maturity takes priority over domain expansion. Football/FIFA, basketball, baseball, badminton, motorsport and every other unapproved domain are inactive. Earlier suggestions, including tennis and kabaddi, remain historical proposals. Any reconsideration requires explicit founder approval before scheduling, prototyping or integration. [Original founder instruction](prompts/SEVEN_DOMAIN_SCOPE_REVISION.md)
+
+| Strategy level | Outcome | Existing phase ownership |
+| --- | --- | --- |
+| 1 · Strong foundation | Consistent accessible frontend, shared components, discovery, search, navigation, reliable state and simulated booking journeys across all seven domains | Phase 2. Next intended work is 2.8, subject to approval. |
+| 2 · Fully functional platform | Modular backend, database, identity and authorization, APIs, data management and authorized provider redirection | Phases 3–4 and 8 |
+| 3 · Intelligent platform | Personalized assistance, natural-language preferences, explainable recommendations and comparisons using evaluated AI/ML | Phase 2.8 covers interfaces; Phase 9 owns AI assistance. |
+| 4 · Advanced immersive platform | Collision-safe cinematic transitions, verified photorealistic geometry, realistic first-person views, complete 360-degree experiences and VR/WebXR | Phase 2 final audit, then Phases 5–7 with device qualification |
+| 5 · Production-grade platform | Security, scalability, reliability, performance, testing, monitoring and deployment readiness | Phases 10–11, followed by Phase 12 rollout within approved domains |
+
+The numbered roadmap governs dependencies. Existing Electric Ocean and Cinematic Dark themes, accessibility, the India-first provider model and D-drive storage controls apply at every level. Up to 240 FPS requires capable hardware and physical measurements. Physical-device, spoken screen-reader and 240 FPS qualification remain open. [Numbered roadmap](roadmap/DEVELOPMENT_ROADMAP.md)

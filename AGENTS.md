@@ -1,5 +1,5 @@
 # Continuing PickMyView
-Read README, docs/MASTER_PROJECT_DOCUMENT.md and docs/PROJECT_CONTEXT.md first. Then read the owning module documents and requirement IDs before editing. PickMyView helps customers experience a seat before booking. It starts in India with sports, movies, entertainment, railways, buses, airlines, and cruises/yachts. Preserve all seven in one architecture. The first commercial flow hands off to an authorized provider.
+Read README, docs/MASTER_PROJECT_DOCUMENT.md and docs/PROJECT_CONTEXT.md first. Then read the owning module documents and requirement IDs before editing. PickMyView helps customers experience a seat before booking. It starts in India with Cricket, movies, entertainment, railways, buses, airlines, and cruises/yachts. Preserve all seven in one architecture. The first commercial flow hands off to an authorized provider.
 
 Use the numbered roadmap. Phase 1 is documentation. Subsequent web/API/AI code belongs in apps/web, apps/api and services/ai as needed; reusable UI/types/config and renderer belong in packages. Original/licensed 3D assets, experiments, tests, infrastructure and scripts have separate ownership. Create directories when they acquire a real deliverable.
 
@@ -25,3 +25,5 @@ Resume Phase 2.7.5 from its [verified migration decision](docs/architecture/PHAS
 The Airline implementation and verification follow the [16 December Airline resume](docs/prompts/PHASE_02_07_05_AIRLINE_RESUME.md). Both accounts should consult the [acceptance evidence](docs/design/PHASE_02_07_05.md#airline-acceptance) before further work. Cruises and Yachts requires a separate founder decision.
 
 The [Cruises and Yachts founder instruction](docs/prompts/PHASE_02_07_06_APPROVAL.md) authorizes Phase 2.7.6. Resume either account from the [voyage acceptance record](docs/design/PHASE_02_07_06.md) and verified Git HEAD. The next phase requires explicit founder authorization.
+
+Both accounts must apply the [official seven-domain freeze](docs/MASTER_PROJECT_DOCUMENT.md#foundation-first-strategy) over earlier expansion instructions. Keep the existing sports route scoped to Cricket. After the b02c51d prototype checkpoint, 2.8 Shared Intelligent Feature Interfaces is next in sequence and requires explicit founder approval.

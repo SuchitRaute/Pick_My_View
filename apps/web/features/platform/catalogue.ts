@@ -1,11 +1,11 @@
 export const categories = [
-  { slug: "sports", name: "Sports" },
+  { slug: "sports", name: "Cricket" },
   { slug: "movies", name: "Movies" },
   { slug: "entertainment", name: "Entertainment" },
   { slug: "railways", name: "Railways" },
   { slug: "buses", name: "Buses" },
   { slug: "airlines", name: "Airlines" },
-  { slug: "cruises", name: "Cruises and Yachts" },
+  { slug: "cruises", name: "Cruises & Yachts" },
 ] as const;
 export type Domain = (typeof categories)[number]["slug"];
 export const cities = [

@@ -10,7 +10,7 @@
 | P1 / 8 | Obtain provider grant and test withdrawal | Documented landing scope and deduplicated referral |
 | P1 / 9 | Grounded ranker baseline | Constraint and unsupported-field evaluation |
 | P0 / 10–11 | Run matrix, privacy review and restore drill | Release decision backed by actual evidence |
-| Future / 12 | Other sports, movies, stage, rail coach, bus deck, aircraft, cruise/yacht | Domain-specific geometry/rights review before each pilot |
+| Future / 12 | Additional venues and operators within Cricket, Movies, Entertainment, Railways, Buses, Airlines and Cruises & Yachts | Domain-specific geometry/rights review before each pilot |
 
 For Phase 2 use the complete [prototype exit checklist](PHASE_2_HANDOFF.md), including screen-reader and back navigation, source labels and the 220 KiB compressed shell gate. Record actual outcomes in the [progress tracker](../../founder/PROJECT_PROGRESS.md).
 

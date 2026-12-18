@@ -14,9 +14,9 @@ Estimates are focused developer-weeks, excluding approvals, studies and partner 
 | 9 AI assistance | Sourced inventory and evaluation set | Constrained ranking and explanations with fallback, factuality and budget gates. | High, 4–8 |
 | 10 Hardening | Representative build and hardware | Physical benchmarks, security/accessibility review, load, restore and regression report. | High, 3–6 |
 | 11 India launch | Rights, partner, privacy and operational sign-off | Staged limited pilot, monitoring, rollback drill and explicit launch decision. | High, 2–4 plus review |
-| 12 Global and domain expansion | Pilot evidence and local/operator rights | Add domains by reuse of contract, test a new currency/language and validate each venue. | High, estimate separately by domain |
+| 12 Global rollout within approved domains | Pilot evidence and local/operator rights | Reuse approved domain contracts for new regions, test a new currency/language and validate each venue. | High, estimate separately by domain |
 
-Apply Phases 5–11 per venue. Wankhede leads the pilot. Eden Gardens and Narendra Modi Stadium each repeat the geometry, device and provider gates within the cricket MVP. Phase 12 extends to other sports, movies, entertainment, railways, buses, airlines and cruises/yachts. Trial failures change the supported tier, workload, release scope or schedule. Retain the full seven-domain roadmap.
+Apply Phases 5–11 per venue. Wankhede leads the pilot. Eden Gardens and Narendra Modi Stadium each repeat the geometry, device and provider gates within the cricket MVP. Phase 12 extends regional and operator coverage within the seven approved domains. Trial failures change the supported tier, workload, release scope or schedule. Retain the full seven-domain roadmap.
 
 For Phase 2 use the complete [prototype exit checklist](PHASE_2_HANDOFF.md), including screen-reader and back navigation, source labels and the 220 KiB compressed shell gate. Record actual outcomes in the [progress tracker](../../founder/PROJECT_PROGRESS.md).
 
@@ -25,4 +25,4 @@ After the India pilot, evaluate 4D-style effects, crowds/audio and dynamic weath
 The [Bus phase record](../design/PHASE_02_07_04.md) covers lightweight illustrative interiors. Phase 2.7.5 Airlines requires a separate founder decision. The Phase 2 immersive exit gate and Phases 5–7 geometry, first-person and XR gates remain scheduled.
 Phase 2.7.5 Airline milestones and evidence are recorded in the [Airline handover](../design/PHASE_02_07_05.md#airline-acceptance).
 
-[Phase 2.7.6](../design/PHASE_02_07_06.md) covers Cruise and Yacht discovery through a simulated receipt. The next phase requires a founder decision.
+[Phase 2.7.6](../design/PHASE_02_07_06.md) covers Cruise and Yacht discovery through a simulated receipt. The next intended phase is **2.8 — Shared Intelligent Feature Interfaces**, pending explicit founder approval. See the [approved sequence](PHASE_02_VERIFICATION.md) and [foundation-first strategy](../MASTER_PROJECT_DOCUMENT.md#foundation-first-strategy).

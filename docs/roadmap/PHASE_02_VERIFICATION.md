@@ -62,7 +62,7 @@ Each row requires a reviewed diff, passing applicable checks and founder approva
 | 2.7.4 Buses | Journey → operator vehicle → deck → seat/sleeper | Preserve deck, orientation and berth type; handle layout reassignment. |
 | 2.7.5 Airlines | Flight → operating configuration → cabin → seat | Aircraft swap invalidates pins; window/aisle and legroom claims carry evidence. |
 | 2.7.6 Cruises/yachts | Sailing or charter → deck → cabin/view or enquiry | Cabin-class preview and whole-vessel enquiry have separate handoff states. |
-| 2.8 | Shared mock assistant, preferences, budget, feedback and favorites | Hard constraints hold per member; explanations cite facts; ambiguous budgets request clarification and missing fields stay unknown. |
+| 2.8 Shared Intelligent Feature Interfaces | Shared mock assistant, preferences, budget, feedback and favorites | Hard constraints hold per member; explanations cite facts; ambiguous budgets request clarification and missing fields stay unknown. |
 | 2.9 | Selection summary, quote status, provider scope, confirmation and recovery | Stale quote, revoked mapping and invalid destination expose no outbound action. Simulated handoff records no sale. |
 | 2.10 | Cross-module review, lazy loading, theme continuity and cleanup | Re-run browser, accessibility and security checks; archive route bytes, resource cleanup and graphics results with environment. |
 | 2.11 | Final audit and Phase 3 contract handoff | Requirement-to-result ledger, screenshots, known limitations, API contracts, founder guide and commit. Explicit approval gates backend development. |

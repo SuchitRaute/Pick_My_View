@@ -16,13 +16,13 @@ export function SectionHeading({
   );
 }
 export const domains = {
-  Sports: "sports",
+  Cricket: "sports",
   Movies: "movies",
   Entertainment: "entertainment",
   Railways: "railways",
   Buses: "buses",
   Airlines: "airlines",
-  "Cruises and Yachts": "cruises",
+  "Cruises & Yachts": "cruises",
 } as const;
 export function Category({ name }: { name: keyof typeof domains }) {
   return (

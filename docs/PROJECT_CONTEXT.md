@@ -84,3 +84,5 @@ Quality milestone 14a1471 passed the complete production smoke suite and all 48 
 16 December 2026 · Phase 2.7.6 began from clean e676963 on local and GitHub main. A targeted C audit found no confirmed project-owned cleanup candidate. Cruise and Yacht discovery, deck selection, comparison, deterministic recommendations, session recovery and simulated handoff share one vessel inventory. [Phase gates, storage and handover](design/PHASE_02_07_06.md).
 
 The validated implementation is 6e3015a on main. The evidence commit immediately following it is the two-account handover. Consult the [validation results](design/PHASE_02_07_06.md#validation-results) and inspect Git HEAD before resuming.
+
+16 December 2026 · **Official scope revision.** Verified local and remote main at b02c51d, with no pending worktree changes. The [founder decision](prompts/SEVEN_DOMAIN_SCOPE_REVISION.md) freezes seven domains and adopts the [five strategy levels](MASTER_PROJECT_DOCUMENT.md#foundation-first-strategy). The Cricket display label retains the sports route and existing fixtures. The dedicated scope commit following b02c51d is the handover for both accounts. Phase 2.8 awaits approval.

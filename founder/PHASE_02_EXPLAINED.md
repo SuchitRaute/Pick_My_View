@@ -104,3 +104,5 @@ A family travelling from Mumbai to Delhi via Bengaluru chooses seats twice becau
 ### Cruise cabins and yacht seating
 
 A family of four can compare a balcony cabin with a suite, see whether each fits the group and inspect an illustrated view from each deck. A yacht guest can compare a shared lounge with outdoor seating and choose a dining package. The receipt preserves the selected area and shows each charge. It represents a simulation. Accurate views from real vessels still require verified geometry. [Evidence and outstanding work](../docs/design/PHASE_02_07_06.md)
+
+The seven approved frontends are the foundation. For example, a Cricket favorite still opens through its existing route after the label change. The next intended work is a shared interface for preferences and explanations in Phase 2.8, pending the founder’s approval.

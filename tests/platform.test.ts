@@ -16,7 +16,19 @@ import {
   verifyCode,
 } from "../apps/web/features/platform/demo";
 test("seven isolated catalogues resolve to local, unique detail pages", () => {
-  assert.equal(categories.length, 7);
+  assert.deepEqual(
+    categories.map((item) => item.name),
+    [
+      "Cricket",
+      "Movies",
+      "Entertainment",
+      "Railways",
+      "Buses",
+      "Airlines",
+      "Cruises & Yachts",
+    ],
+  );
+  assert.equal(category("sports")?.name, "Cricket");
   assert.equal(new Set(catalogue.map((e) => e.id)).size, catalogue.length);
   for (const d of categories) {
     const result = discovery(filters({ domain: d.slug }));

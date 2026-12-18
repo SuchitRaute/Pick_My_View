@@ -40,3 +40,5 @@ The [sports quality audit](../docs/design/PHASE_02_06.md) explains what was chec
 [Airline guest journeys, screenshots and gate decisions](../docs/design/PHASE_02_07_05.md#airline-acceptance)
 
 [Cruise and Yacht examples, acceptance gates and screenshots](../docs/design/PHASE_02_07_06.md)
+
+[Current seven-domain scope and five-level development strategy](../docs/MASTER_PROJECT_DOCUMENT.md#foundation-first-strategy)

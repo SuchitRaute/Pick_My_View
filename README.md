@@ -16,3 +16,5 @@ The [Bus prototype and production evidence](docs/design/PHASE_02_07_04.md) follo
 The [Airline prototype acceptance record](docs/design/PHASE_02_07_05.md#airline-acceptance) covers flight discovery, segment-specific cabin exploration and simulated handoff.
 
 [Cruises and Yachts](docs/design/PHASE_02_07_06.md) adds fictional sailings, selectable vessel decks and group fare previews to the shared platform.
+
+Active domains are **Cricket, Movies, Entertainment, Railways, Buses, Airlines and Cruises & Yachts**. The [foundation-first strategy](docs/MASTER_PROJECT_DOCUMENT.md#foundation-first-strategy) prioritizes completing the shared platform. Phase 2.8 awaits founder approval.

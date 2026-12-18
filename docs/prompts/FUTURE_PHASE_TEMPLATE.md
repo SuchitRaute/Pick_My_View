@@ -8,3 +8,5 @@ Record screenshot review, dependency findings, API key protection and individual
 Check the machine-local storage inventory and all registered worktrees before growth. Include retained shared cache allowances in each measurement. The [migration decision](../architecture/PHASE_02_07_05_STORAGE.md#migration-decision) records the nine D archives and three shared caches.
 
 For the Airline baseline, inspect the [Airline gate record](../design/PHASE_02_07_05.md#airline-acceptance), its referenced commits and the current Git status before deciding what evidence to reuse.
+
+Before resuming either account, check the [official scope revision](SEVEN_DOMAIN_SCOPE_REVISION.md), Git HEAD and the latest project context. Check all proposed routes, fixtures and backlog items against the seven-domain list. Preserve phase numbers and acceptance gates. Phase 2.8 Shared Intelligent Feature Interfaces requires explicit authorization.
