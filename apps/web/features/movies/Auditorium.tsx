@@ -12,6 +12,8 @@ import {
   Star,
   Users,
 } from "lucide-react";
+import { PositionView } from "../PositionView";
+import { cinemaRequest } from "../../../../packages/renderer/position-request";
 import { Price } from "../../../../packages/ui/content";
 import type { Hall, Show } from "../../../../packages/contracts/movies";
 import {
@@ -372,6 +374,13 @@ export function Auditorium({
               <p className="movie-note">
                 Illustrative perspective · Same lens and screen for both seats
               </p>
+              <PositionView
+                model={cinemaRequest(
+                  seats,
+                  pin && pin.id !== active.id ? [active, pin] : [active],
+                  show.film,
+                )}
+              />
               <div className="chair-pair">
                 <View seat={active} film={show.film} />
                 {pin && pin.id !== active.id && (

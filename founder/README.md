@@ -42,3 +42,7 @@ The [sports quality audit](../docs/design/PHASE_02_06.md) explains what was chec
 [Cruise and Yacht examples, acceptance gates and screenshots](../docs/design/PHASE_02_07_06.md)
 
 [Current seven-domain scope and five-level development strategy](../docs/MASTER_PROJECT_DOCUMENT.md#foundation-first-strategy)
+
+The [founder correction](../docs/prompts/2026-12-18-immersive-correction.md) defines the new seven-domain visual checks.
+
+[Seven-domain interactive preview review](../docs/design/IMMERSIVE_CORRECTION.md) includes the production comparisons and what remains for hardware qualification.

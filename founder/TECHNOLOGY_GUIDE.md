@@ -63,3 +63,7 @@ The Airline comfort score uses the same five inputs for every comparison. The re
 The voyage ranker uses simple rules. It first discards areas that are unavailable, over budget, too small or incompatible with essential access. A phrase such as “quiet family ocean view” then earns points for matching traits. The guest can see the score, charge and location together. [Rules and examples](../docs/design/PHASE_02_07_06.md#implementation)
 
 The [foundation-first strategy](../docs/MASTER_PROJECT_DOCUMENT.md#foundation-first-strategy) maps frontend, backend, intelligence, immersive and production outcomes to the numbered roadmap.
+
+A perspective camera projects nearby objects larger. Matching the lens across two seats lets guests compare the effect of changing position.
+
+The position viewer draws two views in one canvas. Each camera stays at its own position while the same turn and lens apply to both. The recordings show this on desktop and stacked mobile layouts.

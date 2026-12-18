@@ -10,3 +10,5 @@ Check the machine-local storage inventory and all registered worktrees before gr
 For the Airline baseline, inspect the [Airline gate record](../design/PHASE_02_07_05.md#airline-acceptance), its referenced commits and the current Git status before deciding what evidence to reuse.
 
 Before resuming either account, check the [official scope revision](SEVEN_DOMAIN_SCOPE_REVISION.md), Git HEAD and the latest project context. Check all proposed routes, fixtures and backlog items against the seven-domain list. Preserve phase numbers and acceptance gates. Phase 2.8 Shared Intelligent Feature Interfaces requires explicit authorization.
+
+Resume from the [cross-domain corrective acceptance record](../design/IMMERSIVE_CORRECTION.md). Check every position viewer and independent comparison against IMM-07 when changing selection, geometry, rendering or simulated handoff.

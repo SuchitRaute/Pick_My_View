@@ -1,3 +1,5 @@
+import { PositionView } from "../../../../../features/PositionView";
+import { cabinRequest } from "../../../../../../../packages/renderer/position-request";
 import { notFound } from "next/navigation";
 import {
   field,
@@ -32,6 +34,18 @@ export default async function Cabin({
     { leg, view, prefs } = j,
     selected = j.chosen[j.index],
     pick = "seat" + j.index;
+  const geometry = j.current.map((p) => ({
+    id: p.id,
+    x: p.anchors.seated[0] * 0.8,
+    z:
+      p.anchors.seated[2] * (p.lieFlat ? 1.5 : 1) +
+      (p.row % 10 >= 3 ? 0.22 : 0),
+    base: 0,
+    deck: p.deck,
+    wide: p.lieFlat,
+    partition: p.privacy >= 0.8,
+    unaligned: p.window && !p.aligned,
+  }));
   const best = recommend(j.current, s.passengers, prefs),
     ids = selected.map((v) => v.id),
     pinned = j.pins.map((v) => v.id);
@@ -180,6 +194,7 @@ export default async function Cabin({
           </p>
         </section>
         <section className="seat-info" id="preview">
+          <PositionView model={cabinRequest("aircraft", geometry, [view.id])} />
           <h2>Seat {view.id}</h2>
           <div
             className={[
@@ -271,6 +286,9 @@ export default async function Cabin({
       <section id="compare">
         <h2>Compare seats</h2>
         {!j.pins.length && <p>Pin two seats from this segment and cabin.</p>}
+        {pinned.length > 0 && (
+          <PositionView model={cabinRequest("aircraft", geometry, pinned)} />
+        )}
         <div className="comparison">
           {j.pins.map((v) => (
             <article key={v.id}>

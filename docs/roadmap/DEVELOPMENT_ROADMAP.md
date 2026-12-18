@@ -26,3 +26,7 @@ The [Bus phase record](../design/PHASE_02_07_04.md) covers lightweight illustrat
 Phase 2.7.5 Airline milestones and evidence are recorded in the [Airline handover](../design/PHASE_02_07_05.md#airline-acceptance).
 
 [Phase 2.7.6](../design/PHASE_02_07_06.md) covers Cruise and Yacht discovery through a simulated receipt. The next intended phase is **2.8 — Shared Intelligent Feature Interfaces**, pending explicit founder approval. See the [approved sequence](PHASE_02_VERIFICATION.md) and [foundation-first strategy](../MASTER_PROJECT_DOCUMENT.md#foundation-first-strategy).
+
+18 December 2026 · Scope freeze published at c0b507e after 51 tests and both TypeScript checks passed. The founder attachment archived as docs/prompts/2026-12-18-immersive-correction.md requires seven independent domain qualifications before Phase 2.8 can be considered. Cricket has a perspective renderer and matched cameras. Movies, Entertainment, Railways, Buses, Airlines and Cruises & Yachts entered this correction with illustrative previews. All seven corrective acceptance decisions are open.
+
+18 December 2026 · The [seven-domain production review](../design/IMMERSIVE_CORRECTION.md) records the interactive 3D prototype decisions, matched comparisons and synthetic geometry limits. Phase 2.8 awaits separate founder authorization.

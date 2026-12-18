@@ -72,3 +72,7 @@ Airlines exercises F03–F05 for flight discovery, F07–F10 and F17–F22 for c
 The [voyage gate register](../design/PHASE_02_07_06.md#acceptance-gates) maps F03–F05 to domestic and international sailings, F07–F10 and F17–F22 to deck exploration, category-specific illustrative previews, comparisons and constrained recommendations, F13–F14 to simulated provider handoff and N08/N09/N12 to accessibility and route-budget checks.
 
 **Scope acceptance, 16 December 2026.** For discovery F03–F05, verify that navigation, catalogue filters and category badges expose exactly the seven approved domains. The sports slug selects only Cricket fixtures. Phase 12 planning must use this same boundary. Historical phase acceptance results remain attached to their original commits. [Scope authority](../MASTER_PROJECT_DOCUMENT.md#foundation-first-strategy)
+
+IMM-07 · Each applicable position in each approved domain requires an eye-level interactive 3D camera, matched two-position comparison, accessible alternatives, explainable metrics, journey restoration and simulated return. Qualify with inspected production stills and recordings, performance and memory measurements and regressions. All seven gates open. Source [founder correction](../prompts/2026-12-18-immersive-correction.md).
+
+18 December 2026 · The [seven-domain production review](../design/IMMERSIVE_CORRECTION.md) records the interactive 3D prototype decisions, matched comparisons and synthetic geometry limits. Phase 2.8 awaits separate founder authorization.

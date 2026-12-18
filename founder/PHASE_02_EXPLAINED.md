@@ -106,3 +106,7 @@ A family travelling from Mumbai to Delhi via Bengaluru chooses seats twice becau
 A family of four can compare a balcony cabin with a suite, see whether each fits the group and inspect an illustrated view from each deck. A yacht guest can compare a shared lounge with outdoor seating and choose a dining package. The receipt preserves the selected area and shows each charge. It represents a simulation. Accurate views from real vessels still require verified geometry. [Evidence and outstanding work](../docs/design/PHASE_02_07_06.md)
 
 The seven approved frontends are the foundation. For example, a Cricket favorite still opens through its existing route after the label change. The next intended work is a shared interface for preferences and explanations in Phase 2.8, pending the founder’s approval.
+
+A movie guest in the front row should see a larger screen than a guest at the back. Looking sideways should reveal the neighbouring chairs. The new acceptance check asks us to record both actions on the running site.
+
+The production review put the camera in economy seats 1A, 1B and 1C. The window moves out of view and the galley door moves toward the centre as the passenger moves across the row. A separate review spotted a bed in a yacht dining area and led to a furniture correction. These scenes use fictional layouts. The same exercise with measured operator layouts belongs to a later phase.

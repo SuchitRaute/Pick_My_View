@@ -1,0 +1,46 @@
+.position-view[data-position-view] button {
+  color: #eff6fb;
+  background: #243a50;
+  border: 1px solid #8da8ba;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.4rem;
+}
+.position-view[data-position-view] button:focus-visible,
+.position-view[data-position-view] canvas:focus-visible {
+  outline: 3px solid #ffcc7c;
+  outline-offset: 2px;
+}
+.position-stage {
+  position: relative;
+  container-type: inline-size;
+}
+.position-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+}
+.position-labels span {
+  flex: 1 1 0;
+  padding: 0.5rem;
+  display: flex;
+  align-items: flex-end;
+}
+.position-labels span + span {
+  border-left: 1px solid #bdd5de;
+}
+.position-labels b {
+  color: #fff;
+  background: #102330eb;
+  border-radius: 0.3rem;
+  padding: 0.2rem 0.45rem;
+}
+@container (max-width: 559px) {
+  .position-labels {
+    flex-direction: column;
+  }
+  .position-labels span + span {
+    border-left: 0;
+    border-top: 1px solid #bdd5de;
+  }
+}

@@ -328,6 +328,13 @@ export default function Viewer(props: Props) {
             controls.update();
           }
         } else controls.update();
+        if (seat) {
+          // OrbitControls rotates around its target. Translate both endpoints
+          // together so turning the head keeps the selected eye fixed.
+          forward.set(...seat.position).sub(camera.position);
+          controls.target.add(forward);
+          camera.position.set(...seat.position);
+        }
         deckMaterials.forEach((mat, i) =>
           mat.emissive.setHex(
             i === hovered

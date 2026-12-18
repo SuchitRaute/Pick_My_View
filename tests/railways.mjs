@@ -1,3 +1,4 @@
+import { capturePositions } from "./position-views.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
@@ -53,8 +54,11 @@ export async function railwayJourney(browser, origin, viewerScripts) {
       await page
         .getByRole("heading", { name: "Compare accommodation" })
         .waitFor();
+      if (code === "SL")
+        await capturePositions(page, "railways-sleeper", "#preview canvas");
       if (code === "CC") {
         await audit();
+        await capturePositions(page, "railways", "#preview canvas");
         await shot("comparison", "#preview");
       }
       assert.ok(

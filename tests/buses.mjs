@@ -1,3 +1,4 @@
+import { capturePositions } from "./position-views.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
@@ -74,7 +75,10 @@ export async function busJourney(browser, origin, viewerScripts) {
       await places.nth(1).click();
       await page.reload();
       await page.getByRole("heading", { name: "Compare places" }).waitFor();
+      if (service === "ridge")
+        await capturePositions(page, "buses-seated", "#comparison canvas");
       if (service === "moon") {
+        await capturePositions(page, "buses", "#comparison canvas");
         await shot("comparison", "#comparison");
         await shot("suggestion", "#advisor");
       }

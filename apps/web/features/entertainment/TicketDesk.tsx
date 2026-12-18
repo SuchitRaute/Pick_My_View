@@ -1,4 +1,6 @@
 "use client";
+import { PositionView } from "../PositionView";
+import { eventRequest } from "../../../../packages/renderer/position-request";
 import { useSyncExternalStore } from "react";
 import { Check, Pin, Accessibility, Users, X, Star } from "lucide-react";
 import type {
@@ -310,6 +312,16 @@ export function TicketDesk({ event: e }: { event: LiveEvent }) {
           </h2>
           {e.kind !== "Pass" && (
             <p>Illustrative end-stage layout based on synthetic dimensions.</p>
+          )}
+          {active.kind !== "Pass" && (
+            <PositionView
+              model={eventRequest(
+                opts,
+                pin && pin.id !== active.id ? [active, pin] : [active],
+                e.stage.width,
+                e.setting === "Indoor",
+              )}
+            />
           )}
           <div className="live-compare">
             <View option={active} width={e.stage.width} />

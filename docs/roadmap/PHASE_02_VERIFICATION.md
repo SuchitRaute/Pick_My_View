@@ -76,3 +76,5 @@ The mock redirect accepts a specific local destination. Provider authorization, 
 **Handover files.** Created this report, the archived master prompt and the Phase 2 founder explanation. Updated project context, navigation, decision register, requirements traceability and founder progress, learning and technology guides. The local milestone commit identifies the exact diff. Next proposed subphase: 2.1 foundation.
 
 **Subsequent checkpoint.** The [foundation report](../architecture/FRONTEND_FOUNDATION.md) records the approved Phase 2.1 repair and verification.
+
+Before considering 2.8, review [IMM-07 and the corrective evidence](../design/IMMERSIVE_CORRECTION.md) for all seven domains. Preserve the separate Phase 2 final audit and Phases 5–7 realism and device gates.

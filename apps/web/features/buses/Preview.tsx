@@ -1,3 +1,5 @@
+import { PositionView } from "../PositionView";
+import { cabinRequest } from "../../../../packages/renderer/position-request";
 import {
   comfort,
   matches,
@@ -79,6 +81,20 @@ export function Comparison({ s, profile }: { s: Interior; profile: Profile }) {
   return (
     <section id="comparison">
       <h2>{pair ? "Compare places" : "Accommodation preview"}</h2>
+      <PositionView
+        model={cabinRequest(
+          "bus",
+          s.places.map((p) => ({
+            id: p.id,
+            x: p.x * 0.72,
+            z: p.row * 2,
+            base: p.level * 1.05,
+            deck: String(p.deck),
+            berth: p.kind.includes("berth"),
+          })),
+          pair && s.pin ? [s.active.id, s.pin.id] : [s.active.id],
+        )}
+      />
       <div className="bus-compare">
         <View p={s.active} s={s} profile={profile} />
         {pair && s.pin && <View p={s.pin} s={s} profile={profile} />}

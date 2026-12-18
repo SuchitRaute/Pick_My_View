@@ -57,3 +57,7 @@ The clean verification for 14a1471 passed 48 tests and the complete production b
 The clean production run for 6e3015a passed 51 tests and the full browser suite. The acceptance commit immediately following it contains the ten screenshots, storage reconciliation and gate decision.
 
 16 December 2026 · The founder froze the seven-domain scope after b02c51d to prioritize platform maturity. The [strategy and phase mapping](../docs/MASTER_PROJECT_DOCUMENT.md#foundation-first-strategy) govern future planning. Phase 2.8 is next and awaits approval.
+
+18 December 2026 · Scope freeze published at c0b507e after 51 tests and both TypeScript checks passed. The founder attachment archived as docs/prompts/2026-12-18-immersive-correction.md requires seven independent domain qualifications before Phase 2.8 can be considered. Cricket has a perspective renderer and matched cameras. Movies, Entertainment, Railways, Buses, Airlines and Cruises & Yachts entered this correction with illustrative previews. All seven corrective acceptance decisions are open.
+
+18 December 2026 · The [seven-domain production review](../docs/design/IMMERSIVE_CORRECTION.md) records the interactive 3D prototype decisions, matched comparisons and synthetic geometry limits. Phase 2.8 awaits separate founder authorization.

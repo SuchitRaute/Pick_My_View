@@ -34,3 +34,5 @@ At handover record workspace and dedicated storage separately, sampled maximum, 
 The machine-local D-drive storage-extra-roots.json inventory extends every audit with the remaining historical roots and the full allocation of the three shared C-drive caches. Remove each source entry only after verified cleanup. Both accounts must source the D-drive environment at session entry, including the dedicated Node compile cache. [Phase 2.7.5 migration record](PHASE_02_07_05_STORAGE.md)
 
 For Phase 2.7.5, use the [Airline capacity record](../design/PHASE_02_07_05.md#capacity) with the separate [historical migration inventory](PHASE_02_07_05_STORAGE.md#migration-decision).
+
+The [18 December correction](../design/IMMERSIVE_CORRECTION.md) extends Phase 2 interactive position and matched-camera evidence to all seven approved domains. Account for recordings, clean production builds and evidence copies in peak preflight.

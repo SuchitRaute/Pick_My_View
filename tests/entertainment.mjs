@@ -1,3 +1,4 @@
+import { capturePositions } from "./position-views.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
@@ -98,9 +99,8 @@ export async function entertainmentJourney(browser, origin, viewerScripts) {
           .getByLabel("Section", { exact: true })
           .selectOption("Stalls");
       }
-      await option(first).focus();
-      await page.keyboard.press("Space");
-      assert.equal(await option(first).getAttribute("aria-pressed"), "true");
+      await option(first).press("Space");
+      await option(first).and(page.locator('[aria-pressed="true"]')).waitFor();
       await shot(id + "-layout", "section.live-panel:has(.live-map)");
       await button("Pin " + first).click();
       await option(second).click();
@@ -111,6 +111,18 @@ export async function entertainmentJourney(browser, origin, viewerScripts) {
       await button("Cinematic Dark").click();
       await fit();
       await audit(id + " comparison");
+      if (id === "river-radio")
+        await capturePositions(
+          page,
+          "entertainment-standing",
+          "section:has(.live-compare) canvas",
+        );
+      if (id === "afterlight")
+        await capturePositions(
+          page,
+          "entertainment",
+          "section:has(.live-compare) canvas",
+        );
       if (id === "afterlight") await shot("seat-comparison", ".live-compare");
       await button("Cinematic Dark").click();
       await page.getByLabel("Budget per ticket").fill("1");

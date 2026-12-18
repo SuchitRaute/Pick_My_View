@@ -1,3 +1,4 @@
+import { capturePositions } from "./position-views.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
@@ -87,6 +88,7 @@ export async function moviesJourney(browser, origin, viewerScripts = []) {
     assert.equal(await seat("B4").getAttribute("aria-pressed"), "true");
     await button("Pin B4 for comparison").click();
     await seat("D5").click();
+    await capturePositions(page, "movies", "#seat-view canvas");
     await shot("comparison", section("#seat-view"));
     await button("Cinematic Dark").click();
     await audit("dark comparison");

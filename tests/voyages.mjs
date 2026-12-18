@@ -1,3 +1,4 @@
+import { capturePositions } from "./position-views.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
@@ -98,6 +99,7 @@ export async function voyageJourneys(browser, origin, viewerScripts) {
       await page
         .locator(".sea-pair")
         .screenshot({ path: folder + "/" + domain + "-compare.png" });
+      await capturePositions(page, domain, "section:has(> .sea-pair) canvas");
       await link("Use recommended position").click();
       const pick = new URL(page.url()).searchParams.get("pick");
       assert.ok(pick);

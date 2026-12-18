@@ -50,3 +50,7 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 16 December 2026 · Interview example: a private charter charges one vessel fare, while shared passage charges each guest. Multiplying every charge by the guest count would overcharge the private party. Tests calculate both totals separately and also change the party size on a receipt to check recovery. [Voyage tests and rationale](../docs/design/PHASE_02_07_06.md#implementation)
 
 16 December 2026 · A visible domain name and a saved route serve different purposes. The Cricket label can become more precise while the sports route continues to open existing links. This preserves the completed prototype during a scope decision.
+
+18 December · A passing selection test proves the chosen seat ID. A recording of two seat positions checks what the guest actually sees.
+
+18 December 2026 · Comparing three adjacent airline seats exposed the position of the door more clearly than inspecting one picture. Checking individual yacht categories exposed a furnishing error that automated navigation passed.

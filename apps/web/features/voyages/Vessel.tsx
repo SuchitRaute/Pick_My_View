@@ -1,3 +1,5 @@
+import { PositionView } from "../PositionView";
+import { vesselRequest } from "../../../../packages/renderer/position-request";
 import { notFound } from "next/navigation";
 import { sailings, type Domain } from "../../../../packages/voyages/catalogue";
 import {
@@ -308,6 +310,7 @@ export function Vessel({
             <h3>
               {view.category} {view.id}
             </h3>
+            <PositionView model={vesselRequest(j.all, [view])} />
             <Preview p={view} />
             <Facts p={view} />
             {current ? (
@@ -341,6 +344,14 @@ export function Vessel({
         <h2>Compare positions</h2>
         {!j.pins.length && (
           <p>Pin two positions on this sailing to compare them.</p>
+        )}
+        {j.pins.length > 0 && (
+          <PositionView
+            model={vesselRequest(
+              j.all,
+              j.pins.map((v) => v.p),
+            )}
+          />
         )}
         <div className="sea-pair">
           {j.pins.map(({ p, total, score }) => (

@@ -1,3 +1,4 @@
+import { capturePositions } from "./position-views.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
@@ -102,6 +103,7 @@ export async function airlineJourney(browser, origin, viewerScripts) {
       assert.equal(await page.locator("#compare article").count(), 2);
       if (scenario === "premium") {
         await shot("preview", "#preview");
+        await capturePositions(page, "airlines", "#compare canvas");
         await shot("comparison", "#compare");
         await shot(
           "recommendation",

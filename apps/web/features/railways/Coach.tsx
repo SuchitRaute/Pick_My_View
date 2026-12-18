@@ -1,3 +1,5 @@
+import { PositionView } from "../PositionView";
+import { cabinRequest } from "../../../../packages/renderer/position-request";
 import { journey } from "../../../../packages/railways/journey";
 import {
   classNames,
@@ -182,6 +184,23 @@ export function Coach({
               ? "Compare accommodation"
               : "Accommodation preview"}
           </h2>
+          <PositionView
+            model={cabinRequest(
+              "rail",
+              s.places.map((p) => ({
+                id: p.id,
+                x: diagramAnchor(offer.code, p).column * 0.76,
+                z: p.bay * 2.05,
+                base: p.level * 0.83,
+                deck: "coach",
+                berth: p.kind !== "Seat",
+                yaw: p.direction.toLowerCase().includes("rear") ? Math.PI : 0,
+              })),
+              s.pin && s.pin.id !== s.active.id
+                ? [s.active.id, s.pin.id]
+                : [s.active.id],
+            )}
+          />
           <div className="rail-compare">
             <View p={s.active} pref={s.pref} />
             {s.pin && s.pin.id !== s.active.id && (
