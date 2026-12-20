@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PositionView } from "../PositionView";
 import { vesselRequest } from "../../../../packages/renderer/position-request";
 import { notFound } from "next/navigation";
@@ -287,7 +288,8 @@ export function Vessel({
             {j.all
               .filter((p) => p.deck === deck)
               .map((p) => (
-                <a
+                <Link
+                  prefetch={false}
                   href={href({ view: p.id, deck })}
                   aria-current={view.id === p.id ? "true" : undefined}
                   key={p.id}
@@ -302,7 +304,7 @@ export function Vessel({
                         ? "Selected"
                         : p.capacity + " guests"}
                   </small>
-                </a>
+                </Link>
               ))}
             <small>Stern</small>
           </div>

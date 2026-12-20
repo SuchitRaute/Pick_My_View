@@ -1,0 +1,831 @@
+{
+  "version": 1,
+  "browser": "160.0.8195.19",
+  "channel": "chromium",
+  "os": "win32",
+  "cpu": "Intel(R) Core(TM) 5 210H",
+  "viewport": {
+    "width": 1366,
+    "height": 850
+  },
+  "dpr": 1,
+  "mode": "auto",
+  "duration": 3000,
+  "repeats": 3,
+  "results": [
+    {
+      "name": "cricket",
+      "eyes": 1,
+      "rep": 0,
+      "selectionLoadMs": 3246.6381999999994,
+      "idle": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          770,
+          519
+        ],
+        "ticks": 14,
+        "elapsedMs": 227.30000001192093,
+        "submissions": 0,
+        "avgFps": null,
+        "minFps": null,
+        "low1Fps": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "cpuSubmitMs": null,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "calls": null,
+        "triangles": null
+      },
+      "rotation": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          770,
+          519
+        ],
+        "ticks": 181,
+        "elapsedMs": 3008.199999988079,
+        "submissions": 180,
+        "avgFps": 60.00670465973852,
+        "minFps": 56.49717514124352,
+        "low1Fps": 56.81818181818211,
+        "p50": 16.699999999999818,
+        "p95": 17,
+        "p99": 17.5,
+        "cpuSubmitMs": 1.0450000011258656,
+        "gpuMs": 4.386305833333333,
+        "gpuSamples": 12,
+        "calls": 24.605555555555554,
+        "triangles": 32018.644444444446
+      },
+      "fullscreen": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1311,
+          593
+        ],
+        "ticks": 181,
+        "elapsedMs": 3011,
+        "submissions": 180,
+        "avgFps": 60.00670465973852,
+        "minFps": 57.47126436781129,
+        "low1Fps": 57.80346820808884,
+        "p50": 16.69999999999891,
+        "p95": 17,
+        "p99": 17.200000000000728,
+        "cpuSubmitMs": 0.6000000006622739,
+        "gpuMs": 7.968775583333334,
+        "gpuSamples": 12,
+        "calls": 7.677777777777778,
+        "triangles": 30125.78888888889
+      },
+      "extended": null,
+      "heapBefore": 14299616,
+      "heapAfter": 14712592
+    },
+    {
+      "name": "cricket",
+      "eyes": 2,
+      "rep": 0,
+      "selectionLoadMs": 972.277399999999,
+      "idle": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          770,
+          519
+        ],
+        "ticks": 15,
+        "elapsedMs": 236.69999998807907,
+        "submissions": 0,
+        "avgFps": null,
+        "minFps": null,
+        "low1Fps": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "cpuSubmitMs": null,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "calls": null,
+        "triangles": null
+      },
+      "rotation": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          770,
+          519
+        ],
+        "ticks": 181,
+        "elapsedMs": 3013.300000011921,
+        "submissions": 180,
+        "avgFps": 60.00670465973852,
+        "minFps": 57.47126436781579,
+        "low1Fps": 57.80346820809264,
+        "p50": 16.699999999999818,
+        "p95": 17,
+        "p99": 17.199999999999818,
+        "cpuSubmitMs": 1.9599999997350905,
+        "gpuMs": 8.259279083333334,
+        "gpuSamples": 12,
+        "calls": 43.22222222222222,
+        "triangles": 63361.51111111111
+      },
+      "fullscreen": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1311,
+          593
+        ],
+        "ticks": 180,
+        "elapsedMs": 3000.5,
+        "submissions": 179,
+        "avgFps": 60.003370975897504,
+        "minFps": 54.945054945052746,
+        "low1Fps": 55.86592178770779,
+        "p50": 16.699999999999818,
+        "p95": 17,
+        "p99": 17.600000000000364,
+        "cpuSubmitMs": 1.3865921780383788,
+        "gpuMs": 9.421336333333334,
+        "gpuSamples": 12,
+        "calls": 17.318435754189945,
+        "triangles": 60200.804469273746
+      },
+      "extended": null,
+      "heapBefore": 22664392,
+      "heapAfter": 27179484
+    },
+    {
+      "name": "cricket",
+      "eyes": 1,
+      "rep": 1,
+      "selectionLoadMs": 713.8271000000022,
+      "idle": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          770,
+          519
+        ],
+        "ticks": 14,
+        "elapsedMs": 226.59999999403954,
+        "submissions": 0,
+        "avgFps": null,
+        "minFps": null,
+        "low1Fps": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "cpuSubmitMs": null,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "calls": null,
+        "triangles": null
+      },
+      "rotation": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          770,
+          519
+        ],
+        "ticks": 181,
+        "elapsedMs": 3002.699999988079,
+        "submissions": 180,
+        "avgFps": 59.99865924783803,
+        "minFps": 56.81818181818211,
+        "low1Fps": 57.142857142857885,
+        "p50": 16.699999999999818,
+        "p95": 17,
+        "p99": 17.399999999999636,
+        "cpuSubmitMs": 0.8472222217255169,
+        "gpuMs": 4.367135,
+        "gpuSamples": 12,
+        "calls": 24.605555555555554,
+        "triangles": 32018.644444444446
+      },
+      "fullscreen": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1311,
+          593
+        ],
+        "ticks": 181,
+        "elapsedMs": 3008.5,
+        "submissions": 181,
+        "avgFps": 59.99800006666443,
+        "minFps": 51.81347150259018,
+        "low1Fps": 53.76344086021532,
+        "p50": 16.699999999999818,
+        "p95": 17.100000000000364,
+        "p99": 17.899999999999636,
+        "cpuSubmitMs": 0.33038673990339207,
+        "gpuMs": 4.580116583333333,
+        "gpuSamples": 12,
+        "calls": 7.685082872928176,
+        "triangles": 30129.14364640884
+      },
+      "extended": null,
+      "heapBefore": 19506164,
+      "heapAfter": 18056876
+    },
+    {
+      "name": "cricket",
+      "eyes": 2,
+      "rep": 1,
+      "selectionLoadMs": 932.1146000000008,
+      "idle": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          770,
+          519
+        ],
+        "ticks": 14,
+        "elapsedMs": 221.2999999821186,
+        "submissions": 0,
+        "avgFps": null,
+        "minFps": null,
+        "low1Fps": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "cpuSubmitMs": null,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "calls": null,
+        "triangles": null
+      },
+      "rotation": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          770,
+          519
+        ],
+        "ticks": 181,
+        "elapsedMs": 3005,
+        "submissions": 180,
+        "avgFps": 60.0067046597385,
+        "minFps": 57.80346820809188,
+        "low1Fps": 57.80346820809188,
+        "p50": 16.699999999999818,
+        "p95": 17.100000000000364,
+        "p99": 17.300000000000182,
+        "cpuSubmitMs": 1.652222221924199,
+        "gpuMs": 7.204595916666668,
+        "gpuSamples": 12,
+        "calls": 39.71111111111111,
+        "triangles": 62980.066666666666
+      },
+      "fullscreen": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1311,
+          593
+        ],
+        "ticks": 181,
+        "elapsedMs": 3012.699999988079,
+        "submissions": 180,
+        "avgFps": 59.98860551627064,
+        "minFps": 55.55555555555556,
+        "low1Fps": 55.86592178770921,
+        "p50": 16.699999999999818,
+        "p95": 17,
+        "p99": 17.800000000000182,
+        "cpuSubmitMs": 1.7283333346247673,
+        "gpuMs": 8.68158375,
+        "gpuSamples": 12,
+        "calls": 16.644444444444446,
+        "triangles": 60034.72222222222
+      },
+      "extended": null,
+      "heapBefore": 17308220,
+      "heapAfter": 20950756
+    },
+    {
+      "name": "cricket",
+      "eyes": 1,
+      "rep": 2,
+      "selectionLoadMs": 922.9971000000005,
+      "idle": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          770,
+          519
+        ],
+        "ticks": 14,
+        "elapsedMs": 227,
+        "submissions": 0,
+        "avgFps": null,
+        "minFps": null,
+        "low1Fps": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "cpuSubmitMs": null,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "calls": null,
+        "triangles": null
+      },
+      "rotation": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          770,
+          519
+        ],
+        "ticks": 181,
+        "elapsedMs": 3003.199999988079,
+        "submissions": 180,
+        "avgFps": 60.00871634986088,
+        "minFps": 57.47126436781579,
+        "low1Fps": 57.47126436781579,
+        "p50": 16.699999999999818,
+        "p95": 17.100000000000364,
+        "p99": 17.40000000000009,
+        "cpuSubmitMs": 0.8149999997682041,
+        "gpuMs": 4.573853666666666,
+        "gpuSamples": 12,
+        "calls": 24.605555555555554,
+        "triangles": 32018.644444444446
+      },
+      "fullscreen": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1311,
+          593
+        ],
+        "ticks": 181,
+        "elapsedMs": 3012.4000000059605,
+        "submissions": 180,
+        "avgFps": 60.0067046597385,
+        "minFps": 55.55555555555556,
+        "low1Fps": 55.86592178770921,
+        "p50": 16.699999999999818,
+        "p95": 17.100000000000364,
+        "p99": 17.800000000000182,
+        "cpuSubmitMs": 0.4261111120382945,
+        "gpuMs": 7.786305833333334,
+        "gpuSamples": 12,
+        "calls": 7.677777777777778,
+        "triangles": 30125.78888888889
+      },
+      "extended": null,
+      "heapBefore": 22710564,
+      "heapAfter": 33652260
+    },
+    {
+      "name": "cricket",
+      "eyes": 2,
+      "rep": 2,
+      "selectionLoadMs": 807.828300000001,
+      "idle": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          770,
+          519
+        ],
+        "ticks": 15,
+        "elapsedMs": 235.19999998807907,
+        "submissions": 0,
+        "avgFps": null,
+        "minFps": null,
+        "low1Fps": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "cpuSubmitMs": null,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "calls": null,
+        "triangles": null
+      },
+      "rotation": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          770,
+          519
+        ],
+        "ticks": 180,
+        "elapsedMs": 3000.600000023842,
+        "submissions": 179,
+        "avgFps": 59.991237235010615,
+        "minFps": 57.142857142857146,
+        "low1Fps": 57.47126436781579,
+        "p50": 16.699999999999818,
+        "p95": 17,
+        "p99": 17.300000000000182,
+        "cpuSubmitMs": 1.548044692537638,
+        "gpuMs": 7.391193166666667,
+        "gpuSamples": 12,
+        "calls": 39.832402234636874,
+        "triangles": 62992.659217877095
+      },
+      "fullscreen": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1311,
+          593
+        ],
+        "ticks": 181,
+        "elapsedMs": 3001.5999999940395,
+        "submissions": 180,
+        "avgFps": 60.00871634986088,
+        "minFps": 57.142857142857146,
+        "low1Fps": 57.30659025787876,
+        "p50": 16.699999999999818,
+        "p95": 17,
+        "p99": 17.400000000000546,
+        "cpuSubmitMs": 1.5605555549263954,
+        "gpuMs": 9.984049,
+        "gpuSamples": 12,
+        "calls": 16.17222222222222,
+        "triangles": 60055.055555555555
+      },
+      "extended": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          770,
+          519
+        ],
+        "ticks": 1802,
+        "elapsedMs": 30014.899999976158,
+        "submissions": 1802,
+        "avgFps": 59.99973348258292,
+        "minFps": 55.24861878452372,
+        "low1Fps": 57.074196455389895,
+        "p50": 16.69999999999709,
+        "p95": 17,
+        "p99": 17.30000000000291,
+        "cpuSubmitMs": 1.4688124303084764,
+        "gpuMs": 7.590211079646016,
+        "gpuSamples": 113,
+        "calls": 32.89567147613762,
+        "triangles": 62441.24750277469
+      },
+      "heapBefore": 36740376,
+      "heapAfter": 18106164
+    },
+    {
+      "name": "movies",
+      "eyes": 1,
+      "rep": 0,
+      "selectionLoadMs": 876.6601999999984,
+      "idle": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1238,
+          383
+        ],
+        "ticks": 15,
+        "elapsedMs": 223,
+        "submissions": 0,
+        "avgFps": null,
+        "minFps": null,
+        "low1Fps": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "cpuSubmitMs": null,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "calls": null,
+        "triangles": null
+      },
+      "rotation": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1238,
+          383
+        ],
+        "ticks": 181,
+        "elapsedMs": 3008,
+        "submissions": 180,
+        "avgFps": 59.996648231942345,
+        "minFps": 52.63157894736842,
+        "low1Fps": 54.794520547945204,
+        "p50": 16.699999999999818,
+        "p95": 16.900000000000546,
+        "p99": 17.5,
+        "cpuSubmitMs": 0.12000000013245476,
+        "gpuMs": 1.917030666666667,
+        "gpuSamples": 12,
+        "calls": 2,
+        "triangles": 3134
+      },
+      "fullscreen": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1347,
+          383
+        ],
+        "ticks": 181,
+        "elapsedMs": 3014.4000000059605,
+        "submissions": 180,
+        "avgFps": 60.00067039855193,
+        "minFps": 57.47126436781429,
+        "low1Fps": 57.47126436781429,
+        "p50": 16.699999999999818,
+        "p95": 17,
+        "p99": 17.400000000000546,
+        "cpuSubmitMs": 0.05277777777777778,
+        "gpuMs": 1.6832286666666667,
+        "gpuSamples": 12,
+        "calls": 1,
+        "triangles": 3132
+      },
+      "extended": null,
+      "heapBefore": 23769772,
+      "heapAfter": 26204292
+    },
+    {
+      "name": "movies",
+      "eyes": 2,
+      "rep": 0,
+      "selectionLoadMs": 408.75539999999455,
+      "idle": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1238,
+          527
+        ],
+        "ticks": 15,
+        "elapsedMs": 235.09999999403954,
+        "submissions": 0,
+        "avgFps": null,
+        "minFps": null,
+        "low1Fps": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "cpuSubmitMs": null,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "calls": null,
+        "triangles": null
+      },
+      "rotation": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1238,
+          527
+        ],
+        "ticks": 182,
+        "elapsedMs": 3016.4000000059605,
+        "submissions": 181,
+        "avgFps": 60.008001066808895,
+        "minFps": 55.55555555555556,
+        "low1Fps": 56.02240896358572,
+        "p50": 16.699999999999818,
+        "p95": 17,
+        "p99": 17.699999999999818,
+        "cpuSubmitMs": 0.22099447415019927,
+        "gpuMs": 2.5128988333333333,
+        "gpuSamples": 12,
+        "calls": 3.701657458563536,
+        "triangles": 6267.403314917127
+      },
+      "fullscreen": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1347,
+          527
+        ],
+        "ticks": 181,
+        "elapsedMs": 3014.300000011921,
+        "submissions": 180,
+        "avgFps": 59.99865924783804,
+        "minFps": 55.55555555555556,
+        "low1Fps": 56.179775280898305,
+        "p50": 16.699999999999818,
+        "p95": 17.199999999999818,
+        "p99": 17.600000000000364,
+        "cpuSubmitMs": 0.1411111114753617,
+        "gpuMs": 2.577877,
+        "gpuSamples": 12,
+        "calls": 2.6277777777777778,
+        "triangles": 6265.2555555555555
+      },
+      "extended": null,
+      "heapBefore": 19672884,
+      "heapAfter": 22466368
+    },
+    {
+      "name": "movies",
+      "eyes": 1,
+      "rep": 1,
+      "selectionLoadMs": 342.2234000000026,
+      "idle": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1238,
+          383
+        ],
+        "ticks": 15,
+        "elapsedMs": 233.19999998807907,
+        "submissions": 0,
+        "avgFps": null,
+        "minFps": null,
+        "low1Fps": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "cpuSubmitMs": null,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "calls": null,
+        "triangles": null
+      },
+      "rotation": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1238,
+          383
+        ],
+        "ticks": 181,
+        "elapsedMs": 3004.600000023842,
+        "submissions": 180,
+        "avgFps": 60.00469310448861,
+        "minFps": 56.17977528089974,
+        "low1Fps": 56.65722379603443,
+        "p50": 16.699999999999818,
+        "p95": 17.100000000000136,
+        "p99": 17.5,
+        "cpuSubmitMs": 0.08111111025015513,
+        "gpuMs": 1.7295005,
+        "gpuSamples": 12,
+        "calls": 2,
+        "triangles": 3134
+      },
+      "fullscreen": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1347,
+          383
+        ],
+        "ticks": 181,
+        "elapsedMs": 3002.9000000059605,
+        "submissions": 181,
+        "avgFps": 59.99800006666443,
+        "minFps": 56.49717514124062,
+        "low1Fps": 56.657223796033705,
+        "p50": 16.699999999999818,
+        "p95": 17,
+        "p99": 17.599999999999454,
+        "cpuSubmitMs": 0.05359116015513299,
+        "gpuMs": 1.69506025,
+        "gpuSamples": 12,
+        "calls": 1,
+        "triangles": 3132
+      },
+      "extended": null,
+      "heapBefore": 18990440,
+      "heapAfter": 21157124
+    },
+    {
+      "name": "movies",
+      "eyes": 2,
+      "rep": 1,
+      "selectionLoadMs": 516.8537999999971,
+      "idle": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1238,
+          527
+        ],
+        "ticks": 15,
+        "elapsedMs": 227.09999999403954,
+        "submissions": 0,
+        "avgFps": null,
+        "minFps": null,
+        "low1Fps": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "cpuSubmitMs": null,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "calls": null,
+        "triangles": null
+      },
+      "rotation": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1238,
+          527
+        ],
+        "ticks": 181,
+        "elapsedMs": 3003.2999999821186,
+        "submissions": 180,
+        "avgFps": 60.00067039855193,
+        "minFps": 56.81818181818211,
+        "low1Fps": 56.98005698005713,
+        "p50": 16.699999999999818,
+        "p95": 17,
+        "p99": 17.5,
+        "cpuSubmitMs": 0.28944444474246767,
+        "gpuMs": 2.6790099166666663,
+        "gpuSamples": 12,
+        "calls": 3.7055555555555557,
+        "triangles": 6267.4111111111115
+      },
+      "fullscreen": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1347,
+          527
+        ],
+        "ticks": 181,
+        "elapsedMs": 3002.199999988079,
+        "submissions": 181,
+        "avgFps": 59.99999999999999,
+        "minFps": 56.179775280898305,
+        "low1Fps": 56.98005698005787,
+        "p50": 16.699999999999818,
+        "p95": 17,
+        "p99": 17.299999999999272,
+        "cpuSubmitMs": 0.13701657465149686,
+        "gpuMs": 2.45974775,
+        "gpuSamples": 12,
+        "calls": 2.6243093922651934,
+        "triangles": 6265.248618784531
+      },
+      "extended": null,
+      "heapBefore": 20277472,
+      "heapAfter": 23024284
+    },
+    {
+      "name": "movies",
+      "eyes": 1,
+      "rep": 2,
+      "selectionLoadMs": 408.86739999998827,
+      "idle": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1238,
+          383
+        ],
+        "ticks": 15,
+        "elapsedMs": 228.40000000596046,
+        "submissions": 0,
+        "avgFps": null,
+        "minFps": null,
+        "low1Fps": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "cpuSubmitMs": null,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "calls": null,
+        "triangles": null
+      },
+      "rotation": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1238,
+          383
+        ],
+        "ticks": 181,
+        "elapsedMs": 3006.399999976158,
+        "submissions": 180,
+        "avgFps": 59.99865924783803,
+        "minFps": 53.47593582887688,
+        "low1Fps": 55.09641873278244,
+        "p50": 16.699999999999818,
+        "p95": 17.100000000000136,
+        "p99": 17.59999999999991,
+        "cpuSubmitMs": 0.09222222301695082,
+        "gpuMs": 1.91336775,
+        "gpuSamples": 12,
+        "calls": 2,
+        "triangles": 3134
+      },
+      "fullscreen": {
+        "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixels": [
+          1347,
+          383
+        ],
+        "ticks": 177,
+        "elapsedMs": 3000.4000000059605,
+        "submissions": 177,
+        "avgFps": 58.67057803853589,
+        "minFps": 12.004801920768411,
+        "low1Fps": 19.80198019801998,
+        "p50": 16.699999999999818,
+        "p95": 17.199999999999818,
+        "p99": 17.699999999999818,
+        "cpuSubmitMs": 0.056497175477992344,
+        "gpuMs": 1.687613090909091,
+        "gpuSamples": 11,
+        "calls": 1,
+        "triangles": 3132
+      },
+      "extended": null,
+      "heapBefore": 20790556,
+      "heapAfter": 22957948
+    }
+  ],
+  "build": "uQ8vqvCol_Kzl5h7R-aPB",
+  "harness": "c22a55f64b2feff39965a1735917a7e3635a4220369e5cde1b1d73a2ccffe085"
+}

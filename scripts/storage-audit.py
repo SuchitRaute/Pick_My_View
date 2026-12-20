@@ -4,6 +4,7 @@ import ctypes
 import json
 import os
 import shutil
+import sys
 from collections import Counter
 from ctypes import wintypes
 from pathlib import Path
@@ -91,7 +92,14 @@ if __name__ == "__main__":
         entries = json.loads(inventory.read_text(encoding="utf-8-sig"))
         if not isinstance(entries, list) or not all(isinstance(p, str) and Path(p).is_absolute() for p in entries):
             raise ValueError("Invalid machine-local storage root inventory")
-        roots.extend(Path(p) for p in entries)
+        for entry in entries:
+            path = Path(entry)
+            try:
+                path.lstat()
+            except FileNotFoundError:
+                print(f"Absent inventory root (zero allocation): {path}", file=sys.stderr)
+                continue
+            roots.append(path)
     totals, categories = measure(list(dict.fromkeys(p.resolve(strict=True) for p in roots)))
     used = sum(totals.values())
     projected = used + args.peak_bytes

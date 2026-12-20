@@ -1,5 +1,6 @@
+import { renderScale, type RenderMode } from "./performance";
 import * as T from "three";
-import type { Environment } from "./environment";
+import { sameSurroundings, type Environment } from "./environment";
 
 // All active room canvases submit their dirty views on one browser frame.
 const pendingViews = new Set<() => void>();
@@ -18,6 +19,7 @@ function scheduleView(draw: () => void) {
 export function mountEnvironment(
   canvas: HTMLCanvasElement,
   model: Environment,
+  mode: RenderMode,
 ) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true });
   const scene = new T.Scene();
@@ -30,32 +32,68 @@ export function mountEnvironment(
   const geometry = new T.BoxGeometry();
   const mesh = new T.InstancedMesh(geometry, material, model.blocks.length);
   const transform = new T.Object3D();
+  const color = new T.Color();
   model.blocks.forEach((block, i) => {
     transform.position.set(...block.at);
     transform.scale.set(...block.size);
     transform.updateMatrix();
     mesh.setMatrixAt(i, transform.matrix);
-    mesh.setColorAt(i, new T.Color(block.color));
+    mesh.setColorAt(i, color.set(block.color));
   });
   scene.add(mesh);
   const camera = new T.PerspectiveCamera(65, 1, 0.025, 400);
-  let pixelRatio = Math.min(devicePixelRatio, 1.6);
-  let previousFrame = 0;
+  const gl = renderer.getContext();
+  const limit = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) as number;
+  let visible = true,
+    previousWidth = 0,
+    previousHeight = 0,
+    previousScale = 0;
+  let autoScale = renderScale("auto", devicePixelRatio, 1.6);
+  let previousDraw = 0,
+    slow = 0,
+    fast = 0,
+    samples = 0;
   let yaw = 0,
     pitch = 0;
   function draw() {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
-    if (!w || !h) return;
+    if (!w || !h || document.hidden || !visible || disposed) return;
     const now = performance.now(),
-      interval = now - previousFrame;
-    if (previousFrame && interval < 180 && interval > 35)
-      pixelRatio = Math.max(0.8, pixelRatio - 0.08);
-    if (interval < 12)
-      pixelRatio = Math.min(devicePixelRatio, 1.6, pixelRatio + 0.025);
-    previousFrame = now;
-    renderer.setPixelRatio(pixelRatio);
-    renderer.setSize(w, h, false);
+      interval = now - previousDraw;
+    previousDraw = now;
+    // Only consecutive interactions inform sampling density. Idle time is free.
+    if (mode === "auto" && interval < 80) {
+      slow += Number(interval > 25);
+      fast += Number(interval < 12);
+      if (++samples === 120) {
+        if (slow > 60)
+          autoScale = Math.max(Math.min(1, devicePixelRatio), autoScale - 0.1);
+        if (fast > 110)
+          autoScale = Math.min(
+            renderScale("auto", devicePixelRatio, 1.6),
+            autoScale + 0.1,
+          );
+        slow = fast = samples = 0;
+      }
+    } else {
+      slow = fast = samples = 0;
+    }
+    const requested =
+      mode === "auto"
+        ? Math.min(devicePixelRatio, autoScale)
+        : renderScale(mode, devicePixelRatio, 1.6);
+    const scale = Math.min(requested, limit / Math.max(w, h));
+    if (
+      scale !== previousScale ||
+      w !== previousWidth ||
+      h !== previousHeight
+    ) {
+      renderer.setDrawingBufferSize(w, h, scale);
+      previousWidth = w;
+      previousHeight = h;
+      previousScale = scale;
+    }
     renderer.setScissorTest(true);
     const stacked = w < 560 && model.eyes.length > 1;
     model.eyes.forEach((eye, i) => {
@@ -67,14 +105,17 @@ export function mountEnvironment(
       renderer.setScissor(x, y, width, height);
       camera.position.set(...eye.at);
       camera.rotation.set(pitch, yaw + (eye.yaw ?? 0), 0, "YXZ");
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
+      if (camera.aspect !== width / height) {
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+      }
       renderer.render(scene, camera);
-      canvas.dataset.renderedEyes = String(model.eyes.length);
     });
+    if (canvas.dataset.renderedEyes !== String(model.eyes.length))
+      canvas.dataset.renderedEyes = String(model.eyes.length);
   }
   function invalidate() {
-    scheduleView(draw);
+    if (!document.hidden && visible && !disposed) scheduleView(draw);
   }
   function rotate(dx: number, dy: number) {
     yaw += dx;
@@ -96,11 +137,43 @@ export function mountEnvironment(
     screen.position.set(...s.at);
     scene.add(screen);
   }
+  scene.traverse((object) => {
+    object.updateMatrix();
+    object.matrixAutoUpdate = false;
+  });
   const resize = new ResizeObserver(invalidate);
   resize.observe(canvas);
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    invalidate();
+  });
+  visibility.observe(canvas);
+  document.addEventListener("visibilitychange", invalidate);
   invalidate();
   return {
     rotate,
+    moveTo(next: Environment) {
+      if (!sameSurroundings(model, next)) return false;
+      const moved =
+        next.eyes.length !== model.eyes.length ||
+        next.eyes.some((eye, i) => {
+          const previous = model.eyes[i];
+          return (
+            eye.label !== previous.label ||
+            eye.yaw !== previous.yaw ||
+            eye.at.some((value, axis) => value !== previous.at[axis])
+          );
+        });
+      model = next;
+      if (!moved) return true;
+      yaw = pitch = 0;
+      invalidate();
+      return true;
+    },
+    setMode(next: RenderMode) {
+      mode = next;
+      invalidate();
+    },
     reset() {
       yaw = pitch = 0;
       invalidate();
@@ -111,6 +184,9 @@ export function mountEnvironment(
       screen?.material.map?.dispose();
       screen?.material.dispose();
       resize.disconnect();
+      visibility.disconnect();
+      document.removeEventListener("visibilitychange", invalidate);
+      delete canvas.dataset.renderedEyes;
       pendingViews.delete(draw);
       mesh.dispose();
       geometry.dispose();

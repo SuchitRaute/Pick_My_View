@@ -73,6 +73,7 @@ export async function busJourney(browser, origin, viewerScripts) {
       const id = new URL(page.url()).searchParams.get("view");
       await link("Pin " + id).click();
       await places.nth(1).click();
+      await page.getByRole("heading", { name: "Compare places" }).waitFor();
       await page.reload();
       await page.getByRole("heading", { name: "Compare places" }).waitFor();
       if (service === "ridge")

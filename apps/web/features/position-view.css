@@ -44,3 +44,8 @@
     border-top: 1px solid #bdd5de;
   }
 }
+
+.position-view[data-position-view] select {
+  color: #eff6fb;
+  background-color: #243a50;
+}

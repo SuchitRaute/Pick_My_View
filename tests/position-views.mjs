@@ -26,6 +26,16 @@ export async function capturePositions(source, name, selector) {
     const canvas = wrapper.locator("canvas[data-rendered-eyes='2']");
     await canvas.waitFor();
     await canvas.scrollIntoViewIfNeeded();
+    const mode = wrapper.getByRole("combobox", { name: "Graphics" });
+    assert.equal(await mode.inputValue(), "auto");
+    for (const value of ["low", "high", "auto"]) {
+      await mode.selectOption(value);
+      assert.equal(
+        await page.evaluate(() => localStorage.getItem("pmv-render-mode")),
+        value,
+      );
+      assert.equal(await canvas.getAttribute("data-rendered-eyes"), "2");
+    }
     await canvas.focus();
     const before = await canvas.screenshot({
       path: root + "/" + name + ".png",
@@ -36,7 +46,10 @@ export async function capturePositions(source, name, selector) {
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
       .analyze();
     assert.deepEqual(
-      accessible.violations.map((v) => v.id),
+      accessible.violations.map((v) => [
+        v.id,
+        v.nodes.map((n) => [n.target, n.failureSummary]),
+      ]),
       [],
     );
     const heapBefore = await session.send("Runtime.getHeapUsage");

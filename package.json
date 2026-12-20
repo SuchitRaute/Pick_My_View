@@ -10,6 +10,9 @@
     "lint": "eslint apps packages scripts tests",
     "format": "prettier --check apps packages scripts tests eslint.config.mjs",
     "smoke": "node tests/smoke.mjs",
+    "bench:render": "node tests/render-performance.mjs",
+    "check:render-visual": "node tests/render-visual.mjs",
+    "check:render": "node tests/render-regression.mjs",
     "showcase": "node tests/showcase.mjs"
   },
   "dependencies": {

@@ -72,3 +72,7 @@ Formatting, lint, API and web TypeScript, 54 automated tests, production build a
 | [railways-sleeper](evidence/immersive-correction/railways-sleeper.json) | 51.4 | 15.5 / 15.6 |
 | [railways](evidence/immersive-correction/railways.json) | 26.5 | 15.1 / 15.2 |
 | [yachts](evidence/immersive-correction/yachts.json) | 67.2 | 15.3 / 15.4 |
+
+The [adapter investigation and matched performance gate](RENDER_PERFORMANCE.md) extend the production review. Original traces without adapter identifiers retain their historical uncertainty.
+
+20 December 2026 · On the retained production builds, all eight paired WebGL framebuffer captures matched exactly. Each candidate seat switch retained the canvas and created zero geometry buffers. The DPR 2 preference persistence and drawing-buffer dimension checks passed. Physical high-refresh qualification remains pending.

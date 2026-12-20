@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Interior } from "../../../../packages/buses/interior";
 export function InteriorMap({
   s,
@@ -62,7 +63,8 @@ export function InteriorMap({
               );
               const style = { gridColumn: p.x + 1, gridRow: p.row };
               return p.available ? (
-                <a
+                <Link
+                  prefetch={false}
                   key={p.id}
                   style={style}
                   aria-description={[
@@ -83,7 +85,7 @@ export function InteriorMap({
                   href={s.href({ view: p.id }, "#view")}
                 >
                   {text}
-                </a>
+                </Link>
               ) : (
                 <span key={p.id} style={style} aria-disabled="true">
                   {text}

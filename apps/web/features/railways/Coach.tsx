@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PositionView } from "../PositionView";
 import { cabinRequest } from "../../../../packages/renderer/position-request";
 import { journey } from "../../../../packages/railways/journey";
@@ -158,7 +159,8 @@ export function Coach({
               {s.places
                 .filter((p) => p.bay === b)
                 .map((p) => (
-                  <a
+                  <Link
+                    prefetch={false}
                     className="rail-place"
                     style={{
                       gridColumn: diagramAnchor(offer.code, p).column,
@@ -171,7 +173,7 @@ export function Coach({
                     <b>{p.id}</b>
                     {p.position}
                     {s.pin?.id === p.id ? " · pinned" : ""}
-                  </a>
+                  </Link>
                 ))}
             </div>
           </div>

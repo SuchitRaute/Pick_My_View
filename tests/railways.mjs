@@ -50,6 +50,9 @@ export async function railwayJourney(browser, origin, viewerScripts) {
       await page.keyboard.press("Enter");
       await link("Pin " + code + "-1").click();
       await page.locator(".rail-place").nth(1).click();
+      await page
+        .getByRole("heading", { name: "Compare accommodation" })
+        .waitFor();
       await page.reload();
       await page
         .getByRole("heading", { name: "Compare accommodation" })

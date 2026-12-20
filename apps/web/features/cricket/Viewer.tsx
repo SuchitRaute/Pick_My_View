@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import * as T from "three/webgpu";
+import { renderScale } from "../../../../packages/renderer/performance";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import {
   fieldInclination,
@@ -25,9 +26,11 @@ type Props = {
 };
 export default function Viewer(props: Props) {
   const host = useRef<HTMLDivElement>(null),
-    latest = useRef(props);
+    latest = useRef(props),
+    wake = useRef<(() => void) | null>(null);
   useEffect(() => {
     latest.current = props;
+    wake.current?.();
   }, [props]);
   useEffect(() => {
     const el = host.current;
@@ -67,6 +70,10 @@ export default function Viewer(props: Props) {
       };
       renderer.onDeviceLost = lost;
       renderer.domElement.addEventListener("webglcontextlost", lost);
+      scene.traverse((object) => {
+        object.updateMatrix();
+        object.matrixAutoUpdate = false;
+      });
       const camera = new T.PerspectiveCamera(53, 1, 0.08, 2000),
         other = camera.clone();
       camera.position.set(119, 103, 126);
@@ -101,7 +108,10 @@ export default function Viewer(props: Props) {
       function cancel(e: PointerEvent) {
         contacts.delete(e.pointerId);
         tap = null;
-        hovered = null;
+        if (hovered !== null) {
+          hovered = null;
+          wake.current?.();
+        }
       }
       function up(e: PointerEvent) {
         const select =
@@ -122,10 +132,12 @@ export default function Viewer(props: Props) {
           tap = null;
         if (latest.current.seat || e.buttons) return;
         const result = hit(e);
+        const previous = hovered;
         hovered =
           result?.instanceId !== undefined
             ? seats[result.instanceId].stand
             : (result?.object.userData.stand ?? null);
+        if (previous !== hovered) wake.current?.();
         renderer.domElement.style.cursor = result ? "pointer" : "grab";
       }
       const canvas = renderer.domElement;
@@ -169,7 +181,7 @@ export default function Viewer(props: Props) {
           .copy(controls.target)
           .add(offset.setFromSpherical(spherical));
         controls.update();
-        dirty = true;
+        wake.current?.();
       }
       canvas.addEventListener("keydown", cameraKey);
       canvas.addEventListener("pointercancel", cancel);
@@ -181,18 +193,34 @@ export default function Viewer(props: Props) {
         height = 1,
         scale = Math.min(window.devicePixelRatio, 1.5);
       let dirty = true;
-      controls.addEventListener("change", () => {
-        dirty = true;
-      });
+      controls.addEventListener("change", () => wake.current?.());
+      let visible = true,
+        appliedScale = 0,
+        appliedWidth = 0,
+        appliedHeight = 0;
       const resize = () => {
         dirty = true;
+        wake.current?.();
         width = Math.max(1, container.clientWidth);
         height = Math.max(1, container.clientHeight);
-        renderer.setPixelRatio(scale);
-        renderer.setSize(width, height);
+        if (
+          appliedScale !== scale ||
+          appliedWidth !== width ||
+          appliedHeight !== height
+        ) {
+          renderer.setDrawingBufferSize(width, height, scale);
+          appliedWidth = width;
+          appliedHeight = height;
+          appliedScale = scale;
+        }
       };
       const observer = new ResizeObserver(resize);
       observer.observe(container);
+      const visibility = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) wake.current?.();
+      });
+      visibility.observe(container);
       resize();
       const dest = new T.Vector3(),
         target = new T.Vector3(),
@@ -225,9 +253,15 @@ export default function Viewer(props: Props) {
         warmUntil = 0,
         measuredMs = 0;
       const direction = new T.Spherical();
+      let running = false;
+      const pause = () => {
+        if (running) void renderer.setAnimationLoop(null);
+        running = false;
+        last = 0;
+      };
       const draw = (now: number) => {
-        if (document.hidden) {
-          last = 0;
+        if (document.hidden || !visible) {
+          pause();
           dirty = true;
           return;
         }
@@ -239,7 +273,7 @@ export default function Viewer(props: Props) {
           elapsed >= 1 &&
           !tracing
         ) {
-          last = 0;
+          pause();
           return;
         }
         const interval = last ? now - last : 0;
@@ -251,10 +285,8 @@ export default function Viewer(props: Props) {
           }
         }
         if (previousProps?.quality !== latest.current.quality) {
-          scale = Math.min(
-            window.devicePixelRatio,
-            latest.current.quality === "low" ? 0.75 : 1.5,
-          );
+          scale = renderScale(latest.current.quality, devicePixelRatio, 1.5);
+          sample = slow = fast = 0;
           resize();
         }
         previousProps = latest.current;
@@ -268,7 +300,7 @@ export default function Viewer(props: Props) {
         if (latest.current.quality === "auto" && dt > 0 && ++sample === 120) {
           const next =
             slow > 60
-              ? Math.max(0.65, scale - 0.15)
+              ? Math.max(Math.min(devicePixelRatio, 1), scale - 0.15)
               : fast > 110
                 ? Math.min(1.5, window.devicePixelRatio, scale + 0.05)
                 : scale;
@@ -413,9 +445,21 @@ export default function Viewer(props: Props) {
           }
         }
       };
+      const invalidate = () => {
+        dirty = true;
+        if (!running && !disposed && visible && !document.hidden) {
+          running = true;
+          void renderer.setAnimationLoop(draw);
+        }
+      };
+      wake.current = invalidate;
+      document.addEventListener("visibilitychange", invalidate);
       cleanup = () => {
-        void renderer.setAnimationLoop(null);
+        wake.current = null;
+        document.removeEventListener("visibilitychange", invalidate);
+        pause();
         observer.disconnect();
+        visibility.disconnect();
         controls.dispose();
         canvas.removeEventListener("keydown", cameraKey);
         canvas.removeEventListener("pointercancel", cancel);
@@ -438,7 +482,7 @@ export default function Viewer(props: Props) {
         renderer.dispose();
         canvas.remove();
       };
-      await renderer.setAnimationLoop(draw);
+      invalidate();
     }
     start(el).catch(() => {
       if (!disposed) latest.current.onFail();

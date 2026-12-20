@@ -1,10 +1,14 @@
+import { renderScale } from "../packages/renderer/performance";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { cinema } from "../packages/renderer/cinema";
 import { eventRoom } from "../packages/renderer/event-room";
 import { vesselRoom } from "../packages/renderer/vessel-room";
 import { cabinRoom } from "../packages/renderer/cabin-room";
-import type { Environment } from "../packages/renderer/environment";
+import {
+  sameSurroundings,
+  type Environment,
+} from "../packages/renderer/environment";
 import { halls, shows } from "../packages/movies/catalogue";
 import { layout } from "../packages/movies/seating";
 import { events } from "../packages/entertainment/catalogue";
@@ -72,4 +76,31 @@ test("matched transport cameras preserve deck, tier and orientation", () => {
     assert.ok(scene.eyes[1].at[1] > scene.eyes[0].at[1]);
     assert.equal(scene.eyes[2].yaw, Math.PI);
   }
+});
+
+test("eye changes reuse the complete room while visible scene edits invalidate it", () => {
+  const show = shows.find((s) => s.venue === halls[0].id)!;
+  const seats = layout(halls[0], show);
+  const first = cinema(seats, [seats[0]], show.film);
+  const pair = cinema(seats, [seats[1], seats[2]], show.film);
+  assert.ok(sameSurroundings(first, pair));
+  assert.equal(sameSurroundings(first, { ...pair, sky: "#ffffff" }), false);
+  assert.equal(sameSurroundings(first, { ...pair, screen: undefined }), false);
+  assert.equal(
+    sameSurroundings(first, cinema(seats, [seats[0]], "other")),
+    false,
+  );
+  pair.blocks[0].size[1] += 0.01;
+  assert.equal(sameSurroundings(first, pair), false);
+});
+
+test("graphics modes preserve native resolution at DPR one and expose reversible high-DPI sampling", () => {
+  for (const mode of ["auto", "high", "low"] as const)
+    assert.equal(renderScale(mode, 1, 1.6), 1);
+  assert.deepEqual(
+    (["auto", "low", "high", "auto"] as const).map((mode) =>
+      renderScale(mode, 3, 1.6),
+    ),
+    [1.6, 1, 3, 1.6],
+  );
 });

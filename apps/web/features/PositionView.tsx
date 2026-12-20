@@ -1,5 +1,6 @@
 "use client";
 import "./position-view.css";
+import { RenderPreference, useRenderMode } from "./RenderPreference";
 import { useEffect, useRef, useState } from "react";
 import {
   loadEnvironment,
@@ -8,6 +9,8 @@ import {
 import type { mountEnvironment } from "../../../packages/renderer/environment-view";
 
 export function PositionView({ model }: { model: PositionRequest }) {
+  const mode = useRenderMode();
+  const latestMode = useRef(mode);
   const canvas = useRef<HTMLCanvasElement>(null),
     host = useRef<HTMLDivElement>(null);
   const engine = useRef<ReturnType<typeof mountEnvironment> | null>(null);
@@ -15,26 +18,38 @@ export function PositionView({ model }: { model: PositionRequest }) {
   const [open, setOpen] = useState(false),
     [failed, setFailed] = useState(false);
   useEffect(() => {
+    latestMode.current = mode;
+    engine.current?.setMode(mode);
+  }, [mode]);
+  useEffect(() => {
     const target = canvas.current;
     if (!target || !open) return;
-    let active = true;
     const lost = () => setFailed(true);
     target.addEventListener("webglcontextlost", lost);
+    return () => {
+      target.removeEventListener("webglcontextlost", lost);
+      engine.current?.dispose();
+      engine.current = null;
+    };
+  }, [open, failed]);
+  useEffect(() => {
+    const target = canvas.current;
+    if (!target || !open || failed) return;
+    let active = true;
     Promise.all([
       import("../../../packages/renderer/environment-view"),
       loadEnvironment(model),
     ])
       .then(([{ mountEnvironment }, scene]) => {
-        if (active) engine.current = mountEnvironment(target, scene);
+        if (!active || engine.current?.moveTo(scene)) return;
+        engine.current?.dispose();
+        engine.current = mountEnvironment(target, scene, latestMode.current);
       })
       .catch(() => {
         if (active) setFailed(true);
       });
     return () => {
       active = false;
-      target.removeEventListener("webglcontextlost", lost);
-      engine.current?.dispose();
-      engine.current = null;
     };
   }, [model, open, failed]);
   return (
@@ -104,6 +119,7 @@ export function PositionView({ model }: { model: PositionRequest }) {
       )}
       {open && !failed && (
         <>
+          <RenderPreference />{" "}
           <button onClick={() => engine.current?.reset()}>Reset view</button>{" "}
           <button
             onClick={() => {

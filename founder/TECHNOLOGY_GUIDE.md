@@ -67,3 +67,5 @@ The [foundation-first strategy](../docs/MASTER_PROJECT_DOCUMENT.md#foundation-fi
 A perspective camera projects nearby objects larger. Matching the lens across two seats lets guests compare the effect of changing position.
 
 The position viewer draws two views in one canvas. Each camera stays at its own position while the same turn and lens apply to both. The recordings show this on desktop and stacked mobile layouts.
+
+A graphics adapter draws the image. A browser can also draw it in software on the CPU. Both can produce the same 34,519 stadium triangles while taking different amounts of time. A frame-time percentile describes how often a frame misses a time budget. At 60 Hz each refresh is about 16.7 ms, while at 240 Hz it is about 4.2 ms.

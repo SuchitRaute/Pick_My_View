@@ -90,3 +90,7 @@ The validated implementation is 6e3015a on main. The evidence commit immediately
 18 December 2026 · Scope freeze published at c0b507e after 51 tests and both TypeScript checks passed. The founder attachment archived as docs/prompts/2026-12-18-immersive-correction.md requires seven independent domain qualifications before Phase 2.8 can be considered. Cricket has a perspective renderer and matched cameras. Movies, Entertainment, Railways, Buses, Airlines and Cruises & Yachts entered this correction with illustrative previews. All seven corrective acceptance decisions are open.
 
 18 December 2026 · The [seven-domain production review](design/IMMERSIVE_CORRECTION.md) records the interactive 3D prototype decisions, matched comparisons and synthetic geometry limits. Phase 2.8 awaits separate founder authorization.
+
+20 December 2026 · On the retained production builds, all eight paired WebGL framebuffer captures matched exactly. Each candidate seat switch retained the canvas and created zero geometry buffers. The DPR 2 preference persistence and drawing-buffer dimension checks passed. Physical high-refresh qualification remains pending.
+
+The 144 Hz comparison passed all 48 matched timing cases. The candidate rendered 143.8–144.0 frames per second in the 30-second paired-camera samples. A repeat of the Cricket comparison measured the same median 1% low on both builds (130.2 FPS). These are browser submission measurements. Physical presentation, thermal and sustained 240 FPS qualification remain open. [Results](design/RENDER_PERFORMANCE.md)

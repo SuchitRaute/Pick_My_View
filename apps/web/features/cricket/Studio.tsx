@@ -1,4 +1,5 @@
 "use client";
+import { RenderPreference, useRenderMode } from "../RenderPreference";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -52,7 +53,7 @@ export default function Studio({
   }, []);
   const [overview, setOverview] = useState(false);
   const [reset, setReset] = useState(0);
-  const [quality, setQuality] = useState<"auto" | "low" | "high">("auto");
+  const quality = useRenderMode();
   const [fov, setFov] = useState(53);
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(Boolean(initial)),
@@ -320,17 +321,7 @@ export default function Studio({
                   Toggle fullscreen
                 </button>
               )}
-              <label>
-                Graphics{" "}
-                <select
-                  value={quality}
-                  onChange={(e) => setQuality(e.target.value as typeof quality)}
-                >
-                  <option value="auto">Auto</option>
-                  <option value="low">Low</option>
-                  <option value="high">High</option>
-                </select>
-              </label>
+              <RenderPreference />
               <label>
                 Lens{" "}
                 <select

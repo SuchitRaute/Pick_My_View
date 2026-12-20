@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PositionView } from "../../../../../features/PositionView";
 import { cabinRequest } from "../../../../../../../packages/renderer/position-request";
 import { notFound } from "next/navigation";
@@ -151,7 +152,8 @@ export default async function Cabin({
                   {j.current
                     .filter((v) => v.deck === deck && v.row === row)
                     .map((seat) => (
-                      <a
+                      <Link
+                        prefetch={false}
                         key={seat.id}
                         className={[
                           "seat",
@@ -182,7 +184,7 @@ export default async function Cabin({
                               : best.some((b) => b.id === seat.id)
                                 ? " ★"
                                 : ""}
-                      </a>
+                      </Link>
                     ))}
                 </div>
               ))}

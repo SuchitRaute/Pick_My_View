@@ -54,3 +54,5 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 18 December · A passing selection test proves the chosen seat ID. A recording of two seat positions checks what the guest actually sees.
 
 18 December 2026 · Comparing three adjacent airline seats exposed the position of the door more clearly than inspecting one picture. Checking individual yacht categories exposed a furnishing error that automated navigation passed.
+
+18 December 2026 · In an interview, explain the controls in a graphics experiment. Keeping the stadium fixed exposed the adapter difference. Recording the display mode also matters because this machine changed cadence partway through an earlier benchmark.

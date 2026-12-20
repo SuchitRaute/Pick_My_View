@@ -46,3 +46,5 @@ The [sports quality audit](../docs/design/PHASE_02_06.md) explains what was chec
 The [founder correction](../docs/prompts/2026-12-18-immersive-correction.md) defines the new seven-domain visual checks.
 
 [Seven-domain interactive preview review](../docs/design/IMMERSIVE_CORRECTION.md) includes the production comparisons and what remains for hardware qualification.
+
+[Why the same stadium measured two different speeds](../docs/design/RENDER_PERFORMANCE.md) · [Phase 2 explanation](PHASE_02_EXPLAINED.md)
