@@ -34,3 +34,5 @@ Phase 2.7.5 Airline milestones and evidence are recorded in the [Airline handove
 20 December 2026 · Phase 2.8 prototype acceptance passed across seven domains, including personalized discovery, feedback and 48 matched rendering cases. See the [implementation and acceptance record](../design/PHASE_02_08.md). Phase 2.9 requires separate authorization.
 
 Phase 2.9 booking journey interfaces are founder-authorized. The [phase record](../design/PHASE_02_09.md) owns acceptance. Phase 2.10 requires separate authorization.
+
+20 December 2026 · The [Phase 2.10 frontend integration record](../design/PHASE_02_10.md) tracks acceptance across the frozen seven domains. Phase 2.11 requires a separate founder decision and owns collision-safe cinematic entry and final frontend qualification.

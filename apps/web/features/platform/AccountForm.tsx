@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, LockKeyhole, ScanEye } from "lucide-react";
 import { Button, Field } from "../../../../packages/ui/controls";
-import { changeDemo } from "./Member";
+import { changeDemo } from "./session";
 import { sample, validateSample, verifyCode, type Method } from "./demo";
 export type Entry = "login" | "register" | "forgot";
 type Step = Entry | "otp" | "reset" | "google" | "done";
@@ -38,7 +38,12 @@ export default function AccountForm({ entry }: { entry: Entry }) {
     setRevealFields((n) => n + 1);
   };
   function finish() {
-    if (entry !== "forgot") changeDemo((s) => ({ ...s, member: true }));
+    if (entry !== "forgot")
+      changeDemo((s) => ({
+        ...s,
+        member: true,
+        preference: s.member ? s.preference : "Any seat",
+      }));
     move("done");
   }
   function fill() {

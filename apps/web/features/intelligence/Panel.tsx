@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { useDemo } from "../platform/Member";
+import { useDemo } from "../platform/session";
 import {
   defaults,
   interpret,

@@ -153,6 +153,15 @@ export async function voyageJourneys(browser, origin, viewerScripts) {
       await link("Resume your last selection").click();
       assert.equal(new URL(page.url()).searchParams.get("pick"), pick);
       await page.getByRole("region", { name: "Selected position" }).waitFor();
+      await page.goto(origin + "/account/login");
+      await page.getByRole("button", { name: "Continue with Google" }).click();
+      await page
+        .getByRole("button", { name: "Continue as demo member" })
+        .click();
+      await page.getByRole("heading", { name: "Demo complete" }).waitFor();
+      await page.goto(origin + "/" + domain);
+      await page.waitForLoadState("networkidle");
+      assert.equal(await link("Resume your last selection").count(), 0);
       assert.deepEqual(errors, []);
     } finally {
       await ctx.close();

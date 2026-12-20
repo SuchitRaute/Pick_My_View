@@ -17,7 +17,13 @@ import {
   TrainFront,
   Trophy,
 } from "lucide-react";
-import { categories, category, cities, type Experience } from "./catalogue";
+import {
+  categories,
+  category,
+  cities,
+  domainHref,
+  type Experience,
+} from "./catalogue";
 import { MemberLink, Save } from "./Member";
 const icons = {
   sports: Trophy,
@@ -70,19 +76,7 @@ export function PlatformHeader() {
               <a href="/discover">Search experiences</a>
               <a href="/discover#city">Choose city</a>
               {categories.map((d) => (
-                <a
-                  key={d.slug}
-                  href={
-                    d.slug === "movies" ||
-                    d.slug === "entertainment" ||
-                    d.slug === "railways" ||
-                    d.slug === "buses" ||
-                    d.slug === "airlines" ||
-                    d.slug === "cruises"
-                      ? "/" + d.slug
-                      : "/domains/" + d.slug
-                  }
-                >
+                <a key={d.slug} href={domainHref(d.slug)}>
                   {d.name}
                 </a>
               ))}
@@ -124,16 +118,7 @@ export function DomainNav({ active }: { active?: string }) {
           <a
             aria-current={active === d.slug ? "page" : undefined}
             key={d.slug}
-            href={
-              d.slug === "movies" ||
-              d.slug === "entertainment" ||
-              d.slug === "railways" ||
-              d.slug === "buses" ||
-              d.slug === "airlines" ||
-              d.slug === "cruises"
-                ? "/" + d.slug
-                : "/domains/" + d.slug
-            }
+            href={domainHref(d.slug)}
           >
             <Icon
               size={20}

@@ -70,3 +70,6 @@ The 144 Hz comparison passed all 48 matched timing cases. The candidate rendered
 
 20 December 2026 · Phase 2.9 booking validation resumed from a6baf32. The shared review desk is implemented across seven domains. The [phase record](../docs/design/PHASE_02_09.md) distinguishes verified journeys from outstanding checks.
 Phase 2.9 prototype acceptance passed. The browser exercised all seven domains, including separate Cruise and Yacht fixtures. All 66 automated tests and all 48 timing cases passed. Phase 2.10 awaits a founder decision.
+
+20 December 2026 · The Phase 2.10 reviewed build passed all 66 automated tests. The [acceptance record](../docs/design/PHASE_02_10.md) tracks the additional production browser and rendering gates.
+All seven booking domains and eight assistant fixtures passed in production. The reviewed scenes matched eight reference images, and all 48 timing cases passed. Phase 2.10 is ready for handover.

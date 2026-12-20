@@ -20,3 +20,5 @@ Across the seven domains, active rendering follows the native presentation clock
 20 December 2026 · Phase 2.8 is founder-authorized and in validation. Resume from the [implementation and acceptance record](../design/PHASE_02_08.md). Phase 2.9 requires separate authorization.
 
 For work after Phase 2.8, inspect the [booking phase decision](../design/PHASE_02_09.md), its evidence and Git HEAD. Preserve quote validation, expiry, simulated support and return-to-selection behavior across all seven domains.
+
+When resuming after Phase 2.10, verify the [integration evidence](../design/PHASE_02_10.md) against the candidate build and lockfile. Preserve provider restoration, identity-scoped voyage links, quota-failure sign-out and shared Cricket navigation. Obtain founder authorization before Phase 2.11.

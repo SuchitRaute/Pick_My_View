@@ -122,3 +122,7 @@ The final Phase 2.8 check compared the same seat views at the same pixel sizes. 
 ### Phase 2.9 booking review
 
 A traveler can review the modeled fare and select a demo desk. For example, a Cricket seat priced at ₹1,550 remains linked to that seat when the traveler opens the simulated receipt. An expired offer sends the traveler back through review. The [phase record](../docs/design/PHASE_02_09.md) tracks validation. In an interview, explain why the provider would need to recheck availability before a real transaction.
+
+### Phase 2.10 integration review
+
+A traveler can select a demo desk on a Cricket quote and reload before confirming. The same desk stays selected. A guest can resume a voyage, while a newly signed-in member sees their own journey. The [reviewed production evidence](../docs/design/PHASE_02_10.md) records the checks. Interview exercise: explain how a reload tests persistence and why browser frames alone cannot establish what a person saw on a physical display.

@@ -39,3 +39,5 @@ Across the seven domains, active rendering follows the native presentation clock
 20 December 2026 · Phase 2.8 prototype acceptance passed across seven domains, including personalized discovery, feedback and 48 matched rendering cases. See the [implementation and acceptance record](docs/design/PHASE_02_08.md). Phase 2.9 requires separate authorization.
 
 Resume Phase 2.9 from the [booking acceptance record](docs/design/PHASE_02_09.md) and the [20 December validation instruction](docs/prompts/2026-12-20-phase-2-9-resume.md). Verify the candidate and its evidence against the index before reusing either. Phase 2.10 requires a separate founder decision.
+
+Resume Phase 2.10 from the [integration acceptance record](docs/design/PHASE_02_10.md) and [20 December resume instruction](docs/prompts/2026-12-20-phase-2-10-resume.md). Verify the staged source, build identity and gate outcomes before reusing evidence. Phase 2.11 requires separate founder approval.

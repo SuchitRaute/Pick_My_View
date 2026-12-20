@@ -99,3 +99,6 @@ The 144 Hz comparison passed all 48 matched timing cases. The candidate rendered
 
 20 December 2026 · Phase 2.9 resumed from a6baf32. The interrupted candidate contained every indexed source file. The original smoke log ended at Cricket canvas startup. The full Chromium rerun exposed a booking test locator ambiguity and an Airline contrast issue. See the [booking acceptance record](design/PHASE_02_09.md) for the current decision.
 The [Phase 2.9 acceptance decision](design/PHASE_02_09.md#acceptance-decision) passed all eight fixture journeys and 48 matched timing cases. Resume from the Phase 2.9 booking acceptance commit on main. Phase 2.10 awaits separate authorization.
+
+20 December 2026 · Phase 2.10 resumed from published 9a1e1d1. The reviewed application is build H2Cijvni5AUERZgBA8P5H from index tree 5076b8ce45d9923335d70870c79467b2f98106e1. The [integration record](design/PHASE_02_10.md) owns the acceptance decision and evidence.
+Phase 2.10 passed the production journeys, responsive Chromium and Edge lab, eight framebuffer pairs and all 48 matched timing cases. The Phase 2.10 acceptance commit on main is the two-account handover. The next phase requires founder approval.

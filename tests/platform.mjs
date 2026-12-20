@@ -134,7 +134,16 @@ export async function platformJourney(browser, origin) {
     .getByRole("link", { name: "Matchday at Wankhede", exact: true })
     .waitFor();
   await visit("/profile");
+  await page.evaluate(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("Storage quota reached", "QuotaExceededError");
+    };
+  });
+  await page.getByLabel("Seat preference").selectOption("Near an aisle");
+  await page.getByText("Current preference · Near an aisle").waitFor();
   await button("Sign out and clear demo data").click();
+  await heading("Guest profile").waitFor();
+  await page.reload();
   await heading("Guest profile").waitFor();
   await visit("/favorites");
   await heading("Your list starts here").waitFor();

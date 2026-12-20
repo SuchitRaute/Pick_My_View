@@ -82,3 +82,5 @@ IMM-07 · Each applicable position in each approved domain requires an eye-level
 20 December 2026 · Phase 2.8 prototype acceptance passed across seven domains, including personalized discovery, feedback and 48 matched rendering cases. See the [implementation and acceptance record](../design/PHASE_02_08.md). Phase 2.9 requires separate authorization.
 
 Phase 2.9 exercises F13–F14 through quote review, explicit provider choice, interruption, expiry and simulated receipt restoration. The [booking gate register](../design/PHASE_02_09.md) tracks the eight fixtures and checks for accessibility, state recovery and rendering.
+
+Phase 2.10 links F12–F14, F17, N01, N08, N09, N12 and IMM-07 to [prototype integration and performance evidence](../design/PHASE_02_10.md). Physical rendering, observed usability, spoken accessibility and production provider acceptance retain their existing gates.

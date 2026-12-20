@@ -8,6 +8,9 @@ export const categories = [
   { slug: "cruises", name: "Cruises & Yachts" },
 ] as const;
 export type Domain = (typeof categories)[number]["slug"];
+export function domainHref(domain: Domain) {
+  return domain === "sports" ? "/domains/sports" : "/" + domain;
+}
 export const cities = [
   "Mumbai",
   "Kolkata",

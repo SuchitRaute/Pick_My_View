@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
-import { useDemo } from "../platform/Member";
+import { useDemo } from "../platform/session";
 import {
   quoteKey,
   restoreReceipt,
@@ -58,7 +58,11 @@ function ProviderDesk({
     try {
       const offerKey = storageKey + ".offer";
       const storedOffer = sessionStorage.getItem(offerKey);
-      let draft: { quote?: string; expires?: number } | null = null;
+      let draft: {
+        quote?: string;
+        expires?: number;
+        provider?: Provider;
+      } | null = null;
       if (storedOffer !== null) {
         try {
           draft = JSON.parse(storedOffer);
@@ -75,6 +79,8 @@ function ProviderDesk({
             ? draft.expires
             : now;
         setExpired(deadline.current <= now);
+        if (draft.provider && providers.includes(draft.provider))
+          setProvider(draft.provider);
       } else {
         sessionStorage.setItem(
           offerKey,
@@ -176,7 +182,25 @@ function ProviderDesk({
             Booking provider
             <select
               value={provider}
-              onChange={(e) => setProvider(e.target.value as Provider)}
+              disabled={!ready}
+              onChange={(e) => {
+                const next = e.target.value as Provider;
+                setProvider(next);
+                try {
+                  sessionStorage.setItem(
+                    storageKey + ".offer",
+                    JSON.stringify({
+                      quote: signature,
+                      expires: deadline.current,
+                      provider: next,
+                    }),
+                  );
+                } catch {
+                  setMessage(
+                    "Keep this page open to retain your provider choice.",
+                  );
+                }
+              }}
             >
               {providers.map((p) => (
                 <option key={p}>{p}</option>

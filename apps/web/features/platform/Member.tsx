@@ -1,7 +1,7 @@
 "use client";
-import { useSyncExternalStore } from "react";
+import { useDemo, changeDemo } from "./session";
 import { Heart, UserRound } from "lucide-react";
-import { blank, readDemo, type DemoState } from "./demo";
+import { blank } from "./demo";
 import { savedRail } from "../../../../packages/railways/titles";
 import { savedVoyage } from "../../../../packages/voyages/catalogue";
 import { savedAir } from "../../../../packages/airlines/titles";
@@ -9,35 +9,14 @@ import { savedBus } from "../../../../packages/buses/titles";
 import { savedEvent } from "../../../../packages/entertainment/titles";
 import { savedFilm } from "../../../../packages/movies/titles";
 import { experience } from "./catalogue";
-const key = "pickmyview.demo.v1";
-let memory: string | null = null;
-function snapshot() {
-  try {
-    return sessionStorage.getItem(key) ?? memory;
-  } catch {
-    return memory;
-  }
-}
-function subscribe(fn: () => void) {
-  window.addEventListener("pmv-demo", fn);
-  return () => window.removeEventListener("pmv-demo", fn);
-}
-export function useDemo() {
-  return readDemo(useSyncExternalStore(subscribe, snapshot, () => null));
-}
-export function changeDemo(update: (s: DemoState) => DemoState) {
-  memory = JSON.stringify(update(readDemo(snapshot())));
-  try {
-    sessionStorage.setItem(key, memory);
-  } catch {}
-  window.dispatchEvent(new Event("pmv-demo"));
-}
 function clearDemoSession() {
   try {
+    sessionStorage.removeItem("pickmyview.demo.v1");
     for (const key of Object.keys(sessionStorage)) {
       if (
         key.startsWith("pmv.assistant.v1.") ||
-        key.startsWith("pmv.booking.v1.")
+        key.startsWith("pmv.booking.v1.") ||
+        key.startsWith("pickmyview.voyage.")
       )
         sessionStorage.removeItem(key);
     }

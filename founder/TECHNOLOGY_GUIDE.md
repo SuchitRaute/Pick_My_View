@@ -73,3 +73,5 @@ A graphics adapter draws the image. A browser can also draw it in software on th
 The Phase 2.8 assistant uses a TypeScript rule engine. It looks up supported phrases, lets the traveler edit their meaning, and ranks entries in the fictional inventory. Session storage holds explicitly saved preferences on the device.
 
 The booking quote groups the experience, selected places, party size and itemized price into one record. When a receipt is reopened, the shared booking screen compares its saved quote with the current one. Browser session storage keeps this local demo available across a reload.
+
+**Session storage.** The demo uses one browser tab to remember the selected booking desk. Each quote has a deadline. A failed storage write leaves the current page usable, and signing out removes the stored identity before trying to save a blank profile.

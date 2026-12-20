@@ -597,6 +597,8 @@
     padding: 0.5rem;
   }
   .mobile-menu nav a {
+    min-height: 2.75rem;
+    align-content: center;
     text-decoration: none;
     color: var(--text);
     display: block;

@@ -17,6 +17,14 @@ export async function reviewProvider(page, domain, inline = false) {
     await desk.getByRole("button", { name: "Refresh review" }).click();
   }
   await desk.getByLabel("Booking provider").selectOption("Demo referral desk");
+  if (domain === "cricket") {
+    await page.reload();
+    await page.waitForFunction(
+      () =>
+        document.querySelector(".pmv-provider select")?.value ===
+        "Demo referral desk",
+    );
+  }
   await desk.getByRole("button", { name: "Cancel handoff" }).click();
   await desk.getByText(/Handoff cancelled/).waitFor();
   await desk.getByText("Try an interrupted handoff", { exact: true }).click();

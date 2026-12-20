@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useSyncExternalStore } from "react";
 import { sailings, type Domain } from "../../../../packages/voyages/catalogue";
-const key = (domain: Domain) => "pickmyview.voyage." + domain;
+import { currentMember } from "../platform/session";
+const key = (domain: Domain) =>
+  "pickmyview.voyage." + (currentMember() ? "member." : "guest.") + domain;
 export function RememberVoyage({
   domain,
   href,
@@ -20,7 +22,11 @@ export function RememberVoyage({
 }
 function read(domain: Domain) {
   try {
-    const raw = sessionStorage.getItem(key(domain));
+    const raw =
+      sessionStorage.getItem(key(domain)) ??
+      (currentMember()
+        ? null
+        : sessionStorage.getItem("pickmyview.voyage." + domain));
     if (!raw) return null;
     const url = new URL(raw, location.origin);
     if (
@@ -38,7 +44,11 @@ function read(domain: Domain) {
 }
 function subscribe(listener: () => void) {
   window.addEventListener("pageshow", listener);
-  return () => window.removeEventListener("pageshow", listener);
+  window.addEventListener("pmv-demo", listener);
+  return () => {
+    window.removeEventListener("pageshow", listener);
+    window.removeEventListener("pmv-demo", listener);
+  };
 }
 export function ResumeVoyage({ domain }: { domain: Domain }) {
   const href = useSyncExternalStore(

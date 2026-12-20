@@ -1,0 +1,7 @@
+
+> check:render
+> node tests/render-regression.mjs docs/design/evidence/phase-02-09/matched-candidate.json test-results/render-performance/report.json
+
+{
+  "investigate": []
+}

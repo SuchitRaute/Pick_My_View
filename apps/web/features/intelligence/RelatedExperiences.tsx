@@ -1,6 +1,6 @@
 "use client";
 
-import { useDemo } from "../platform/Member";
+import { useDemo } from "../platform/session";
 import { experience, type Experience } from "../platform/catalogue";
 
 export function RelatedExperiences({
