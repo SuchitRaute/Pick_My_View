@@ -1,3 +1,4 @@
+import { RelatedExperiences } from "../../../features/intelligence/RelatedExperiences";
 import {
   Cards,
   DomainNav,
@@ -25,6 +26,7 @@ export default async function Discover({
         Find a venue, city or seat study in the demo catalogue.
       </Intro>
       <SearchForm {...f} />
+      <RelatedExperiences items={items} />
       <div className="section-line">
         <h2>
           {items.length} {items.length === 1 ? "experience" : "experiences"}

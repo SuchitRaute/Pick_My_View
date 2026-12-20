@@ -1,0 +1,41 @@
+Preference apply to next frame cricket {"samples":20,"medianMs":16.5,"p95Ms":17.19999998807907,"heapDeltaBytes":1517435}
+Assistant preference and inspect journey passed cricket
+Preference apply to next frame movies {"samples":20,"medianMs":16.700000047683716,"p95Ms":17.399999976158142,"heapDeltaBytes":2256036}
+Assistant preference and inspect journey passed movies
+Preference apply to next frame airlines {"samples":20,"medianMs":16.69999998807907,"p95Ms":17.599999964237213,"heapDeltaBytes":-8936032}
+Assistant preference and inspect journey passed airlines
+Preference apply to next frame cruises {"samples":20,"medianMs":16.69999998807907,"p95Ms":16.899999976158142,"heapDeltaBytes":-22940375}
+Assistant preference and inspect journey passed cruises
+Preference apply to next frame yachts {"samples":20,"medianMs":16.69999998807907,"p95Ms":16.899999976158142,"heapDeltaBytes":1881348}
+Assistant preference and inspect journey passed yachts
+Preference apply to next frame buses {"samples":20,"medianMs":16.600000023841858,"p95Ms":16.80000001192093,"heapDeltaBytes":2084428}
+Assistant preference and inspect journey passed buses
+Preference apply to next frame railways {"samples":20,"medianMs":16.69999998807907,"p95Ms":16.900000035762787,"heapDeltaBytes":1997624}
+Assistant preference and inspect journey passed railways
+Preference apply to next frame entertainment {"samples":20,"medianMs":16.69999998807907,"p95Ms":16.900000035762787,"heapDeltaBytes":-23172246}
+Assistant preference and inspect journey passed entertainment
+Cold discovery { jsBytes: 150170, fontBytes: 75716, imageBytes: 25960, fcpMs: 52 }
+Platform routes, account simulations, saved state, responsive layouts, keyboard checks and axe passed.
+Cold studio { width: 390, jsBytes: 165845, fcpMs: 76, fontBytes: 75716 }
+Cold studio { width: 768, jsBytes: 165845, fcpMs: 76, fontBytes: 75716 }
+Cold studio { width: 1366, jsBytes: 165845, fcpMs: 72, fontBytes: 75716 }
+Movies routes, accessibility, state and recovery passed. Encoded JS bytes {"/movies":154496,"/movies/harbour-after-dark":154496,"/movies/shows/dock-0-0":167149}
+/airlines 152900 Airline encoded JS bytes
+/airlines/CD401 152900 Airline encoded JS bytes
+/airlines/CD401/cabin 159594 Airline encoded JS bytes
+/airlines/KS610/handoff 152900 Airline encoded JS bytes
+cruises /cruises 152469 encoded JS bytes
+cruises /cruises/konkan 158946 encoded JS bytes
+cruises handoff 158946 encoded JS bytes
+yachts /yachts 152469 encoded JS bytes
+yachts /yachts/lagoon 158946 encoded JS bytes
+yachts handoff 158946 encoded JS bytes
+/buses 156171 encoded JS bytes
+/buses/moon 159047 encoded JS bytes
+/buses/ridge/interior 165741 encoded JS bytes
+/buses/coral/handoff 159047 encoded JS bytes
+/railways 156094 encoded JS bytes
+/railways/deccan 156094 encoded JS bytes
+/railways/sabarmati/coach 162809 encoded JS bytes
+Entertainment journeys, axe, keyboard, reload, history and responsive checks passed. Encoded JS bytes {"/entertainment":155819,"/entertainment/afterlight":155819,"/entertainment/afterlight/tickets":165780,"/entertainment/river-radio/tickets":165780,"/entertainment/print-room/tickets":165780}
+Responsive, keyboard, comparison, handoff, accessibility and retry checks passed

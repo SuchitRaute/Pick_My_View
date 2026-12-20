@@ -1,0 +1,45 @@
+.pmv-assistant {
+  margin-block: 1rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.pmv-assistant summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.pmv-assistant section {
+  padding: 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.6rem;
+}
+.pmv-assistant fieldset {
+  min-width: 0;
+  margin-block: 0.75rem;
+}
+.pmv-assistant label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.35rem 0.6rem 0.35rem 0;
+}
+.pmv-assistant input,
+.pmv-assistant select {
+  max-width: 100%;
+  color: #102432;
+  background: #fff;
+}
+.pmv-assistant button,
+.pmv-assistant li a {
+  display: inline-block;
+  margin: 0.25rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.3rem;
+  border: 1px solid #779aa9;
+  background: #203743;
+  color: white;
+}
+.pmv-assistant :focus-visible {
+  outline: 3px solid #ef9f36;
+  outline-offset: 2px;
+}

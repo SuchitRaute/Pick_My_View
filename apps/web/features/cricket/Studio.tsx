@@ -1,4 +1,5 @@
 "use client";
+import { Assistant } from "../intelligence/Assistant";
 import { RenderPreference, useRenderMode } from "../RenderPreference";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
@@ -543,6 +544,39 @@ export default function Studio({
           <div>
             <p className="kicker">Seat assistant</p>
             <h2>Find seats together</h2>
+            <Assistant
+              inventory={() => ({
+                domain: "Cricket",
+                scope: revision,
+                title: match.venue,
+                priceLabel: "Illustrative seat price",
+                selected: [active?.id ?? "", pin?.id ?? ""],
+                places: seats.map((s) => ({
+                  id: s.id,
+                  label: label(s),
+                  eligible: s.available,
+                  accessible: s.stepFree,
+                  price: s.price,
+                  group: s.stand + "." + s.row,
+                  index: s.number,
+                  quality: s.view.score,
+                  detail:
+                    "Visibility " +
+                    s.view.score +
+                    "/100 · " +
+                    stands[s.stand] +
+                    " stand",
+                  facts: [
+                    ...(s.shade ? ["Shade"] : []),
+                    ...(s.view.factors.field === 1 ? ["Clear sightline"] : []),
+                  ],
+                })),
+              })}
+              inspect={(id) => {
+                const seat = seats.find((s) => s.id === id);
+                if (seat) pick(seat);
+              }}
+            />
             <p>
               Filter the demo by per-person budget, party size and seating
               needs. You can always pick a different seat.

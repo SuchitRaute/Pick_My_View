@@ -1,4 +1,5 @@
 "use client";
+import { Assistant } from "../intelligence/Assistant";
 import { useState, useSyncExternalStore, useRef, useEffect } from "react";
 import {
   Armchair,
@@ -17,6 +18,7 @@ import { cinemaRequest } from "../../../../packages/renderer/position-request";
 import { Price } from "../../../../packages/ui/content";
 import type { Hall, Show } from "../../../../packages/contracts/movies";
 import {
+  scope,
   priorities,
   recommend,
   perspective,
@@ -391,6 +393,40 @@ export function Auditorium({
           )}
           <section className="chair-rec" id="recommendations">
             <h2>Seat recommendations</h2>
+            <Assistant
+              inventory={() => ({
+                domain: "Movies",
+                scope: scope(show),
+                title,
+                priceLabel: "Illustrative seat price",
+                selected: [state.active, state.pin],
+                places: seats.map((s) => {
+                  const v = perspective(s);
+                  return {
+                    id: s.id,
+                    label: s.id + " · " + s.kind,
+                    price: s.price,
+                    eligible: s.available,
+                    accessible: s.kind === "Wheelchair space",
+                    group: s.row + "." + s.block,
+                    index: s.column,
+                    quality: v.score,
+                    detail:
+                      v.distance.toFixed(1) +
+                      " m to screen · " +
+                      v.horizontal.toFixed(1) +
+                      "° off centre · visibility " +
+                      v.score +
+                      "/100",
+                    facts: [
+                      ...(v.horizontal < 12 ? ["Central"] : []),
+                      ...(s.kind === "Premium" ? ["Premium"] : []),
+                    ],
+                  };
+                }),
+              })}
+              inspect={(id) => update({ ...state, active: id })}
+            />
             <p>
               Demo ranking uses available neighbours in one row and aisle block.
             </p>

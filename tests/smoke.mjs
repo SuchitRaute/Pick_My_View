@@ -1,3 +1,4 @@
+import { intelligenceJourney } from "./intelligence.mjs";
 import { entertainmentJourney } from "./entertainment.mjs";
 import { voyageJourneys } from "./voyages.mjs";
 import { airlineJourney } from "./airlines.mjs";
@@ -76,6 +77,7 @@ try {
     channel: process.env.PMV_BROWSER_CHANNEL || undefined,
   });
   await mkdir("test-results", { recursive: true });
+  await intelligenceJourney(browser, origin);
   await immersiveJourney(browser, origin);
   await cricketJourney(browser, origin);
   await platformJourney(browser, origin);

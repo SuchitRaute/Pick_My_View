@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PositionView } from "../PositionView";
+import { Assistant } from "../intelligence/Assistant";
 import { cabinRequest } from "../../../../packages/renderer/position-request";
 import { journey } from "../../../../packages/railways/journey";
 import {
@@ -223,6 +224,52 @@ export function Coach({
       )}
       <section className="rail-panel" id="preferences">
         <h2>Accommodation preferences</h2>
+        <Assistant
+          inventory={{
+            domain: "Railways",
+            fixedParty: s.count,
+            scope: s.scope,
+            title: offer.code + " coach",
+            priceLabel:
+              "Illustrative fare including ₹15. Berths are preferences; operational allocation is unknown.",
+            selected: [s.active?.id ?? "", s.pin?.id ?? ""],
+            places: s.places.map((p) => ({
+              id: p.id,
+              label: p.id + " · " + p.position,
+              price: offer.base + 15,
+              eligible:
+                offer.status === "Available" &&
+                offer.base + 15 <= s.budget &&
+                (!s.essential || p.level === 0),
+              group: p.bay + "." + p.level,
+              index: diagramAnchor(offer.code, p).column,
+              quality: comfort(p, s.pref).score,
+              detail:
+                offer.status +
+                " · " +
+                p.position +
+                " · bay " +
+                p.bay +
+                " · tier " +
+                p.level,
+              facts: [
+                ...(p.window ? ["Window"] : []),
+                ...(p.aisle ? ["Aisle"] : []),
+                ...(p.kind !== "Seat"
+                  ? [
+                      "Sleeper",
+                      p.position.toLowerCase().includes("lower")
+                        ? "Lower"
+                        : p.position.toLowerCase().includes("upper")
+                          ? "Upper"
+                          : "Middle",
+                    ]
+                  : []),
+              ],
+              href: s.link({ view: p.id }, "#view"),
+            })),
+          }}
+        />
         <Controls>
           {Object.entries({
             date,

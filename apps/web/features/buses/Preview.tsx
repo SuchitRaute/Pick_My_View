@@ -1,9 +1,11 @@
 import { PositionView } from "../PositionView";
+import { Assistant } from "../intelligence/Assistant";
 import { cabinRequest } from "../../../../packages/renderer/position-request";
 import {
   comfort,
   matches,
   wishes,
+  eligible,
   type Profile,
 } from "../../../../packages/buses/comfort";
 import { money, type Place } from "../../../../packages/buses/model";
@@ -119,6 +121,39 @@ export function Advisor({
   return (
     <section id="advisor" className="bus-panel">
       <h2>Find your place</h2>
+      <Assistant
+        inventory={{
+          domain: "Buses",
+          fixedParty: profile.party,
+          scope: s.revision,
+          title: "Bus interior",
+          priceLabel: "Seat or berth including the ₹20 fee",
+          selected: [s.active?.id ?? "", s.pin?.id ?? ""],
+          places: s.places.map((p) => ({
+            id: p.id,
+            label: p.id + " · " + p.kind,
+            price: p.price + 20,
+            eligible: eligible(p, profile),
+            accessible: p.accessible,
+            group: [p.deck, p.level, p.side, p.row].join("."),
+            index: p.x,
+            quality: comfort(p, s.t.bus.amenities).score,
+            detail: p.kind + " · deck " + p.deck + " · row " + p.row,
+            facts: [
+              ...(p.window ? ["Window"] : []),
+              ...(p.aisle ? ["Aisle"] : []),
+              ...(p.kind.includes("berth")
+                ? ["Sleeper", p.level ? "Upper" : "Lower"]
+                : []),
+              ...(p.kind === "Single berth" ? ["Privacy"] : []),
+            ],
+            href: s.href(
+              { view: p.id, deck: String(p.deck), level: String(p.level) },
+              "#view",
+            ),
+          })),
+        }}
+      />
       <form className="bus-form">
         {Array.from(s.base)
           .filter(

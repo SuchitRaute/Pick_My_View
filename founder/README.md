@@ -48,3 +48,5 @@ The [founder correction](../docs/prompts/2026-12-18-immersive-correction.md) def
 [Seven-domain interactive preview review](../docs/design/IMMERSIVE_CORRECTION.md) includes the production comparisons and what remains for hardware qualification.
 
 [Why the same stadium measured two different speeds](../docs/design/RENDER_PERFORMANCE.md) · [Phase 2 explanation](PHASE_02_EXPLAINED.md)
+
+The [Phase 2 explanation](PHASE_02_EXPLAINED.md) includes the Phase 2.8 recommendation example and pending qualification.

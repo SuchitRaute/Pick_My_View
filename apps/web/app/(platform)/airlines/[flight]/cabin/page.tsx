@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Assistant } from "../../../../../features/intelligence/Assistant";
 import { PositionView } from "../../../../../features/PositionView";
 import { cabinRequest } from "../../../../../../../packages/renderer/position-request";
 import { notFound } from "next/navigation";
@@ -316,6 +317,48 @@ export default async function Cabin({
       </section>
       <section>
         <h2>Recommended for this segment</h2>
+        <Assistant
+          inventory={{
+            domain: "Airlines",
+            scope: j.rev + "." + j.index,
+            title:
+              leg.family +
+              " · " +
+              s.cabin +
+              " · " +
+              leg.origin.city +
+              " to " +
+              leg.destination.city,
+            priceLabel: "Seat fee only; flight fare is separate",
+            fixedParty: s.passengers,
+            selected: [view.id, ...pinned],
+            places: j.current.map((p) => ({
+              id: p.id,
+              label: p.id + " · " + p.deck,
+              price: p.fee,
+              eligible: eligible(p, prefs),
+              group: [p.deck, p.row, p.block].join("."),
+              index: p.col,
+              quality: score(p).total,
+              detail:
+                p.position +
+                " cabin · " +
+                (p.aligned
+                  ? "aligned window"
+                  : p.window
+                    ? "offset window"
+                    : "interior position"),
+              facts: [
+                ...(p.window ? ["Window"] : []),
+                ...(p.aisle ? ["Aisle"] : []),
+                ...(!p.window && !p.aisle ? ["Middle"] : []),
+                ...(p.extra ? ["Extra legroom"] : []),
+                ...(p.privacy >= 0.8 ? ["Privacy"] : []),
+              ],
+              href: j.url({ view: p.id }),
+            })),
+          }}
+        />
         {best.length ? (
           <>
             <p>

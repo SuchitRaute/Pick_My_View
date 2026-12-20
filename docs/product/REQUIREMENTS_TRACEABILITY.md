@@ -78,3 +78,5 @@ IMM-07 · Each applicable position in each approved domain requires an eye-level
 18 December 2026 · The [seven-domain production review](../design/IMMERSIVE_CORRECTION.md) records the interactive 3D prototype decisions, matched comparisons and synthetic geometry limits. Phase 2.8 awaits separate founder authorization.
 
 **IMM-07 performance acceptance.** Across all seven domains, active interaction must follow the native refresh clock without an application FPS limit. Compare at equal sampling density, preserve independent camera anchors, and release or reuse resources when the user leaves or changes positions. A shared preference controls sampling. Physical 240 FPS qualification requires sustained device evidence. [Founder instruction](../prompts/2026-12-18-render-resume.md) · [Regression gates](../design/RENDER_PERFORMANCE.md)
+
+20 December 2026 · Phase 2.8 prototype acceptance passed across seven domains, including personalized discovery, feedback and 48 matched rendering cases. See the [implementation and acceptance record](../design/PHASE_02_08.md). Phase 2.9 requires separate authorization.

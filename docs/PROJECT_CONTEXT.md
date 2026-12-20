@@ -94,3 +94,5 @@ The validated implementation is 6e3015a on main. The evidence commit immediately
 20 December 2026 · On the retained production builds, all eight paired WebGL framebuffer captures matched exactly. Each candidate seat switch retained the canvas and created zero geometry buffers. The DPR 2 preference persistence and drawing-buffer dimension checks passed. Physical high-refresh qualification remains pending.
 
 The 144 Hz comparison passed all 48 matched timing cases. The candidate rendered 143.8–144.0 frames per second in the 30-second paired-camera samples. A repeat of the Cricket comparison measured the same median 1% low on both builds (130.2 FPS). These are browser submission measurements. Physical presentation, thermal and sustained 240 FPS qualification remain open. [Results](design/RENDER_PERFORMANCE.md)
+
+20 December 2026 · Phase 2.8 prototype acceptance passed across seven domains, including personalized discovery, feedback and 48 matched rendering cases. See the [implementation and acceptance record](design/PHASE_02_08.md). Phase 2.9 requires separate authorization.

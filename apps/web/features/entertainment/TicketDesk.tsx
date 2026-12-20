@@ -1,4 +1,5 @@
 "use client";
+import { Assistant } from "../intelligence/Assistant";
 import { PositionView } from "../PositionView";
 import { eventRequest } from "../../../../packages/renderer/position-request";
 import { useSyncExternalStore } from "react";
@@ -341,6 +342,53 @@ export function TicketDesk({ event: e }: { event: LiveEvent }) {
       )}
       <section className="live-panel">
         <h2>Ticket recommendations</h2>
+        <Assistant
+          inventory={() => ({
+            domain: "Entertainment",
+            scope,
+            title: e.title,
+            priceLabel: "Illustrative admission price",
+            selected: [active?.id ?? "", pin?.id ?? ""],
+            places: opts.map((o) => ({
+              id: o.id,
+              label: o.label,
+              price: o.price,
+              eligible: o.stock > 0,
+              accessible: o.accessible,
+              capacity: o.kind === "Reserved" ? undefined : o.stock,
+              group:
+                o.kind === "Reserved"
+                  ? [o.section, o.row, o.block].join(".")
+                  : undefined,
+              index: o.kind === "Reserved" ? o.column : undefined,
+              quality:
+                o.kind === "Reserved"
+                  ? sight(o, e.stage.width).score
+                  : undefined,
+              detail:
+                o.kind === "Reserved"
+                  ? o.section +
+                    " · " +
+                    sight(o, e.stage.width).distance.toFixed(1) +
+                    " m to stage"
+                  : o.kind === "Standing"
+                    ? o.near + "–" + o.far + " m standing zone"
+                    : o.validity + " · " + o.restriction,
+              facts: [
+                o.kind,
+                ...(o.premium ? ["Premium"] : []),
+                ...(o.kind === "Reserved" && o.obstruction === 0
+                  ? ["Clear sightline"]
+                  : []),
+                ...((o.kind === "Reserved" && o.depth < 15) ||
+                (o.kind === "Standing" && o.near < 15)
+                  ? ["Near stage"]
+                  : []),
+              ],
+            })),
+          })}
+          inspect={(id) => update({ active: id })}
+        />
         <div className="live-controls">
           <label>
             Preference

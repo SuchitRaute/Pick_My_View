@@ -30,3 +30,5 @@ Phase 2.7.5 Airline milestones and evidence are recorded in the [Airline handove
 18 December 2026 · Scope freeze published at c0b507e after 51 tests and both TypeScript checks passed. The founder attachment archived as docs/prompts/2026-12-18-immersive-correction.md requires seven independent domain qualifications before Phase 2.8 can be considered. Cricket has a perspective renderer and matched cameras. Movies, Entertainment, Railways, Buses, Airlines and Cruises & Yachts entered this correction with illustrative previews. All seven corrective acceptance decisions are open.
 
 18 December 2026 · The [seven-domain production review](../design/IMMERSIVE_CORRECTION.md) records the interactive 3D prototype decisions, matched comparisons and synthetic geometry limits. Phase 2.8 awaits separate founder authorization.
+
+20 December 2026 · Phase 2.8 prototype acceptance passed across seven domains, including personalized discovery, feedback and 48 matched rendering cases. See the [implementation and acceptance record](../design/PHASE_02_08.md). Phase 2.9 requires separate authorization.

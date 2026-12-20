@@ -69,3 +69,5 @@ A perspective camera projects nearby objects larger. Matching the lens across tw
 The position viewer draws two views in one canvas. Each camera stays at its own position while the same turn and lens apply to both. The recordings show this on desktop and stacked mobile layouts.
 
 A graphics adapter draws the image. A browser can also draw it in software on the CPU. Both can produce the same 34,519 stadium triangles while taking different amounts of time. A frame-time percentile describes how often a frame misses a time budget. At 60 Hz each refresh is about 16.7 ms, while at 240 Hz it is about 4.2 ms.
+
+The Phase 2.8 assistant uses a TypeScript rule engine. It looks up supported phrases, lets the traveler edit their meaning, and ranks entries in the fictional inventory. Session storage holds explicitly saved preferences on the device.

@@ -32,6 +32,16 @@ export function changeDemo(update: (s: DemoState) => DemoState) {
   } catch {}
   window.dispatchEvent(new Event("pmv-demo"));
 }
+function clearDemoSession() {
+  try {
+    for (const key of Object.keys(sessionStorage)) {
+      if (key.startsWith("pmv.assistant.v1.")) sessionStorage.removeItem(key);
+    }
+  } catch {
+    // Restricted storage already falls back to an in-memory demo state.
+  }
+  changeDemo(() => ({ ...blank, saved: [] }));
+}
 export function MemberLink() {
   const { member } = useDemo();
   return (
@@ -135,7 +145,7 @@ export function Profile() {
             : "Explore and save experiences as a guest. Your picks carry over when you try a demo account."}
         </p>
         {s.member ? (
-          <button onClick={() => changeDemo(() => ({ ...blank, saved: [] }))}>
+          <button onClick={clearDemoSession}>
             Sign out and clear demo data
           </button>
         ) : (

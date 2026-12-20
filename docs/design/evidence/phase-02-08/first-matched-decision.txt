@@ -1,0 +1,7 @@
+
+> check:render
+> node tests/render-regression.mjs D:/DevStorage/PickMyView/temp/phase28-matched-reference/report.json D:/DevStorage/PickMyView/temp/phase28-matched-candidate/report.json
+
+{
+  "investigate": []
+}

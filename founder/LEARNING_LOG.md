@@ -56,3 +56,7 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 18 December 2026 · Comparing three adjacent airline seats exposed the position of the door more clearly than inspecting one picture. Checking individual yacht categories exposed a furnishing error that automated navigation passed.
 
 18 December 2026 · In an interview, explain the controls in a graphics experiment. Keeping the stadium fixed exposed the adapter difference. Recording the display mode also matters because this machine changed cadence partway through an earlier benchmark.
+
+20 December · Consecutive railway seat numbers can cross an aisle. The assistant uses coach diagram coordinates to preserve the physical gap. In an interview, explain why availability and geometry are checked before ranking.
+
+20 December 2026 · An older timing report used a different production build. Checking the build identifier and the source files prevented us from attributing those measurements to the finished assistant. In an interview, explain how you know which code produced a result.
