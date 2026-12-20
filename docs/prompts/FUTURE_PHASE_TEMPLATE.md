@@ -18,3 +18,5 @@ Apply [the seven-domain rendering performance gate](../design/RENDER_PERFORMANCE
 Across the seven domains, active rendering follows the native presentation clock without a fixed FPS cap. Target the highest sustainable rate with stable frame pacing and low input latency. Suspend unnecessary GPU work when stationary or hidden and resume on interaction. Preserve geometry, lighting and camera anchors at each graphics setting. Expose reversible sampling changes through the graphics preference. Report Auto efficiency separately from matched native-resolution performance. Qualify sustained 240 FPS on physical hardware.
 
 20 December 2026 · Phase 2.8 is founder-authorized and in validation. Resume from the [implementation and acceptance record](../design/PHASE_02_08.md). Phase 2.9 requires separate authorization.
+
+For work after Phase 2.8, inspect the [booking phase decision](../design/PHASE_02_09.md), its evidence and Git HEAD. Preserve quote validation, expiry, simulated support and return-to-selection behavior across all seven domains.

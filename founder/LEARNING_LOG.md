@@ -60,3 +60,5 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 20 December · Consecutive railway seat numbers can cross an aisle. The assistant uses coach diagram coordinates to preserve the physical gap. In an interview, explain why availability and geometry are checked before ranking.
 
 20 December 2026 · An older timing report used a different production build. Checking the build identifier and the source files prevented us from attributing those measurements to the finished assistant. In an interview, explain how you know which code produced a result.
+
+20 December 2026 · The interrupted build had finished, while the browser test stopped earlier than the booking journeys. Comparing candidate files with Git before reusing the build preserved valid evidence. An accessibility check then identified an Airline link color that was hard to read on the shared confirmation control.

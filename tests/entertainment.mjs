@@ -1,3 +1,4 @@
+import { reviewProvider } from "./booking.mjs";
 import { capturePositions } from "./position-views.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
@@ -143,6 +144,7 @@ export async function entertainmentJourney(browser, origin, viewerScripts) {
         .waitFor();
       await page.reload();
       await button("Return to selection").waitFor();
+      await reviewProvider(page, id, true);
       if (id === "print-room") {
         await shot("booking-summary", ".live-receipt");
         await audit("receipt");

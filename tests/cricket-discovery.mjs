@@ -1,3 +1,4 @@
+import { reviewProvider } from "./booking.mjs";
 import assert from "node:assert/strict";
 import AxeBuilder from "@axe-core/playwright";
 export async function cricketJourney(browser, origin) {
@@ -113,6 +114,7 @@ export async function cricketJourney(browser, origin) {
       await page
         .getByRole("heading", { name: "Partner handoff preview" })
         .waitFor();
+      await reviewProvider(page, "cricket", true);
       await capture("handoff");
       await page.goBack();
       await page.getByRole("heading", { name: "Compare your seats" }).waitFor();

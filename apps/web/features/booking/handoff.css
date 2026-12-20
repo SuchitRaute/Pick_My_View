@@ -1,0 +1,56 @@
+.pmv-provider {
+  background: #f0f8fc;
+  color: #132f46;
+  border-inline-start: 4px solid #16739a;
+  padding: clamp(1rem, 3vw, 2rem);
+  margin-block: 1rem;
+  max-width: 46rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.pmv-provider label {
+  display: block;
+  font-weight: 600;
+}
+.pmv-provider select {
+  display: block;
+  padding: 0.6rem;
+  margin-block: 0.4rem;
+  max-width: 100%;
+  color: #132f46;
+  background: #fff;
+}
+.pmv-provider summary {
+  cursor: pointer;
+  padding-block: 0.5rem;
+}
+.pmv-provider-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+.pmv-provider .pmv-provider-actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border: 1px solid #175171;
+  background: #164b68;
+  color: white;
+  border-radius: 0.4rem;
+  font: inherit;
+  cursor: pointer;
+}
+.pmv-provider .pmv-provider-actions a:first-child {
+  color: white;
+}
+.pmv-provider :focus-visible {
+  outline: 3px solid #975000;
+  outline-offset: 3px;
+}
+.pmv-provider [role="status"]:empty {
+  margin: 0;
+}

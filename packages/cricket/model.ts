@@ -153,6 +153,20 @@ export type Preferences = {
   shade: boolean;
   access: boolean;
 };
+export function reviewPreferences(
+  query: Record<string, string | string[] | undefined>,
+): Preferences {
+  const bounded = (value: unknown, maximum: number, fallback: number) => {
+    const n = typeof value === "string" ? Number(value) : NaN;
+    return Number.isInteger(n) && n >= 1 && n <= maximum ? n : fallback;
+  };
+  return {
+    budget: bounded(query.budget, 100000, 3000),
+    party: bounded(query.party, 8, 1),
+    shade: query.shade === "1",
+    access: query.access === "1",
+  };
+}
 export function rank(preferences: Preferences) {
   const groups: { seat: Seat; group: string[]; merit: number }[] = [];
   if (

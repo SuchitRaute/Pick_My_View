@@ -1,4 +1,7 @@
-import { revision } from "../../../../packages/cricket/model";
+import {
+  revision,
+  reviewPreferences,
+} from "../../../../packages/cricket/model";
 import Studio from "../../features/cricket/Studio";
 export const metadata = { title: "Wankhede seat studio · PickMyView" };
 export default async function Stadium({
@@ -15,6 +18,7 @@ export default async function Stadium({
       initialPin={
         q.revision === revision && typeof q.pin === "string" ? q.pin : ""
       }
+      initialPreferences={reviewPreferences(q)}
       initialCompare={q.compare === "1"}
     />
   );

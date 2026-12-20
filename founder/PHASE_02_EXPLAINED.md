@@ -118,3 +118,7 @@ On 20 December, the test photographed the pixels drawn by each 3D canvas after a
 Two travelers with a ₹300 total budget need neighboring places whose combined price fits. A high view score cannot make a sold seat eligible. Tests check both the total and each traveler’s limit. Browser checks open the assistant by keyboard and inspect suggested places. Final rendering qualification remains open.
 
 The final Phase 2.8 check compared the same seat views at the same pixel sizes. All 48 timing cases passed around 60 Hz. Saving Wankhede made Eden Gardens appear in discovery. Removing the favorite removed the suggestion. A traveler could rate a recommendation and clear that rating. These rules run locally. A physical display test and an observed one-minute Cricket journey remain future evidence. [Phase 2.8 results](../docs/design/PHASE_02_08.md)
+
+### Phase 2.9 booking review
+
+A traveler can review the modeled fare and select a demo desk. For example, a Cricket seat priced at ₹1,550 remains linked to that seat when the traveler opens the simulated receipt. An expired offer sends the traveler back through review. The [phase record](../docs/design/PHASE_02_09.md) tracks validation. In an interview, explain why the provider would need to recheck availability before a real transaction.

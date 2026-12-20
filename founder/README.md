@@ -50,3 +50,5 @@ The [founder correction](../docs/prompts/2026-12-18-immersive-correction.md) def
 [Why the same stadium measured two different speeds](../docs/design/RENDER_PERFORMANCE.md) · [Phase 2 explanation](PHASE_02_EXPLAINED.md)
 
 The [Phase 2 explanation](PHASE_02_EXPLAINED.md) includes the Phase 2.8 recommendation example and pending qualification.
+
+The [Phase 2 explanation](PHASE_02_EXPLAINED.md#phase-29-booking-review) now includes booking review, offer expiry and simulated receipts.

@@ -1,3 +1,4 @@
+import { reviewProvider } from "./booking.mjs";
 import { capturePositions } from "./position-views.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
@@ -103,6 +104,7 @@ export async function busJourney(browser, origin, viewerScripts) {
       }
       await link("Use recommendation").click();
       await page.getByRole("link", { name: /Review demo handoff/ }).click();
+      await reviewProvider(page, "bus-" + service);
       await link("Confirm demo handoff").click();
       await page.reload();
       await page.getByRole("heading", { name: "Demo receipt" }).waitFor();

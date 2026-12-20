@@ -96,3 +96,6 @@ The validated implementation is 6e3015a on main. The evidence commit immediately
 The 144 Hz comparison passed all 48 matched timing cases. The candidate rendered 143.8–144.0 frames per second in the 30-second paired-camera samples. A repeat of the Cricket comparison measured the same median 1% low on both builds (130.2 FPS). These are browser submission measurements. Physical presentation, thermal and sustained 240 FPS qualification remain open. [Results](design/RENDER_PERFORMANCE.md)
 
 20 December 2026 · Phase 2.8 prototype acceptance passed across seven domains, including personalized discovery, feedback and 48 matched rendering cases. See the [implementation and acceptance record](design/PHASE_02_08.md). Phase 2.9 requires separate authorization.
+
+20 December 2026 · Phase 2.9 resumed from a6baf32. The interrupted candidate contained every indexed source file. The original smoke log ended at Cricket canvas startup. The full Chromium rerun exposed a booking test locator ambiguity and an Airline contrast issue. See the [booking acceptance record](design/PHASE_02_09.md) for the current decision.
+The [Phase 2.9 acceptance decision](design/PHASE_02_09.md#acceptance-decision) passed all eight fixture journeys and 48 matched timing cases. Resume from the Phase 2.9 booking acceptance commit on main. Phase 2.10 awaits separate authorization.

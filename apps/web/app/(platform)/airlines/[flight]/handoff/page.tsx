@@ -1,3 +1,4 @@
+import { Handoff } from "../../../../../features/booking/Handoff";
 import { notFound } from "next/navigation";
 import {
   field,
@@ -7,7 +8,7 @@ import {
 } from "../../../../../../../packages/airlines/model";
 import { search } from "../../../../../../../packages/airlines/search";
 import { journey } from "../../../../../../../packages/airlines/journey";
-export default async function Handoff({
+export default async function FlightReview({
   params,
   searchParams,
 }: {
@@ -37,7 +38,7 @@ export default async function Handoff({
     <>
       <header className="sky">
         <div>
-          <h1>{confirmed ? "Your demo receipt" : "Review demo handoff"}</h1>
+          <h1>Review demo handoff</h1>
           <p>
             {s.from!.city} to {s.to!.city} · {s.passengers} passenger(s) ·{" "}
             {s.cabin}
@@ -76,16 +77,26 @@ export default async function Handoff({
           The demo collects no payment and creates no reservation. An authorized
           provider would confirm seat allocation and any exit-row eligibility.
         </p>
-        {confirmed ? (
-          <p role="status">Simulated handoff complete.</p>
-        ) : (
-          <a
-            className="air-action"
-            href={j.url({ receipt: j.receipt }, "handoff")}
-          >
-            Confirm simulated handoff
-          </a>
-        )}
+        <Handoff
+          quote={{
+            domain: "Airlines",
+            scope: j.receipt,
+            party: s.passengers,
+            positions: j.chosen.flatMap((list, i) =>
+              list.map((seat) => o.legs[i].id + "." + seat.id),
+            ),
+            lines: [
+              { label: "Base flight fare", rupees: j.base },
+              { label: "Cabin supplement", rupees: j.supplement },
+              { label: "Selected seat fees", rupees: j.seatFees },
+              { label: "Illustrative passenger fees", rupees: j.fees },
+            ],
+            total: j.total,
+          }}
+          confirmHref={j.url({ receipt: j.receipt }, "handoff")}
+          receiptLabel="Your demo receipt"
+        />
+
         <p>
           <a href={j.url()}>Return to cabin</a>
         </p>

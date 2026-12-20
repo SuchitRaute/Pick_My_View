@@ -1,3 +1,4 @@
+import { reviewProvider } from "./booking.mjs";
 import { capturePositions } from "./position-views.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
@@ -76,6 +77,7 @@ export async function railwayJourney(browser, origin, viewerScripts) {
       await page
         .getByRole("heading", { name: "Demo journey summary" })
         .waitFor();
+      await reviewProvider(page, "rail-" + code, true);
       if (code === "1A") {
         await audit();
         await shot("summary", ".rail");

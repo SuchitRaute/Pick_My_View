@@ -1,4 +1,6 @@
 "use client";
+import { Handoff } from "../booking/Handoff";
+
 import { Assistant } from "../intelligence/Assistant";
 import { PositionView } from "../PositionView";
 import { eventRequest } from "../../../../packages/renderer/position-request";
@@ -178,7 +180,20 @@ export function TicketDesk({ event: e }: { event: LiveEvent }) {
         ))}
         <p>{e.entry}</p>
         <h3>Demonstration total {money(s.total)}</h3>
-        <p>This simulation ends here. No tickets are reserved or purchased.</p>
+        <p>This is a local simulation. No tickets are reserved or purchased.</p>
+        <Handoff
+          quote={{
+            domain: "Entertainment",
+            scope: s.scope,
+            party: s.qty,
+            positions: chosen.map((o) => o.id),
+            lines: chosen.map((o) => ({
+              label: o.label,
+              rupees: o.price * (e.kind === "Reserved" ? 1 : s.qty),
+            })),
+            total: s.total,
+          }}
+        />
         <button onClick={() => update({})}>Return to selection</button>
       </section>
     );

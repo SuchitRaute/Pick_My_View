@@ -32,3 +32,5 @@ Phase 2.7.5 Airline milestones and evidence are recorded in the [Airline handove
 18 December 2026 · The [seven-domain production review](../design/IMMERSIVE_CORRECTION.md) records the interactive 3D prototype decisions, matched comparisons and synthetic geometry limits. Phase 2.8 awaits separate founder authorization.
 
 20 December 2026 · Phase 2.8 prototype acceptance passed across seven domains, including personalized discovery, feedback and 48 matched rendering cases. See the [implementation and acceptance record](../design/PHASE_02_08.md). Phase 2.9 requires separate authorization.
+
+Phase 2.9 booking journey interfaces are founder-authorized. The [phase record](../design/PHASE_02_09.md) owns acceptance. Phase 2.10 requires separate authorization.

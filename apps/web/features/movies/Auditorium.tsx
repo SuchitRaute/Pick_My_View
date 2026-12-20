@@ -1,4 +1,6 @@
 "use client";
+import { Handoff } from "../booking/Handoff";
+
 import { Assistant } from "../intelligence/Assistant";
 import { useState, useSyncExternalStore, useRef, useEffect } from "react";
 import {
@@ -217,9 +219,19 @@ export function Auditorium({
             <strong>Demonstration total {money(total)}</strong>
           </p>
           <p>
-            This simulation ends here. No seats have been reserved and no
+            This is a local simulation. No seats have been reserved and no
             payment is due.
           </p>
+          <Handoff
+            quote={{
+              domain: "Movies",
+              scope: scope(show),
+              party: chosen.length,
+              positions: chosen.map((s) => s.id),
+              lines: chosen.map((s) => ({ label: s.id, rupees: s.price })),
+              total,
+            }}
+          />
           <button
             className="movie-primary"
             onClick={() => update({ ...state, summary: false })}

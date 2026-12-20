@@ -1,3 +1,4 @@
+import { Handoff } from "../booking/Handoff";
 import Link from "next/link";
 import { PositionView } from "../PositionView";
 import { Assistant } from "../intelligence/Assistant";
@@ -103,6 +104,21 @@ export function Coach({
         </p>
         <h3>Estimated total {money(s.total.total)}</h3>
         <p>{disclaimer} No reservation or payment has been made.</p>
+        {s.request && (
+          <Handoff
+            quote={{
+              domain: "Railways",
+              scope: s.stamp + "." + offer.status,
+              party: s.count,
+              positions: [s.request.id],
+              lines: [
+                { label: "Base fare", rupees: s.total.base },
+                { label: "Sample fees", rupees: s.total.fee },
+              ],
+              total: s.total.total,
+            }}
+          />
+        )}
         <a className="rail-go" href={s.link({})}>
           Return to coach
         </a>

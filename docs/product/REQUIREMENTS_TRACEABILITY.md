@@ -80,3 +80,5 @@ IMM-07 · Each applicable position in each approved domain requires an eye-level
 **IMM-07 performance acceptance.** Across all seven domains, active interaction must follow the native refresh clock without an application FPS limit. Compare at equal sampling density, preserve independent camera anchors, and release or reuse resources when the user leaves or changes positions. A shared preference controls sampling. Physical 240 FPS qualification requires sustained device evidence. [Founder instruction](../prompts/2026-12-18-render-resume.md) · [Regression gates](../design/RENDER_PERFORMANCE.md)
 
 20 December 2026 · Phase 2.8 prototype acceptance passed across seven domains, including personalized discovery, feedback and 48 matched rendering cases. See the [implementation and acceptance record](../design/PHASE_02_08.md). Phase 2.9 requires separate authorization.
+
+Phase 2.9 exercises F13–F14 through quote review, explicit provider choice, interruption, expiry and simulated receipt restoration. The [booking gate register](../design/PHASE_02_09.md) tracks the eight fixtures and checks for accessibility, state recovery and rendering.

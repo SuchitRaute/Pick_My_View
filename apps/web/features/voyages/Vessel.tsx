@@ -1,3 +1,4 @@
+import { Handoff } from "../booking/Handoff";
 import Link from "next/link";
 import { PositionView } from "../PositionView";
 import { vesselRequest } from "../../../../packages/renderer/position-request";
@@ -117,13 +118,7 @@ export function Vessel({
     const review = selected && (!q.receipt || j.confirmed);
     return (
       <main id="content" className="sea wrap">
-        <h1>
-          {review
-            ? j.confirmed
-              ? "Your simulated receipt"
-              : "Review provider handoff"
-            : "Review your selection"}
-        </h1>
+        <h1>{review ? "Review provider handoff" : "Review your selection"}</h1>
         <p>
           {v.name} · {v.from} → {v.to} · {departure(v)}
         </p>
@@ -158,14 +153,20 @@ export function Vessel({
               This simulation collects no payment. The operator would confirm
               the reservation and availability.
             </p>
-            {!j.confirmed && (
-              <a
-                className="sea-action"
-                href={href({ stage: "handoff", receipt: j.token })}
-              >
-                Confirm simulated handoff
-              </a>
-            )}
+            <Handoff
+              quote={{
+                domain: domain === "cruises" ? "Cruises" : "Yachts",
+                scope: j.token,
+                party: j.n,
+                positions: [selected.p.id],
+                lines: Object.entries(fare(v, selected.p, j.n, j.pack))
+                  .filter(([key]) => key !== "total")
+                  .map(([label, rupees]) => ({ label, rupees })),
+                total: selected.total,
+              }}
+              confirmHref={href({ stage: "handoff", receipt: j.token })}
+              receiptLabel="Your simulated receipt"
+            />
           </>
         ) : (
           <p>

@@ -1,3 +1,4 @@
+import { Handoff } from "../../../../../features/booking/Handoff";
 import { notFound } from "next/navigation";
 import { interior } from "../../../../../../../packages/buses/interior";
 import { preferences } from "../../../../../../../packages/buses/comfort";
@@ -38,7 +39,7 @@ export default async function Page({
   return (
     <article className="bus-panel">
       <p>Fictional service · Simulated handoff</p>
-      <h1>{stage === "receipt" ? "Demo receipt" : "Review your journey"}</h1>
+      <h1>Review your journey</h1>
       <h2>
         {bus.from} → {bus.to}
       </h2>
@@ -71,14 +72,23 @@ export default async function Page({
         One bag per traveler. This simulation takes no payment and creates no
         reservation.
       </p>
-      <nav className="bus-links">
-        {stage === "review" && (
-          <a className="bus-action" href={"?" + s.base + "&stage=receipt"}>
-            Confirm demo handoff
-          </a>
-        )}
-        {back}
-      </nav>
+      <Handoff
+        quote={{
+          domain: "Buses",
+          scope: [bus.id, date, pickup, drop, s.revision].join("."),
+          party: profile.party,
+          positions: fare.places.map((p) => p.id),
+          lines: [
+            ...fare.places.map((p) => ({ label: p.id, rupees: p.price })),
+            { label: "Illustrative fees", rupees: fare.fees },
+          ],
+          total: fare.total,
+        }}
+        confirmHref={"?" + s.base + "&stage=receipt"}
+        confirmLabel="Confirm demo handoff"
+        receiptLabel="Demo receipt"
+      />
+      <nav className="bus-links">{back}</nav>
     </article>
   );
 }

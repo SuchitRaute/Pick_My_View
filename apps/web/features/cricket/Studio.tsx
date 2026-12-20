@@ -41,10 +41,12 @@ export default function Studio({
   initialSeat,
   initialPin,
   initialCompare,
+  initialPreferences,
 }: {
   initialSeat: string;
   initialPin: string;
   initialCompare: boolean;
+  initialPreferences: Preferences;
 }) {
   const initial = seats.find((s) => s.id === initialSeat && s.available);
   const initialPinned = seats.find((s) => s.id === initialPin && s.available);
@@ -81,12 +83,7 @@ export default function Studio({
   const [notice, setNotice] = useState(""),
     [graphicsError, error3d] = useState(false);
   const [text, request] = useState(""),
-    [prefs, setPrefs] = useState<Preferences>({
-      budget: 3000,
-      party: 1,
-      shade: false,
-      access: false,
-    });
+    [prefs, setPrefs] = useState<Preferences>(initialPreferences);
   const [suggest, setSuggest] = useState<ResponseData | null>(null),
     [busy, setBusy] = useState(false);
   const [catalog, setCatalog] = useState(false),
@@ -190,7 +187,7 @@ export default function Studio({
       if (version === recommendationVersion.current) setBusy(false);
     }
   }
-  async function redirect(s: Seat) {
+  async function redirect(s: Seat, group?: string[]) {
     const token = ++action.current;
     setHandoff(true);
     try {
@@ -198,6 +195,17 @@ export default function Studio({
       if (token !== action.current) return;
       if (destination) {
         const url = new URL(destination, window.location.origin);
+        url.searchParams.set("revision", revision);
+        url.searchParams.set("budget", String(prefs.budget));
+        url.searchParams.set("party", String(prefs.party));
+        url.searchParams.set("shade", prefs.shade ? "1" : "0");
+        url.searchParams.set("access", prefs.access ? "1" : "0");
+        const restored = new URL(window.location.href).searchParams.get(
+          "group",
+        );
+        if (group) url.searchParams.set("group", group.join(","));
+        else if (restored?.split(",")[0] === s.id)
+          url.searchParams.set("group", restored);
         const other = s.id === pin?.id ? active : pin;
         if (other && other.id !== s.id) url.searchParams.set("pin", other.id);
         if (compare) url.searchParams.set("compare", "1");
@@ -661,17 +669,32 @@ export default function Studio({
             <div className="suggestions">
               <h3>{suggest.mode}</h3>
               {suggest.items.map((r) => (
-                <button
-                  key={r.id}
-                  onClick={() => pick(seats.find((s) => s.id === r.id)!)}
-                >
-                  {r.reason}
-                  <small>
-                    {r.group
-                      .map((id) => label(seats.find((s) => s.id === id)!))
-                      .join(" / ")}
-                  </small>
-                </button>
+                <div key={r.id}>
+                  {" "}
+                  <button
+                    onClick={() => pick(seats.find((s) => s.id === r.id)!)}
+                  >
+                    {r.reason}
+                    <small>
+                      {r.group
+                        .map((id) => label(seats.find((s) => s.id === id)!))
+                        .join(" / ")}
+                    </small>
+                  </button>
+                  {r.group.length > 1 && (
+                    <button
+                      disabled={handoff}
+                      onClick={() =>
+                        redirect(
+                          seats.find((s) => s.id === r.id)!,
+                          r.group,
+                        )
+                      }
+                    >
+                      Review these {r.group.length} seats
+                    </button>
+                  )}
+                </div>
               ))}
             </div>
           )}

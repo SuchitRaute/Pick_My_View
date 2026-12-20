@@ -1,3 +1,4 @@
+import { reviewProvider } from "./booking.mjs";
 import { capturePositions } from "./position-views.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
@@ -125,6 +126,7 @@ export async function moviesJourney(browser, origin, viewerScripts = []) {
     assert.equal(await seat("B4").getAttribute("aria-pressed"), "false");
     await button("Review demo handoff").click();
     await page.getByRole("heading", { name: "Demo booking summary" }).waitFor();
+    await reviewProvider(page, "movies", true);
     await shot("booking-summary", section(".chair-receipt"));
     await audit("summary");
     await page.reload();

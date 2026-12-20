@@ -1,3 +1,4 @@
+import { reviewProvider } from "./booking.mjs";
 import { capturePositions } from "./position-views.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
@@ -105,6 +106,7 @@ export async function voyageJourneys(browser, origin, viewerScripts) {
       assert.ok(pick);
       urls.push(page.url());
       await link("Review simulated handoff").click();
+      await reviewProvider(page, domain);
       await link("Confirm simulated handoff").click();
       const receipt = page.url();
       urls.push(receipt);

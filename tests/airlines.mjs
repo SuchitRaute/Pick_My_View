@@ -1,3 +1,4 @@
+import { reviewProvider } from "./booking.mjs";
 import { capturePositions } from "./position-views.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
@@ -142,6 +143,7 @@ export async function airlineJourney(browser, origin, viewerScripts) {
         }
       }
       await link("Review demo handoff").click();
+      await reviewProvider(page, "air-" + scenario);
       await link("Confirm simulated handoff").click();
       await page.reload();
       await page.getByRole("heading", { name: "Your demo receipt" }).waitFor();

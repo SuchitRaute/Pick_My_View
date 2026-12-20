@@ -1,0 +1,48 @@
+Preference apply to next frame cricket {"samples":20,"medianMs":6.900000035762787,"p95Ms":7.300000011920929,"heapDeltaBytes":2108635}
+Preference apply to next frame movies {"samples":20,"medianMs":6.900000035762787,"p95Ms":7.100000023841858,"heapDeltaBytes":2260172}
+Preference apply to next frame airlines {"samples":20,"medianMs":6.899999976158142,"p95Ms":7,"heapDeltaBytes":2031700}
+Preference apply to next frame cruises {"samples":20,"medianMs":7,"p95Ms":7.199999988079071,"heapDeltaBytes":1900872}
+Preference apply to next frame yachts {"samples":20,"medianMs":6.900000035762787,"p95Ms":7,"heapDeltaBytes":1935161}
+Preference apply to next frame buses {"samples":20,"medianMs":6.900000035762787,"p95Ms":7.100000023841858,"heapDeltaBytes":-18701583}
+Preference apply to next frame railways {"samples":20,"medianMs":7,"p95Ms":7.100000023841858,"heapDeltaBytes":-23466064}
+Preference apply to next frame entertainment {"samples":20,"medianMs":7,"p95Ms":7.700000047683716,"heapDeltaBytes":2074112}
+Booking review update cricket median 6.900000035762787 p95 10.899999976158142
+Booking review update cricket median 7 p95 7.600000023841858
+Cold studio { width: 390, jsBytes: 165984, fcpMs: 76, fontBytes: 75716 }
+Cold studio { width: 768, jsBytes: 165984, fcpMs: 88, fontBytes: 75716 }
+Cold studio { width: 1366, jsBytes: 165984, fcpMs: 84, fontBytes: 75716 }
+Booking review update movies median 6.899999976158142 p95 7.5
+Movies routes, accessibility, state and recovery passed. Encoded JS bytes {"/movies":154521,"/movies/harbour-after-dark":154521,"/movies/shows/dock-0-0":169484}
+Booking review update air-domestic median 6.900000035762787 p95 7.099999964237213
+Booking review update air-premium median 7 p95 7.200000047683716
+Booking review update air-group median 7 p95 10.899999976158142
+/airlines 152924 Airline encoded JS bytes
+/airlines/CD401 152924 Airline encoded JS bytes
+/airlines/CD401/cabin 159624 Airline encoded JS bytes
+/airlines/KS610/handoff 156780 Airline encoded JS bytes
+Booking review update cruises median 7 p95 7.599999964237213
+cruises /cruises 152491 encoded JS bytes
+cruises /cruises/konkan 160749 encoded JS bytes
+cruises handoff 160749 encoded JS bytes
+Booking review update yachts median 7 p95 8
+yachts /yachts 152491 encoded JS bytes
+yachts /yachts/lagoon 160749 encoded JS bytes
+yachts handoff 160749 encoded JS bytes
+Booking review update bus-ridge median 7 p95 7.099999964237213
+Booking review update bus-moon median 6.800000011920929 p95 7.399999976158142
+Booking review update bus-coral median 6.900000035762787 p95 7.5
+/buses 156196 encoded JS bytes
+/buses/moon 159072 encoded JS bytes
+/buses/ridge/interior 165772 encoded JS bytes
+/buses/coral/handoff 162930 encoded JS bytes
+Booking review update rail-CC median 7 p95 7.100000023841858
+Booking review update rail-SL median 6.899999976158142 p95 7.199999988079071
+Booking review update rail-1A median 7 p95 7.100000023841858
+/railways 156115 encoded JS bytes
+/railways/deccan 156115 encoded JS bytes
+/railways/sabarmati/coach 166405 encoded JS bytes
+Booking review update afterlight median 7 p95 7.199999988079071
+Booking review update river-radio median 6.899999976158142 p95 7.5
+Booking review update print-room median 6.899999976158142 p95 7.100000023841858
+Entertainment journeys, axe, keyboard, reload, history and responsive checks passed. Encoded JS bytes {"/entertainment":155839,"/entertainment/afterlight":155839,"/entertainment/afterlight/tickets":168157,"/entertainment/river-radio/tickets":168157,"/entertainment/print-room/tickets":168157}
+Responsive, keyboard, comparison, handoff, accessibility and retry checks passed

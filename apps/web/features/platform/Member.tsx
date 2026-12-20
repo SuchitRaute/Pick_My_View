@@ -35,7 +35,11 @@ export function changeDemo(update: (s: DemoState) => DemoState) {
 function clearDemoSession() {
   try {
     for (const key of Object.keys(sessionStorage)) {
-      if (key.startsWith("pmv.assistant.v1.")) sessionStorage.removeItem(key);
+      if (
+        key.startsWith("pmv.assistant.v1.") ||
+        key.startsWith("pmv.booking.v1.")
+      )
+        sessionStorage.removeItem(key);
     }
   } catch {
     // Restricted storage already falls back to an in-memory demo state.

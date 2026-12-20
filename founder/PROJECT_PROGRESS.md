@@ -67,3 +67,6 @@ The clean production run for 6e3015a passed 51 tests and the full browser suite.
 The 144 Hz comparison passed all 48 matched timing cases. The candidate rendered 143.8–144.0 frames per second in the 30-second paired-camera samples. A repeat of the Cricket comparison measured the same median 1% low on both builds (130.2 FPS). These are browser submission measurements. Physical presentation, thermal and sustained 240 FPS qualification remain open. [Results](../docs/design/RENDER_PERFORMANCE.md)
 
 20 December 2026 · Phase 2.8 prototype acceptance passed across seven domains, including personalized discovery, feedback and 48 matched rendering cases. See the [implementation and acceptance record](../docs/design/PHASE_02_08.md). Phase 2.9 requires separate authorization.
+
+20 December 2026 · Phase 2.9 booking validation resumed from a6baf32. The shared review desk is implemented across seven domains. The [phase record](../docs/design/PHASE_02_09.md) distinguishes verified journeys from outstanding checks.
+Phase 2.9 prototype acceptance passed. The browser exercised all seven domains, including separate Cruise and Yacht fixtures. All 66 automated tests and all 48 timing cases passed. Phase 2.10 awaits a founder decision.
