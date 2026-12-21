@@ -1,4 +1,6 @@
 import "reflect-metadata";
+import { randomUUID } from "node:crypto";
+import type { Request, Response, NextFunction } from "express";
 import {
   BadRequestException,
   Body,
@@ -142,37 +144,44 @@ const bookingProvider = Object.hasOwn(
 )
   ? providers[process.env.BOOKING_PROVIDER ?? "mock"]
   : providers.disabled;
-@Module({ controllers: [CricketController] })
+@Module({
+  controllers: [CricketController],
+  imports:
+    process.env.PICKMYVIEW_MODE === "platform"
+      ? [
+          import("./platform/platform.module").then((loaded) => ({
+            module: loaded.PlatformModule,
+          })),
+        ]
+      : [],
+})
 class CricketModule {}
 async function bootstrap() {
   const app = await NestFactory.create(CricketModule, { bodyParser: false });
+  app.enableShutdownHooks();
   const { json } = await import("express");
   app.use(json({ limit: "3kb" }));
-  // The demo has a single local ingress and no private or mutating endpoints.
+  // Bound traffic to the single loopback API process.
   let windowStart = Date.now(),
     requests = 0;
-  app.use(
-    (
-      req: { method: string },
-      res: {
-        setHeader: (k: string, v: string) => void;
-        status: (n: number) => { end: () => void };
-      },
-      next: () => void,
-    ) => {
-      res.setHeader("X-Content-Type-Options", "nosniff");
-      if (Date.now() - windowStart >= 60000) {
-        windowStart = Date.now();
-        requests = 0;
-      }
-      if (++requests > 600) {
-        res.setHeader("Retry-After", "60");
-        res.status(429).end();
-        return;
-      }
-      next();
-    },
-  );
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    if (Date.now() - windowStart >= 60000) {
+      windowStart = Date.now();
+      requests = 0;
+    }
+    if (++requests > 600) {
+      res.setHeader("Retry-After", "60");
+      res.setHeader("Cache-Control", "private, no-store");
+      res.status(429).json({
+        code: "RATE_LIMITED",
+        detail: "Try again later.",
+        requestId: randomUUID(),
+      });
+      return;
+    }
+    next();
+  });
   const port = Number(process.env.PICKMYVIEW_API_PORT ?? "4101");
   if (!Number.isInteger(port) || port < 1 || port > 65535)
     throw new Error("Invalid PICKMYVIEW_API_PORT");

@@ -78,3 +78,7 @@ All seven booking domains and eight assistant fixtures passed in production. The
 All eight corrected cinematic fixtures passed, including rapid resize, independent arrivals and reduced motion. All 48 matched rendering cases passed. The Phase 2.11 acceptance commit on main is the shared handover. [Decision and remaining qualifications](../docs/design/PHASE_02_11.md#decision-and-handover)
 
 21 December 2026 · Phase 3 authorized. The [backend acceptance ledger](../docs/design/PHASE_03.md) tracks work from the verified Phase 2.11 commit.
+
+21 December 2026 · Six migrations, scoped administration, local-provider sign-in and persistent preferences reached integrated verification. The founder selected the populated fixture for the migration gate. [Phase 3 decision and evidence](../docs/design/PHASE_03.md)
+
+21 December 2026 · Phase 3 passed local acceptance. Expired sessions require sign-in, venue changes require the right role, and restored accounts honor deletion requests. The eight scene comparisons and 48 timing cases passed. [Results, storage and outstanding qualifications](../docs/design/PHASE_03.md#rendering-and-handover-decision)

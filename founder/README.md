@@ -58,3 +58,5 @@ The [Phase 2 explanation](PHASE_02_EXPLAINED.md#phase-29-booking-review) now inc
 The [Phase 2.11 explanation](PHASE_02_EXPLAINED.md#phase-211--entering-the-selected-place) describes the camera correction and links the production recordings.
 
 [Phase 3 explained](PHASE_03_EXPLAINED.md) covers backend development and the evidence needed before acceptance.
+
+[Phase 3 explained](PHASE_03_EXPLAINED.md) follows one account through sign-in, preference changes, logout and recovery from a database backup.

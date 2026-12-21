@@ -1,0 +1,429 @@
+generator client {
+  provider        = "prisma-client"
+  output          = "../generated/client"
+  previewFeatures = ["partialIndexes"]
+  moduleFormat    = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model account {
+  id              String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  issuer          String
+  subject         String
+  audit_record    audit_record[]
+  browser_session browser_session[]
+  favorite        favorite[]
+  profile         profile?
+  scene           scene[]
+  scene_draft     scene_draft[]
+  venue_role      venue_role[]
+
+  @@unique([issuer, subject])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model anchor {
+  layout_id String @db.Uuid
+  scene_id  String @db.Uuid
+  unit_id   String @db.Uuid
+  posture   String
+  x         Float
+  y         Float
+  z         Float
+  qx        Float
+  qy        Float
+  qz        Float
+  qw        Float
+  fov       Float
+  scene     scene  @relation(fields: [layout_id, scene_id], references: [layout_id, id], onDelete: NoAction, onUpdate: NoAction)
+  unit      unit   @relation(fields: [layout_id, unit_id], references: [layout_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([scene_id, unit_id, posture])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model asset {
+  id                                                         String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  venue_id                                                   String            @db.Uuid
+  grant_id                                                   String            @db.Uuid
+  content_hash                                               String
+  asset_grant                                                asset_grant       @relation(fields: [venue_id, grant_id], references: [venue_id, id], onDelete: NoAction, onUpdate: NoAction)
+  derivative_edge_derivative_edge_venue_id_derived_idToasset derivative_edge[] @relation("derivative_edge_venue_id_derived_idToasset")
+  derivative_edge_derivative_edge_venue_id_source_idToasset  derivative_edge[] @relation("derivative_edge_venue_id_source_idToasset")
+  scene_asset                                                scene_asset[]
+
+  @@unique([venue_id, id])
+}
+
+model asset_grant {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  venue_id     String    @db.Uuid
+  expires_at   DateTime  @db.Timestamptz(6)
+  withdrawn_at DateTime? @db.Timestamptz(6)
+  asset        asset[]
+  venue        venue     @relation(fields: [venue_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([venue_id, id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model audit_record {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actor_id   String?  @db.Uuid
+  venue_id   String?  @db.Uuid
+  action     String
+  outcome    String
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  account    account? @relation(fields: [actor_id], references: [id], onUpdate: NoAction)
+  venue      venue?   @relation(fields: [venue_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model availability {
+  id           String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  link_id      String       @db.Uuid
+  provider_id  String       @db.Uuid
+  session_id   String       @db.Uuid
+  version      Int
+  layout_id    String       @db.Uuid
+  unit_id      String       @db.Uuid
+  state        String
+  source       String
+  demo         Boolean
+  observed_at  DateTime     @db.Timestamptz(6)
+  expires_at   DateTime     @db.Timestamptz(6)
+  unit         unit         @relation(fields: [layout_id, unit_id], references: [layout_id, id], onDelete: NoAction, onUpdate: NoAction)
+  booking_link booking_link @relation(fields: [link_id, provider_id, session_id, version, layout_id], references: [id, provider_id, session_id, version, layout_id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([link_id, unit_id, observed_at(sort: Desc)], map: "availability_latest")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model booking_link {
+  id                  String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_id         String              @db.Uuid
+  session_id          String              @db.Uuid
+  version             Int
+  layout_id           String              @db.Uuid
+  permitted_origin    String
+  permitted_path      String
+  expires_at          DateTime            @db.Timestamptz(6)
+  withdrawn_at        DateTime?           @db.Timestamptz(6)
+  source              String
+  availability        availability[]
+  provider            provider            @relation(fields: [provider_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  publication_history publication_history @relation(fields: [session_id, version, layout_id], references: [session_id, version, layout_id], onDelete: NoAction, onUpdate: NoAction)
+  price               price[]
+  referral            referral[]
+
+  @@unique([id, provider_id, session_id, version, layout_id])
+}
+
+model browser_session {
+  token_hash  Bytes    @id
+  account_id  String?  @db.Uuid
+  csrf_hash   Bytes
+  expires_at  DateTime @db.Timestamptz(6)
+  mfa         Boolean  @default(false)
+  guest_scope String   @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  account     account? @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([account_id], map: "browser_session_account")
+  @@index([expires_at], map: "browser_session_expiry")
+}
+
+model category {
+  id        String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  domain_id String
+  label     String
+  domain    domain  @relation(fields: [domain_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  event     event[]
+
+  @@unique([domain_id, label])
+}
+
+model conversion {
+  id                  String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_id         String   @db.Uuid
+  external_receipt_id String
+  referral_id         String   @unique @db.Uuid
+  referral            referral @relation(fields: [provider_id, referral_id], references: [provider_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([provider_id, referral_id])
+  @@unique([provider_id, external_receipt_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model derivative_edge {
+  venue_id                                         String @db.Uuid
+  derived_id                                       String @db.Uuid
+  source_id                                        String @db.Uuid
+  asset_derivative_edge_venue_id_derived_idToasset asset  @relation("derivative_edge_venue_id_derived_idToasset", fields: [venue_id, derived_id], references: [venue_id, id], onDelete: NoAction, onUpdate: NoAction)
+  asset_derivative_edge_venue_id_source_idToasset  asset  @relation("derivative_edge_venue_id_source_idToasset", fields: [venue_id, source_id], references: [venue_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([derived_id, source_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model domain {
+  id       String     @id
+  label    String
+  category category[]
+}
+
+model erasure_tombstone {
+  account_id String   @id @db.Uuid
+  erased_at  DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model event {
+  id                 String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  category_id        String               @db.Uuid
+  title              String
+  category           category             @relation(fields: [category_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  experience_session experience_session[]
+}
+
+model experience_session {
+  id                  String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  event_id            String                @db.Uuid
+  venue_id            String                @db.Uuid
+  starts_at           DateTime              @db.Timestamptz(6)
+  event               event                 @relation(fields: [event_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  venue               venue                 @relation(fields: [venue_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  favorite            favorite[]
+  publication_history publication_history[]
+
+  @@unique([id, venue_id])
+  @@index([event_id, starts_at, id], map: "session_event_start")
+}
+
+model favorite {
+  account_id         String             @db.Uuid
+  session_id         String             @db.Uuid
+  account            account            @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  experience_session experience_session @relation(fields: [session_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([account_id, session_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model layout {
+  id                  String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  venue_id            String                @db.Uuid
+  revision            Int
+  venue               venue                 @relation(fields: [venue_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  publication_history publication_history[]
+  scene               scene[]
+  section             section[]
+
+  @@unique([venue_id, id])
+  @@unique([venue_id, revision])
+}
+
+model login_attempt {
+  state_hash   Bytes    @id
+  browser_hash Bytes
+  verifier     String
+  nonce        String
+  expires_at   DateTime @db.Timestamptz(6)
+
+  @@index([expires_at], map: "login_attempt_expiry")
+}
+
+model outbox {
+  id                  String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  event_type          String
+  session_id          String              @db.Uuid
+  version             Int
+  delivered_at        DateTime?           @db.Timestamptz(6)
+  publication_history publication_history @relation(fields: [session_id, version], references: [session_id, version], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([session_id, version], map: "outbox_pending", where: raw("(delivered_at IS NULL)"))
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model price {
+  id           String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  link_id      String       @db.Uuid
+  provider_id  String       @db.Uuid
+  session_id   String       @db.Uuid
+  version      Int
+  layout_id    String       @db.Uuid
+  unit_id      String       @db.Uuid
+  amount_minor BigInt
+  currency     String
+  exponent     Int          @db.SmallInt
+  source       String
+  demo         Boolean
+  observed_at  DateTime     @db.Timestamptz(6)
+  expires_at   DateTime     @db.Timestamptz(6)
+  unit         unit         @relation(fields: [layout_id, unit_id], references: [layout_id, id], onDelete: NoAction, onUpdate: NoAction)
+  booking_link booking_link @relation(fields: [link_id, provider_id, session_id, version, layout_id], references: [id, provider_id, session_id, version, layout_id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([link_id, unit_id, observed_at(sort: Desc)], map: "price_latest")
+}
+
+model profile {
+  account_id     String  @id @db.Uuid
+  locale         String  @default("en-IN")
+  reduced_motion Boolean @default(false)
+  account        account @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model provider {
+  id           String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  label        String
+  booking_link booking_link[]
+}
+
+model publication {
+  session_id          String              @id @db.Uuid
+  version             Int
+  publication_history publication_history @relation(fields: [session_id, version], references: [session_id, version], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([session_id, version])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model publication_history {
+  session_id         String             @db.Uuid
+  venue_id           String             @db.Uuid
+  layout_id          String             @db.Uuid
+  scene_id           String             @db.Uuid
+  version            Int
+  state              String
+  booking_link       booking_link[]
+  outbox             outbox[]
+  publication        publication?
+  scene              scene              @relation(fields: [layout_id, scene_id], references: [layout_id, id], onDelete: NoAction, onUpdate: NoAction)
+  experience_session experience_session @relation(fields: [session_id, venue_id], references: [id, venue_id], onDelete: NoAction, onUpdate: NoAction)
+  layout             layout             @relation(fields: [venue_id, layout_id], references: [venue_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([session_id, version])
+  @@unique([session_id, version, layout_id])
+}
+
+model referral {
+  id              String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  principal_scope String       @db.Uuid
+  request_key     String       @db.Uuid
+  body_hash       Bytes
+  provider_id     String       @db.Uuid
+  link_id         String       @db.Uuid
+  session_id      String       @db.Uuid
+  version         Int
+  layout_id       String       @db.Uuid
+  unit_id         String       @db.Uuid
+  created_at      DateTime     @default(now()) @db.Timestamptz(6)
+  status          String       @default("pending")
+  expires_at      DateTime     @db.Timestamptz(6)
+  amount_minor    BigInt
+  currency        String
+  exponent        Int          @db.SmallInt
+  conversion      conversion?
+  unit            unit         @relation(fields: [layout_id, unit_id], references: [layout_id, id], onDelete: NoAction, onUpdate: NoAction)
+  booking_link    booking_link @relation(fields: [link_id, provider_id, session_id, version, layout_id], references: [id, provider_id, session_id, version, layout_id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([principal_scope, request_key])
+  @@unique([provider_id, id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model scene {
+  id                  String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  layout_id           String                @db.Uuid
+  manifest_hash       String                @unique
+  submitter_id        String?               @db.Uuid
+  anchor              anchor[]
+  publication_history publication_history[]
+  layout              layout                @relation(fields: [layout_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  account             account?              @relation(fields: [submitter_id], references: [id], onUpdate: NoAction)
+  scene_asset         scene_asset[]
+  validated_release   validated_release?
+
+  @@unique([layout_id, id])
+}
+
+model scene_asset {
+  scene_id String @db.Uuid
+  asset_id String @db.Uuid
+  asset    asset  @relation(fields: [asset_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  scene    scene  @relation(fields: [scene_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([scene_id, asset_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model scene_draft {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  venue_id  String   @db.Uuid
+  editor_id String?  @db.Uuid
+  label     String
+  version   Int      @default(1)
+  account   account? @relation(fields: [editor_id], references: [id], onUpdate: NoAction)
+  venue     venue    @relation(fields: [venue_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model section {
+  id        String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  layout_id String @db.Uuid
+  code      String
+  layout    layout @relation(fields: [layout_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  unit      unit[]
+
+  @@unique([layout_id, code])
+  @@unique([layout_id, id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model unit {
+  id           String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  layout_id    String         @db.Uuid
+  section_id   String         @db.Uuid
+  kind         String
+  label        String
+  anchor       anchor[]
+  availability availability[]
+  price        price[]
+  referral     referral[]
+  section      section        @relation(fields: [layout_id, section_id], references: [layout_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([layout_id, id])
+  @@unique([section_id, label])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model validated_release {
+  scene_id      String   @id @db.Uuid
+  manifest_hash String
+  validated_at  DateTime @default(now()) @db.Timestamptz(6)
+  scene         scene    @relation(fields: [scene_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model venue {
+  id                 String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name               String
+  city               String
+  time_zone          String
+  asset_grant        asset_grant[]
+  audit_record       audit_record[]
+  experience_session experience_session[]
+  layout             layout[]
+  scene_draft        scene_draft[]
+  venue_role         venue_role[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model venue_role {
+  account_id String  @db.Uuid
+  venue_id   String  @db.Uuid
+  role       String
+  account    account @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  venue      venue   @relation(fields: [venue_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([account_id, venue_id, role])
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "name": "cricket",
+    "sameCanvas": true,
+    "newBuffers": 0,
+    "elapsedIncludingProbeMs": 312.7430000000022,
+    "repeatBuffers": 0
+  },
+  {
+    "name": "movies",
+    "sameCanvas": true,
+    "newBuffers": 0,
+    "elapsedIncludingProbeMs": 304.1114000000016
+  },
+  {
+    "name": "airlines",
+    "sameCanvas": true,
+    "newBuffers": 0,
+    "elapsedIncludingProbeMs": 313.8241999999991
+  },
+  {
+    "name": "cruises",
+    "sameCanvas": true,
+    "newBuffers": 0,
+    "elapsedIncludingProbeMs": 300.02000000000044
+  },
+  {
+    "name": "yachts",
+    "sameCanvas": true,
+    "newBuffers": 0,
+    "elapsedIncludingProbeMs": 304.88670000000275
+  },
+  {
+    "name": "buses",
+    "sameCanvas": true,
+    "newBuffers": 0,
+    "elapsedIncludingProbeMs": 311.1225000000013
+  },
+  {
+    "name": "railways",
+    "sameCanvas": true,
+    "newBuffers": 0,
+    "elapsedIncludingProbeMs": 301.6545999999944
+  },
+  {
+    "name": "entertainment",
+    "sameCanvas": true,
+    "newBuffers": 0,
+    "elapsedIncludingProbeMs": 305.37170000000333
+  }
+]

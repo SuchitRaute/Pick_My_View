@@ -1,7 +1,22 @@
 {
   "name": "pickmyview",
   "private": true,
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.6"
+    },
+    "jest": {
+      "glob": "14.0.9",
+      "minimatch": "11.0.20"
+    }
+  },
   "scripts": {
+    "db:generate": "prisma generate",
+    "db:deploy": "prisma migrate deploy",
+    "predev": "npm run db:generate",
+    "prebuild": "npm run db:generate",
+    "pretypecheck": "npm run db:generate",
+    "test:api": "jest --runInBand --runTestsByPath tests/api/platform.spec.cjs",
     "dev": "node scripts/local.mjs",
     "build": "tsc -p apps/api && next build apps/web --webpack",
     "start": "node scripts/local.mjs --production",
@@ -22,9 +37,13 @@
     "@nestjs/common": "^11",
     "@nestjs/core": "^11",
     "@nestjs/platform-express": "^11",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
     "lucide-react": "1.91.0",
     "motion": "15.0.2",
     "next": "^16",
+    "openid-client": "6.9.1",
+    "pg": "8.23.1",
     "react": "^19",
     "react-dom": "^19",
     "reflect-metadata": "^0.2",
@@ -37,13 +56,17 @@
     "@tailwindcss/postcss": "4.3.5",
     "@types/express": "^5.0.6",
     "@types/node": "^24",
+    "@types/pg": "8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.184.0",
     "eslint": "10.17.0",
+    "jest": "30.5.2",
+    "jose": "6.3.1",
     "playwright": "^1",
     "postcss": "8.5.35",
     "prettier": "3.10.3",
+    "prisma": "7.10.1",
     "tailwindcss": "4.3.5",
     "tsx": "^4",
     "typescript": "~5.9.3",

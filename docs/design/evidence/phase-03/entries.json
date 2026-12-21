@@ -1,0 +1,58 @@
+[
+  {
+    "fixture": "airlines",
+    "cameraSubmissions": 384,
+    "activeIntervals": 190,
+    "p95Ms": 7.2,
+    "maxMs": 15.5
+  },
+  {
+    "fixture": "buses",
+    "cameraSubmissions": 402,
+    "activeIntervals": 199,
+    "p95Ms": 7.3,
+    "maxMs": 18.3
+  },
+  {
+    "fixture": "cricket",
+    "cameraSubmissions": 1026,
+    "activeIntervals": 510,
+    "p95Ms": 7.1,
+    "maxMs": 212.43
+  },
+  {
+    "fixture": "cruises",
+    "cameraSubmissions": 300,
+    "activeIntervals": 148,
+    "p95Ms": 7.1,
+    "maxMs": 18.5
+  },
+  {
+    "fixture": "entertainment",
+    "cameraSubmissions": 444,
+    "activeIntervals": 220,
+    "p95Ms": 7.3,
+    "maxMs": 15.9
+  },
+  {
+    "fixture": "movies",
+    "cameraSubmissions": 474,
+    "activeIntervals": 235,
+    "p95Ms": 7.2,
+    "maxMs": 44.4
+  },
+  {
+    "fixture": "railways",
+    "cameraSubmissions": 418,
+    "activeIntervals": 191,
+    "p95Ms": 7.2,
+    "maxMs": 16.1
+  },
+  {
+    "fixture": "yachts",
+    "cameraSubmissions": 318,
+    "activeIntervals": 148,
+    "p95Ms": 7.2,
+    "maxMs": 16.7
+  }
+]

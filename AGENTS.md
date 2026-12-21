@@ -47,3 +47,7 @@ Resume Phase 2.10 from the [integration acceptance record](docs/design/PHASE_02_
 Resume Phase 2.11 from the [21 December founder instruction](docs/prompts/2026-12-21-phase-2-11-resume.md) and [corrected-build evidence](docs/design/PHASE_02_11.md). Match the build ID and lockfile before reusing camera or performance results.
 
 21 December 2026 · The founder authorized Phase 3 in the [master instruction](docs/prompts/2026-12-21-phase-3.md) and [resume](docs/prompts/2026-12-21-phase-3-resume.md). Resume from the [backend ledger](docs/design/PHASE_03.md).
+
+Resume from the [Phase 3 gate register and developer handover](docs/design/PHASE_03.md) and [interrupted-run amendment](docs/prompts/2026-12-21-phase-3-interrupted.md). Use the populated local fixture for the development migration gate. Phase 4 requires explicit founder approval.
+
+Resume from the [Phase 3 acceptance decision](docs/design/PHASE_03.md#rendering-and-handover-decision) on main. The local issuer, populated migration fixture and matched browser evidence define the verified scope. Phase 4 requires explicit founder authorization.

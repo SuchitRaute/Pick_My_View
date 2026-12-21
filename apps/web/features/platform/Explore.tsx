@@ -70,7 +70,13 @@ export function PlatformHeader() {
           <a href="/favorites" aria-label="Favorites">
             <Heart size={19} />
           </a>
-          <MemberLink />
+          {process.env.PICKMYVIEW_MODE === "platform" ? (
+            <a className="member-link" href="/profile">
+              Account
+            </a>
+          ) : (
+            <MemberLink />
+          )}
           <div className="mobile-menu">
             <DisclosureMenu label="Navigation menu" icon={<Menu aria-hidden />}>
               <a href="/discover">Search experiences</a>

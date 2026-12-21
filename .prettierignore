@@ -1,4 +1,5 @@
 node_modules
+apps/api/generated
 .next
 dist
 next-env.d.ts

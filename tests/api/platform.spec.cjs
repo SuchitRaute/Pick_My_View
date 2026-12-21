@@ -1,0 +1,599 @@
+const { spawn, fork } = require("node:child_process");
+const { createHash, randomBytes, randomUUID } = require("node:crypto");
+const { once } = require("node:events");
+const { setTimeout: delay } = require("node:timers/promises");
+const { Client } = require("pg");
+
+const origin = "https://localhost:15443";
+const port = process.env.PICKMYVIEW_TEST_API_PORT ?? "15441";
+const base = "http://127.0.0.1:" + port + "/v1";
+let issuerProcess;
+const db = new Client({ connectionString: process.env.DATABASE_URL });
+let server, first, second, reviewer, outsider, venue, foreignVenue;
+const digest = (value) => createHash("sha256").update(value).digest();
+
+async function one(sql, values = []) {
+  return (await db.query(sql, values)).rows[0];
+}
+async function member(mfa = false) {
+  const token = randomBytes(32).toString("base64url"),
+    csrf = randomBytes(32).toString("base64url");
+  const { id } = await one(
+    "INSERT INTO account(issuer,subject) VALUES ($1,$2) RETURNING id",
+    [origin, randomUUID()],
+  );
+  await db.query("INSERT INTO profile(account_id) VALUES ($1)", [id]);
+  await db.query(
+    "INSERT INTO browser_session(token_hash,account_id,csrf_hash,mfa,expires_at) VALUES ($1,$2,$3,$4,now()+interval '1 hour')",
+    [digest(token), id, digest(csrf), mfa],
+  );
+  return { id, token, csrf };
+}
+function request(path, method = "GET", actor, body, headers = {}) {
+  return fetch(base + path, {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+      Origin: origin,
+      ...(actor
+        ? {
+            Cookie: "__Host-pmv-session=" + actor.token,
+            "X-CSRF-Token": actor.csrf,
+          }
+        : {}),
+      ...headers,
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    redirect: "manual",
+  });
+}
+
+beforeAll(async () => {
+  if (
+    !process.env.DATABASE_URL ||
+    !["pmv_source", "pmv_restored"].includes(
+      new URL(process.env.DATABASE_URL).pathname.slice(1),
+    )
+  )
+    throw new Error("Run against the disposable verification database");
+  await db.connect();
+  const clientSecret = randomBytes(32).toString("hex");
+  issuerProcess = fork("tests/api/issuer.mjs", [], {
+    env: { ...process.env, OIDC_CLIENT_SECRET: clientSecret },
+    windowsHide: true,
+  });
+  const [{ issuer }] = await once(issuerProcess, "message");
+  server = spawn(process.execPath, ["apps/api/dist/apps/api/src/main.js"], {
+    env: {
+      ...process.env,
+      PICKMYVIEW_MODE: "platform",
+      PICKMYVIEW_SITE_ORIGIN: origin,
+      PICKMYVIEW_API_PORT: port,
+      OIDC_ISSUER: issuer,
+      OIDC_CLIENT_ID: "fixture-client",
+      OIDC_CLIENT_SECRET: clientSecret,
+    },
+    stdio: "inherit",
+    windowsHide: true,
+  });
+  let ready = false;
+  for (let n = 0; n < 100; n++) {
+    if (server.exitCode !== null)
+      throw new Error("API stopped before readiness");
+    try {
+      if ((await request("/matches")).ok) {
+        ready = true;
+        break;
+      }
+    } catch {
+      /* Wait for loopback listen. */
+    }
+    await delay(100);
+  }
+  if (!ready) throw new Error("API readiness timed out");
+  first = await member();
+  second = await member();
+  reviewer = await member(true);
+  outsider = await member();
+  venue = (
+    await one(
+      "INSERT INTO venue(name,city,time_zone) VALUES ('Test','Mumbai','Asia/Kolkata') RETURNING id",
+    )
+  ).id;
+  foreignVenue = (
+    await one(
+      "INSERT INTO venue(name,city,time_zone) VALUES ('Other','Mumbai','Asia/Kolkata') RETURNING id",
+    )
+  ).id;
+  await db.query(
+    "INSERT INTO venue_role VALUES ($1,$2,'editor'),($3,$2,'reviewer')",
+    [first.id, venue, reviewer.id],
+  );
+}, 20000);
+afterAll(async () => {
+  if (issuerProcess?.connected) issuerProcess.disconnect();
+  if (server && server.exitCode === null && server.signalCode === null) {
+    const exited = once(server, "exit");
+    server.kill();
+    await exited;
+  }
+  await db.end();
+});
+
+test("local issuer sign-in binds the browser, consumes the code and restores the member profile", async () => {
+  async function login() {
+    const login = await request("/account/login", "POST");
+    expect(login.status).toBe(303);
+    const browser = login.headers.getSetCookie()[0].split(";")[0];
+    const authorize = await fetch(login.headers.get("location"), {
+      redirect: "manual",
+    });
+    expect(authorize.status).toBe(303);
+    const callback = new URL(authorize.headers.get("location"));
+    const path = callback.pathname.slice(3) + callback.search;
+    expect((await request(path)).status).toBe(401);
+    const finish = await request(path, "GET", undefined, undefined, {
+      Cookie: browser,
+    });
+    expect(finish.status).toBe(303);
+    expect(
+      (await request(path, "GET", undefined, undefined, { Cookie: browser }))
+        .status,
+    ).toBe(401);
+    const cookies = finish.headers.getSetCookie();
+    const value = (name) =>
+      cookies
+        .find((c) => c.startsWith(name + "="))
+        .split(";")[0]
+        .slice(name.length + 1);
+    return {
+      token: value("__Host-pmv-session"),
+      csrf: value("__Host-pmv-csrf"),
+    };
+  }
+  const signed = await login();
+  const profile = { locale: "hi-IN", reduced_motion: true };
+  expect(
+    (await request("/account/profile", "PUT", signed, profile)).status,
+  ).toBe(200);
+  expect((await request("/account/session", "DELETE", signed)).status).toBe(
+    204,
+  );
+  expect(
+    await (await request("/account/profile", "GET", await login())).json(),
+  ).toEqual(profile);
+});
+
+test.each([
+  "issuer",
+  "audience",
+  "signature",
+  "expiry",
+  "state",
+  "nonce",
+  "pkce",
+])("rejects the local provider fixture with invalid %s", async (fixture) => {
+  const ready = once(issuerProcess, "message");
+  issuerProcess.send({ fixture });
+  await ready;
+  const start = await request("/account/login", "POST");
+  const cookie = start.headers.getSetCookie()[0].split(";")[0];
+  const auth = await fetch(start.headers.get("location"), {
+    redirect: "manual",
+  });
+  const callback = new URL(auth.headers.get("location"));
+  if (fixture === "state") callback.searchParams.set("state", randomUUID());
+  const response = await request(
+    callback.pathname.slice(3) + callback.search,
+    "GET",
+    undefined,
+    undefined,
+    { Cookie: cookie },
+  );
+  expect(response.status).toBe(401);
+  expect(response.headers.getSetCookie()).toHaveLength(0);
+});
+
+test("oversized JSON returns the public size-limit error before account lookup", async () => {
+  const response = await request("/account/profile", "PUT", undefined, {
+    locale: "a".repeat(3200),
+  });
+  expect(response.status).toBe(413);
+  expect(await response.json()).toMatchObject({
+    code: "TOO_LARGE",
+    requestId: expect.any(String),
+  });
+});
+
+test("private reads require an unexpired opaque member session", async () => {
+  expect((await request("/account/profile")).status).toBe(401);
+  const expired = await member();
+  await db.query(
+    "UPDATE browser_session SET expires_at=now() WHERE account_id=$1",
+    [expired.id],
+  );
+  expect((await request("/account/profile", "GET", expired)).status).toBe(401);
+  expect(
+    (
+      await request("/account/guest", "POST", undefined, undefined, {
+        Origin: "https://other.example",
+      })
+    ).status,
+  ).toBe(403);
+  const guest = await request("/account/guest", "POST");
+  expect(guest.status).toBe(204);
+  const cookies = guest.headers.getSetCookie();
+  expect(cookies.find((c) => c.startsWith("__Host-pmv-session="))).toMatch(
+    /HttpOnly/,
+  );
+  expect(
+    cookies.every((c) => c.includes("Secure") && c.includes("SameSite=Lax")),
+  ).toBe(true);
+  expect(
+    (
+      await request("/account/profile", "GET", undefined, undefined, {
+        Cookie: cookies.map((c) => c.split(";")[0]).join("; "),
+      })
+    ).status,
+  ).toBe(401);
+});
+test("profile changes are account-scoped and protected by origin and CSRF", async () => {
+  const patch = { locale: "hi-IN", reduced_motion: true };
+  expect(
+    (
+      await request("/account/profile", "PUT", first, patch, {
+        Origin: "https://other.example",
+      })
+    ).status,
+  ).toBe(403);
+  expect(
+    (
+      await request("/account/profile", "PUT", first, patch, {
+        "X-CSRF-Token": "",
+      })
+    ).status,
+  ).toBe(403);
+  expect(
+    (
+      await request("/account/profile", "PUT", first, {
+        ...patch,
+        account_id: second.id,
+      })
+    ).status,
+  ).toBe(400);
+  expect((await request("/account/profile", "PUT", first, patch)).status).toBe(
+    200,
+  );
+  expect(
+    await (await request("/account/profile", "GET", first)).json(),
+  ).toEqual(patch);
+  expect(
+    await (await request("/account/profile", "GET", second)).json(),
+  ).toEqual({ locale: "en-IN", reduced_motion: false });
+});
+test("edit permission is specific to venue and role", async () => {
+  const path = (id) => "/admin/venues/" + id + "/drafts";
+  expect(
+    (await request(path(venue), "POST", first, { label: "East stand" })).status,
+  ).toBe(201);
+  for (const [user, id] of [
+    [first, foreignVenue],
+    [reviewer, venue],
+    [outsider, venue],
+  ]) {
+    expect(
+      (await request(path(id), "POST", user, { label: "Denied" })).status,
+    ).toBe(403);
+  }
+  expect(
+    (
+      await one(
+        "SELECT count(*)::int AS n FROM scene_draft WHERE venue_id IN ($1,$2)",
+        [venue, foreignVenue],
+      )
+    ).n,
+  ).toBe(1);
+});
+test("publication serializes competing reviewers and binds rights, history, audit and withdrawal", async () => {
+  const category = (
+    await one(
+      "INSERT INTO category(domain_id,label) VALUES ('sports',$1) RETURNING id",
+      [randomUUID()],
+    )
+  ).id;
+  const event = (
+    await one(
+      "INSERT INTO event(category_id,title) VALUES ($1,'Fixture') RETURNING id",
+      [category],
+    )
+  ).id;
+  const sessionId = (
+    await one(
+      "INSERT INTO experience_session(event_id,venue_id,starts_at) VALUES ($1,$2,now()) RETURNING id",
+      [event, venue],
+    )
+  ).id;
+  const layoutId = (
+    await one(
+      "INSERT INTO layout(venue_id,revision) VALUES ($1,1) RETURNING id",
+      [venue],
+    )
+  ).id;
+  const manifestHash = randomBytes(32).toString("hex");
+  const sectionId = (
+    await one(
+      "INSERT INTO section(layout_id,code) VALUES ($1,'A') RETURNING id",
+      [layoutId],
+    )
+  ).id;
+  const unitId = (
+    await one(
+      "INSERT INTO unit(layout_id,section_id,kind,label) VALUES ($1,$2,'seat','A1') RETURNING id",
+      [layoutId, sectionId],
+    )
+  ).id;
+  const scene = (
+    await one(
+      "INSERT INTO scene(layout_id,manifest_hash,submitter_id) VALUES ($1,$2,$3) RETURNING id",
+      [layoutId, manifestHash, first.id],
+    )
+  ).id;
+  const grant = (
+    await one(
+      "INSERT INTO asset_grant(venue_id,expires_at) VALUES ($1,now()+interval '1 hour') RETURNING id",
+      [venue],
+    )
+  ).id;
+  const asset = (
+    await one(
+      "INSERT INTO asset(venue_id,grant_id,content_hash) VALUES ($1,$2,$3) RETURNING id",
+      [venue, grant, manifestHash],
+    )
+  ).id;
+  await db.query("INSERT INTO scene_asset VALUES ($1,$2)", [scene, asset]);
+  await db.query(
+    "INSERT INTO validated_release(scene_id,manifest_hash) VALUES ($1,$2)",
+    [scene, manifestHash],
+  );
+  const payload = { sessionId, layoutId, manifestHash, expectedVersion: 0 };
+  const path = (v, op) => "/admin/venues/" + v + "/scenes/" + scene + "/" + op;
+  await db.query("INSERT INTO venue_role VALUES ($1,$2,'reviewer')", [
+    first.id,
+    venue,
+  ]);
+  expect(
+    (await request(path(venue, "publish"), "POST", first, payload)).status,
+  ).toBe(403);
+  await db.query("UPDATE browser_session SET mfa=true WHERE account_id=$1", [
+    first.id,
+  ]);
+  expect(
+    (await request(path(venue, "publish"), "POST", first, payload)).status,
+  ).toBe(403);
+  expect(
+    (await request(path(foreignVenue, "publish"), "POST", reviewer, payload))
+      .status,
+  ).toBe(403);
+  const pair = await Promise.all([
+    request(path(venue, "publish"), "POST", reviewer, payload),
+    request(path(venue, "publish"), "POST", reviewer, payload),
+  ]);
+  expect(pair.map((r) => r.status).sort()).toEqual([201, 409]);
+  expect(
+    (
+      await one("SELECT count(*)::int AS n FROM outbox WHERE session_id=$1", [
+        sessionId,
+      ])
+    ).n,
+  ).toBe(1);
+  expect(
+    (
+      await one(
+        "SELECT count(*)::int AS n FROM audit_record WHERE venue_id=$1 AND action='publication.active' AND outcome='allowed'",
+        [venue],
+      )
+    ).n,
+  ).toBe(1);
+  const providerId = (
+    await one(
+      "INSERT INTO provider(label) VALUES ('Fixture simulator') RETURNING id",
+    )
+  ).id;
+  const linkId = (
+    await one(
+      "INSERT INTO booking_link(provider_id,session_id,version,layout_id,permitted_origin,permitted_path,expires_at,source) VALUES ($1,$2,1,$3,$4,'/booking-demo',now()+interval '1 hour','demo') RETURNING id",
+      [providerId, sessionId, layoutId, origin],
+    )
+  ).id;
+  const keys = [linkId, providerId, sessionId, layoutId, unitId];
+  const priceId = (
+    await one(
+      "INSERT INTO price(link_id,provider_id,session_id,version,layout_id,unit_id,amount_minor,currency,exponent,source,demo,observed_at,expires_at) VALUES ($1,$2,$3,1,$4,$5,25000,'INR',2,'fixture',true,now(),now()+interval '10 minutes') RETURNING id",
+      keys,
+    )
+  ).id;
+  const stockId = (
+    await one(
+      "INSERT INTO availability(link_id,provider_id,session_id,version,layout_id,unit_id,state,source,demo,observed_at,expires_at) VALUES ($1,$2,$3,1,$4,$5,'available','fixture',true,now(),now()+interval '10 minutes') RETURNING id",
+      keys,
+    )
+  ).id;
+  const offer = await request(
+    "/sessions/" +
+      sessionId +
+      "/offers?" +
+      new URLSearchParams({ link: linkId, unit: unitId, revision: layoutId }),
+  );
+  expect(await offer.json()).toMatchObject({
+    amountMinor: "25000",
+    eligible: true,
+    source: "demo",
+  });
+  const choice = {
+    sessionId,
+    layoutId,
+    unitId,
+    providerId,
+    linkId,
+    publicationVersion: 1,
+    priceId,
+    stockId,
+  };
+  const headers = { "Idempotency-Key": randomUUID() };
+  const refer = () => request("/referrals", "POST", first, choice, headers);
+  const concurrent = await Promise.all([refer(), refer()]);
+  expect(concurrent.map((r) => r.status)).toEqual([201, 201]);
+  const [a, b] = await Promise.all(concurrent.map((r) => r.json()));
+  expect(a.referralId).toBe(b.referralId);
+  expect(
+    (await request("/referrals/" + a.referralId, "GET", second)).status,
+  ).toBe(404);
+  expect(
+    (
+      await request("/referrals/" + a.referralId + "/decision", "POST", first, {
+        status: "simulated",
+      })
+    ).status,
+  ).toBe(201);
+  expect((await one("SELECT count(*)::int AS n FROM conversion")).n).toBe(0);
+  await db.query(
+    "UPDATE price SET observed_at=now()-interval '2 hours', expires_at=now()-interval '1 hour' WHERE id=$1",
+    [priceId],
+  );
+  const stale = await request(
+    "/sessions/" +
+      sessionId +
+      "/offers?" +
+      new URLSearchParams({ link: linkId, unit: unitId, revision: layoutId }),
+  );
+  expect(await stale.json()).toMatchObject({
+    sessionId,
+    layoutRevision: layoutId,
+    providerId,
+    eligible: false,
+    amountMinor: null,
+    priceObservation: { status: "stale" },
+    stockObservation: { status: "demo" },
+  });
+  expect((await refer()).status).toBe(410);
+  await db.query(
+    "UPDATE price SET expires_at=now()+interval '10 minutes' WHERE id=$1",
+    [priceId],
+  );
+  expect((await refer()).status).toBe(201);
+  await db.query("UPDATE asset_grant SET withdrawn_at=now() WHERE id=$1", [
+    grant,
+  ]);
+  expect((await refer()).status).toBe(410);
+  expect(
+    (
+      await request(path(venue, "publish"), "POST", reviewer, {
+        ...payload,
+        expectedVersion: 1,
+      })
+    ).status,
+  ).toBe(410);
+  expect(
+    (
+      await request(path(venue, "withdraw"), "POST", outsider, {
+        ...payload,
+        expectedVersion: 1,
+      })
+    ).status,
+  ).toBe(403);
+  expect(
+    (
+      await request(path(venue, "withdraw"), "POST", reviewer, {
+        ...payload,
+        expectedVersion: 1,
+      })
+    ).status,
+  ).toBe(201);
+  expect(
+    (
+      await one(
+        "SELECT state FROM publication_history WHERE session_id=$1 AND version=2",
+        [sessionId],
+      )
+    ).state,
+  ).toBe("withdrawn");
+  expect(
+    (await request("/account/favorites/" + sessionId, "PUT", first)).status,
+  ).toBe(204);
+  expect(
+    (await request("/account/favorites/" + sessionId, "PUT", first)).status,
+  ).toBe(204);
+  expect(
+    await (await request("/account/favorites", "GET", first)).json(),
+  ).toMatchObject({ items: [{ session_id: sessionId }] });
+  expect(
+    await (
+      await request("/account/favorites?after=" + sessionId, "GET", first)
+    ).json(),
+  ).toEqual({ items: [], nextCursor: null });
+  expect(
+    (await request("/account/favorites?after=invalid", "GET", first)).status,
+  ).toBe(400);
+  expect(
+    await (await request("/account/favorites", "GET", second)).json(),
+  ).toMatchObject({ items: [] });
+});
+
+test("erasure removes the member correlation from retained simulated receipts", async () => {
+  const before = await one("SELECT id FROM referral WHERE principal_scope=$1", [
+    first.id,
+  ]);
+  expect(before).toBeDefined();
+  expect((await request("/account/profile", "DELETE", first)).status).toBe(204);
+  const receipt = await one(
+    "SELECT principal_scope FROM referral WHERE id=$1",
+    [before.id],
+  );
+  expect(receipt.principal_scope).not.toBe(first.id);
+});
+
+test("logout and erasure revoke session access", async () => {
+  const user = await member();
+  expect((await request("/account/session", "DELETE", user)).status).toBe(204);
+  expect((await request("/account/profile", "GET", user)).status).toBe(401);
+  const erased = await member();
+  expect((await request("/account/profile", "DELETE", erased)).status).toBe(
+    204,
+  );
+  expect((await request("/account/profile", "GET", erased)).status).toBe(401);
+  expect(
+    await one("SELECT account_id FROM erasure_tombstone WHERE account_id=$1", [
+      erased.id,
+    ]),
+  ).toBeDefined();
+});
+
+test("served OpenAPI matches the reviewed contract and declares its path parameters", async () => {
+  const expected = require("../../apps/api/src/platform/openapi.json");
+  const response = await request("/openapi.json");
+  expect(await response.json()).toEqual(expected);
+  for (const [path, methods] of Object.entries(expected.paths)) {
+    for (const operation of Object.values(methods)) {
+      const params = operation.parameters || [];
+      for (const match of path.matchAll(/\{(\w+)\}/g)) {
+        expect(params).toContainEqual(
+          expect.objectContaining({
+            name: match[1],
+            in: "path",
+            required: true,
+          }),
+        );
+      }
+    }
+  }
+});
+
+test("registration and recovery entry pages return to the persistent local-provider profile", async () => {
+  const child = spawn(process.execPath, ["tests/api/account-browser.mjs"], {
+    env: process.env,
+    stdio: "inherit",
+    windowsHide: true,
+  });
+  const [status] = await once(child, "exit");
+  expect(status).toBe(0);
+}, 90000);

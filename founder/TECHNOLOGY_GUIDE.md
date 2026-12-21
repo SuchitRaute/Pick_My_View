@@ -81,3 +81,5 @@ The booking quote groups the experience, selected places, party size and itemize
 The near plane is the closest flat surface that the camera draws. Its corners spread farther from the eye as the view widens. The renderer checks that distance separately for each panel when a phone rotates or a traveler changes the lens. [Projection check](../docs/design/PHASE_02_11.md#collision-and-projection)
 
 Phase 3 uses PostgreSQL for persistent records. A composite foreign key can require two IDs to belong together, such as a seat and its layout. [Backend foundation](PHASE_03_EXPLAINED.md)
+
+PostgreSQL holds related records together and checks their relationships. Prisma migrations describe ordered changes to that database. OIDC lets an identity provider sign in a member without giving PickMyView their password. The [Phase 3 exercise](PHASE_03_EXPLAINED.md) shows what the team verified with each tool.

@@ -38,3 +38,5 @@ Phase 2.9 booking journey interfaces are founder-authorized. The [phase record](
 20 December 2026 · The [Phase 2.10 frontend integration record](../design/PHASE_02_10.md) tracks acceptance across the frozen seven domains. Phase 2.11 requires a separate founder decision and owns collision-safe cinematic entry and final frontend qualification.
 
 Phase 2.11 owns the [cinematic acceptance gates](../design/PHASE_02_11.md) and [final frontend handover](PHASE_2_HANDOFF.md#phase-211-developer-handover). Phase 3 requires explicit authorization after review of this evidence.
+
+The [Phase 3 backend ledger](../design/PHASE_03.md) owns the database, identity, scoped administration and integrated frontend gates. Phase 4 requires separate founder authorization.

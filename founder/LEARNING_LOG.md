@@ -70,3 +70,7 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 21 December 2026 · A camera can arrive at the right seat while its lens clips a wall on the way. To test this, compare the distance of the farthest near-plane corner with the clearance checked along every leg. Repeat after rotating the phone. [First AC findings](../docs/design/PHASE_02_11.md#collision-and-projection)
 
 21 December 2026 · A storage preflight measures room to work. A database restore test establishes whether saved information can actually be recovered. [Phase 3](PHASE_03_EXPLAINED.md)
+
+21 December 2026 · A successful restore can bring back information that was deleted after the backup. Keep the later deletion records separately, apply them before reopening service and test the result twice. [Phase 3 exercise](PHASE_03_EXPLAINED.md)
+
+21 December 2026 · Verify what the browser receives when a rule takes effect. Rejecting an oversized form with a service-outage message would encourage the wrong retry. The [Phase 3 HTTP check](../docs/design/PHASE_03.md#interrupted-command-diagnosis) distinguishes those outcomes.

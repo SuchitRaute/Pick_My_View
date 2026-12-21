@@ -107,3 +107,7 @@ Phase 2.10 passed the production journeys, responsive Chromium and Edge lab, eig
 All eight corrected cinematic fixtures passed, including rapid resize, independent arrivals and reduced motion. All 48 matched rendering cases passed. The Phase 2.11 acceptance commit on main is the shared handover. [Decision and remaining qualifications](design/PHASE_02_11.md#decision-and-handover)
 
 21 December 2026 · Phase 3 is authorized. The clean Phase 2.11 checkout matched GitHub main. The [Phase 3 checkpoint](design/PHASE_03.md) records the recovered prompts, initial storage inventory and open gates.
+
+21 December 2026 · Phase 3 resumed from main at bc47bc4. The archived interrupted-run amendment came from founder attachment f0fbd693. In the same session the founder selected the populated local fixture as the development database. The [backend ledger](design/PHASE_03.md) records the source identity, verification and remaining qualifications.
+
+21 December 2026 · Phase 3 passed the final 17 database-backed tests, 72 regressions, eight camera arrivals in paired views and 48 matched rendering cases. Resume from the Phase 3 acceptance commit on main and its [handover decision](design/PHASE_03.md#rendering-and-handover-decision). Phase 4 requires explicit founder authorization.
