@@ -15,3 +15,7 @@ The initial inclusive audit counted 18,333,289,840 bytes and projected 21,333,28
 The founder authorized original representative environments. Verified real-world accuracy requires rights-cleared physical references. The historical 1,613 room routes and 1,152 stadium positions must be checked again against changed solids. Keep build identities, matched lenses, graphics settings and raw trials with each visual review. Review all eight fixtures individually. The original Phase 4 images remain the expected reference for unchanged paths.
 
 Milestone order follows the founder instruction. The audit is complete. Asset generation, shared materials, eight individual scene reviews, integrated publication and final regression acceptance remain open at this checkpoint. Phase 6 requires separate authorization.
+
+## First asset pipeline checkpoint
+
+Two exports of the unmodified stadium produced SHA-256 `1b795b05891b6448cab06bc353e836eefc4eb39030e0e00943b0da5a070553a8`, 545,208 bytes, 44 meshes, 21 materials and 1,152 inventory eye points. Brotli measured 44,067 bytes. The official pinned Khronos validator reported zero errors and warnings. Three.js emitted its material recommendation for the original boundary line. The exporter preserves the synthetic layout identity. The 74 tests, lint and dependency audit passed. No renderer change belongs to this checkpoint. [Export procedure](../three-d/ASSET_PIPELINE.md#phase-5-local-mesh-export)

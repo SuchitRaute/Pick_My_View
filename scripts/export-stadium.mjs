@@ -1,6 +1,7 @@
 // Run with node --import tsx scripts/export-stadium.mjs.
 import { mkdir, writeFile } from "node:fs/promises";
-import assert from "node:assert/strict";
+import { inspectSceneAsset } from "./local-scene-asset.mjs";
+import { seats } from "../packages/cricket/model.ts";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { buildStadium } from "../packages/renderer/stadium.ts";
 import { stadiumAsset } from "../packages/renderer/asset.ts";
@@ -24,21 +25,21 @@ decks.forEach((deck, i) => {
 const bytes = Buffer.from(
   await new GLTFExporter().parseAsync(scene, { binary: true }),
 );
-assert.equal(bytes.toString("ascii", 0, 4), "glTF");
-assert.equal(bytes.readUInt32LE(4), 2);
-assert.equal(bytes.readUInt32LE(8), bytes.length);
-const manifest = JSON.parse(
-  bytes.toString("utf8", 20, 20 + bytes.readUInt32LE(12)),
-);
-assert.ok(manifest.meshes.length && manifest.accessors.length);
-assert.equal(manifest.buffers.length, 1);
-assert.equal(manifest.buffers[0].uri, undefined);
+const asset = await inspectSceneAsset(bytes);
+const manifest = {
+  layoutRevision: stadiumAsset.revision,
+  source: stadiumAsset.source,
+  verification: "representative",
+  unit: stadiumAsset.unit,
+  up: stadiumAsset.up,
+  asset,
+  anchors: seats.map(({ id, position }) => ({ id, eye: position })),
+};
 await mkdir("test-results", { recursive: true });
-await writeFile("test-results/" + stadiumAsset.revision + ".glb", bytes);
-console.log(
-  "Self-contained GLB",
-  bytes.length,
-  "bytes,",
-  manifest.meshes.length,
-  "meshes",
+const base = "test-results/" + stadiumAsset.revision;
+await writeFile(base + ".glb", bytes);
+await writeFile(
+  base + ".manifest.json",
+  JSON.stringify(manifest, null, 2) + "\n",
 );
+console.log(JSON.stringify(asset));
