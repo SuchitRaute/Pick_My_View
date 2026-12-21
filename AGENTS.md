@@ -51,3 +51,7 @@ Resume Phase 2.11 from the [21 December founder instruction](docs/prompts/2026-1
 Resume from the [Phase 3 gate register and developer handover](docs/design/PHASE_03.md) and [interrupted-run amendment](docs/prompts/2026-12-21-phase-3-interrupted.md). Use the populated local fixture for the development migration gate. Phase 4 requires explicit founder approval.
 
 Resume from the [Phase 3 acceptance decision](docs/design/PHASE_03.md#rendering-and-handover-decision) on main. The local issuer, populated migration fixture and matched browser evidence define the verified scope. Phase 4 requires explicit founder authorization.
+
+Resume Phase 4 from the [founder instruction](docs/prompts/2026-12-21-phase-4-resume.md) and [current gate register](docs/design/PHASE_04.md). Match the build and evidence before carrying results forward. Phase 5 requires explicit founder authorization.
+
+21 December 2026 · Resume from the [Phase 4 acceptance decision](docs/design/PHASE_04.md#acceptance-decision) and its [finalization instruction](docs/prompts/2026-12-21-phase-4-finalize.md). Phase 5 requires separate founder authorization.

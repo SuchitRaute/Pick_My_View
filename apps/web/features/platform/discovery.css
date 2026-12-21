@@ -1,0 +1,78 @@
+.discovery-board {
+  max-width: 70rem;
+}
+.discovery-board details {
+  border-bottom: 1px solid var(--line);
+  padding: 0.8rem 0;
+}
+.discovery-board summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.discovery-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.discovery-fields label,
+.discovery-board details[open] > label {
+  display: block;
+  margin: 0.45rem 0;
+}
+.discovery-fields input,
+.discovery-fields select {
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  font: inherit;
+}
+.discovery-board button {
+  cursor: pointer;
+}
+.discovery-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0;
+  list-style: none;
+}
+.discovery-board details a {
+  display: block;
+}
+.discovery-board h2 {
+  margin: 1.25rem 0 0.4rem;
+}
+.discovery-list {
+  list-style: none;
+  padding: 0;
+}
+.discovery-list li {
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  overflow-wrap: anywhere;
+}
+.discovery-list h3,
+.discovery-list p {
+  margin: 0.25rem 0;
+}
+.discovery-list small {
+  color: var(--muted);
+}
+@media (max-width: 600px) {
+  .discovery-list li {
+    display: grid;
+  }
+  .discovery-board .experience-search {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .discovery-board .experience-search label {
+    border: 0;
+  }
+}

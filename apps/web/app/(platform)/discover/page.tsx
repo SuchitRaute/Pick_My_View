@@ -1,3 +1,4 @@
+import { DiscoverySearch } from "../../../features/platform/DiscoverySearch";
 import { RelatedExperiences } from "../../../features/intelligence/RelatedExperiences";
 import {
   Cards,
@@ -17,7 +18,21 @@ export default async function Discover({
 }: {
   searchParams: Promise<Query>;
 }) {
-  const f = filters(await searchParams),
+  const query = await searchParams;
+  if (process.env.PICKMYVIEW_MODE === "platform")
+    return (
+      <main id="content" className="wrap subpage">
+        <DomainNav
+          active={typeof query.domain === "string" ? query.domain : undefined}
+        />
+        <Intro title="Explore experiences">
+          Search published demo sessions. Prices are illustrative. Check
+          position and availability in the domain journey.
+        </Intro>
+        <DiscoverySearch initial={query} />
+      </main>
+    );
+  const f = filters(query),
     items = discovery(f);
   return (
     <main id="content" className="wrap subpage">

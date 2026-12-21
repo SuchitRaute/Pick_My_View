@@ -111,3 +111,7 @@ All eight corrected cinematic fixtures passed, including rapid resize, independe
 21 December 2026 · Phase 3 resumed from main at bc47bc4. The archived interrupted-run amendment came from founder attachment f0fbd693. In the same session the founder selected the populated local fixture as the development database. The [backend ledger](design/PHASE_03.md) records the source identity, verification and remaining qualifications.
 
 21 December 2026 · Phase 3 passed the final 17 database-backed tests, 72 regressions, eight camera arrivals in paired views and 48 matched rendering cases. Resume from the Phase 3 acceptance commit on main and its [handover decision](design/PHASE_03.md#rendering-and-handover-decision). Phase 4 requires explicit founder authorization.
+
+21 December 2026 · Phase 4 resumed from published main 5a0c415. The recovered implementation adds backend session discovery, account favorites and dated journey links. Follow the [acceptance register](design/PHASE_04.md) for the current gate status.
+
+21 December 2026 · Phase 4 passed local discovery acceptance at build `t9A5-DtBKizGH85Zt5o9m`. All 73 regressions, 22 database-backed tests, eight settled frames and 48 matched cases passed. The [handover](design/PHASE_04.md#acceptance-decision) includes the paired 144 Hz Movies repeat. Resume either account from the Phase 4 acceptance commit on main.

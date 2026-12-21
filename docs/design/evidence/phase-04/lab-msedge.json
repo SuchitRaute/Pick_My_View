@@ -1,0 +1,62 @@
+{
+  "build": "t9A5-DtBKizGH85Zt5o9m",
+  "channel": "msedge",
+  "browser": "159.0.4402.72",
+  "results": [
+    {
+      "cycle": 0,
+      "home": {
+        "lcpMs": 508,
+        "maxShiftWindow": 0.00002041218297436684,
+        "longTaskMs": 0,
+        "jsBytes": 151459
+      },
+      "searchMs": 144.40329999999994,
+      "heapBytes": 3496024
+    },
+    {
+      "cycle": 1,
+      "home": {
+        "lcpMs": 48,
+        "maxShiftWindow": 0,
+        "longTaskMs": 0,
+        "jsBytes": 151459
+      },
+      "searchMs": 82.17279999999982,
+      "heapBytes": 3495312
+    },
+    {
+      "cycle": 2,
+      "home": {
+        "lcpMs": 44,
+        "maxShiftWindow": 0,
+        "longTaskMs": 0,
+        "jsBytes": 151459
+      },
+      "searchMs": 73.49320000000034,
+      "heapBytes": 3495268
+    },
+    {
+      "cycle": 3,
+      "home": {
+        "lcpMs": 40,
+        "maxShiftWindow": 0,
+        "longTaskMs": 0,
+        "jsBytes": 151459
+      },
+      "searchMs": 77.0586000000003,
+      "heapBytes": 3495024
+    },
+    {
+      "cycle": 4,
+      "home": {
+        "lcpMs": 40,
+        "maxShiftWindow": 0,
+        "longTaskMs": 0,
+        "jsBytes": 151459
+      },
+      "searchMs": 75.33999999999924,
+      "heapBytes": 3495260
+    }
+  ]
+}

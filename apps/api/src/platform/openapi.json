@@ -1245,6 +1245,271 @@
           }
         }
       }
+    },
+    "/sessions": {
+      "get": {
+        "operationId": "listDiscoverySessions",
+        "parameters": [
+          {
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query"
+          },
+          {
+            "name": "city",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query"
+          },
+          {
+            "name": "category",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query"
+          },
+          {
+            "name": "destination",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query"
+          },
+          {
+            "name": "tag",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "in": "query"
+          },
+          {
+            "name": "domain",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "sports",
+                "movies",
+                "entertainment",
+                "railways",
+                "buses",
+                "airlines",
+                "cruises"
+              ]
+            },
+            "in": "query"
+          },
+          {
+            "name": "sort",
+            "schema": {
+              "type": "string",
+              "enum": ["relevance", "price", "date", "duration", "recommended"]
+            },
+            "in": "query"
+          },
+          {
+            "name": "period",
+            "schema": {
+              "type": "string",
+              "enum": ["archive", "upcoming"]
+            },
+            "in": "query"
+          },
+          {
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "in": "query"
+          },
+          {
+            "name": "from",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "in": "query"
+          },
+          {
+            "name": "to",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "in": "query"
+          },
+          {
+            "name": "min",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,8}$"
+            },
+            "in": "query"
+          },
+          {
+            "name": "max",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,8}$"
+            },
+            "in": "query"
+          },
+          {
+            "name": "minutes",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,8}$"
+            },
+            "in": "query"
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,8}$"
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Eligible demo sessions at the requested page.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscoveryPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/sessions/search": {
+      "post": {
+        "operationId": "searchDiscoverySessions",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "city": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "category": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "destination": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "tag": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "domain": {
+                    "type": "string",
+                    "enum": [
+                      "sports",
+                      "movies",
+                      "entertainment",
+                      "railways",
+                      "buses",
+                      "airlines",
+                      "cruises"
+                    ]
+                  },
+                  "sort": {
+                    "type": "string",
+                    "enum": [
+                      "relevance",
+                      "price",
+                      "date",
+                      "duration",
+                      "recommended"
+                    ]
+                  },
+                  "period": {
+                    "type": "string",
+                    "enum": ["archive", "upcoming"]
+                  },
+                  "cursor": {
+                    "type": "string",
+                    "maxLength": 400
+                  },
+                  "from": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "to": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "min": {
+                    "type": "string",
+                    "pattern": "^\\d{1,8}$"
+                  },
+                  "max": {
+                    "type": "string",
+                    "pattern": "^\\d{1,8}$"
+                  },
+                  "minutes": {
+                    "type": "string",
+                    "pattern": "^\\d{1,8}$"
+                  },
+                  "limit": {
+                    "type": "string",
+                    "pattern": "^\\d{1,8}$"
+                  },
+                  "saved": {
+                    "type": "string",
+                    "enum": ["1"]
+                  },
+                  "accessible": {
+                    "type": "string",
+                    "enum": ["1"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Eligible demo sessions at the requested page.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscoveryPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1554,6 +1819,128 @@
           "stockObservation",
           "expiresAt",
           "eligible"
+        ]
+      },
+      "DiscoveryItem": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "venue": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "sports",
+              "movies",
+              "entertainment",
+              "railways",
+              "buses",
+              "airlines",
+              "cruises"
+            ]
+          },
+          "minutes": {
+            "type": ["integer", "null"]
+          },
+          "amount": {
+            "type": ["integer", "null"]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "saved": {
+            "type": "boolean"
+          },
+          "related": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "title",
+          "city",
+          "venue",
+          "destination",
+          "category",
+          "href",
+          "zone",
+          "id",
+          "startsAt",
+          "domain",
+          "minutes",
+          "amount",
+          "tags",
+          "saved",
+          "related"
+        ]
+      },
+      "DiscoveryPage": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["demo"]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DiscoveryItem"
+            }
+          },
+          "nextCursor": {
+            "type": ["string", "null"]
+          },
+          "scope": {
+            "type": "string"
+          },
+          "member": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source",
+          "asOf",
+          "total",
+          "items",
+          "nextCursor",
+          "scope",
+          "member"
         ]
       }
     }

@@ -99,6 +99,8 @@ try {
   & $OpenSSL req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=PickMyView fixture' -addext 'subjectAltName=IP:127.0.0.1' -keyout $env:PMV_FIXTURE_TLS_KEY -out $env:PMV_FIXTURE_TLS_CERT
   Check-Exit 'Generate temporary issuer certificate'
   $env:NODE_EXTRA_CA_CERTS = $env:PMV_FIXTURE_TLS_CERT
+  & "$repo/node_modules/.bin/tsx.cmd" --tsconfig "$repo/apps/web/tsconfig.json" "$repo/scripts/seed-discovery.ts"
+  Check-Exit 'Seed discovery sessions'
   & "$repo/node_modules/.bin/jest.cmd" --runInBand --runTestsByPath tests/api/platform.spec.cjs
   Check-Exit 'Database-backed API integration'
   & "$repo/node_modules/.bin/prisma.cmd" migrate deploy --config "$repo/prisma.config.ts"

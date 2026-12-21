@@ -60,3 +60,7 @@ The [Phase 2.11 explanation](PHASE_02_EXPLAINED.md#phase-211--entering-the-selec
 [Phase 3 explained](PHASE_03_EXPLAINED.md) covers backend development and the evidence needed before acceptance.
 
 [Phase 3 explained](PHASE_03_EXPLAINED.md) follows one account through sign-in, preference changes, logout and recovery from a database backup.
+
+[Phase 4 · Finding an experience](PHASE_04_EXPLAINED.md) follows a search into a specific performance or itinerary.
+
+21 December 2026 · The [Phase 4 founder explanation](PHASE_04_EXPLAINED.md) now includes final local search and rendering results.

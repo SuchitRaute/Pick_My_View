@@ -82,3 +82,7 @@ All eight corrected cinematic fixtures passed, including rapid resize, independe
 21 December 2026 · Six migrations, scoped administration, local-provider sign-in and persistent preferences reached integrated verification. The founder selected the populated fixture for the migration gate. [Phase 3 decision and evidence](../docs/design/PHASE_03.md)
 
 21 December 2026 · Phase 3 passed local acceptance. Expired sessions require sign-in, venue changes require the right role, and restored accounts honor deletion requests. The eight scene comparisons and 48 timing cases passed. [Results, storage and outstanding qualifications](../docs/design/PHASE_03.md#rendering-and-handover-decision)
+
+21 December 2026 · The seeded discovery catalogue contains 116 local demonstration sessions. The [Phase 4 record](../docs/design/PHASE_04.md) tracks the database, route and immersive checks.
+
+21 December 2026 · Phase 4 passed local acceptance with 116 demonstration sessions, 73 regression tests and 22 database-backed tests. The [founder explanation](PHASE_04_EXPLAINED.md) covers the result and its limits. Phase 5 awaits a separate decision.

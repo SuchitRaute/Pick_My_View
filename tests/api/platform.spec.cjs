@@ -597,3 +597,207 @@ test("registration and recovery entry pages return to the persistent local-provi
   const [status] = await once(child, "exit");
   expect(status).toBe(0);
 }, 90000);
+
+test("discovery lists seven eligible domains and resumes a bounded page", async () => {
+  const ids = new Set();
+  for (const domain of [
+    "sports",
+    "movies",
+    "entertainment",
+    "railways",
+    "buses",
+    "airlines",
+    "cruises",
+  ]) {
+    const filters = { domain, period: "archive", limit: "2", sort: "date" };
+    const first = await request("/sessions/search", "POST", undefined, filters);
+    expect(first.status).toBe(200);
+    const page = await first.json();
+    expect(page.total).toBeGreaterThan(2);
+    expect(page.items).toHaveLength(2);
+    for (const item of page.items) {
+      expect(item.domain).toBe(domain);
+      ids.add(item.id);
+    }
+    const more = await request("/sessions/search", "POST", undefined, {
+      ...filters,
+      cursor: page.nextCursor,
+    });
+    expect(more.status).toBe(200);
+    const next = await more.json();
+    expect(next.asOf).toBe(page.asOf);
+    expect(next.items.every((item) => !ids.has(item.id))).toBe(true);
+  }
+});
+test("discovery filters normalized terms, checks ranges and honors saved scope", async () => {
+  const found = await request("/sessions?q=%20WANKHEDE%20&period=archive");
+  expect(found.status).toBe(200);
+  const { items } = await found.json();
+  expect(items).toHaveLength(1);
+  expect(items[0].href).toBe("/cricket/wankhede");
+  expect((await request("/sessions?min=10&max=5")).status).toBe(400);
+  expect(
+    (await request("/sessions/search", "POST", undefined, { saved: "1" }))
+      .status,
+  ).toBe(401);
+  expect(
+    (await request("/account/favorites/" + items[0].id, "PUT", second)).status,
+  ).toBe(204);
+  const saved = await request("/sessions/search", "POST", second, {
+    saved: "1",
+    q: "Wankhede",
+    period: "archive",
+  });
+  expect((await saved.json()).items.map((item) => item.id)).toEqual([
+    items[0].id,
+  ]);
+});
+
+test("records a real discovery plan and warm loopback search latency", async () => {
+  jest.doMock("../../apps/api/dist/apps/api/src/platform/identity", () => ({
+    Identity: class {},
+  }));
+  const {
+    DiscoveryController,
+  } = require("../../apps/api/dist/apps/api/src/platform/discovery");
+  const {
+    Prisma,
+  } = require("../../apps/api/dist/apps/api/generated/client/client");
+  let plan;
+  const service = new DiscoveryController(
+    {
+      async $queryRaw(strings, ...args) {
+        const statement = Prisma.sql(strings, ...args);
+        plan = (
+          await db.query(
+            "EXPLAIN (ANALYZE,BUFFERS,FORMAT JSON) " + statement.text,
+            statement.values,
+          )
+        ).rows[0]["QUERY PLAN"];
+        return (await db.query(statement.text, statement.values)).rows;
+      },
+    },
+    {},
+  );
+  const filters = { q: "wankhede", period: "archive" };
+  const page = await service.list(filters, { headers: {} });
+  expect(page.items.length).toBe(1);
+  const timings = [];
+  for (let i = 0; i < 25; i++) {
+    const start = performance.now();
+    const response = await request(
+      "/sessions/search",
+      "POST",
+      undefined,
+      filters,
+    );
+    expect((await response.json()).total).toBe(1);
+    timings.push(performance.now() - start);
+  }
+  timings.sort((a, b) => a - b);
+  require("node:fs").writeFileSync(
+    require("node:path").join(process.env.TEMP, "phase4-discovery-plan.json"),
+    JSON.stringify(
+      {
+        fixtures: (
+          await one("SELECT count(*)::int AS n FROM discovery_snapshot")
+        ).n,
+        plan,
+        medianMs: timings[12],
+        p95Ms: timings[23],
+        worstMs: timings[24],
+      },
+      null,
+      2,
+    ),
+  );
+});
+
+test("withdrawal removes a saved discovery listing from search immediately", async () => {
+  const actor = await member();
+  const filters = { period: "archive", q: "Konkan Tide", sort: "recommended" };
+  const [sailing] = (
+    await (await request("/sessions/search", "POST", actor, filters)).json()
+  ).items;
+  expect(sailing.category).toBe("Cruise");
+  expect(
+    (await request("/account/favorites/" + sailing.id, "PUT", actor)).status,
+  ).toBe(204);
+  expect(
+    (
+      await (
+        await request("/sessions/search", "POST", actor, {
+          ...filters,
+          saved: "1",
+        })
+      ).json()
+    ).total,
+  ).toBe(1);
+  await db.query(
+    "UPDATE asset_grant g SET withdrawn_at=now() FROM discovery_snapshot s WHERE s.grant_id=g.id AND s.session_id=$1",
+    [sailing.id],
+  );
+  expect(
+    (
+      await (
+        await request("/sessions/search", "POST", actor, {
+          ...filters,
+          saved: "1",
+        })
+      ).json()
+    ).total,
+  ).toBe(0);
+});
+
+test("price bounds, domain features and venue-local dates combine before sorting", async () => {
+  const read = async (filters) => {
+    const response = await request(
+      "/sessions/search",
+      "POST",
+      undefined,
+      filters,
+    );
+    expect(response.status).toBe(200);
+    return response.json();
+  };
+  const matches = await read({ q: "harbour", period: "archive", limit: "50" });
+  const titles = matches.items.map((i) =>
+    i.title.toLowerCase().startsWith("harbour"),
+  );
+  expect(titles).toContain(true);
+  expect(titles).toContain(false);
+  expect(titles.lastIndexOf(true)).toBeLessThan(titles.indexOf(false));
+  for (const sort of ["price", "duration", "date"]) {
+    const page = await read({ sort, period: "archive", limit: "50" });
+    const values = page.items.map((item) =>
+      sort === "date"
+        ? Date.parse(item.startsAt)
+        : (item[sort === "duration" ? "minutes" : "amount"] ?? Infinity),
+    );
+    expect(values).toEqual(values.slice().sort((a, b) => a - b));
+  }
+  const filters = {
+    domain: "cruises",
+    category: "Yacht",
+    tag: "Private yacht",
+    from: "2027-02-21",
+    to: "2027-02-21",
+    max: "16000",
+    period: "archive",
+  };
+  const yachts = await read(filters);
+  expect(yachts.items.map((i) => i.href)).toEqual(["/yachts/lagoon"]);
+  expect((await read({ ...filters, max: "15999" })).total).toBe(0);
+  expect((await read({ ...filters, domain: "airlines" })).total).toBe(0);
+  const page = await read({ domain: "movies", period: "archive", limit: "2" });
+  expect(
+    (
+      await request("/sessions/search", "POST", undefined, {
+        domain: "airlines",
+        period: "archive",
+        limit: "2",
+        cursor: page.nextCursor,
+      })
+    ).status,
+  ).toBe(400);
+});

@@ -35,3 +35,7 @@ Railway acceptance and evidence are tracked in the [Phase 2.7.3 report](../desig
 After the [Airline prototype audit](../design/PHASE_02_07_05.md#airline-acceptance), Cruises and Yachts awaits founder authorization. Aircraft geometry and first-person qualification remain in Phases 5–6, with immersive 360-degree and WebXR qualification in Phase 7.
 
 After the local Phase 3 backend drill, retain external IdP qualification, production ingress and operational recovery qualification before handling customer identity. The [backend ledger](../design/PHASE_03.md) tracks the local decision. The [Phase 2 handover](PHASE_2_HANDOFF.md) retains the human, hardware and geometry work.
+
+The [Phase 4 gate register](../design/PHASE_04.md) tracks discovery acceptance. Production-provider integration, surveyed geometry and physical-device qualification retain their previously assigned phases.
+
+21 December 2026 · The local Phase 4 discovery gates are closed. The [developer handover](../design/PHASE_04.md#developer-handover) retains the external, human and physical-device qualifications.

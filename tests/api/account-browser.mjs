@@ -1,3 +1,4 @@
+import { discoveryJourney } from "./discovery-browser.mjs";
 import https from "node:https";
 import http from "node:http";
 import { readFileSync } from "node:fs";
@@ -98,6 +99,11 @@ try {
       401,
     );
   }
+  await discoveryJourney(page, origin, "chromium");
+  await browser.close();
+  browser = await chromium.launch({ channel: "msedge" });
+  const edge = await browser.newContext({ ignoreHTTPSErrors: true });
+  await discoveryJourney(await edge.newPage(), origin, "msedge");
 } finally {
   await browser?.close();
   ingress.closeAllConnections();

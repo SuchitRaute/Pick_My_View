@@ -74,3 +74,7 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 21 December 2026 · A successful restore can bring back information that was deleted after the backup. Keep the later deletion records separately, apply them before reopening service and test the result twice. [Phase 3 exercise](PHASE_03_EXPLAINED.md)
 
 21 December 2026 · Verify what the browser receives when a rule takes effect. Rejecting an oversized form with a service-outage message would encourage the wrong retry. The [Phase 3 HTTP check](../docs/design/PHASE_03.md#interrupted-command-diagnosis) distinguishes those outcomes.
+
+21 December 2026 · A flight ID alone did not identify every journey. Checking both airports and the date caught links that look plausible but fail on the flight page. [Discovery lesson](PHASE_04_EXPLAINED.md)
+
+21 December 2026 · A display setting changed the Movies timing on both builds. Comparing the two at the same 144 Hz setting helped isolate the effect. Browser frame counts and a physical screen measurement answer different questions. [Phase 4 evidence](../docs/design/PHASE_04.md#acceptance-decision)

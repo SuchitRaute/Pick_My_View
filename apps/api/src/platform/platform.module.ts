@@ -1,5 +1,6 @@
 import { Controller, Get, Module } from "@nestjs/common";
 import contract from "./openapi.json";
+import { DiscoveryController } from "./discovery";
 import { Database } from "./database";
 import { APP_FILTER } from "@nestjs/core";
 import { PlatformErrors } from "./errors";
@@ -21,6 +22,7 @@ class ContractController {
     AdminController,
     FavoritesController,
     InventoryController,
+    DiscoveryController,
     ReferralsController,
     ContractController,
   ],
