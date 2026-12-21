@@ -309,6 +309,11 @@ export default function Studio({
               <button onClick={() => setOverview(!overview)}>
                 {overview ? "Return to selection" : "Stadium overview"}
               </button>
+              {!overview && (
+                <button onClick={() => setReset((n) => n + 1)}>
+                  Skip entry
+                </button>
+              )}
               <button onClick={() => setReset((n) => n + 1)}>
                 Reset camera
               </button>

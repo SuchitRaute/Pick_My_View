@@ -54,3 +54,5 @@ The [Phase 2 explanation](PHASE_02_EXPLAINED.md) includes the Phase 2.8 recommen
 The [Phase 2 explanation](PHASE_02_EXPLAINED.md#phase-29-booking-review) now includes booking review, offer expiry and simulated receipts.
 
 [Phase 2.10 integration](../docs/design/PHASE_02_10.md) covers what happens when a traveler reloads a provider review, switches accounts or signs out.
+
+The [Phase 2.11 explanation](PHASE_02_EXPLAINED.md#phase-211--entering-the-selected-place) describes the camera correction and links the production recordings.

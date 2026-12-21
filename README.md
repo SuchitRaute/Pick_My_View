@@ -20,3 +20,7 @@ The [Airline prototype acceptance record](docs/design/PHASE_02_07_05.md#airline-
 Active domains are **Cricket, Movies, Entertainment, Railways, Buses, Airlines and Cruises & Yachts**. The [foundation-first strategy](docs/MASTER_PROJECT_DOCUMENT.md#foundation-first-strategy) prioritizes completing the shared platform. Phase 2.8 awaits founder approval.
 
 The [immersive correction record](docs/design/IMMERSIVE_CORRECTION.md) describes position-specific prototype scenes, comparisons and qualification limits.
+
+## Current frontend handover
+
+Phase 2.11 covers the final frontend audit and cinematic entry across seven domains. Start with the [acceptance decision and eight recordings](docs/design/PHASE_02_11.md) and the [developer handover](docs/roadmap/PHASE_2_HANDOFF.md#phase-211-developer-handover). Earlier phase notices above record historical milestones.

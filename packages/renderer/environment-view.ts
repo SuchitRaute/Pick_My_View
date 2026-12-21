@@ -1,3 +1,4 @@
+import { entryNear, planRoute, routePosition, type Route } from "./entry";
 import { renderScale, type RenderMode } from "./performance";
 import * as T from "three";
 import { sameSurroundings, type Environment } from "./environment";
@@ -55,6 +56,86 @@ export function mountEnvironment(
     samples = 0;
   let yaw = 0,
     pitch = 0;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const solids = [...model.blocks];
+  if (model.screen)
+    solids.push({
+      at: model.screen.at,
+      size: [model.screen.width, model.screen.height, 0.01],
+      color: "",
+    });
+  let entries: (Route | null)[] = [];
+  const trace = new URLSearchParams(location.search).has("cinematicTrace");
+  const origins: number[] = [];
+  function heading(route: Route | null, index: number, now: number) {
+    if (!route) return 0;
+    const start = route.legs[0].started;
+    const t = Math.max(0, Math.min(1, (now - start) / (route.end - start)));
+    return (origins[index] ?? 0) * (1 - t * t * (3 - 2 * t));
+  }
+  function begin(next: Environment, previous?: Environment) {
+    const now = performance.now();
+    entries = next.eyes.map((eye, i) => {
+      if (reduced.matches) return null;
+      const old = previous?.eyes[i];
+      if (
+        old &&
+        eye.label === old.label &&
+        eye.at.every((v, k) => v === old.at[k])
+      )
+        return entries[i] ?? null;
+      const prior = entries[i];
+      const current =
+        old?.space === eye.space
+          ? prior
+            ? routePosition(prior, now, [0, 0, 0])
+            : old?.at
+          : undefined;
+      const route = planRoute(
+        eye.at,
+        current,
+        eye.approach ?? [],
+        eye.yaw ?? 0,
+        solids,
+        0.065,
+        now,
+      );
+      const from = route?.legs[0].from;
+      const continuous = !!(
+        current &&
+        from &&
+        current.every((v, k) => v === from[k])
+      );
+      const base = eye.yaw ?? 0;
+      const first = route?.legs[0];
+      const initial =
+        continuous && old
+          ? (old.yaw ?? 0) + heading(prior, i, now)
+          : first
+            ? Math.atan2(first.from[0] - eye.at[0], first.from[2] - eye.at[2])
+            : base;
+      const turn = Math.atan2(
+        Math.sin(initial - base),
+        Math.cos(initial - base),
+      );
+      origins[i] = continuous
+        ? turn
+        : Math.max(-Math.PI / 3, Math.min(Math.PI / 3, turn));
+      if (old && !continuous && !reduced.matches) {
+        const label = canvas.parentElement?.querySelectorAll(
+          ".position-labels span",
+        )[i];
+        label?.getAnimations().forEach((a) => a.cancel());
+        label?.animate(
+          [{ backgroundColor: "#10171d" }, { backgroundColor: "transparent" }],
+          { duration: 220, easing: "ease-out" },
+        );
+      }
+      return route;
+    });
+  }
+  const position: [number, number, number] = [0, 0, 0];
+  begin(model);
   function draw() {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
@@ -104,11 +185,48 @@ export function mountEnvironment(
       renderer.setViewport(x, y, width, height);
       renderer.setScissor(x, y, width, height);
       camera.position.set(...eye.at);
-      camera.rotation.set(pitch, yaw + (eye.yaw ?? 0), 0, "YXZ");
-      if (camera.aspect !== width / height) {
+      const entry = entries[i];
+      if (entry) {
+        if (reduced.matches || now >= entry.end) entries[i] = null;
+        else {
+          camera.position.set(...routePosition(entry, now, position));
+          invalidate();
+        }
+      }
+      camera.rotation.set(
+        pitch,
+        yaw + (eye.yaw ?? 0) + heading(entries[i], i, now),
+        0,
+        "YXZ",
+      );
+      const near = entryNear(
+        0.025,
+        camera.fov,
+        width / height,
+        entries[i]?.clearance ?? 0.15,
+      );
+      if (camera.aspect !== width / height || camera.near !== near) {
+        camera.near = near;
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
       }
+      if (trace)
+        canvas.dispatchEvent(
+          new CustomEvent("pmv-camera", {
+            detail: {
+              i,
+              now,
+              position: camera.position.toArray(),
+              anchor: eye.at,
+              near: camera.near,
+              fov: camera.fov,
+              aspect: camera.aspect,
+              clearance: entries[i]?.clearance ?? 0.15,
+              active: !!entries[i],
+              label: eye.label,
+            },
+          }),
+        );
       renderer.render(scene, camera);
     });
     if (canvas.dataset.renderedEyes !== String(model.eyes.length))
@@ -118,6 +236,7 @@ export function mountEnvironment(
     if (!document.hidden && visible && !disposed) scheduleView(draw);
   }
   function rotate(dx: number, dy: number) {
+    entries = [];
     yaw += dx;
     pitch = Math.max(-1.45, Math.min(1.45, pitch + dy));
     invalidate();
@@ -164,9 +283,9 @@ export function mountEnvironment(
             eye.at.some((value, axis) => value !== previous.at[axis])
           );
         });
+      if (moved) begin(next, model);
       model = next;
       if (!moved) return true;
-      yaw = pitch = 0;
       invalidate();
       return true;
     },
@@ -175,6 +294,7 @@ export function mountEnvironment(
       invalidate();
     },
     reset() {
+      entries = [];
       yaw = pitch = 0;
       invalidate();
     },

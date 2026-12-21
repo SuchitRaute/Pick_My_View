@@ -36,3 +36,5 @@ Phase 2.7.5 Airline milestones and evidence are recorded in the [Airline handove
 Phase 2.9 booking journey interfaces are founder-authorized. The [phase record](../design/PHASE_02_09.md) owns acceptance. Phase 2.10 requires separate authorization.
 
 20 December 2026 · The [Phase 2.10 frontend integration record](../design/PHASE_02_10.md) tracks acceptance across the frozen seven domains. Phase 2.11 requires a separate founder decision and owns collision-safe cinematic entry and final frontend qualification.
+
+Phase 2.11 owns the [cinematic acceptance gates](../design/PHASE_02_11.md) and [final frontend handover](PHASE_2_HANDOFF.md#phase-211-developer-handover). Phase 3 requires explicit authorization after review of this evidence.

@@ -1,0 +1,62 @@
+{
+  "build": "RKho5hgYXYu3O6UCX9K-L",
+  "channel": "chromium",
+  "browser": "160.0.8195.19",
+  "results": [
+    {
+      "cycle": 0,
+      "home": {
+        "lcpMs": 372,
+        "maxShiftWindow": 0.00002041218297436684,
+        "longTaskMs": 0,
+        "jsBytes": 150268
+      },
+      "searchMs": 122.93759999999975,
+      "heapBytes": 3548332
+    },
+    {
+      "cycle": 1,
+      "home": {
+        "lcpMs": 40,
+        "maxShiftWindow": 0,
+        "longTaskMs": 0,
+        "jsBytes": 150268
+      },
+      "searchMs": 72.76560000000018,
+      "heapBytes": 3540664
+    },
+    {
+      "cycle": 2,
+      "home": {
+        "lcpMs": 36,
+        "maxShiftWindow": 0,
+        "longTaskMs": 0,
+        "jsBytes": 150268
+      },
+      "searchMs": 77.80400000000009,
+      "heapBytes": 3540852
+    },
+    {
+      "cycle": 3,
+      "home": {
+        "lcpMs": 36,
+        "maxShiftWindow": 0,
+        "longTaskMs": 0,
+        "jsBytes": 150268
+      },
+      "searchMs": 70.23050000000057,
+      "heapBytes": 3540596
+    },
+    {
+      "cycle": 4,
+      "home": {
+        "lcpMs": 32,
+        "maxShiftWindow": 0,
+        "longTaskMs": 0,
+        "jsBytes": 150268
+      },
+      "searchMs": 75.40899999999965,
+      "heapBytes": 3541428
+    }
+  ]
+}

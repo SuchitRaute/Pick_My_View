@@ -110,6 +110,11 @@ export function vesselRoom(places: Position[], selected: Position[]) {
         at: (p.category === "Viewing area"
           ? [x + 0.35, y + 1.88, -2.5]
           : [x + 0.95, y + 1.16, 0.5]) as Point,
+        space: p.deck + "/" + p.id,
+        approach: [
+          [x - 0.5, y + 1.6, 1.5],
+          [x - 0.5, y + 1.6, -0.45],
+        ] as Point[],
         yaw: p.category === "Viewing area" ? -0.35 : 0.42,
       };
     }),

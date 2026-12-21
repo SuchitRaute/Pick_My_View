@@ -11,3 +11,5 @@ The initial advantage to test is the combination of calibrated comparison, prove
 | As an operator I need to correct a moved rail. | Published revision changes atomically and affected views require review. |
 
 For an initial moderated pilot propose ≥8/10 users complete comparison unaided and ≥9/10 correctly identify demo data. Measure comparison completion per eligible session, handoff per selected session, fallback completion and model revision cost. Segment by device and input method with privacy controls. Small samples guide design only. Rights, surveyed accuracy, device performance and provider attribution remain dependencies. Payment, live inventory ownership and AI training are outside the MVP. [Customer paths](USER_JOURNEYS.md).
+
+**CIN-211.** A traveler can enter a selected modeled position, skip travel, inspect the first-person view and compare two independently positioned eyes. Geometry determines reachable routes. Disconnected cabins, decks and berths can use a local arrival. Admission passes without a spatial position retain the pass workflow. See the [requirements and fixture evidence](../design/PHASE_02_11.md).

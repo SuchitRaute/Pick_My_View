@@ -56,3 +56,5 @@ Build e5qHfTx8cpnfvrG5Aw3dX supplied the candidate timing samples. The final bui
 The storage preflight counted 10,450,976,840 bytes including shared caches and allowed 500,000,000 bytes of growth. The prepublication sample counted 10,461,831,416 bytes. D-drive volume samples and the post-publication inventory remain in the machine-local verification directory. Project commands used the D-drive child-process environment.
 
 Final validation passed the production build, 56 automated tests, both TypeScript checks, lint, formatting and the seven-domain production browser journeys. The browser suite exercised responsive layout, keyboard controls, axe accessibility, comparison restoration, retries and simulated handoff. Credential screening covered the staged workspace, production JavaScript and reachable Git history.
+
+Phase 2.11 measures cinematic entry separately from the reduced-motion settled-frame and timing regressions. The [fixture traces and gate decision](PHASE_02_11.md) identify the candidate. Per-eye entry positions are available with the opt-in `cinematicTrace` query. Use the unchanged performance probe for inter-build comparisons.

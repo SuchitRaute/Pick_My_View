@@ -1,0 +1,79 @@
+
+> smoke
+> node tests/smoke.mjs
+
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:3100
+- Network:       http://127.0.0.1:3100
+✓ Ready in 282ms
+✓ Running next.config.mjs took 21ms
+[Nest] 13844  - 12/21/2026, 9:25:24 AM     LOG [NestFactory] Starting Nest application...
+[Nest] 13844  - 12/21/2026, 9:25:24 AM     LOG [InstanceLoader] CricketModule dependencies initialized +5ms
+[Nest] 13844  - 12/21/2026, 9:25:24 AM     LOG [RoutesResolver] CricketController {/v1}: +2ms
+[Nest] 13844  - 12/21/2026, 9:25:24 AM     LOG [RouterExplorer] Mapped {/v1/matches, GET} route +2ms
+[Nest] 13844  - 12/21/2026, 9:25:24 AM     LOG [RouterExplorer] Mapped {/v1/matches/:id/offers, GET} route +1ms
+[Nest] 13844  - 12/21/2026, 9:25:24 AM     LOG [RouterExplorer] Mapped {/v1/recommendations, POST} route +0ms
+[Nest] 13844  - 12/21/2026, 9:25:24 AM     LOG [RouterExplorer] Mapped {/v1/handoff/:id, GET} route +0ms
+[Nest] 13844  - 12/21/2026, 9:25:24 AM     LOG [NestApplication] Nest application successfully started +1ms
+Preference apply to next frame cricket {"samples":20,"medianMs":7,"p95Ms":7.100000023841858,"heapDeltaBytes":2014895}
+Assistant preference and inspect journey passed cricket
+Preference apply to next frame movies {"samples":20,"medianMs":6.900000035762787,"p95Ms":7.100000023841858,"heapDeltaBytes":2254756}
+Assistant preference and inspect journey passed movies
+Preference apply to next frame airlines {"samples":20,"medianMs":7,"p95Ms":7.5,"heapDeltaBytes":-8734544}
+Assistant preference and inspect journey passed airlines
+Preference apply to next frame cruises {"samples":20,"medianMs":6.900000035762787,"p95Ms":7.099999964237213,"heapDeltaBytes":1966628}
+Assistant preference and inspect journey passed cruises
+Preference apply to next frame yachts {"samples":20,"medianMs":7,"p95Ms":7.299999952316284,"heapDeltaBytes":1857436}
+Assistant preference and inspect journey passed yachts
+Preference apply to next frame buses {"samples":20,"medianMs":7,"p95Ms":7.099999964237213,"heapDeltaBytes":2133476}
+Assistant preference and inspect journey passed buses
+Preference apply to next frame railways {"samples":20,"medianMs":7,"p95Ms":7.600000023841858,"heapDeltaBytes":-27772429}
+Assistant preference and inspect journey passed railways
+Preference apply to next frame entertainment {"samples":20,"medianMs":7,"p95Ms":7.100000023841858,"heapDeltaBytes":-23187024}
+Assistant preference and inspect journey passed entertainment
+Graphics bench 1366 165958 258517 {"samples":48,"measuredMs":402.4,"initMs":10.300000011920929,"firstSubmitMs":69.69999998807907,"firstIntervalMs":76.10000000000002,"backend":"WebGL2","loadMs":93.80000001192093,"dpr":1,"fps":119.28429423459245,"p50":6.900000000000091,"p95":7.100000000000136,"p99":76.10000000000002,"drawCalls":45,"triangles":34519,"memoryBytes":5853961}
+Graphics bench 390 165958 258517 {"samples":48,"measuredMs":402.79999999999995,"initMs":10.699999988079071,"firstSubmitMs":69.80000001192093,"firstIntervalMs":76.40000000000009,"backend":"WebGL2","loadMs":93.80000001192093,"dpr":1,"fps":119.16583912611719,"p50":6.900000000000091,"p95":7.2000000000000455,"p99":76.40000000000009,"drawCalls":45,"triangles":34519,"memoryBytes":2185057}
+Cold cricket discovery { width: 390, bytes: 152195 }
+Booking review update cricket median 7.099999964237213 p95 9.800000011920929
+Cold cricket discovery { width: 1366, bytes: 152195 }
+Booking review update cricket median 6.900000035762787 p95 7.600000023841858
+Cold discovery { jsBytes: 150268, fontBytes: 75716, imageBytes: 25960, fcpMs: 92 }
+Platform routes, account simulations, saved state, responsive layouts, keyboard checks and axe passed.
+Cold studio { width: 390, jsBytes: 165958, fcpMs: 68, fontBytes: 75716 }
+Cold studio { width: 768, jsBytes: 165958, fcpMs: 76, fontBytes: 75716 }
+Cold studio { width: 1366, jsBytes: 165958, fcpMs: 68, fontBytes: 75716 }
+Booking review update movies median 7 p95 7.200000047683716
+Movies routes, accessibility, state and recovery passed. Encoded JS bytes {"/movies":154596,"/movies/harbour-after-dark":154596,"/movies/shows/dock-0-0":172907}
+Booking review update air-domestic median 7 p95 7.700000047683716
+Booking review update air-premium median 7 p95 7.100000023841858
+Booking review update air-group median 6.899999976158142 p95 7.699999988079071
+/airlines 152996 Airline encoded JS bytes
+/airlines/CD401 152996 Airline encoded JS bytes
+/airlines/CD401/cabin 159709 Airline encoded JS bytes
+/airlines/KS610/handoff 158654 Airline encoded JS bytes
+Booking review update cruises median 7 p95 7.199999988079071
+cruises /cruises 152631 encoded JS bytes
+cruises /cruises/konkan 160921 encoded JS bytes
+cruises handoff 160921 encoded JS bytes
+Booking review update yachts median 7 p95 7.199999988079071
+yachts /yachts 152631 encoded JS bytes
+yachts /yachts/lagoon 160921 encoded JS bytes
+yachts handoff 160921 encoded JS bytes
+Booking review update bus-ridge median 7 p95 7.600000023841858
+Booking review update bus-moon median 6.900000035762787 p95 7.100000023841858
+Booking review update bus-coral median 7.199999988079071 p95 10.599999964237213
+/buses 156269 encoded JS bytes
+/buses/moon 159158 encoded JS bytes
+/buses/ridge/interior 165871 encoded JS bytes
+/buses/coral/handoff 164818 encoded JS bytes
+Booking review update rail-CC median 6.900000035762787 p95 7.100000023841858
+Booking review update rail-SL median 6.899999976158142 p95 7.100000023841858
+Booking review update rail-1A median 7 p95 7.199999988079071
+/railways 156193 encoded JS bytes
+/railways/deccan 156193 encoded JS bytes
+/railways/sabarmati/coach 168022 encoded JS bytes
+Booking review update afterlight median 6.900000035762787 p95 7.099999964237213
+Booking review update river-radio median 6.900000035762787 p95 8.300000011920929
+Booking review update print-room median 7 p95 7.199999988079071
+Entertainment journeys, axe, keyboard, reload, history and responsive checks passed. Encoded JS bytes {"/entertainment":155916,"/entertainment/afterlight":155916,"/entertainment/afterlight/tickets":171465,"/entertainment/river-radio/tickets":171465,"/entertainment/print-room/tickets":171465}
+Responsive, keyboard, comparison, handoff, accessibility and retry checks passed

@@ -102,3 +102,6 @@ The [Phase 2.9 acceptance decision](design/PHASE_02_09.md#acceptance-decision) p
 
 20 December 2026 · Phase 2.10 resumed from published 9a1e1d1. The reviewed application is build H2Cijvni5AUERZgBA8P5H from index tree 5076b8ce45d9923335d70870c79467b2f98106e1. The [integration record](design/PHASE_02_10.md) owns the acceptance decision and evidence.
 Phase 2.10 passed the production journeys, responsive Chromium and Edge lab, eight framebuffer pairs and all 48 matched timing cases. The Phase 2.10 acceptance commit on main is the two-account handover. The next phase requires founder approval.
+
+21 December 2026 · The Phase 2.11 corrected application is build `RKho5hgYXYu3O6UCX9K-L` from index tree `6f812fd92116f40df9268cbad6163657155753b1`. All 72 tests, the full production journeys, eight settled framebuffer pairs and both browser labs passed. Follow the [current gate register](design/PHASE_02_11.md) and [founder continuation](prompts/2026-12-21-phase-2-11-resume.md) before carrying evidence forward.
+All eight corrected cinematic fixtures passed, including rapid resize, independent arrivals and reduced motion. All 48 matched rendering cases passed. The Phase 2.11 acceptance commit on main is the shared handover. [Decision and remaining qualifications](design/PHASE_02_11.md#decision-and-handover)

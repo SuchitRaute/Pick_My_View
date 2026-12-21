@@ -59,6 +59,32 @@ export function eventRoom(
         : [
             {
               label: o.label,
+              approach: (o.kind === "Reserved"
+                ? [
+                    [
+                      Math.sign(o.x || 1) * (width / 2 + 0.4),
+                      o.height + 1.6,
+                      o.depth + 1.8,
+                    ],
+                    [
+                      Math.sign(o.x || 1) * (width / 2 + 0.4),
+                      o.height + 1.6,
+                      o.depth - 0.55,
+                    ],
+                    [o.x, o.height + 1.5, o.depth - 0.55],
+                  ]
+                : [
+                    [
+                      o.direction === "Side of stage" ? width * 0.7 + 0.8 : 0.8,
+                      1.65,
+                      o.far - 0.25,
+                    ],
+                    [
+                      o.direction === "Side of stage" ? width * 0.7 : 0,
+                      1.65,
+                      (o.near + 3 * o.far) / 4,
+                    ],
+                  ]) as Point[],
               at: (o.kind === "Reserved"
                 ? [o.x, o.height + 1.16, o.depth]
                 : [

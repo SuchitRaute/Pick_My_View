@@ -126,3 +126,11 @@ A traveler can review the modeled fare and select a demo desk. For example, a Cr
 ### Phase 2.10 integration review
 
 A traveler can select a demo desk on a Cricket quote and reload before confirming. The same desk stays selected. A guest can resume a voyage, while a newly signed-in member sees their own journey. The [reviewed production evidence](../docs/design/PHASE_02_10.md) records the checks. Interview exercise: explain how a reload tests persistence and why browser frames alone cannot establish what a person saw on a physical display.
+
+### Phase 2.11 · Entering the selected place
+
+Selecting a seat now gives the camera a route through the model. For example, one Cricket comparison approached East A3 and East A2 independently. During testing a diagonal stair had a rectangular safety box extending into A2. The seat was clear, but the pinned camera stayed still. Fitting the safety box to the stair let that camera travel too. The test now checks every stadium eye and both approaches.
+
+In a cinema the camera moves from the side aisle along a row. On a boat the next selected cabin can be a separate model. Entry can start inside that cabin. A traveler who prefers reduced motion arrives at the same eye immediately. [Watch the eight examples and check the outstanding gates](../docs/design/PHASE_02_11.md#fixture-review). An interview exercise is to explain how a test of the last frame could miss a camera that never moved. Human comfort, real venue geometry and physical display performance need separate evidence.
+
+A wider lens can put the corner of the camera view outside an aisle even when the camera centre stays inside. Five First AC berths exposed this problem. The renderer now calculates how far the corners reach in each half of a comparison. The corrected build also reproduced the earlier settled image exactly in all eight examples. [Camera and image checks](../docs/design/PHASE_02_11.md#collision-and-projection)

@@ -22,3 +22,5 @@ Across the seven domains, active rendering follows the native presentation clock
 For work after Phase 2.8, inspect the [booking phase decision](../design/PHASE_02_09.md), its evidence and Git HEAD. Preserve quote validation, expiry, simulated support and return-to-selection behavior across all seven domains.
 
 When resuming after Phase 2.10, verify the [integration evidence](../design/PHASE_02_10.md) against the candidate build and lockfile. Preserve provider restoration, identity-scoped voyage links, quota-failure sign-out and shared Cricket navigation. Obtain founder authorization before Phase 2.11.
+
+After Phase 2.11, identify the published handover commit and build evidence, consult [the final frontend handover](../roadmap/PHASE_2_HANDOFF.md#phase-211-developer-handover) and the [standing authorization](2026-12-20-autonomous-execution.md), and verify the next phase has explicit founder approval. Carry forward the eight camera fixtures, clean-export identity, measured cadence and human/physical qualifications.

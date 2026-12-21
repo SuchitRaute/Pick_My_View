@@ -9,7 +9,18 @@ import {
   travelFraction,
 } from "../../../../packages/renderer/camera";
 import { stadiumAsset } from "../../../../packages/renderer/asset";
-import { buildStadium } from "../../../../packages/renderer/stadium";
+import {
+  entryNear,
+  planRoute,
+  routePosition,
+  clearSegment,
+  type Route,
+} from "../../../../packages/renderer/entry";
+import {
+  buildStadium,
+  stadiumSolids,
+  stadiumApproach,
+} from "../../../../packages/renderer/stadium";
 import { type Seat, seats } from "../../../../packages/cricket/model";
 
 type Props = {
@@ -41,6 +52,8 @@ export default function Viewer(props: Props) {
       const started = performance.now();
       const params = new URLSearchParams(location.search);
       const traceMode = params.get("graphicsTrace");
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const traceEntry = params.has("cinematicTrace");
       const sustained = traceMode === "sustained";
       const measure = sustained || traceMode === "1";
       const renderer = new T.WebGPURenderer({
@@ -63,6 +76,17 @@ export default function Viewer(props: Props) {
       }
       const initialized = performance.now();
       const { scene, seatMesh, backs, decks } = buildStadium();
+      let solids: ReturnType<typeof stadiumSolids> | undefined;
+      let secondEntry: Route | null = null;
+      let primaryRoute: Route | null = null;
+      let primaryClearance = 0.2;
+      const sampledPosition: [number, number, number] = [0, 0, 0];
+      const initialDirection = new T.Quaternion();
+      const arrivalDirection = new T.Quaternion();
+      const orientation = new T.Object3D();
+
+      let lastPair: string | undefined;
+      let lastReset = props.reset;
       container.appendChild(renderer.domElement);
       renderer.domElement.dataset.revision = stadiumAsset.revision;
       const lost = () => {
@@ -242,6 +266,7 @@ export default function Viewer(props: Props) {
         new T.RingGeometry(1.1, 1.45, 24),
         new T.MeshBasicMaterial({ color: 0xff6534, side: T.DoubleSide }),
       );
+      indicator.userData.cameraMarker = true;
       indicator.rotation.x = -Math.PI / 2;
       scene.add(indicator);
       const intervals: number[] = [];
@@ -252,6 +277,20 @@ export default function Viewer(props: Props) {
         firstIntervalMs = 0,
         warmUntil = 0,
         measuredMs = 0;
+      function reveal(index: number, split: boolean) {
+        const label = container
+          .closest(".stage")
+          ?.querySelectorAll<HTMLElement>(".splitLabels span")[index];
+        if (split && label)
+          label.animate(
+            [
+              { backgroundColor: "#10171d" },
+              { backgroundColor: "transparent" },
+            ],
+            220,
+          );
+        else if (!split) canvas.animate([{ opacity: 0 }, { opacity: 1 }], 220);
+      }
       const direction = new T.Spherical();
       let running = false;
       const pause = () => {
@@ -271,6 +310,7 @@ export default function Viewer(props: Props) {
           previousProps === latest.current &&
           previousHover === hovered &&
           elapsed >= 1 &&
+          !secondEntry &&
           !tracing
         ) {
           pause();
@@ -316,10 +356,7 @@ export default function Viewer(props: Props) {
         if (key !== prev) {
           from.copy(camera.position);
           lookFrom.copy(controls.target);
-          elapsed = window.matchMedia("(prefers-reduced-motion: reduce)")
-            .matches
-            ? 1
-            : 0;
+          elapsed = motion.matches ? 1 : 0;
           const sectionCamera =
             section !== null && !seat ? sectionPose(section) : null;
           dest.set(
@@ -330,9 +367,58 @@ export default function Viewer(props: Props) {
           target.set(
             ...(sectionCamera?.target ?? ([0, seat ? 0.15 : 1, 0] as const)),
           );
-          // Cut to/from the eye anchor to avoid travelling through deck and canopy geometry.
-          const cut =
-            seat !== null || controls.minDistance < 1 || elapsed === 1;
+          const immediate = elapsed === 1 || reset !== lastReset;
+          const aspect = width / ((pair && seat ? 2 : 1) * height);
+          const radius = Math.min(
+            0.2,
+            0.08 *
+              Math.hypot(
+                1,
+                Math.tan((fov * Math.PI) / 360) * Math.hypot(1, aspect),
+              ) +
+              0.02,
+          );
+          primaryClearance = radius;
+          let cut = immediate;
+          primaryRoute = null;
+          if (!immediate) {
+            solids ??= stadiumSolids(scene, decks);
+            if (seat) {
+              primaryRoute = planRoute(
+                [...seat.position],
+                from.toArray(),
+                stadiumApproach(seat),
+                Math.atan2(dest.x, dest.z),
+                solids,
+                radius,
+                now,
+              );
+              if (primaryRoute) {
+                if (
+                  primaryRoute.legs[0].from.some(
+                    (v, k) => v !== from.getComponent(k),
+                  )
+                )
+                  reveal(0, !!pair);
+                initialDirection.copy(camera.quaternion);
+                // lookAt on a camera points the local negative Z axis at the pitch.
+                orientation.position.copy(dest);
+                orientation.lookAt(
+                  forward.copy(dest).multiplyScalar(2).sub(target),
+                );
+                arrivalDirection.copy(orientation.quaternion);
+              } else {
+                cut = true;
+                reveal(0, !!pair);
+              }
+            } else
+              cut = !clearSegment(
+                from.toArray(),
+                dest.toArray(),
+                solids,
+                radius,
+              );
+          }
           // Orbit around a point a few centimetres ahead of the eye, allowing seated 360-degree inspection.
           if (seat) target.sub(dest).normalize().multiplyScalar(0.04).add(dest);
           controls.minDistance = seat ? 0.039 : sectionCamera ? 8 : 40;
@@ -349,18 +435,42 @@ export default function Viewer(props: Props) {
           prev = key;
         }
         if (elapsed < 1 || !controls.enabled) {
-          elapsed = Math.min(1, elapsed + dt / 0.65);
+          if (motion.matches) elapsed = 1;
+          else if (primaryRoute) {
+            const start = primaryRoute.legs[0].started;
+            elapsed = Math.min(
+              1,
+              Math.max(0, (now - start) / (primaryRoute.end - start)),
+            );
+          } else elapsed = Math.min(1, elapsed + dt / 0.65);
           const t = travelFraction(elapsed * 0.65);
           controls.enabled = false;
-          camera.position.lerpVectors(from, dest, t);
-          controls.target.lerpVectors(lookFrom, target, t);
-          camera.lookAt(controls.target);
+          if (primaryRoute) {
+            camera.position.set(
+              ...routePosition(primaryRoute, now, sampledPosition),
+            );
+            camera.quaternion.slerpQuaternions(
+              initialDirection,
+              arrivalDirection,
+              t,
+            );
+            camera.getWorldDirection(forward);
+            controls.target
+              .copy(camera.position)
+              .addScaledVector(forward, 0.04);
+          } else {
+            camera.position.lerpVectors(from, dest, t);
+            controls.target.lerpVectors(lookFrom, target, t);
+            camera.lookAt(controls.target);
+          }
           if (elapsed === 1) {
+            primaryRoute = null;
+            controls.target.copy(target);
             controls.enabled = true;
             controls.update();
           }
         } else controls.update();
-        if (seat) {
+        if (seat && elapsed === 1) {
           // OrbitControls rotates around its target. Translate both endpoints
           // together so turning the head keeps the selected eye fixed.
           forward.set(...seat.position).sub(camera.position);
@@ -384,14 +494,78 @@ export default function Viewer(props: Props) {
         const split = !!(seat && pair);
         const panel = split ? Math.floor(width / 2) : width;
         camera.aspect = panel / height;
+        camera.near = entryNear(
+          0.08,
+          fov,
+          camera.aspect,
+          elapsed < 1 ? primaryClearance : 0.2,
+        );
         camera.updateProjectionMatrix();
         renderer.setScissorTest(split);
         renderer.setViewport(0, 0, panel, height);
         renderer.setScissor(0, 0, panel, height);
         const submitStart = measure && !loadMs ? performance.now() : 0;
+        if (traceEntry && seat)
+          canvas.dispatchEvent(
+            new CustomEvent("pmv-camera", {
+              detail: {
+                i: 0,
+                now,
+                position: camera.position.toArray(),
+                anchor: seat.position,
+                near: camera.near,
+                fov,
+                aspect: camera.aspect,
+                clearance: elapsed < 1 ? primaryClearance : 0.2,
+                active: elapsed < 1,
+                label: seat.id,
+              },
+            }),
+          );
         renderer.render(scene, camera);
         if (split && seat && pair) {
+          const immediate = motion.matches || reset !== lastReset;
+          if (immediate) secondEntry = null;
+          else if (pair.id !== lastPair) {
+            solids ??= stadiumSolids(scene, decks);
+            const radius = Math.min(
+              0.2,
+              0.08 *
+                Math.hypot(
+                  1,
+                  Math.tan((fov * Math.PI) / 360) *
+                    Math.hypot(1, width / (2 * height)),
+                ) +
+                0.02,
+            );
+            secondEntry = planRoute(
+              [...pair.position],
+              lastPair ? other.position.toArray() : undefined,
+              stadiumApproach(pair),
+              Math.atan2(pair.position[0], pair.position[2]),
+              solids,
+              radius,
+              now,
+            );
+          }
+          if (
+            !immediate &&
+            lastPair &&
+            pair.id !== lastPair &&
+            (!secondEntry ||
+              secondEntry.legs[0].from.some(
+                (v, k) => v !== other.position.getComponent(k),
+              ))
+          )
+            reveal(1, true);
           other.position.set(...pair.position);
+          if (secondEntry) {
+            if (now >= secondEntry.end) secondEntry = null;
+            else
+              other.position.set(
+                ...routePosition(secondEntry, now, sampledPosition),
+              );
+          }
           camera.getWorldDirection(forward);
           // Apply the same relative yaw around the pitch for both seat anchors.
           const yaw =
@@ -405,11 +579,37 @@ export default function Viewer(props: Props) {
           forward.setFromSpherical(direction);
           other.lookAt(forward.add(other.position));
           other.aspect = (width - panel) / height;
+          other.near = entryNear(
+            0.08,
+            fov,
+            other.aspect,
+            secondEntry?.clearance ?? 0.2,
+          );
           other.updateProjectionMatrix();
           renderer.setViewport(panel, 0, width - panel, height);
           renderer.setScissor(panel, 0, width - panel, height);
+          if (traceEntry)
+            canvas.dispatchEvent(
+              new CustomEvent("pmv-camera", {
+                detail: {
+                  i: 1,
+                  now,
+                  position: other.position.toArray(),
+                  anchor: pair.position,
+                  near: other.near,
+                  fov,
+                  aspect: other.aspect,
+                  clearance: secondEntry?.clearance ?? 0.2,
+                  active: !!secondEntry,
+                  label: pair.id,
+                },
+              }),
+            );
           renderer.render(scene, other);
         }
+        lastReset = reset;
+        lastPair = split ? pair?.id : undefined;
+        if (!split) secondEntry = null;
         if (measure) {
           if (!loadMs) {
             const submitted = performance.now();

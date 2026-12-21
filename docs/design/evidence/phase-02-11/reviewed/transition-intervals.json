@@ -1,0 +1,74 @@
+[
+  {
+    "fixture": "cricket",
+    "cameraSamples": 1022,
+    "activeIntervals": 509,
+    "p50Ms": 6.9,
+    "p95Ms": 7.2,
+    "p99Ms": 7.5,
+    "maxMs": 219.33
+  },
+  {
+    "fixture": "movies",
+    "cameraSamples": 470,
+    "activeIntervals": 233,
+    "p50Ms": 6.9,
+    "p95Ms": 7.4,
+    "p99Ms": 10.2,
+    "maxMs": 45.4
+  },
+  {
+    "fixture": "entertainment",
+    "cameraSamples": 436,
+    "activeIntervals": 216,
+    "p50Ms": 6.9,
+    "p95Ms": 7.5,
+    "p99Ms": 8.7,
+    "maxMs": 37.9
+  },
+  {
+    "fixture": "railways",
+    "cameraSamples": 412,
+    "activeIntervals": 204,
+    "p50Ms": 6.9,
+    "p95Ms": 7.3,
+    "p99Ms": 8.1,
+    "maxMs": 36.0
+  },
+  {
+    "fixture": "buses",
+    "cameraSamples": 396,
+    "activeIntervals": 196,
+    "p50Ms": 6.9,
+    "p95Ms": 7.2,
+    "p99Ms": 12.2,
+    "maxMs": 36.3
+  },
+  {
+    "fixture": "airlines",
+    "cameraSamples": 376,
+    "activeIntervals": 186,
+    "p50Ms": 6.95,
+    "p95Ms": 7.3,
+    "p99Ms": 12.6,
+    "maxMs": 41.0
+  },
+  {
+    "fixture": "cruises",
+    "cameraSamples": 294,
+    "activeIntervals": 145,
+    "p50Ms": 7.0,
+    "p95Ms": 7.3,
+    "p99Ms": 9.4,
+    "maxMs": 36.9
+  },
+  {
+    "fixture": "yachts",
+    "cameraSamples": 312,
+    "activeIntervals": 154,
+    "p50Ms": 6.95,
+    "p95Ms": 7.3,
+    "p99Ms": 10.5,
+    "maxMs": 36.0
+  }
+]

@@ -20,6 +20,7 @@ export function cabinRoom(
   const { box, chair, finish } = roomBuilder();
   const decks = [...new Set(places.map((p) => p.deck))];
   const offset = (p: CabinPlace) => decks.indexOf(p.deck) * 9;
+  const access = new Map<string, { aisles: number[]; entrance: number }>();
   for (const deck of decks) {
     const group = places.filter((p) => p.deck === deck);
     const left = Math.min(...group.map((p) => p.x)) - 0.55,
@@ -30,6 +31,19 @@ export function cabinRoom(
       z = (back + front) / 2,
       floor = offset(group[0]),
       length = back - front;
+    // Derive the aisle from gaps in this deck's actual seat columns.
+    const columns = [...new Set(group.map((p) => p.x))].sort((a, b) => a - b);
+    const gaps = columns
+      .slice(1)
+      .map((x, i) => ({ width: x - columns[i], x: (x + columns[i]) / 2 }));
+    const widest = Math.max(...gaps.map((gap) => gap.width));
+    const aisles = gaps
+      .filter((gap) => gap.width >= widest - 0.01)
+      .map((gap) => gap.x);
+    access.set(deck, {
+      aisles: aisles.length ? aisles : [mid],
+      entrance: front + 1.5,
+    });
     const height = kind === "rail" ? 3.15 : 2.65;
     box([mid, floor - 0.09, z], [right - left, 0.18, length], "#454a52");
     box([mid, floor + height, z], [right - left, 0.13, length], "#d3cec6");
@@ -213,10 +227,24 @@ export function cabinRoom(
   return finish(
     ids.map((id) => {
       const p = places.find((p) => p.id === id)!;
+      const { aisles, entrance } = access.get(p.deck)!;
+      const aisle = aisles.reduce((nearest, x) =>
+        Math.abs(x - p.x) < Math.abs(nearest - p.x) ? x : nearest,
+      );
+      const floor = offset(p);
+      const lane = p.z + (p.yaw === Math.PI ? 1 : -1) * (p.berth ? 0.92 : 0.48);
+      const arrival = floor + p.base + (p.berth ? 0.73 : 1.45);
       return {
         label: id,
         at: [p.x, offset(p) + p.base + (p.berth ? 0.73 : 1.16), p.z] as Point,
         yaw: p.yaw,
+        space: p.deck,
+        approach: [
+          [aisle, floor + 1.55, entrance],
+          [aisle, floor + 1.55, lane],
+          [aisle, arrival, lane],
+          [p.x, arrival, lane],
+        ] as Point[],
       };
     }),
   );

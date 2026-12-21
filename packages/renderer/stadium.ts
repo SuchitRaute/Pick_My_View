@@ -1,3 +1,5 @@
+import type { Point, Seat } from "../cricket/model";
+import type { Solid } from "./entry";
 import * as T from "three/webgpu";
 import { columns, obstacles, rows, seats, stands } from "../cricket/model";
 export function buildStadium() {
@@ -218,4 +220,94 @@ export function buildStadium() {
   sunlight.position.set(-80, 110, 45);
   scene.add(sunlight);
   return { scene, seatMesh, backs, decks };
+}
+
+// Bound individual treads and seat instances; a stand-wide box would fill its aisles.
+export function stadiumSolids(scene: T.Scene, decks: T.Object3D[]): Solid[] {
+  const solids: Solid[] = [];
+  const matrix = new T.Matrix4(),
+    point = new T.Vector3(),
+    bounds = new T.Box3();
+  function record(box: T.Box3) {
+    solids.push({
+      at: box.getCenter(point).toArray(),
+      size: box.getSize(point).toArray(),
+    });
+  }
+  scene.updateMatrixWorld(true);
+  scene.traverse((object) => {
+    if (!(object instanceof T.Mesh) || object.userData.cameraMarker) return;
+    const g = object.geometry;
+    if (decks.includes(object)) {
+      const vertices = g.getAttribute("position");
+      // Each tile contains two top triangles and two riser triangles.
+      // Fit each face in the tile's tangent frame so adjacent risers leave the row open.
+      for (let tile = 0; tile < vertices.count; tile += 12) {
+        const dx = vertices.getX(tile + 1) - vertices.getX(tile);
+        const dz = vertices.getZ(tile + 1) - vertices.getZ(tile);
+        const length = Math.hypot(dx, dz),
+          cos = dx / length,
+          sin = dz / length;
+        for (const face of [tile, tile + 6]) {
+          bounds.makeEmpty();
+          for (let j = face; j < face + 6; j++) {
+            const x = vertices.getX(j),
+              z = vertices.getZ(j);
+            bounds.expandByPoint(
+              point.set(
+                cos * x + sin * z,
+                vertices.getY(j),
+                -sin * x + cos * z,
+              ),
+            );
+          }
+          const center = bounds.getCenter(point);
+          solids.push({
+            at: [
+              cos * center.x - sin * center.z,
+              center.y,
+              sin * center.x + cos * center.z,
+            ],
+            size: bounds.getSize(point).toArray(),
+            basis: [cos, sin],
+          });
+        }
+      }
+    } else {
+      g.computeBoundingBox();
+      if (object instanceof T.InstancedMesh) {
+        for (let i = 0; i < object.count; i++) {
+          object.getMatrixAt(i, matrix);
+          matrix.premultiply(object.matrixWorld);
+          const [cos, , sin] = matrix.elements;
+          solids.push({
+            at: point.setFromMatrixPosition(matrix).toArray(),
+            size: g.boundingBox!.getSize(point).toArray(),
+            basis: [cos, sin],
+          });
+        }
+      } else
+        record(bounds.copy(g.boundingBox!).applyMatrix4(object.matrixWorld));
+    }
+  });
+  return solids;
+}
+
+/** Follow the nearest modeled radial staircase and the front edge of the row. */
+export function stadiumApproach(seat: Seat): Point[] {
+  const side = seat.number > columns / 2 ? 1 : -1;
+  const aisle = ((seat.stand + side / 2) * Math.PI) / 4;
+  const angle =
+    (seat.stand * Math.PI) / 4 + ((seat.number - 0.5) / columns - 0.5) * 0.7;
+  const step = (a: number, row: number): Point => [
+    Math.sin(a) * (72.5 + row * 1.7),
+    4.45 + row * 1.28,
+    Math.cos(a) * (61.5 + row * 1.7),
+  ];
+  return [
+    step(aisle, Math.min(rows - 1, seat.row + 2)),
+    step(aisle, seat.row),
+    step((aisle + angle) / 2, seat.row),
+    step(angle, seat.row),
+  ];
 }

@@ -3,7 +3,13 @@ export type Block = { at: Point; size: Point; color: string };
 export type Environment = {
   screen?: { image: string; at: Point; width: number; height: number };
   blocks: Block[];
-  eyes: { label: string; at: Point; yaw?: number }[];
+  eyes: {
+    label: string;
+    at: Point;
+    yaw?: number;
+    approach?: Point[];
+    space?: string;
+  }[];
   sky: string;
 };
 

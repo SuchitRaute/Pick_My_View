@@ -1,0 +1,106 @@
+[
+  {
+    "name": "cricket",
+    "pixels": {
+      "low": [
+        770,
+        519
+      ],
+      "high": [
+        1540,
+        1038
+      ]
+    }
+  },
+  {
+    "name": "movies",
+    "pixels": {
+      "low": [
+        1238,
+        527
+      ],
+      "high": [
+        2476,
+        1054
+      ]
+    }
+  },
+  {
+    "name": "airlines",
+    "pixels": {
+      "low": [
+        1156,
+        527
+      ],
+      "high": [
+        2312,
+        1054
+      ]
+    }
+  },
+  {
+    "name": "cruises",
+    "pixels": {
+      "low": [
+        1238,
+        527
+      ],
+      "high": [
+        2476,
+        1054
+      ]
+    }
+  },
+  {
+    "name": "yachts",
+    "pixels": {
+      "low": [
+        1238,
+        527
+      ],
+      "high": [
+        2476,
+        1054
+      ]
+    }
+  },
+  {
+    "name": "buses",
+    "pixels": {
+      "low": [
+        1193,
+        527
+      ],
+      "high": [
+        2386,
+        1054
+      ]
+    }
+  },
+  {
+    "name": "railways",
+    "pixels": {
+      "low": [
+        1238,
+        527
+      ],
+      "high": [
+        2476,
+        1054
+      ]
+    }
+  },
+  {
+    "name": "entertainment",
+    "pixels": {
+      "low": [
+        1238,
+        527
+      ],
+      "high": [
+        2476,
+        1054
+      ]
+    }
+  }
+]

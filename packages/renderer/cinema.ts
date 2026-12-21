@@ -63,6 +63,18 @@ export function cinema(
       height,
     },
     sky: "#181b22",
-    eyes: positions.map((s) => ({ label: s.id, at: [s.x, s.eye, s.depth] })),
+    eyes: positions.map((s) => ({
+      label: s.id,
+      approach: [
+        [
+          Math.sign(s.x || 1) * (half - 0.55),
+          s.eye + 0.35,
+          Math.max(1, s.depth - 2.1),
+        ],
+        [Math.sign(s.x || 1) * (half - 0.55), s.eye + 0.35, s.depth - 0.65],
+        [s.x, s.eye + 0.35, s.depth - 0.65],
+      ],
+      at: [s.x, s.eye, s.depth],
+    })),
   };
 }

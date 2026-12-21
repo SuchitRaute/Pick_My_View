@@ -59,7 +59,7 @@ export function PositionView({ model }: { model: PositionRequest }) {
       data-position-view
       style={{ background: "#10171d", color: "white", padding: "0.6rem" }}
     >
-      <p>{model.labels.join(" / ")} · Prototype geometry</p>
+      <p aria-live="polite">{model.labels.join(" / ")} · Prototype geometry</p>
       {open && !failed && (
         <div className="position-stage">
           <canvas
@@ -120,6 +120,7 @@ export function PositionView({ model }: { model: PositionRequest }) {
       {open && !failed && (
         <>
           <RenderPreference />{" "}
+          <button onClick={() => engine.current?.reset()}>Skip entry</button>{" "}
           <button onClick={() => engine.current?.reset()}>Reset view</button>{" "}
           <button
             onClick={() => {

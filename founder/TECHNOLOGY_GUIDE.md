@@ -75,3 +75,7 @@ The Phase 2.8 assistant uses a TypeScript rule engine. It looks up supported phr
 The booking quote groups the experience, selected places, party size and itemized price into one record. When a receipt is reopened, the shared booking screen compares its saved quote with the current one. Browser session storage keeps this local demo available across a reload.
 
 **Session storage.** The demo uses one browser tab to remember the selected booking desk. Each quote has a deadline. A failed storage write leaves the current page usable, and signing out removes the stored identity before trying to save a blank profile.
+
+**Swept collision check.** The camera occupies a small volume. The planner checks the full line between each pair of waypoints against the modeled seats, walls and other solids. A thin partition can block the path even when both endpoints are clear. Timing changes how quickly the camera follows that line. [Example and tests](../docs/design/PHASE_02_11.md)
+
+The near plane is the closest flat surface that the camera draws. Its corners spread farther from the eye as the view widens. The renderer checks that distance separately for each panel when a phone rotates or a traveler changes the lens. [Projection check](../docs/design/PHASE_02_11.md#collision-and-projection)
