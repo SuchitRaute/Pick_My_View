@@ -39,3 +39,5 @@ After the local Phase 3 backend drill, retain external IdP qualification, produc
 The [Phase 4 gate register](../design/PHASE_04.md) tracks discovery acceptance. Production-provider integration, surveyed geometry and physical-device qualification retain their previously assigned phases.
 
 21 December 2026 · The local Phase 4 discovery gates are closed. The [developer handover](../design/PHASE_04.md#developer-handover) retains the external, human and physical-device qualifications.
+
+21 December 2026 · [Phase 5 gates](../design/PHASE_05.md) track representative modeling, real-world verification, comparisons, backend publication and performance.

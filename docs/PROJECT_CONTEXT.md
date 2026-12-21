@@ -115,3 +115,5 @@ All eight corrected cinematic fixtures passed, including rapid resize, independe
 21 December 2026 · Phase 4 resumed from published main 5a0c415. The recovered implementation adds backend session discovery, account favorites and dated journey links. Follow the [acceptance register](design/PHASE_04.md) for the current gate status.
 
 21 December 2026 · Phase 4 passed local discovery acceptance at build `t9A5-DtBKizGH85Zt5o9m`. All 73 regressions, 22 database-backed tests, eight settled frames and 48 matched cases passed. The [handover](design/PHASE_04.md#acceptance-decision) includes the paired 144 Hz Movies repeat. Resume either account from the Phase 4 acceptance commit on main.
+
+21 December 2026 · Phase 5 resumed from clean main 1853014. The [modeling register](design/PHASE_05.md) records the asset inventory, budget and qualification boundaries.

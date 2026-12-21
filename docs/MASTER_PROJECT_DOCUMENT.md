@@ -164,3 +164,5 @@ The [Phase 2.11 record](design/PHASE_02_11.md) links the founder's authorization
 The founder authorized the [Phase 3 backend foundation](design/PHASE_03.md) on 21 December 2026. The numbered roadmap governs later discovery, commercial provider and model integration.
 
 The [Phase 3 backend record](design/PHASE_03.md) documents the PostgreSQL, identity and venue administration implementation and evidence. The seven-domain freeze and authorized-provider commercial boundary continue to govern the product.
+
+21 December 2026 · The [Phase 5 modeling register](design/PHASE_05.md) covers the eight fixtures in the seven-domain freeze.

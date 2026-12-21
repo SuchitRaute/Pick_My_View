@@ -87,3 +87,5 @@ PostgreSQL holds related records together and checks their relationships. Prisma
 PostgreSQL’s trigram index helps find part of a word in a session listing. A cursor holds a place in an ordered list so the browser can request more sessions. [Phase 4 example](PHASE_04_EXPLAINED.md)
 
 21 December 2026 · A cold navigation starts with an empty browser context. A warm navigation repeats the search in the same context and can reuse files. The [Phase 4 measurements](../docs/design/PHASE_04.md#local-discovery-latency) time both until a real result is visible.
+
+21 December 2026 · Instancing draws many copies of one shape with separate locations and colours. The stadium already uses this for its seat pans. [Phase 5](PHASE_05_EXPLAINED.md)

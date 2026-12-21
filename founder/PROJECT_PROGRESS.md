@@ -86,3 +86,5 @@ All eight corrected cinematic fixtures passed, including rapid resize, independe
 21 December 2026 · The seeded discovery catalogue contains 116 local demonstration sessions. The [Phase 4 record](../docs/design/PHASE_04.md) tracks the database, route and immersive checks.
 
 21 December 2026 · Phase 4 passed local acceptance with 116 demonstration sessions, 73 regression tests and 22 database-backed tests. The [founder explanation](PHASE_04_EXPLAINED.md) covers the result and its limits. Phase 5 awaits a separate decision.
+
+21 December 2026 · Phase 5 started from the accepted discovery build. The [phase explanation](PHASE_05_EXPLAINED.md) describes what the models still need.

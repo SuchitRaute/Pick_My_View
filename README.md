@@ -26,3 +26,5 @@ The [immersive correction record](docs/design/IMMERSIVE_CORRECTION.md) describes
 Phase 2.11 covers the final frontend audit and cinematic entry across seven domains. Start with the [acceptance decision and eight recordings](docs/design/PHASE_02_11.md) and the [developer handover](docs/roadmap/PHASE_2_HANDOFF.md#phase-211-developer-handover). Earlier phase notices above record historical milestones.
 
 Platform-mode session search, its local fixture import and verification are documented in the [Phase 4 discovery record](docs/design/PHASE_04.md).
+
+21 December 2026 · [Phase 5 model development and qualification](docs/design/PHASE_05.md) follows the accepted discovery prototype.
