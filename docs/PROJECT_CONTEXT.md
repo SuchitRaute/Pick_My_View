@@ -105,3 +105,5 @@ Phase 2.10 passed the production journeys, responsive Chromium and Edge lab, eig
 
 21 December 2026 · The Phase 2.11 corrected application is build `RKho5hgYXYu3O6UCX9K-L` from index tree `6f812fd92116f40df9268cbad6163657155753b1`. All 72 tests, the full production journeys, eight settled framebuffer pairs and both browser labs passed. Follow the [current gate register](design/PHASE_02_11.md) and [founder continuation](prompts/2026-12-21-phase-2-11-resume.md) before carrying evidence forward.
 All eight corrected cinematic fixtures passed, including rapid resize, independent arrivals and reduced motion. All 48 matched rendering cases passed. The Phase 2.11 acceptance commit on main is the shared handover. [Decision and remaining qualifications](design/PHASE_02_11.md#decision-and-handover)
+
+21 December 2026 · Phase 3 is authorized. The clean Phase 2.11 checkout matched GitHub main. The [Phase 3 checkpoint](design/PHASE_03.md) records the recovered prompts, initial storage inventory and open gates.

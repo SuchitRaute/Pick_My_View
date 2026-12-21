@@ -79,3 +79,5 @@ The booking quote groups the experience, selected places, party size and itemize
 **Swept collision check.** The camera occupies a small volume. The planner checks the full line between each pair of waypoints against the modeled seats, walls and other solids. A thin partition can block the path even when both endpoints are clear. Timing changes how quickly the camera follows that line. [Example and tests](../docs/design/PHASE_02_11.md)
 
 The near plane is the closest flat surface that the camera draws. Its corners spread farther from the eye as the view widens. The renderer checks that distance separately for each panel when a phone rotates or a traveler changes the lens. [Projection check](../docs/design/PHASE_02_11.md#collision-and-projection)
+
+Phase 3 uses PostgreSQL for persistent records. A composite foreign key can require two IDs to belong together, such as a seat and its layout. [Backend foundation](PHASE_03_EXPLAINED.md)

@@ -45,3 +45,5 @@ Resume Phase 2.10 from the [integration acceptance record](docs/design/PHASE_02_
 20 December 2026 · Resume Phase 2.11 from its [camera and frontend gate register](docs/design/PHASE_02_11.md). The [founder resume](docs/prompts/2026-12-20-phase-2-11-resume.md) and [standing execution authorization](docs/prompts/2026-12-20-autonomous-execution.md) govern both accounts. Verify the reviewed source, evidence and latest decision before carrying results forward. Phase 3 requires explicit founder authorization.
 
 Resume Phase 2.11 from the [21 December founder instruction](docs/prompts/2026-12-21-phase-2-11-resume.md) and [corrected-build evidence](docs/design/PHASE_02_11.md). Match the build ID and lockfile before reusing camera or performance results.
+
+21 December 2026 · The founder authorized Phase 3 in the [master instruction](docs/prompts/2026-12-21-phase-3.md) and [resume](docs/prompts/2026-12-21-phase-3-resume.md). Resume from the [backend ledger](docs/design/PHASE_03.md).

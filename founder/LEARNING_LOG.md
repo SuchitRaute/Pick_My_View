@@ -68,3 +68,5 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 20 December 2026 · In the first Cricket recording the left camera moved and the right camera already showed its destination. Checking the recorded coordinates of each eye exposed the error. The revised stair bounds allow both approaches. Interview exercise: describe why a still image and a passing build would both miss this behavior. [Fixture evidence](../docs/design/PHASE_02_11.md#fixture-review)
 
 21 December 2026 · A camera can arrive at the right seat while its lens clips a wall on the way. To test this, compare the distance of the farthest near-plane corner with the clearance checked along every leg. Repeat after rotating the phone. [First AC findings](../docs/design/PHASE_02_11.md#collision-and-projection)
+
+21 December 2026 · A storage preflight measures room to work. A database restore test establishes whether saved information can actually be recovered. [Phase 3](PHASE_03_EXPLAINED.md)

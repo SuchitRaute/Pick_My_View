@@ -160,3 +160,5 @@ The numbered roadmap governs dependencies. Existing Electric Ocean and Cinematic
 ## Final frontend audit
 
 The [Phase 2.11 record](design/PHASE_02_11.md) links the founder's authorization, camera implementation, individual fixture recordings and engineering gates. The [handover](roadmap/PHASE_2_HANDOFF.md#phase-211-developer-handover) documents setup, verification and the boundary with the next phase. The original Phase 1 wording remains a pending historical input.
+
+The founder authorized the [Phase 3 backend foundation](design/PHASE_03.md) on 21 December 2026. The numbered roadmap governs later discovery, commercial provider and model integration.

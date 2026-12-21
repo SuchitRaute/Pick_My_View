@@ -76,3 +76,5 @@ All seven booking domains and eight assistant fixtures passed in production. The
 
 21 December 2026 · All 1,613 tested indoor camera routes and 1,152 stadium eye positions passed the corrected clearance checks. Five tight First AC berth approaches showed why the edge of the camera view must be checked during a resize. Both desktop browsers completed the layout lab. The [phase record](../docs/design/PHASE_02_11.md) tracks the release decision.
 All eight corrected cinematic fixtures passed, including rapid resize, independent arrivals and reduced motion. All 48 matched rendering cases passed. The Phase 2.11 acceptance commit on main is the shared handover. [Decision and remaining qualifications](../docs/design/PHASE_02_11.md#decision-and-handover)
+
+21 December 2026 · Phase 3 authorized. The [backend acceptance ledger](../docs/design/PHASE_03.md) tracks work from the verified Phase 2.11 commit.

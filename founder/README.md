@@ -56,3 +56,5 @@ The [Phase 2 explanation](PHASE_02_EXPLAINED.md#phase-29-booking-review) now inc
 [Phase 2.10 integration](../docs/design/PHASE_02_10.md) covers what happens when a traveler reloads a provider review, switches accounts or signs out.
 
 The [Phase 2.11 explanation](PHASE_02_EXPLAINED.md#phase-211--entering-the-selected-place) describes the camera correction and links the production recordings.
+
+[Phase 3 explained](PHASE_03_EXPLAINED.md) covers backend development and the evidence needed before acceptance.
