@@ -36,3 +36,5 @@ The machine-local D-drive storage-extra-roots.json inventory extends every audit
 For Phase 2.7.5, use the [Airline capacity record](../design/PHASE_02_07_05.md#capacity) with the separate [historical migration inventory](PHASE_02_07_05_STORAGE.md#migration-decision).
 
 The [18 December correction](../design/IMMERSIVE_CORRECTION.md) extends Phase 2 interactive position and matched-camera evidence to all seven approved domains. Account for recordings, clean production builds and evidence copies in peak preflight.
+
+23 December 2026 · The [fullscreen preflight](../design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) measured 20.031 GB inclusive and projected 23.031 GB. The recovered gallery production output and four counterbalanced trial directories were retained on D.

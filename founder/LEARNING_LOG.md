@@ -80,3 +80,5 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 21 December 2026 · A display setting changed the Movies timing on both builds. Comparing the two at the same 144 Hz setting helped isolate the effect. Browser frame counts and a physical screen measurement answer different questions. [Phase 4 evidence](../docs/design/PHASE_04.md#acceptance-decision)
 
 21 December 2026 · A visually convincing stadium still requires an authorized survey to establish that a particular seat matches the real venue. [Phase 5](PHASE_05_EXPLAINED.md)
+
+23 December 2026 · An interview example from Cricket: smaller seat batches saved triangle work but cost more drawing commands. Six measurements per version showed slower paired fullscreen rendering. [Experiment](../docs/design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026)

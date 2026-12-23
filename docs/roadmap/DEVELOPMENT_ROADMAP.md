@@ -46,3 +46,5 @@ The [Phase 3 backend ledger](../design/PHASE_03.md) owns the database, identity,
 21 December 2026 · Phase 4 local prototype acceptance passed. The [decision](../design/PHASE_04.md#acceptance-decision) records the tested discovery, booking and rendering scope. Phase 5 awaits founder authorization.
 
 21 December 2026 · The founder authorized Phase 5 across seven domains with independent cruise and yacht reviews. [Phase 5 milestones](../design/PHASE_05.md)
+
+23 December 2026 · Phase 5 continues with independent Cricket and Movies engineering trials. The [fullscreen decision](../design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) records the rejected seat-culling change.

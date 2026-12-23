@@ -66,3 +66,5 @@ The [Phase 2.11 explanation](PHASE_02_EXPLAINED.md#phase-211--entering-the-selec
 21 December 2026 · The [Phase 4 founder explanation](PHASE_04_EXPLAINED.md) now includes final local search and rendering results.
 
 21 December 2026 · [Phase 5 explained](PHASE_05_EXPLAINED.md) covers representative modeling and visual evidence.
+
+23 December 2026 · The [latest Phase 5 measurements](../docs/design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) explain why a smaller seat batch was rejected.

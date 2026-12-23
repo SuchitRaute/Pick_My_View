@@ -89,3 +89,5 @@ PostgreSQL’s trigram index helps find part of a word in a session listing. A c
 21 December 2026 · A cold navigation starts with an empty browser context. A warm navigation repeats the search in the same context and can reuse files. The [Phase 4 measurements](../docs/design/PHASE_04.md#local-discovery-latency) time both until a real result is visible.
 
 21 December 2026 · Instancing draws many copies of one shape with separate locations and colours. The stadium already uses this for its seat pans. [Phase 5](PHASE_05_EXPLAINED.md)
+
+23 December 2026 · A p99 frame interval describes the slow end of the timing distribution. It caught a jump from 14.7 to 20.5 milliseconds that the p95 check missed. [Phase 5 sample](../docs/design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026)

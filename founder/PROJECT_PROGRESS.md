@@ -89,3 +89,5 @@ All eight corrected cinematic fixtures passed, including rapid resize, independe
 
 21 December 2026 · Phase 5 started from the accepted discovery build. The [phase explanation](PHASE_05_EXPLAINED.md) describes what the models still need.
 The original stadium can now be exported twice with identical bytes and checked for broken mesh references. Visual refinement is still in progress.
+
+23 December 2026 · The [fullscreen experiment](../docs/design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) reduced the number of triangles but increased the work needed to submit them. We removed it after six fullscreen samples per build.

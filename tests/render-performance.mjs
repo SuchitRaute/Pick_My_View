@@ -8,9 +8,18 @@ import { cpus, platform } from "node:os";
 import { createServer } from "node:net";
 import { chromium } from "playwright";
 import { installProbe } from "./render-probe.mjs";
-const fixtures = JSON.parse(
+const inventory = JSON.parse(
   await readFile(new URL("./render-fixtures.json", import.meta.url), "utf8"),
 );
+const requested = new Set(process.argv.slice(2));
+for (const name of requested)
+  assert.ok(
+    inventory.some((fixture) => fixture.name === name),
+    "Unknown rendering fixture " + name,
+  );
+const fixtures = requested.size
+  ? inventory.filter(({ name }) => requested.has(name))
+  : inventory;
 const buildRoot = process.env.PMV_RENDER_BUILD || process.cwd();
 const root = process.env.PMV_RENDER_OUTPUT || "test-results/render-performance";
 await mkdir(root, { recursive: true });
@@ -67,6 +76,7 @@ try {
     repeats,
     results: [],
   };
+  if (requested.size) report.fixtures = fixtures.map(({ name }) => name);
   report.build = (
     await readFile(join(buildRoot, "apps/web/.next/BUILD_ID"), "utf8")
   ).trim();
@@ -123,7 +133,21 @@ try {
             duration: ms,
             moving,
           });
+        const reset = host.getByRole("button", {
+          name: cricket ? "Reset camera" : "Reset view",
+          exact: true,
+        });
+        const resetPose = async () => {
+          await reset.click();
+          await canvas.evaluate(
+            () =>
+              new Promise((done) =>
+                requestAnimationFrame(() => requestAnimationFrame(done)),
+              ),
+          );
+        };
         await sample(450, true);
+        await resetPose();
         await page.waitForTimeout(150);
         const idle = await sample(220, false);
         assert.equal(idle.submissions, 0, name + " stationary GPU draws");
@@ -137,9 +161,11 @@ try {
         await page.waitForFunction(() => !!document.fullscreenElement);
         await canvas.scrollIntoViewIfNeeded();
         await sample(250, true);
+        await resetPose();
         const fullscreen = await sample(duration, true);
         assert.ok(fullscreen.submissions >= 2, name + " fullscreen frames");
         await page.evaluate(() => document.exitFullscreen());
+        if (rep === repeats - 1 && eyes === 2) await resetPose();
         const extended =
           rep === repeats - 1 && eyes === 2 ? await sample(30000, true) : null;
         const heapAfter = await heap();

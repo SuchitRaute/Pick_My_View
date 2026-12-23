@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-const [reference, candidate] = process.argv.slice(2);
+const [reference, candidate, ...requested] = process.argv.slice(2);
 assert.ok(
   reference && candidate,
   "Usage: node tests/render-regression.mjs reference.json candidate.json",
@@ -18,6 +18,8 @@ for (const key of [
   "mode",
   "duration",
   "repeats",
+  "harness",
+  "fixtures",
 ])
   assert.deepEqual(after[key], before[key], "Incompatible benchmark " + key);
 const fixtures = JSON.parse(
@@ -27,6 +29,7 @@ const median = (values) =>
   [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
 const failures = [];
 for (const { name } of fixtures) {
+  if (requested.length && !requested.includes(name)) continue;
   for (const eyes of [1, 2]) {
     const select = (report) =>
       report.results
@@ -71,8 +74,25 @@ for (const { name } of fixtures) {
         current = median(b.map((r) => r.avgFps));
       const p95 = median(a.map((r) => r.p95)),
         tail = median(b.map((r) => r.p95));
-      if (current < fps * 0.8 || tail > Math.max(p95 * 1.25, p95 + 2))
-        failures.push({ name, eyes, stage, fps, current, p95, tail });
+      const p99 = median(a.map((r) => r.p99));
+      const candidateP99 = median(b.map((r) => r.p99));
+      assert.ok(a.concat(b).every((r) => Number.isFinite(r.p99) && r.p99 > 0));
+      if (
+        current < fps * 0.8 ||
+        tail > Math.max(p95 * 1.25, p95 + 2) ||
+        candidateP99 > Math.max(p99 * 1.25, p99 + 2)
+      )
+        failures.push({
+          name,
+          eyes,
+          stage,
+          fps,
+          current,
+          p95,
+          tail,
+          p99,
+          candidateP99,
+        });
     }
     if (eyes === 2)
       assert.ok(
@@ -82,5 +102,10 @@ for (const { name } of fixtures) {
       );
   }
 }
+for (const name of requested)
+  assert.ok(
+    fixtures.some((fixture) => fixture.name === name),
+    "Unknown rendering fixture " + name,
+  );
 console.log(JSON.stringify({ investigate: failures }, null, 2));
 if (failures.length) process.exitCode = 1;

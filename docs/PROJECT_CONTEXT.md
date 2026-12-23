@@ -118,3 +118,5 @@ All eight corrected cinematic fixtures passed, including rapid resize, independe
 
 21 December 2026 · Phase 5 resumed from clean main 1853014. The [modeling register](design/PHASE_05.md) records the asset inventory, budget and qualification boundaries.
 The first Phase 5 pipeline milestone adds a validated reproducible local stadium export with an anchor manifest. The source at this checkpoint still renders the Phase 4 scene.
+
+23 December 2026 · The [fullscreen recovery](design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) identifies the gallery build and the failed near-seat experiment. The p99 gate and independent display-mode check apply to subsequent comparisons.
