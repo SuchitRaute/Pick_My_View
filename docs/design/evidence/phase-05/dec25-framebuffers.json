@@ -1,0 +1,42 @@
+[
+  {
+    "name": "cricket",
+    "reference": "9e154f3e051ca5451ea0f6bd0af017df978dcfa54b8297c25b014ebbaaa68eac",
+    "candidate": "77ce3fc0a8539d4117fc668dc097ac7a72bc1a9243359c5c1d8ae93e0bb1a6b0"
+  },
+  {
+    "name": "movies",
+    "reference": "6bcc6526432371ff2ad3b8954c0beb75f1368cf91faa5f50fcc10221180a58ce",
+    "candidate": "451cab19b4838c008e840d4b979844161d58eb833ab0b0254345b5a022b88d07"
+  },
+  {
+    "name": "airlines",
+    "reference": "cf18c7e5ae4beb69b6ba2d98abed5957d5fe3467eb48f376b52732f90c0a5dc9",
+    "candidate": "47ce1383f9d79ea9b2bb80259e957aec0c7f4740d36fd84e526105e5d8b3fdef"
+  },
+  {
+    "name": "cruises",
+    "reference": "b845560a77a33f1020f111b1e9bdc1d36886e5d144e454018cbaab66f8bb403e",
+    "candidate": "2cb5a80858982533d0cd1d585eff498bdb5d11d31091697793f7458ea1cb28b2"
+  },
+  {
+    "name": "yachts",
+    "reference": "d3f3478a769455c45a22655a24153b239058ccf43086d0c0f0b66727646bb556",
+    "candidate": "a4b4f7e7fff24c46973e420a2d1a012ead438e58140b62222b8f743365fe2a6f"
+  },
+  {
+    "name": "buses",
+    "reference": "1ee9a7f6d3d32df6298707c51057e5cc16cb868ebdecaefd03312903bf7131bb",
+    "candidate": "e7e539f045961240602593e0bf393b3953d0022caa6a0c0fa1ac9acac581d33c"
+  },
+  {
+    "name": "railways",
+    "reference": "cb7f0737084fe8d1ef72f297e3e9f752d7666bd00b52bb71c0f2dd3eec88e53c",
+    "candidate": "2ac0f622c908108d02aa6fa46389cc2bba7ae5fe1b8f4fc0546209662290e2ce"
+  },
+  {
+    "name": "entertainment",
+    "reference": "4e56adfdd9b4fbdb7825d3de1cb3e417c0c82c826ba781114ea7fd93be5de4b3",
+    "candidate": "f763eedff6d5dd77e02ae53b1b8ac8132afcbd163683038e5c6979ee3c1bfb7f"
+  }
+]

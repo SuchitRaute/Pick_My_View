@@ -1,5 +1,7 @@
 # Phase 5 environment modeling
 
+The [25 December fixture matrix](PHASE_05_ACCEPTANCE.md) tracks the accelerated milestones, matched production images and individual decisions.
+
 The [master instruction](../prompts/2026-12-21-phase-5.md) was supplied by the founder on 21 December 2026 in attachment 7640fa9b-d5cc-4b5b-a9a8-53b0ec509e6e. The clean local and GitHub main branches matched `18530147fde63810fd668ef6e3da9a119958a6d9`. Its [Phase 4 acceptance record](PHASE_04.md) is the reference for unchanged behavior. The three registered historical worktrees remain on D.
 
 ## Renderer and assets at entry

@@ -1,5 +1,7 @@
 # Session handover
 
+**25 December 2026.** Resume Phase 5 from the [eight-fixture acceptance matrix](design/PHASE_05_ACCEPTANCE.md). It identifies the recovered build, the first accelerated candidate, the inspected framebuffers and the open local gates.
+
 **Current handover · 16 December 2026.** Phase 2.7.5 is authorized. Resume the [storage migration](architecture/PHASE_02_07_05_STORAGE.md) from main at 8822f95 and the [founder amendment](prompts/PHASE_02_07_05_RESUME.md). The live junction in the Phase 2.0 archive has been restored. The five storage gates precede Airline implementation.
 
 **Historical Bus handover · 16 December 2026.** Bus implementation and production journey checks are on main at 8a410b4. The documentation milestone directly following that commit is the Phase 2.7.4 handover. See the [32-gate Bus acceptance report](design/PHASE_02_07_04.md) and [founder progress](../founder/PROJECT_PROGRESS.md). Phase 2.7.5 Airlines awaits founder authorization.

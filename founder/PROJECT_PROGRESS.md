@@ -1,5 +1,7 @@
 # Project progress · 14 December 2026
 
+**25 December 2026.** All eight pairs reached their selected positions in the recorded journeys. The [side-by-side production pictures and fixture decisions](../docs/design/PHASE_05_ACCEPTANCE.md) show what improved and what still needs work.
+
 Phase 1 documentation and Phase 2.1 through 2.4 are complete. The recovered source is tracked and its production build passed from a fresh checkout. Each later row identifies its first dependency and observable next result. The [numbered roadmap](../docs/roadmap/DEVELOPMENT_ROADMAP.md) owns estimates and the [handoff](../docs/roadmap/PHASE_2_HANDOFF.md) owns the prototype exit.
 
 | Phase and status | Completed | Pending or dependency | Next step and evidence |
