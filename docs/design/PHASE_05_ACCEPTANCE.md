@@ -51,3 +51,8 @@ All eight fixtures passed the two-eye arrival, reselection, resize and reduced-m
 The stadium export measures 777,536 bytes, or 82,583 with Brotli. Its GLB hash is `c565436e9f6e8b8a22094459ffe134afae021863e910c98be3263d7355754f1c` and its scene descriptor is `710bcc701d6ea90d98bf9201a88c2cd079b01a44a8bcb2d909ff08f39ea40d1a`. Daylight and grass derivatives use 355,566 and 32,102 bytes. Room meshes, the 32 × 32 contact-shadow tile, carpet, upholstery and deck grain are generated locally. Room fixtures share these generators and have no separate downloaded mesh payload.
 
 The inclusive preflight measured 20,343,315,720 bytes and projected 23,343,315,720 bytes with a 3 GB allowance. Both figures include the registered worktrees and historical cache inventory. The local source manifest, full-resolution PNGs and eight recordings are under the D-drive logs and temp directories with the build ID in their names. Retain the [Phase 5 modeling register](PHASE_05.md) for the earlier fullscreen failures and the external qualification list.
+
+
+## Independent review preparation, 26 December 2026
+
+The [recovery instruction](../prompts/2026-12-26-phase-5-recovery-checkpoint.md) is the unchanged attachment 9da2ef44-ec4d-4adc-9dd5-708d492d823a, SHA-256 `83261f8d32e1000a0d0e2f6a8ae511bec27ac74ec06c0dc8a7602092532289fb`. The [founder clarification](../prompts/2026-12-26-phase-5-external-qualification.md) confirms that external evidence is pending. The [review packet and physical protocol](PHASE_05_REVIEW.md) identify each occupied pair, dimensions, source rights, photos and hardware measurements required. Final fixture sign-offs remain 0/8.

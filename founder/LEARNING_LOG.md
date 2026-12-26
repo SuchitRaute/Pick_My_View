@@ -84,3 +84,6 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 23 December 2026 · An interview example from Cricket: smaller seat batches saved triangle work but cost more drawing commands. Six measurements per version showed slower paired fullscreen rendering. [Experiment](../docs/design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026)
 
 26 December 2026 · Two cameras can arrive at the correct seats even when their motion pauses along the way. The stadium traces recorded a 1.32-second gap in both panels. In an interview, ask when the participant first felt able to look around, then compare that point with the recorded frame times. [Camera and image review](../docs/design/PHASE_05_ACCEPTANCE.md)
+
+
+26 December · A display can repeat an image between updates. For the 240 Hz review, count distinct images displayed and keep the browser's drawing times alongside them.

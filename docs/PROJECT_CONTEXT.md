@@ -124,3 +124,6 @@ The first Phase 5 pipeline milestone adds a validated reproducible local stadium
 23 December 2026 · The [fullscreen recovery](design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) identifies the gallery build and the failed near-seat experiment. The p99 gate and independent display-mode check apply to subsequent comparisons.
 
 26 December 2026 · The seven recovery files were already on GitHub main at `39d99e2`. Build `AgM2v3fpPxwg9Sxh_oulL` passed 84 regressions, 22 database tests and eight camera recordings. The [fixture register](design/PHASE_05_ACCEPTANCE.md) records each open realism decision, the captured views, the D-only working paths and the 20.495 GB inclusive preflight. Keep the 43 GB operating target and 48 GB ceiling. The [founder resume](prompts/2026-12-26-phase-5-resume.md) approves subsequent validated milestones on main.
+
+
+26 December 2026 · The founder confirmed that external qualifications are pending. Both accounts can use the [eight-fixture review packet and 240 Hz procedure](design/PHASE_05_REVIEW.md) while local renderer work continues from the [recovery attachment](prompts/2026-12-26-phase-5-recovery-checkpoint.md).
