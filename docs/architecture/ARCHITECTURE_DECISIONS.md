@@ -99,3 +99,5 @@ The founder selected the populated loopback PostgreSQL fixture for development m
 Reuse the platform database for editorial demo snapshots. A local import transaction binds the session, venue and source grant. Current publication and offer eligibility are evaluated at read time, including when resuming a cursor. A GIN trigram index supports partial searches without running a second search service. Detailed position and group constraints remain in the domain journey. [Design and gates](../design/PHASE_04.md)
 
 23 December 2026 · Keep per-stand seat batches after the [six-column trial](../design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026). Compare median p99 independently alongside p95 for each eye count and viewport.
+
+26 December 2026 · Associate room lamps with the authored deck or cabin. Each eye selects the sources for its space while the scene retains two reusable point lights and the same geometry buffers. The equality check includes sky, daylight and lamp attributes so moving to a seat with unchanged surroundings preserves the canvas. [Regression and fixture evidence](../design/PHASE_05_ACCEPTANCE.md)

@@ -59,3 +59,5 @@ Resume Phase 4 from the [founder instruction](docs/prompts/2026-12-21-phase-4-re
 21 December 2026 · Phase 5 is authorized by the [founder master instruction](docs/prompts/2026-12-21-phase-5.md). Resume from the [modeling register](docs/design/PHASE_05.md) and verified Git HEAD. Phase 6 requires a separate decision.
 
 23 December 2026 · Use the [paired fullscreen recovery](docs/design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) and [23 December fullscreen resume](docs/prompts/2026-12-23-phase-5-fullscreen-resume.md). The founder confirmed representative geometry; external qualifications remain open.
+
+26 December 2026 · Both accounts resume from the [Phase 5 fixture decisions](docs/design/PHASE_05_ACCEPTANCE.md) and the [accelerated completion instruction](docs/prompts/2026-12-26-phase-5-resume.md). Use D for all controllable project data, logs, temporary storage and browser profiles. Apply the inclusive 43 GB operating target and 48 GB ceiling. Reuse evidence only when its build, source, camera and workload match.

@@ -91,3 +91,5 @@ PostgreSQL’s trigram index helps find part of a word in a session listing. A c
 21 December 2026 · Instancing draws many copies of one shape with separate locations and colours. The stadium already uses this for its seat pans. [Phase 5](PHASE_05_EXPLAINED.md)
 
 23 December 2026 · A p99 frame interval describes the slow end of the timing distribution. It caught a jump from 14.7 to 20.5 milliseconds that the p95 check missed. [Phase 5 sample](../docs/design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026)
+
+26 December 2026 · A point light represents a lamp at one position in the scene. Each comparison camera selects the lamps in its own cabin or deck. This lets the suite and balcony cabin light their own furniture when both appear on screen. [Examples](../docs/design/evidence/phase-05/dec26-occupied-views.webp)

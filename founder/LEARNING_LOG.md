@@ -82,3 +82,5 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 21 December 2026 · A visually convincing stadium still requires an authorized survey to establish that a particular seat matches the real venue. [Phase 5](PHASE_05_EXPLAINED.md)
 
 23 December 2026 · An interview example from Cricket: smaller seat batches saved triangle work but cost more drawing commands. Six measurements per version showed slower paired fullscreen rendering. [Experiment](../docs/design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026)
+
+26 December 2026 · Two cameras can arrive at the correct seats even when their motion pauses along the way. The stadium traces recorded a 1.32-second gap in both panels. In an interview, ask when the participant first felt able to look around, then compare that point with the recorded frame times. [Camera and image review](../docs/design/PHASE_05_ACCEPTANCE.md)

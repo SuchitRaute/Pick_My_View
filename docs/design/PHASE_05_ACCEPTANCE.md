@@ -1,5 +1,26 @@
 # Phase 5 fixture acceptance
 
+## 26 December 2026 · Engineering checkpoint
+
+The [founder resume](../prompts/2026-12-26-phase-5-resume.md) came from attachment `ae272cf9-3558-4b6a-9c8c-31e393d409e5`. SHA-256 is `3014dd3823a2a8ee390f4216a2ca54ae8fe24176e8034828573215a8b86fcc52`. The founder confirmed “Approve these files and subsequent validated Phase 5 milestone pushes.” Publication is authorized on the existing GitHub main branch. The seven recovery files had already reached local and live remote main at `39d99e254c36fc211b2664e01ed87e9a72b02069`. At intake there were 32 modified tracked files, 16 untracked files and an empty index. Seven production room files differed from the retained 277-path manifest. The previous smoke log stopped during Buses.
+
+Build `AgM2v3fpPxwg9Sxh_oulL` includes deck- and room-specific lighting, a continuous Bus steering rim and molded speaker cones. All 84 regressions, both TypeScript checks, formatting, lint, production compilation, 22 database tests and the populated migration and restore drill passed. The dependency audit returned zero findings. The stadium export reproduced at 777,536 bytes with the December 25 GLB, surface and descriptor identities. The candidate lockfile still matches the December 25 hash. The 277-path local source and capture-harness inventory has SHA-256 `bddfafb0777b9cc6436a96e0d3cc069a14e505beb2ebdee8c951a3323124d742`. The build ID identifies its D-drive logs, full-resolution PNGs and camera recordings.
+
+All eight reference frame hashes match the published Phase 4 evidence. All eight candidate seat switches retained the canvas with zero new geometry buffers. Low and High drawing-buffer dimensions and preference persistence passed at DPR 2. All eight cinematic recordings passed paired arrival, resize, reselection and reduced-motion checks. At 60 Hz the first Cricket recording showed a 1,316.7 ms interval before the second moving sample in both panels. [Occupied-position comparisons](evidence/phase-05/dec26-occupied-views.webp)
+
+| Fixture | What the inspected comparison shows | Outstanding realism decision |
+| --- | --- | --- |
+| Cricket | The East stand views retain their different sightlines and match the December 25 candidate pixels. | Stadium depth, first-frame readiness and fullscreen pacing. |
+| Movies | The two seats frame different screen areas. Light falls across rounded seat backs and masking. | Inspect ceiling and aisle detail under a wider range of viewing angles. |
+| Entertainment | Both views show individual cone surrounds and colored light on the pleated curtain. | The front of the stage remains a featureless plane. |
+| Railways | The two door sightlines reveal the window recess, vent and illuminated partition. | Review the uniform wall surfaces and fittings from the berths. |
+| Buses | The steering rim reads as a continuous ring behind the dashboard slots. | The windscreen surround, flat road shoulder and repeating trees need refinement. |
+| Airlines | The two galley views show rounded apertures, drawers and localized light. | Bright ceiling highlights lose detail. Review bin profiles in each cabin class. |
+| Cruises | Window light and a desk lamp reach different furnishings in the balcony cabin and suite. | Glazing, desk joinery and ceiling light need further surface detail. |
+| Yachts | Different bow and rail heights appear against a textured sky and shaped water. | Inspect water highlights, rail connections and the foot of the bow seat. |
+
+**Final fixture decisions passed: 0/8.** The eight engineering snapshots provide reproducible camera evidence. The remaining integrated gates include complete production journeys and layouts, repeatable framebuffer assertions and matched frame pacing. Independent realism review, physical presentation at 240 Hz and rights-cleared venue-specific measurements require external evidence. The D-drive child-process preflight passed at 20,495,463,208 inclusive bytes with 23,495,463,208 projected.
+
 ## Recovery checkpoint, 25 December 2026
 
 The [accelerated founder instruction](../prompts/2026-12-25-phase-5-accelerated.md) came from attachment `eca369c6-9685-40e3-af3c-9a44ebbb042f`. Its SHA-256 is `233b9e2f32092ff29ef0be81e43ac67c98b98d1d6f2c7230df5402883c505b66`. Local and remote main both resolved to `06c78199a5c7c0bc9925a60194b5060d884c6ce3` at intake. The staging area was empty. The prior production build had finished.
