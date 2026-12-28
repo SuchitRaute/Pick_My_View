@@ -1,0 +1,105 @@
+{
+  "keyForKey": {
+    "reference": {
+      "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-cricket-second/report.json",
+      "sha256": "01ac6decbb6c0ebb11d6ac719a5b32fda93861163167f7fdb1ac732342c74c8b"
+    },
+    "candidate": {
+      "path": "temp/phase6-M4S-144/key-for-key-cricket/report.json",
+      "sha256": "663c860b42f1800608601f8ea5a4a7566b42b4dfb4184b26786930bd4d9214c3"
+    },
+    "verdict": {
+      "path": "temp/phase6-M4S-144/key-for-key-cricket-verdict.json",
+      "sha256": "a0a4ba5631b8568143a96c3c81371365b8e7eba81a2cedf7a31d95850cf4a008"
+    },
+    "result": {
+      "investigate": [
+        {
+          "name": "cricket",
+          "eyes": 2,
+          "stage": "fullscreen",
+          "fps": 142.66145467909521,
+          "current": 133.61015303218028,
+          "p95": 7.200000000000728,
+          "tail": 13.899999999999636,
+          "p99": 8.400000000000546,
+          "candidateP99": 14.099999999999454
+        }
+      ]
+    }
+  },
+  "firstMatchedCricket": {
+    "verdict": {
+      "path": "temp/phase6-M4S-144/matched-cricket-verdict.json",
+      "sha256": "a8e607e7c3654ef13a06826d93d94513dad5c9b82456c82661b95f573d127b5e"
+    },
+    "result": {
+      "investigate": [
+        {
+          "name": "cricket",
+          "eyes": 1,
+          "stage": "fullscreen",
+          "fps": 143.00511209863345,
+          "current": 141.97696222877045,
+          "p95": 7.200000000000728,
+          "tail": 7.300000000001091,
+          "p99": 7.800000000000182,
+          "candidateP99": 13.899999999999636
+        },
+        {
+          "name": "cricket",
+          "eyes": 2,
+          "stage": "fullscreen",
+          "fps": 138.65223347031505,
+          "current": 119.89283322170128,
+          "p95": 7.799999999999272,
+          "tail": 14,
+          "p99": 14.100000000000364,
+          "candidateP99": 14.100000000000364
+        }
+      ]
+    }
+  },
+  "moviesPositiveControl": {
+    "path": "temp/phase6-M4S-144/matched-movies-verdict.json",
+    "sha256": "e2efddf0615d1355cf1b206f417a522d857d0dfc36a55648236dae26fe3108e9"
+  },
+  "negativeControls": [
+    {
+      "check": "fps",
+      "rejected": true
+    },
+    {
+      "check": "p95",
+      "rejected": true
+    },
+    {
+      "check": "p99",
+      "rejected": true
+    },
+    {
+      "check": "native-pixels",
+      "rejected": true
+    },
+    {
+      "check": "idle",
+      "rejected": true
+    },
+    {
+      "check": "heading-workload",
+      "rejected": true
+    },
+    {
+      "check": "missing-replay",
+      "rejected": true
+    },
+    {
+      "check": "wrong-side",
+      "rejected": true
+    }
+  ],
+  "receipt": {
+    "path": "temp/phase6-M4S-144/negative-gates.json",
+    "sha256": "437b49b30a8d7a2751c251c04712d5f85e734e3f62bbb50216b14b5dbdabebad"
+  }
+}

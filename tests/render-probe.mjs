@@ -59,7 +59,10 @@ export function installProbe() {
         timestamp = 0;
       }
     });
-  window.samplePosition = async (canvas, { duration, moving }) => {
+  window.samplePosition = async (
+    canvas,
+    { duration, moving, mirrorHorizontal = false },
+  ) => {
     const gl = canvas.getContext("webgl2");
     if (!gl) throw Error("WebGL2 required for equivalent backend measurements");
     const debug = gl.getExtension("WEBGL_debug_renderer_info"),
@@ -76,7 +79,10 @@ export function installProbe() {
       if (moving)
         canvas.dispatchEvent(
           new KeyboardEvent("keydown", {
-            key: Math.floor(ticks / 12) % 2 ? "ArrowLeft" : "ArrowRight",
+            key:
+              (Math.floor(ticks / 12) % 2 === 1) !== mirrorHorizontal
+                ? "ArrowLeft"
+                : "ArrowRight",
             bubbles: true,
           }),
         );

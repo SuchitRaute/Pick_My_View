@@ -1,3 +1,4 @@
+import { captureHeadings } from "./render-headings.mjs";
 import { openFixture } from "./render-fixture-view.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -11,6 +12,8 @@ import { installProbe } from "./render-probe.mjs";
 const inventory = JSON.parse(
   await readFile(new URL("./render-fixtures.json", import.meta.url), "utf8"),
 );
+const role = process.env.PMV_HEADING_ROLE;
+assert.ok(!role || ["reference", "candidate"].includes(role));
 const requested = new Set(process.argv.slice(2));
 for (const name of requested)
   assert.ok(
@@ -80,9 +83,28 @@ try {
   report.build = (
     await readFile(join(buildRoot, "apps/web/.next/BUILD_ID"), "utf8")
   ).trim();
+  if (role) {
+    assert.equal(
+      report.build === "oI3wvZvCkh7zdbami4C7g",
+      role === "reference",
+    );
+    assert.equal(duration, 3000);
+    assert.equal(repeats, 3);
+    assert.equal(channel, "chromium");
+    report.headingRole = role;
+    report.fixtures = fixtures.map(({ name }) => name);
+    assert.ok(
+      (
+        await fetch(
+          origin + "/_next/static/" + report.build + "/_buildManifest.js",
+        )
+      ).ok,
+    );
+  }
   report.harness = createHash("sha256");
   for (const script of [
     "./render-performance.mjs",
+    "./render-headings.mjs",
     "./render-probe.mjs",
     "./render-fixture-view.mjs",
     "./render-fixtures.json",
@@ -92,7 +114,7 @@ try {
   const output = join(root, "report.json");
   if (process.env.PMV_RESUME_BENCH === "1") {
     const prior = JSON.parse(await readFile(output, "utf8"));
-    const { results, ...settings } = prior;
+    const { results, headings, ...settings } = prior;
     const expected = { ...report };
     delete expected.results;
     assert.deepEqual(
@@ -101,6 +123,7 @@ try {
       "Resume requires the same build, probe and configuration",
     );
     report.results = results;
+    if (headings) report.headings = headings;
   }
   const ctx = await browser.newContext({
     viewport: report.viewport,
@@ -132,6 +155,7 @@ try {
           canvas.evaluate((el, args) => window.samplePosition(el, args), {
             duration: ms,
             moving,
+            mirrorHorizontal: role === "reference" && cricket,
           });
         const reset = host.getByRole("button", {
           name: cricket ? "Reset camera" : "Reset view",
@@ -195,6 +219,11 @@ try {
         );
       }
     }
+  }
+  if (role && !report.headings) {
+    await ctx.close();
+    report.headings = await captureHeadings(browser, origin, fixtures, role);
+    await writeFile(output, JSON.stringify(report, null, 2));
   }
 } finally {
   await browser?.close();

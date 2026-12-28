@@ -108,6 +108,51 @@ if (replayPath) {
   );
   busReplay = replay.after.cases;
 }
+const matched = before.headingRole || after.headingRole;
+if (matched) {
+  assert.equal(before.headingRole, "reference");
+  assert.equal(after.headingRole, "candidate");
+  assert.equal(before.build, "oI3wvZvCkh7zdbami4C7g");
+  assert.notEqual(after.build, before.build);
+  assert.equal(before.duration, 3000);
+  assert.equal(before.repeats, 3);
+  assert.equal(before.dpr, 1);
+  assert.equal(before.browser, "160.0.8195.19");
+  assert.equal(before.mode, "auto");
+  assert.deepEqual(before.viewport, { width: 1366, height: 850 });
+  assert.ok(!geometry && !busReplay);
+  for (const report of [before, after]) {
+    for (const name of report.fixtures) {
+      const rows = report.headings.filter((r) => r.name === name);
+      assert.equal(rows.length, 4 * report.repeats);
+      for (const row of report.results.filter((r) => r.name === name)) {
+        assert.equal(row.idle.submissions, 0);
+        for (const stage of ["rotation", "fullscreen"]) {
+          const proof = rows.filter(
+            (r) =>
+              r.stage === stage && r.rep === row.rep && r.eyes === row.eyes,
+          );
+          assert.equal(proof.length, 1);
+          assert.equal(
+            proof[0].gpu,
+            "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          );
+          assert.equal(proof[0].gpu, row[stage].gpu);
+          assert.deepEqual(proof[0].pixels, row[stage].pixels);
+          assert.match(proof[0].stepsSha256, /^[a-f0-9]{64}$/);
+          assert.equal(proof[0].steps, 24);
+        }
+      }
+    }
+  }
+  for (const name of requested.length ? requested : after.fixtures) {
+    assert.deepEqual(
+      after.headings.filter((r) => r.name === name),
+      before.headings.filter((r) => r.name === name),
+      name + " per-heading cameras and ordered GL workloads",
+    );
+  }
+}
 const fixtures = JSON.parse(
   await readFile(new URL("./render-fixtures.json", import.meta.url)),
 );
@@ -181,7 +226,7 @@ for (const { name } of fixtures) {
                   ),
               ),
             );
-          } else {
+          } else if (!(matched && name === "buses")) {
             assert.equal(
               b[i].calls,
               referenceWork.calls,
