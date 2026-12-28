@@ -6,10 +6,34 @@ import {
   loadEnvironment,
   type PositionRequest,
 } from "../../../packages/renderer/position-request";
+import { headTurn } from "../../../packages/renderer/head-look";
+import type { sightlines } from "../../../packages/renderer/sightline";
 import type { mountEnvironment } from "../../../packages/renderer/environment-view";
 
 export function PositionView({ model }: { model: PositionRequest }) {
   const mode = useRenderMode();
+  const [inspect, setInspect] = useState(false);
+  const [analysis, setAnalysis] = useState<{
+    request: PositionRequest;
+    rows: ReturnType<typeof sightlines> | null;
+  } | null>(null);
+  useEffect(() => {
+    if (!inspect) return;
+    let current = true;
+    Promise.all([
+      loadEnvironment(model),
+      import("../../../packages/renderer/sightline"),
+    ])
+      .then(([scene, { sightlines }]) => {
+        if (current) setAnalysis({ request: model, rows: sightlines(scene) });
+      })
+      .catch(() => {
+        if (current) setAnalysis({ request: model, rows: null });
+      });
+    return () => {
+      current = false;
+    };
+  }, [inspect, model]);
   const latestMode = useRef(mode);
   const canvas = useRef<HTMLCanvasElement>(null),
     host = useRef<HTMLDivElement>(null);
@@ -76,33 +100,27 @@ export function PositionView({ model }: { model: PositionRequest }) {
               touchAction: "none",
             }}
             onKeyDown={(e) => {
-              const turns: Record<string, [number, number]> = {
-                ArrowLeft: [0.12, 0],
-                ArrowRight: [-0.12, 0],
-                ArrowUp: [0, 0.12],
-                ArrowDown: [0, -0.12],
-              };
-              if (turns[e.key]) {
+              if (e.altKey || e.ctrlKey || e.metaKey) return;
+              const turn = headTurn(e.key);
+              if (turn) {
                 e.preventDefault();
-                engine.current?.rotate(...turns[e.key]);
+                engine.current?.rotate(turn[0], turn[1]);
               }
             }}
             onPointerDown={(e) => {
+              if (!e.isPrimary || e.button !== 0) return;
               e.currentTarget.setPointerCapture(e.pointerId);
               pointer.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
             }}
             onPointerMove={(e) => {
               const p = pointer.current;
               if (!p || p.id !== e.pointerId) return;
-              engine.current?.rotate(
-                (e.clientX - p.x) * 0.006,
-                (e.clientY - p.y) * 0.006,
-              );
+              engine.current?.drag(e.clientX - p.x, e.clientY - p.y);
               p.x = e.clientX;
               p.y = e.clientY;
             }}
-            onLostPointerCapture={() => {
-              pointer.current = null;
+            onLostPointerCapture={(e) => {
+              if (pointer.current?.id === e.pointerId) pointer.current = null;
             }}
           />
           <div aria-hidden="true" className="position-labels">
@@ -142,6 +160,34 @@ export function PositionView({ model }: { model: PositionRequest }) {
       >
         {open ? "Exit view" : "Open 3D view"}
       </button>
+      <details onToggle={(e) => setInspect(e.currentTarget.open)}>
+        <summary>Compare modeled sightlines</summary>
+        {inspect &&
+          (analysis?.request !== model ? (
+            <p>Calculating sightlines…</p>
+          ) : analysis.rows === null ? (
+            <p>Sightline estimates unavailable.</p>
+          ) : (
+            <>
+              <p>
+                Estimated from the default eye position and opaque object
+                bounds. Actual visibility and legroom require measurements.
+              </p>
+              <ul>
+                {analysis.rows.map((row) => (
+                  <li key={row.label}>
+                    {row.label} ·{" "}
+                    {row.metres === null
+                      ? "No modeled obstacle on the first 100 m of the horizontal sightline"
+                      : `${row.metres.toFixed(1)} m to the first modeled obstacle straight ahead`}
+                    {row.screenSamples !== null &&
+                      ` · ${row.screenSamples}/5 screen sightlines clear (centre and corners)`}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
+      </details>
     </div>
   );
 }

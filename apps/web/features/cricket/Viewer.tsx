@@ -3,6 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import * as T from "three/webgpu";
 import { equirectUV, screenUV, texture as sampleTexture } from "three/tsl";
 import { renderScale } from "../../../../packages/renderer/performance";
+import {
+  entryDeltaMs,
+  headTurn,
+  lookRadiansPerPixel,
+  seatedPitchLimit,
+} from "../../../../packages/renderer/head-look";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import {
   fieldInclination,
@@ -108,6 +114,8 @@ export default function Viewer(props: Props) {
       const orientation = new T.Object3D();
 
       let lastPair: string | undefined;
+      let lastLookFov = -1,
+        wasSeated = false;
       let lastReset = props.reset;
       renderer.domElement.dataset.revision = stadiumAsset.revision;
       const lost = () => {
@@ -194,31 +202,37 @@ export default function Viewer(props: Props) {
         if (!controls.enabled || e.altKey || e.ctrlKey || e.metaKey) return;
         const offset = camera.position.clone().sub(controls.target);
         const spherical = new T.Spherical().setFromVector3(offset);
-        switch (e.key) {
-          case "ArrowLeft":
-            spherical.theta -= 0.12;
-            break;
-          case "ArrowRight":
-            spherical.theta += 0.12;
-            break;
-          case "ArrowUp":
-            spherical.phi -= 0.1;
-            break;
-          case "ArrowDown":
-            spherical.phi += 0.1;
-            break;
-          case "+":
-          case "=":
-            if (!controls.enableZoom) return;
-            spherical.radius *= 0.9;
-            break;
-          case "-":
-            if (!controls.enableZoom) return;
-            spherical.radius /= 0.9;
-            break;
-          default:
-            return;
-        }
+        const turn = latest.current.seat && headTurn(e.key);
+        if (turn) {
+          // OrbitControls stores the opposite vector to the direction of sight.
+          spherical.theta += turn[0];
+          spherical.phi += turn[1];
+        } else
+          switch (e.key) {
+            case "ArrowLeft":
+              spherical.theta -= 0.12;
+              break;
+            case "ArrowRight":
+              spherical.theta += 0.12;
+              break;
+            case "ArrowUp":
+              spherical.phi -= 0.1;
+              break;
+            case "ArrowDown":
+              spherical.phi += 0.1;
+              break;
+            case "+":
+            case "=":
+              if (!controls.enableZoom) return;
+              spherical.radius *= 0.9;
+              break;
+            case "-":
+              if (!controls.enableZoom) return;
+              spherical.radius /= 0.9;
+              break;
+            default:
+              return;
+          }
         e.preventDefault();
         spherical.makeSafe();
         camera.position
@@ -371,7 +385,7 @@ export default function Viewer(props: Props) {
         previousProps = latest.current;
         previousHover = hovered;
         dirty = false;
-        const dt = last ? Math.min(0.08, (now - last) / 1000) : 0;
+        const dt = entryDeltaMs(now, last) / 1000;
         last = now;
         // Move both eyes only on presented callbacks. A startup stall or a
         // hidden tab must not consume the entire remaining entrance.
@@ -395,6 +409,13 @@ export default function Viewer(props: Props) {
         const { seat, pair, section, reset, fov } = latest.current,
           key = [seat?.id ?? section ?? "overview", reset].join("/");
         camera.fov = other.fov = fov;
+        if (camera.fov !== lastLookFov || Boolean(seat) !== wasSeated) {
+          controls.rotateSpeed = seat
+            ? -lookRadiansPerPixel(fov, 1) / (2 * Math.PI)
+            : 1;
+          lastLookFov = fov;
+          wasSeated = Boolean(seat);
+        }
         if (key !== prev) {
           from.copy(camera.position);
           lookFrom.copy(controls.target);
@@ -465,7 +486,10 @@ export default function Viewer(props: Props) {
           if (seat) target.sub(dest).normalize().multiplyScalar(0.04).add(dest);
           controls.minDistance = seat ? 0.039 : sectionCamera ? 8 : 40;
           controls.maxDistance = seat ? 0.041 : 350;
-          controls.maxPolarAngle = seat ? Math.PI - 0.02 : Math.PI * 0.48;
+          controls.minPolarAngle = seat ? Math.PI / 2 - seatedPitchLimit : 0;
+          controls.maxPolarAngle = seat
+            ? Math.PI / 2 + seatedPitchLimit
+            : Math.PI * 0.48;
           controls.enableZoom = !seat;
           if (cut) {
             elapsed = 1;
@@ -558,6 +582,7 @@ export default function Viewer(props: Props) {
                 i: 0,
                 now,
                 position: camera.position.toArray(),
+                direction: camera.getWorldDirection(forward).toArray(),
                 anchor: seat.position,
                 near: camera.near,
                 fov,
@@ -641,6 +666,7 @@ export default function Viewer(props: Props) {
                   i: 1,
                   now,
                   position: other.position.toArray(),
+                  direction: other.getWorldDirection(forward).toArray(),
                   anchor: pair.position,
                   near: other.near,
                   fov,

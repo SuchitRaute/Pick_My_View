@@ -117,3 +117,5 @@ A geometry reference records the shapes a camera should draw. A timing reference
 Browser submissions per second count how often the app sends a frame to draw. A physical presentation trace records which frames reached the display and when. Phase 5 has local browser evidence at 144 Hz. A 240 Hz claim requires measurements from a capable display. [Measured rates](../docs/design/PHASE_05_ACCEPTANCE.md#local-implementation-closure)
 
 The eye anchor gives the modeled location of a passenger’s eyes. Field of view is the angle the camera can see from that location. Two seats can use the same lens and still show different obstructions. [Phase 6](PHASE_06_EXPLAINED.md)
+
+29 December · A sightline is a ray from the modeled eye toward a target. Its first intersection with an opaque model bound estimates the distance to an obstruction. Glass and window-frame placeholders are excluded from this estimate. [Visibility and camera evidence](../docs/design/PHASE_06.md)

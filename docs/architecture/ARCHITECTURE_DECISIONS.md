@@ -127,3 +127,9 @@ The founder approved a per-step Bus comparison because the number of frames spen
 ## Phase 6 camera ownership and roadmap scope
 
 Keep Cricket’s stadium adapter and the shared room adapter. Both already expose immutable seat anchors and use the swept collision planner. Share control conventions and extend the existing camera and journey tests. The founder deferred Phase 12 to keep resources on the seven-domain India launch. [Decision and acceptance gates](../design/PHASE_06.md)
+
+## 29 December 2026 · Occupied cameras and matched headings
+
+A seated turn rotates the view around the selected eye. The room and stadium adapters share keyboard increments, lens-aware pointer scaling and a bounded elapsed-time increment. Room collision routes continue independently of head rotation. The same swept-box intersection supplies modeled sightline distances. The visibility display labels the model basis and reports unknown physical comfort dimensions separately.
+
+Cricket changed the direction produced by an occupied horizontal key. Use the founder-approved reference-only key reversal for Cricket, retain equal keys for the room fixtures and preserve the original comparison. Verify actual rendered directions, lenses, anchors, native targets and ordered WebGL commands in a separate untimed replay. Preserve the original FPS, p95, p99, idle, extended-run and native-resolution gates. [Decision and evidence](../design/PHASE_06.md)

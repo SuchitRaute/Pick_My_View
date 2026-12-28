@@ -94,3 +94,5 @@ The [integrated Phase 5 explanation](PHASE_05_EXPLAINED.md#28-december--checking
 For the Phase 5 local handover, start with [what passed and what a survey would establish](PHASE_05_EXPLAINED.md#local-implementation-handover).
 
 Start Phase 6 with [looking around from a selected seat](PHASE_06_EXPLAINED.md).
+
+For the recovered camera build, read [what the production camera checks showed](PHASE_06_EXPLAINED.md#what-the-production-camera-checks-showed).

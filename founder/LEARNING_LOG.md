@@ -108,3 +108,5 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 28 December · Two Windows line endings caused the room viewer's formatting check to fail. Fixing those endings left the executable JavaScript and the staged source identical. The full formatting check then passed, so the original camera and speed measurements still apply. [Evidence](../docs/design/PHASE_05_ACCEPTANCE.md#local-implementation-closure)
 
 Phase 6 started with a check of the previous build and measurements. To compare seats fairly, keep the lens fixed and record where the eye is as well as where it points. [Founder explanation](PHASE_06_EXPLAINED.md)
+
+29 December · In the older Cricket build the same arrow could point the camera toward a different stadium section. For a fair speed comparison, record which way both cameras actually face and how much geometry is drawn at each step. Keep the original same-key result so the effect of the control change remains visible. [Camera checkpoint](../docs/design/PHASE_06.md)

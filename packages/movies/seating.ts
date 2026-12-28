@@ -1,3 +1,4 @@
+import { roomLens } from "../renderer/head-look";
 import type { Hall, Show } from "../contracts/movies";
 export type Kind =
   "Standard" | "Premium" | "Recliner" | "Wheelchair space" | "Companion";
@@ -73,6 +74,11 @@ export function perspective({
     Math.atan2(screenWidth / 2 - x, depth) -
       Math.atan2(-screenWidth / 2 - x, depth),
   );
+  // At the screen plane, the default level lens sees eye height ± this extent.
+  const halfView = (depth - 0.052) * Math.tan((roomLens * Math.PI) / 360);
+  const visibleHeight =
+    Math.min(2.2 + height, eye + halfView) - Math.max(2.2, eye - halfView);
+  const framedHeight = clamp(visibleHeight / height);
   const factors = [
     {
       label: "Screen distance",
@@ -86,9 +92,9 @@ export function perspective({
       fit: clamp(1 - Math.abs(vertical - 10) / 40),
     },
     {
-      label: "Screen span",
+      label: "Screen framing",
       weight: 25,
-      fit: clamp(1 - Math.abs(coverage - 52) / 65),
+      fit: framedHeight * clamp(1 - Math.abs(coverage - 52) / 65),
     },
   ];
   const score = Math.round(
@@ -100,6 +106,7 @@ export function perspective({
     horizontal,
     vertical,
     coverage,
+    framedHeight,
     factors,
     screen: {
       left: 50 + ((-screenWidth / 2 - x) / depth) * 43,

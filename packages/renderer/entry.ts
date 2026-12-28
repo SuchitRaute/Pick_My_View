@@ -9,32 +9,40 @@ export function clearSegment(
   solids: Solid[],
   radius: number,
 ) {
-  return solids.every(({ at, size, basis }) => {
-    let enter = 0,
-      leave = 1;
-    for (let axis = 0; axis < 3; axis++) {
-      const half = size[axis] / 2 + radius;
-      let offset = from[axis] - at[axis],
-        delta = to[axis] - from[axis];
-      if (basis && axis !== 1) {
-        const [cos, sin] = basis;
-        const a = axis === 0 ? cos : -sin,
-          b = axis === 0 ? sin : cos;
-        offset = a * (from[0] - at[0]) + b * (from[2] - at[2]);
-        delta = a * (to[0] - from[0]) + b * (to[2] - from[2]);
-      }
-      if (delta === 0) {
-        if (Math.abs(offset) > half) return true;
-        continue;
-      }
-      const a = (-half - offset) / delta,
-        b = (half - offset) / delta;
-      enter = Math.max(enter, Math.min(a, b));
-      leave = Math.min(leave, Math.max(a, b));
-      if (enter > leave) return true;
+  return solids.every((solid) => segmentHit(from, to, solid, radius) === null);
+}
+
+/** Fraction of the segment at its first contact with an oriented bounding box. */
+export function segmentHit(
+  from: Point,
+  to: Point,
+  { at, size, basis }: Solid,
+  radius = 0,
+) {
+  let enter = 0,
+    leave = 1;
+  for (let axis = 0; axis < 3; axis++) {
+    const half = size[axis] / 2 + radius;
+    let offset = from[axis] - at[axis],
+      delta = to[axis] - from[axis];
+    if (basis && axis !== 1) {
+      const [cos, sin] = basis;
+      const a = axis === 0 ? cos : -sin,
+        b = axis === 0 ? sin : cos;
+      offset = a * (from[0] - at[0]) + b * (from[2] - at[2]);
+      delta = a * (to[0] - from[0]) + b * (to[2] - from[2]);
     }
-    return false;
-  });
+    if (delta === 0) {
+      if (Math.abs(offset) > half) return null;
+      continue;
+    }
+    const a = (-half - offset) / delta,
+      b = (half - offset) / delta;
+    enter = Math.max(enter, Math.min(a, b));
+    leave = Math.min(leave, Math.max(a, b));
+    if (enter > leave) return null;
+  }
+  return enter;
 }
 
 export type Entry = {
@@ -136,9 +144,10 @@ export function planRoute(
     : null;
 }
 export function routePosition(route: Route, now: number, result: Point) {
-  const leg =
-    route.legs.find((l) => now < l.started + l.duration) ??
-    route.legs[route.legs.length - 1];
+  let index = 0;
+  while (index < route.legs.length - 1 && now >= route.legs[index + 1].started)
+    index++;
+  const leg = route.legs[index];
   const fraction = entryFraction(leg, now);
   for (let i = 0; i < 3; i++)
     result[i] = leg.from[i] + (leg.to[i] - leg.from[i]) * fraction;

@@ -1,0 +1,85 @@
+{
+  "reference": {
+    "inputs": 281,
+    "pathAndContentSHA256": "d9698ded82714fba495447bff49625032e48ceabba82c5bb7876b65f84fa2cbc",
+    "build": "oI3wvZvCkh7zdbami4C7g"
+  },
+  "candidate": {
+    "inputs": 285,
+    "pathAndContentSHA256": "3a48e002e0f21333701944b7d0487ec5bc240e84979762be2dd14d3de142b73e",
+    "build": "M4SNotNguwPo3PEv-b_9E"
+  },
+  "lockSHA256": "31ffcdb557c2e392d1569b911dd4907d10e53444c6deca64d543f140cac2aebd",
+  "cameraEvidence": {
+    "airlines-frames.json": "c76a8755599a69fd82f815477bdffaee835bb2b9180566818240d8c901bd41a3",
+    "airlines.webm": "539da6af77f2e1f08427ddda1e8acae531726d22b9424c1dbede99175035d14b",
+    "buses-frames.json": "07785e1ceb26e96e6f80231a80dd36137e14d5034141ac8a81119a28ce66ae8e",
+    "buses.webm": "918b6260ec7464e75c8dc8c2c511e9c08a3016534d6602215c6d0a90aa074789",
+    "cricket-frames.json": "c822bfe44e3b20b5912e0ef3a0a73ba84a3f49838ca0ddab053c963bfa7e08d5",
+    "cricket.webm": "3e4ff3e87e992c6f12d661c14f4acf06f2e94f74ceb1cb1b3d5dd13f80836cf3",
+    "cruises-frames.json": "1599ce8ac0f08db70fbe9e1494866d62e72962774b3b5a08a7dc55ae694935c6",
+    "cruises.webm": "c4aca031a88fd9b3b2e0fbfc9f9ce93753d889681e3d6ac533879e2f17295470",
+    "entertainment-frames.json": "b7e1bac78f25a16b606896575e651f4324cba7d757ff53e6476d91f3603d1618",
+    "entertainment.webm": "d56ec7f439c53b6ca230ffe78073c6a082bb784dcafb3558c299fd9163672790",
+    "first-ac.json": "fa822f1764f00b909e4e6afb0b0965c78d388ca221a7566891ef9ac296bac3d2",
+    "movies-frames.json": "32ff26670bda17ac631a224ed082a4e8385655ca1729f60dfd5f08f114731e27",
+    "movies.webm": "05fc45b517fb2fe32aa2234c4daa53531d93eb4cd60ed2245216e288c8403f8b",
+    "railways-frames.json": "261dab6fa1f2535dc83820c53b0c2be2b9af62498cf02ab8049ab2aaadffb69e",
+    "railways.webm": "0b137f4a17b86034ca3eb7ce78855d81f903d3ca7a10f0bfb786e5447ffbee17",
+    "yachts-frames.json": "09097602beee06a45dfce49925033dfed2d4c1c8190f45d549c377ab23e1dbff",
+    "yachts.webm": "ccbc54b1ee3d057e9b5c408f20bb7745d4874026e34bc4357956e331be5274e4"
+  },
+  "logs": {
+    "phase6-final-build.log": "11c64bac980a8fa625133be606c9d1bfd0e01b269a6eab14385d77d40e9d4298",
+    "phase6-final-format.log": "2655a3224c9821f5e5ab30da522d1df9af0f6a4329c50a698f03cc8dee5cce70",
+    "phase6-final-lint.log": "b69f59e4c79ee59c5204baa5c2418596c91e66a114e5339642a29da27dcd13cf",
+    "phase6-final-test.log": "81a7c895dec6ef3a070533c19d67d69d2d5208a123315bf47b05e7a9de8dbc1c",
+    "phase6-final-typecheck.log": "a659dd11b3dea8f7f40051c3c95494b3678342122297889f38876008e5416132",
+    "phase6-recovery-camera.log": "9361768789e2cb5ca8242b1adc99ae426f95f4ce7bfd015708d6a13716dba4b3",
+    "phase6-recovery-storage.json": "65a55431a0cb4b4bd882a781aca64ae6eca72db8146d43e84dcd01357aa1991d",
+    "phase6-recovery-smoke.log": "d169fcfdb8bf17ccdcb64beeecab3aeb767eb7a8cfff846b96ef5f04484da875",
+    "phase6-recovery-visual.log": "b9712822c8b17eaec53f95e5a71555d81e2d1954d04964fcf8b81207dc5680d8"
+  },
+  "settledFramebuffers": [
+    {
+      "name": "cricket",
+      "reference": "9e154f3e051ca5451ea0f6bd0af017df978dcfa54b8297c25b014ebbaaa68eac",
+      "candidate": "77ce3fc0a8539d4117fc668dc097ac7a72bc1a9243359c5c1d8ae93e0bb1a6b0"
+    },
+    {
+      "name": "movies",
+      "reference": "6bcc6526432371ff2ad3b8954c0beb75f1368cf91faa5f50fcc10221180a58ce",
+      "candidate": "d50d85482eb05e1fbfca360be750d08c28b7f6d3e27f9e3c03689e16289bf5b4"
+    },
+    {
+      "name": "airlines",
+      "reference": "cf18c7e5ae4beb69b6ba2d98abed5957d5fe3467eb48f376b52732f90c0a5dc9",
+      "candidate": "f5442bec8ffaa00c4455395cda0daf33495287b14e8db3f97223586541079a89"
+    },
+    {
+      "name": "cruises",
+      "reference": "b845560a77a33f1020f111b1e9bdc1d36886e5d144e454018cbaab66f8bb403e",
+      "candidate": "56043a72cb3b277eaaa240f2a8c36e9b7e1c0da6aca6c8204674304a1916c25a"
+    },
+    {
+      "name": "yachts",
+      "reference": "d3f3478a769455c45a22655a24153b239058ccf43086d0c0f0b66727646bb556",
+      "candidate": "b0a0abcb0c00ad3cdba9029bbcfa4d586352b7f00de011b40365ea8a6b0b6132"
+    },
+    {
+      "name": "buses",
+      "reference": "1ee9a7f6d3d32df6298707c51057e5cc16cb868ebdecaefd03312903bf7131bb",
+      "candidate": "8287a7029b559b4d1f16916e79561c1dd335f3f0c887a5afbf520d4ec4fade1d"
+    },
+    {
+      "name": "railways",
+      "reference": "cb7f0737084fe8d1ef72f297e3e9f752d7666bd00b52bb71c0f2dd3eec88e53c",
+      "candidate": "2c1dd231b108fa44f02e65250a46904915a7bbc58d60dc623de4776f67cc6718"
+    },
+    {
+      "name": "entertainment",
+      "reference": "4e56adfdd9b4fbdb7825d3de1cb3e417c0c82c826ba781114ea7fd93be5de4b3",
+      "candidate": "e9020202ac4d8c987cf53d62442e1db4527dceb9a591b459cab32fd482a65542"
+    }
+  ]
+}

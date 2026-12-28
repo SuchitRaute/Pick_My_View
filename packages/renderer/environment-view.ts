@@ -13,6 +13,12 @@ import {
   contactShadows,
 } from "./furnishings";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import {
+  entryDeltaMs,
+  lookRadiansPerPixel,
+  roomLens,
+  seatedPitchLimit,
+} from "./head-look";
 import { entryNear, planRoute, routePosition, type Route } from "./entry";
 import { renderScale, type RenderMode } from "./performance";
 import * as T from "three";
@@ -149,7 +155,7 @@ export function mountEnvironment(
   }
   const shadows = contactShadows(model.blocks);
   if (shadows) scene.add(shadows);
-  const camera = new T.PerspectiveCamera(65, 1, 0.025, 400);
+  const camera = new T.PerspectiveCamera(roomLens, 1, 0.025, 400);
   const gl = renderer.getContext();
   const limit = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) as number;
   let visible = true,
@@ -157,6 +163,7 @@ export function mountEnvironment(
     previousHeight = 0,
     previousScale = 0;
   let autoScale = renderScale("auto", devicePixelRatio, 1.6);
+  let entryTime = 0;
   let previousDraw = 0,
     slow = 0,
     fast = 0,
@@ -181,7 +188,7 @@ export function mountEnvironment(
     return (origins[index] ?? 0) * (1 - t * t * (3 - 2 * t));
   }
   function begin(next: Environment, previous?: Environment) {
-    const now = performance.now();
+    const now = entryTime;
     entries = next.eyes.map((eye, i) => {
       if (reduced.matches) return null;
       const old = previous?.eyes[i];
@@ -249,6 +256,7 @@ export function mountEnvironment(
     if (!w || !h || document.hidden || !visible || disposed) return;
     const now = performance.now(),
       interval = now - previousDraw;
+    entryTime += entryDeltaMs(now, previousDraw);
     previousDraw = now;
     // Only consecutive interactions inform sampling density. Idle time is free.
     if (mode === "auto" && interval < 80) {
@@ -295,15 +303,15 @@ export function mountEnvironment(
       camera.position.set(...eye.at);
       const entry = entries[i];
       if (entry) {
-        if (reduced.matches || now >= entry.end) entries[i] = null;
+        if (reduced.matches || entryTime >= entry.end) entries[i] = null;
         else {
-          camera.position.set(...routePosition(entry, now, position));
+          camera.position.set(...routePosition(entry, entryTime, position));
           invalidate();
         }
       }
       camera.rotation.set(
         pitch,
-        yaw + (eye.yaw ?? 0) + heading(entries[i], i, now),
+        yaw + (eye.yaw ?? 0) + heading(entries[i], i, entryTime),
         0,
         "YXZ",
       );
@@ -329,6 +337,7 @@ export function mountEnvironment(
               i,
               now,
               position: camera.position.toArray(),
+              direction: camera.getWorldDirection(new T.Vector3()).toArray(),
               anchor: eye.at,
               near: camera.near,
               fov: camera.fov,
@@ -348,9 +357,9 @@ export function mountEnvironment(
     if (!document.hidden && visible && !disposed) scheduleView(draw);
   }
   function rotate(dx: number, dy: number) {
-    entries = [];
+    if (!dx && !dy) return;
     yaw += dx;
-    pitch = Math.max(-1.45, Math.min(1.45, pitch + dy));
+    pitch = Math.max(-seatedPitchLimit, Math.min(seatedPitchLimit, pitch + dy));
     invalidate();
   }
   let screen: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial> | undefined;
@@ -424,6 +433,14 @@ export function mountEnvironment(
   invalidate();
   return {
     rotate,
+    drag(dx: number, dy: number) {
+      const stacked = canvas.clientWidth < 560 && model.eyes.length > 1;
+      const height = stacked
+        ? Math.floor(canvas.clientHeight / model.eyes.length)
+        : canvas.clientHeight;
+      const scale = lookRadiansPerPixel(roomLens, height);
+      rotate(dx * scale, dy * scale);
+    },
     moveTo(next: Environment) {
       if (!sameSurroundings(model, next)) return false;
       const moved =

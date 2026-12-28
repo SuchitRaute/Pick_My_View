@@ -111,7 +111,7 @@ function View({ seat: s, film }: { seat: Seat; film: string }) {
               : s.kind === "Recliner"
                 ? "Reclining back and leg rest"
                 : s.kind === "Premium"
-                  ? "Extra legroom"
+                  ? "Premium seating · legroom unverified"
                   : "Fixed-back seat"}
         </p>
         <p>
@@ -128,8 +128,11 @@ function View({ seat: s, film }: { seat: Seat; film: string }) {
             ))}
           </ul>
           <p>
-            Illustrative flat screen, clear sightlines and fixed forward-facing
-            lens. The model favours a 52° screen span and a 10° upward angle.
+            Representative screen geometry and a fixed forward-facing lens.
+            Compare modeled sightlines for the centre and corner obstruction
+            estimates. The model favours a 52° screen span and a 10° upward
+            angle. The default level view contains{" "}
+            {Math.round(v.framedHeight * 100)}% of the modeled screen height.
             Prices and comfort are scored separately from visibility.
           </p>
         </details>

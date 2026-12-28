@@ -136,6 +136,28 @@ try {
         await canvas.press("ArrowRight");
         await page.waitForTimeout(70);
       }
+      const turned = await page.evaluate(() => window.cameraSamples.slice());
+      for (const i of [0, 1]) {
+        const start = rows.filter((s) => s.i === i).at(-1);
+        const end = turned.filter((s) => s.i === i).at(-1);
+        assert.deepEqual(end.position, start.anchor);
+        assert.equal(end.fov, start.fov);
+        const heading = (s) => Math.atan2(-s.direction[0], -s.direction[2]);
+        const delta = heading(end) - heading(start);
+        assert.ok(
+          Math.abs(Math.atan2(Math.sin(delta), Math.cos(delta)) + 0.6) < 0.001,
+          fixture.name + " right turn at fixed eye " + i,
+        );
+      }
+      if (!cricket) {
+        const breakdown = host.locator("details").filter({
+          has: page.getByText("Compare modeled sightlines", { exact: true }),
+        });
+        await breakdown.locator("summary").click();
+        await breakdown.locator("li").nth(1).waitFor();
+        assert.equal(await breakdown.locator("li").count(), 2);
+        await breakdown.locator("summary").click();
+      }
       await host
         .getByRole("button", {
           name: cricket ? "Reset camera" : "Reset view",
@@ -186,6 +208,11 @@ try {
         function resize(event) {
           if (!event.detail.active) return;
           document.removeEventListener("pmv-camera", resize, true);
+          if (event.target.closest("[data-position-view]")) {
+            event.target.dispatchEvent(
+              new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }),
+            );
+          }
           void window.resizeMovingViewport().then(() => {
             window.entryViewportResized = true;
           });

@@ -119,3 +119,5 @@ The original stadium can now be exported twice with identical bytes and checked 
 28 December · The local Phase 5 implementation and validation milestone closed for 8/8 representative fixtures. All 85 regressions passed. The unchanged database inputs carried forward 22 passing integration tests. All eight official decisions await external evidence. Phase 6 awaits founder authorization. [Handover](../docs/design/PHASE_05_ACCEPTANCE.md#local-implementation-closure)
 
 The founder authorized Phase 6 from published Phase 5 main at `7184918`. The active roadmap ends at Phase 11, Production Deployment and India Launch. Phase 12, Global Expansion and Enterprise Scaling, is deferred pending separate founder authorization. [Phase 6 explanation](PHASE_06_EXPLAINED.md)
+
+29 December · The recovered build passed the camera, cinematic entry, eight-fixture and visibility checks for milestones 6.2–6.5. The production journeys also passed. The [Phase 6 register](../docs/design/PHASE_06.md) tracks the native performance decision separately.
