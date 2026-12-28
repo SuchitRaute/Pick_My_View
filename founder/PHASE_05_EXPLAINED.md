@@ -13,3 +13,9 @@ The stadium export is 545,208 bytes. Its accompanying list identifies 1,152 seat
 
 
 For an independent interview, open the specific pair in the [review packet](../docs/design/PHASE_05_REVIEW.md), let the reviewer turn and swap seats, and ask which obstruction changes their choice. Save the exact view with their observation. Each real venue or vehicle needs drawings and seat-height photos with permission to use them. The founder confirmed that these references and physical 240 Hz traces are pending.
+
+## 28 December 2026
+
+From the two Cricket seats, the new build produced exactly the same pixels as the recovered stadium build. The graphics engine now prepares the shaders for the selected seats and draws the visible foreground before the grass beneath it. On Buses, nearby hedges and groups of distant trees give the road shoulder more depth. All eight pairs kept the same drawing canvas when a passenger changed seats. The [engineering checklist](../docs/design/PHASE_05_ACCEPTANCE.md#28-december-2026--production-candidate) gives the build and results.
+
+For a founder interview, ask someone to switch from one upper berth to the other, point out what blocks the windscreen and describe which view they would choose. Record their answer separately from any claims about a real bus. The fixtures use representative dimensions, and independent review is still open.

@@ -96,3 +96,5 @@ PostgreSQL’s trigram index helps find part of a word in a session listing. A c
 
 
 A display-presentation trace records when the compositor presents a frame. The Phase 5 protocol compares those timestamps with the browser's submissions to measure repeated images and late frames.
+
+28 December · A shader is a program the graphics processor uses to draw a surface. Compiling a shader during a seat entrance can delay that frame. The Cricket trial prepares shaders for the occupied cameras before the entrance and measures startup separately from steady movement.

@@ -56,3 +56,42 @@ The inclusive preflight measured 20,343,315,720 bytes and projected 23,343,315,7
 ## Independent review preparation, 26 December 2026
 
 The [recovery instruction](../prompts/2026-12-26-phase-5-recovery-checkpoint.md) is the unchanged attachment 9da2ef44-ec4d-4adc-9dd5-708d492d823a, SHA-256 `83261f8d32e1000a0d0e2f6a8ae511bec27ac74ec06c0dc8a7602092532289fb`. The [founder clarification](../prompts/2026-12-26-phase-5-external-qualification.md) confirms that external evidence is pending. The [review packet and physical protocol](PHASE_05_REVIEW.md) identify each occupied pair, dimensions, source rights, photos and hardware measurements required. Final fixture sign-offs remain 0/8.
+
+## 28 December 2026 · Production candidate
+
+Local and live GitHub main both resolved to `7ebd0185639596f0e6b1cb883a873d7242906d04` at intake. The [consolidated founder instruction](../prompts/2026-12-28-phase-5-resume.md) is the exact text from attachment `928f0be3-a892-435d-93ec-92df386ad093`, SHA-256 `c2e18ea5f81b03167a28ad4e5921b693b77407fa4cb6dcc257460a1f8f1cc556`. The index was empty. The working tree held 32 modified tracked files and additional source, surface, test and prompt files. The existing production output identified itself as `yEW2OcaA9PegkYA1YZbK4`. Its runtime output was retained on D before rebuilding.
+
+Build `QI321chBs7eEAqAwgeePT` used lockfile SHA-256 `f2846077cf9131b4df4f79defc3348e9356a6738c4838114b7e8013f52ff134e`. The 277-path input list at build time has SHA-256 `7a2e569ae52207752e77da3000803ef9ed90c13194e813f92dd1b4692c6b5e3f`. Subsequent camera-test and reviewed-image changes are separate from that build identity. Phase 4 remained `t9A5-DtBKizGH85Zt5o9m`.
+
+### Image and startup findings
+
+The `Xpbc_rsgG7DDCQ186tTQW` run completed an assertion on different Cricket pixels. The later `yEW2OcaA9PegkYA1YZbK4` run saved eight pairs, then sampled a seat swap before it observed a draw. The new probe waits for shader preparation before counting seat-switch allocations. The new production run completed that check for every fixture. Its first full image assertion exposed an outdated Movies expectation. The eight retained reference images matched the Phase 4 pins. Two captures of the new build then reproduced the reviewed candidate pixels, including the five revised expectations.
+
+The Cricket profile from the recovered gallery build `D_-nLCkZTX84_w4Gai1DT` attributed 1,085 ms of its cold sample to program-status queries. In a fresh local run, `yEW2OcaA9PegkYA1YZbK4` spent 579 ms in those calls. Its two scissored color resolves totaled 21.1 ms over 30 sampled copies, compared with 77.7 ms over 30 copies in the gallery profile. The new trial compiles against the occupied cameras and draws nearer opaque geometry before the underlying field and ground. The instrumented first draw measured 451 ms versus 866 ms on the recovered build. Program-status queries totaled 354 ms in the new sample. These single-run observations identify startup costs. Sustained performance uses separate matched trials.
+
+| Fixture | Occupied-pair inspection on the new build |
+| --- | --- |
+| Cricket | Both field and terrace views exactly match the recovered build. Both eye anchors and the full image survived the shading-order trial. |
+| Movies | The two seats show different screen coverage, upholstered backs and aisle bases. The recovered candidate image reproduced. |
+| Entertainment | The stage front shows timber bays, a projecting edge and a dark rail below the apron. |
+| Railways | Recessed windows, fan, vent and doorway remain visible from distinct positions. The partition still has broad uniform surfaces. |
+| Buses | Varied low verge planting and a distant tree line break up the roadside. The road remains a straight representative segment. |
+| Airlines | Both galley views retain door, latch and drawer detail. Ceiling strips are individually visible. |
+| Cruises | Balcony and suite show different furnishings and illumination around their desks and glazing. |
+| Yachts | The two positions retain different rail and horizon heights. The surrounding water is a synthetic surface. |
+
+[Reviewed occupied-position images](evidence/phase-05/dec28-occupied-views.webp)
+
+### Consolidated validation checklist
+
+| Gate | Result for this candidate |
+| --- | --- |
+| Build and static checks | Production build, both TypeScript projects, 85 regression tests, lint and formatting passed. npm audit reported zero advisories. |
+| Visual and allocation checks | Eight repeated framebuffer pairs passed. All eight candidate switches retained the canvas and created zero geometry buffers. Both sampling preferences passed at DPR 2. |
+| Camera, integration and pacing | See the execution results below for build-specific outcomes. |
+| Storage | Preflight counted 1,952,234,040 workspace bytes, 19,559,249,048 dedicated bytes and 2,306,048 additional inventory bytes. Inclusive use was 21,513,789,136 bytes. The 3 GB growth allowance projected 24,513,789,136 bytes. D-drive child-process paths passed verification. |
+| External qualification and official acceptance | Independent reviewer approval, rights-cleared venue measurements and physical 240 Hz presentation traces remain outstanding. Official acceptance remains **0/8**. The [review packet](PHASE_05_REVIEW.md) identifies the inputs for each decision. |
+
+### Execution results
+
+The fresh PostgreSQL drill passed all 22 integration tests, the populated migration, backup restore, denial checks and erasure replay. Its local cluster shut down after verification. On the first camera run, Cruise reached its anchor before the test issued its first viewport change. Its trace contained 14 moving primary samples at the original aspect ratio, followed by changed aspect ratios after arrival. The revised test requests the portrait viewport from the first moving camera event and still requires two active aspect ratios in each eye. The full journey, corrected recording and matched timing decisions are pending at this checkpoint.

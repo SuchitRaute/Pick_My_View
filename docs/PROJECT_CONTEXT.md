@@ -127,3 +127,5 @@ The first Phase 5 pipeline milestone adds a validated reproducible local stadium
 
 
 26 December 2026 · The founder confirmed that external qualifications are pending. Both accounts can use the [eight-fixture review packet and 240 Hz procedure](design/PHASE_05_REVIEW.md) while local renderer work continues from the [recovery attachment](prompts/2026-12-26-phase-5-recovery-checkpoint.md).
+
+28 December 2026 · Intake local and remote main matched at `7ebd018`. The [production candidate register](design/PHASE_05_ACCEPTANCE.md#28-december-2026--production-candidate) records build `QI321chBs7eEAqAwgeePT`, the occupied-eye shader trial, Bus verge changes, eight inspected pairs and the remaining gates. The D-drive preflight counted 21.514 GB including the historical inventory and projected 24.514 GB. The 43 GB operating target, 48 GB ceiling and D-only project writes apply to both accounts.
