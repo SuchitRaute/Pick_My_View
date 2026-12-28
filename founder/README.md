@@ -75,3 +75,5 @@ The [Phase 2.11 explanation](PHASE_02_EXPLAINED.md#phase-211--entering-the-selec
 The [Phase 5 review packet](../docs/design/PHASE_05_REVIEW.md) lists the measurements, images and independent observations needed for each seat comparison.
 
 28 December · The [Phase 5 explanation](PHASE_05_EXPLAINED.md#28-december-2026) covers the new seat comparisons and what the camera checks can establish.
+
+The [current Phase 5 measurements](../docs/design/PHASE_05_ACCEPTANCE.md#recovery-of-the-four-144-hz-trials) cover the eight seat journeys, the stadium model and the timing of one- and two-seat views.

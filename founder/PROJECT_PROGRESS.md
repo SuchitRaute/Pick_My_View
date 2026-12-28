@@ -100,3 +100,5 @@ The original stadium can now be exported twice with identical bytes and checked 
 26 December · The [review packet](../docs/design/PHASE_05_REVIEW.md) covers eight fixtures across seven domains. The founder confirmed that independent review, venue measurements and physical 240 Hz evidence are pending. Final sign-off remains 0/8.
 
 28 December · All eight pairs in build `QI321chBs7eEAqAwgeePT` reproduced their reviewed images. The Bus view now includes low hedges and a distant tree line. The [fixture checklist](../docs/design/PHASE_05_ACCEPTANCE.md#28-december-2026--production-candidate) tracks timing, validation and sign-off separately.
+
+28 December · The production journeys finished, and all eight camera recordings reached both selected seats. Cricket’s paired fullscreen view averaged fewer submissions in the matched trials. The [recovery record](../docs/design/PHASE_05_ACCEPTANCE.md#recovery-of-the-four-144-hz-trials) keeps this decision open.

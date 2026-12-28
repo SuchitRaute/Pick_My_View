@@ -89,3 +89,5 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 26 December · A display can repeat an image between updates. For the 240 Hz review, count distinct images displayed and keep the browser's drawing times alongside them.
 
 28 December · A camera recording showed a Cruise viewport change that arrived after the camera had already reached the seat. The resize test now sends the viewport command on the first moving camera event. It still checks that each moving eye actually saw more than one aspect ratio.
+
+28 December · One startup measurement came from an older build. Matching the raw profile to the build ID showed that the newer first draw took 451 ms. A repeat visit measures a different experience and needs its own run. [Recovery record](../docs/design/PHASE_05_ACCEPTANCE.md#recovery-of-the-four-144-hz-trials)

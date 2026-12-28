@@ -95,3 +95,31 @@ The Cricket profile from the recovered gallery build `D_-nLCkZTX84_w4Gai1DT` att
 ### Execution results
 
 The fresh PostgreSQL drill passed all 22 integration tests, the populated migration, backup restore, denial checks and erasure replay. Its local cluster shut down after verification. On the first camera run, Cruise reached its anchor before the test issued its first viewport change. Its trace contained 14 moving primary samples at the original aspect ratio, followed by changed aspect ratios after arrival. The revised test requests the portrait viewport from the first moving camera event and still requires two active aspect ratios in each eye. The full journey, corrected recording and matched timing decisions are pending at this checkpoint.
+
+## Recovery of the four 144 Hz trials
+
+The [master resume](../prompts/2026-12-28-phase-5-master-resume.md) came from founder attachment `947690d6-5fee-41b6-90e3-12266ce541f1`. Its SHA-256 is `ec4cf0dcfc2f01682b30886210e31f555c41bcc7663c84cdd382e55e61e5f1fc`. Local and live GitHub main matched at `88f690ae9ad7e84b28a648818fea8bca7acdd4e1`. The earlier publication contains the evidence register. The production candidate also depends on local renderer, asset and test files.
+
+For build `QI321chBs7eEAqAwgeePT`, all 277 entries in the retained input manifest were checked. The only later changes were the corrected cinematic test and reviewed-image pins. The candidate and reference lockfiles matched their recorded hashes. The reference runtime was `t9A5-DtBKizGH85Zt5o9m`. All 215 checked reference application, package, script and root configuration files matched Phase 4 commit `18530147fde63810fd668ef6e3da9a119958a6d9` after Git line-ending normalization.
+
+| Local gate | Evidence and decision |
+| --- | --- |
+| Production journey and accessibility | The candidate smoke log reached its final responsive, keyboard, comparison, provider handoff, accessibility and retry assertion. |
+| Cinematic | All eight corrected recordings completed both arrivals and reduced motion. In the Cruise resize replay, each eye had 20 moving samples at four distinct aspect ratios. |
+| Database and static checks | Recovered 22 database tests, populated migration, restore and clean server shutdown. Recovered 85 passing regressions, both TypeScript checks, production build, lint, formatting and dependency audit. |
+| Geometry export | Two fresh exports independently reproduced the 777,536-byte GLB and descriptor hashes recorded above. Both passed the Khronos checks with zero errors and warnings. The descriptor has 1,152 distinct seat IDs, 30 meshes and 21 materials. The exporter printed its existing boundary-line material recommendation. |
+| Local measured storage | Inclusive preflight counted 21,719,210,320 bytes with the historical cache inventory. Projected usage was 24,719,210,320 bytes with a 3 GB allowance. Node child paths and the active npm cache resolved to D. |
+
+The interrupted timing driver was still running at intake. It finished candidate/reference/reference/candidate in the original order. All four reports contained six cases, used Chromium 160.0.8195.19 on Intel integrated graphics, DPR 1, and harness SHA-256 `ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9`. The windowed drawing buffer was 770 × 519 and fullscreen was 1,311 × 593. The Windows display mode was 1,920 × 1,200 at 144 Hz. The driver restored 60 Hz and a separate Windows video-controller query confirmed it.
+
+| Workload | Reference submissions/s | Candidate submissions/s | Reference p95 / p99 (ms) | Candidate p95 / p99 (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| One eye, windowed | 144.00 | 121.28 | 7.20 / 7.75 | 13.90 / 14.20 |
+| One eye, fullscreen | 143.99 | 124.29 | 7.30 / 7.90 | 13.90 / 17.50 |
+| Two eyes, windowed | 137.47 | 89.25 | 10.55 / 13.95 | 20.80 / 20.90 |
+| Two eyes, fullscreen | 109.15 | 73.59 | 14.05 / 14.65 | 20.95 / 27.40 |
+| Two eyes, extended windowed | 136.28 | 90.03 | 10.60 / 11.15 | 17.75 / 20.90 |
+
+Each cell is the median across six trial summaries per build, or two 30-second samples for the extended row. The fullscreen sampling windows were three seconds. Both independent reference/candidate comparisons failed the existing regression gate. In paired fullscreen the median CPU submission was 3.17 / 4.66 ms and sampled GPU time was 6.99 / 6.13 ms (reference / candidate). The raw reports are in `D:/DevStorage/PickMyView/temp/phase5-dec28-cricket-144-*`. The original candidate profile recorded 451.3 ms inside its first instrumented draw and 11.3 ms inside the next callback that drew. A second callback alone does not measure a warm restart.
+
+For the same build at 60 Hz, a fresh Chromium profile and a repeat navigation in the same profile gave renderer-start-to-first-submit times of 3,326 / 830 ms for one eye and 5,730 / 860 ms for two. Time spent submitting the first frame was 420 / 165 ms for one eye and 285 / 60 ms for two. Each number is a single startup sample at a 1,366 × 850 viewport with reduced motion and WebGL2. Driver and operating-system caches were uncontrolled. The raw samples are in `temp/phase5-recovery-startup-QI321chBs7eEAqAwgeePT.json` under the D storage root.
