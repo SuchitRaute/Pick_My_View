@@ -92,6 +92,12 @@ All eight corrected cinematic fixtures passed, including rapid resize, independe
 21 December 2026 · Phase 5 started from the accepted discovery build. The [phase explanation](PHASE_05_EXPLAINED.md) describes what the models still need.
 The original stadium can now be exported twice with identical bytes and checked for broken mesh references. Visual refinement is still in progress.
 
+22 December · The Cricket viewer now shows a covered gallery, a scoreboard and individual molded seats. The first matched 60 Hz trial revealed extra graphics work in the paired view. The [engineering record](../docs/design/PHASE_05.md#22-december--cricket-modeling-and-asset-identity) tracks the change to stand-sized batches. All eight Phase 5 fixture decisions remain open.
+
+22 December · More chairs now fill the lower stands. Closer seats show their detailed shape. Distant seats use fewer triangles. A test at 144 Hz exposed slower frames in fullscreen comparison. [Screens, measurements and gate status](../docs/design/PHASE_05.md#cricket-engineering-checkpoint)
+
+23 December · The stadium now has covered upper banks, concourse windows and a clay wicket with worn batting areas. All 79 regressions and the 22 database-backed tests passed. The [gallery record](../docs/design/PHASE_05.md#gallery-recovery-23-december-2026) tracks the separate camera, timing and visual decisions.
+
 23 December 2026 · The [fullscreen experiment](../docs/design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) reduced the number of triangles but increased the work needed to submit them. We removed it after six fullscreen samples per build.
 
 26 December 2026 · The [engineering checkpoint](../docs/design/PHASE_05_ACCEPTANCE.md) passed 84 regressions, 22 database tests and eight paired camera recordings. Final visual decisions remain open for all eight fixtures. The founder confirmed publication approval for validated Phase 5 milestones.
@@ -99,6 +105,9 @@ The original stadium can now be exported twice with identical bytes and checked 
 
 26 December · The [review packet](../docs/design/PHASE_05_REVIEW.md) covers eight fixtures across seven domains. The founder confirmed that independent review, venue measurements and physical 240 Hz evidence are pending. Final sign-off remains 0/8.
 
+
 28 December · All eight pairs in build `QI321chBs7eEAqAwgeePT` reproduced their reviewed images. The Bus view now includes low hedges and a distant tree line. The [fixture checklist](../docs/design/PHASE_05_ACCEPTANCE.md#28-december-2026--production-candidate) tracks timing, validation and sign-off separately.
 
 28 December · The production journeys finished, and all eight camera recordings reached both selected seats. Cricket’s paired fullscreen view averaged fewer submissions in the matched trials. The [recovery record](../docs/design/PHASE_05_ACCEPTANCE.md#recovery-of-the-four-144-hz-trials) keeps this decision open.
+
+28 December · Recovered all four presentation trials. Eight reviewed pairs reproduced, and three timing thresholds remain open on the second comparison. The stadium sky and grass files passed their size and fingerprint checks. [Phase 5 register](../docs/design/PHASE_05_ACCEPTANCE.md#presentation-recovery-at-144-hz)

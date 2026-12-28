@@ -121,6 +121,12 @@ All eight corrected cinematic fixtures passed, including rapid resize, independe
 21 December 2026 · Phase 5 resumed from clean main 1853014. The [modeling register](design/PHASE_05.md) records the asset inventory, budget and qualification boundaries.
 The first Phase 5 pipeline milestone adds a validated reproducible local stadium export with an anchor manifest. The source at this checkpoint still renders the Phase 4 scene.
 
+22 December 2026 · Phase 5 resumed from `2038e17` with unfinished Cricket geometry. The [Cricket modeling record](design/PHASE_05.md#22-december--cricket-modeling-and-asset-identity) identifies the mesh, surface rights, comparison-camera evidence and remaining gates.
+
+22 December 2026 · The [interrupted-run recovery](design/PHASE_05.md#interrupted-run-recovery-22-december-2026) identifies the retained benchmark and the new production Cricket build, fixed non-inventory chairs, camera-specific detail selection, clearance and database checks. Verify the build, lockfile and model descriptor before reusing this evidence.
+
+23 December 2026 · Recovered both completed pre-gallery 144 Hz reports. The [gallery record](design/PHASE_05.md#gallery-recovery-23-december-2026) identifies the matched Phase 4 source, gallery geometry, camera interruption, regression checks and build-specific evidence. Each of the eight fixture decisions remains independent.
+
 23 December 2026 · The [fullscreen recovery](design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) identifies the gallery build and the failed near-seat experiment. The p99 gate and independent display-mode check apply to subsequent comparisons.
 
 26 December 2026 · The seven recovery files were already on GitHub main at `39d99e2`. Build `AgM2v3fpPxwg9Sxh_oulL` passed 84 regressions, 22 database tests and eight camera recordings. The [fixture register](design/PHASE_05_ACCEPTANCE.md) records each open realism decision, the captured views, the D-only working paths and the 20.495 GB inclusive preflight. Keep the 43 GB operating target and 48 GB ceiling. The [founder resume](prompts/2026-12-26-phase-5-resume.md) approves subsequent validated milestones on main.
@@ -128,6 +134,9 @@ The first Phase 5 pipeline milestone adds a validated reproducible local stadium
 
 26 December 2026 · The founder confirmed that external qualifications are pending. Both accounts can use the [eight-fixture review packet and 240 Hz procedure](design/PHASE_05_REVIEW.md) while local renderer work continues from the [recovery attachment](prompts/2026-12-26-phase-5-recovery-checkpoint.md).
 
+
 28 December 2026 · Intake local and remote main matched at `7ebd018`. The [production candidate register](design/PHASE_05_ACCEPTANCE.md#28-december-2026--production-candidate) records build `QI321chBs7eEAqAwgeePT`, the occupied-eye shader trial, Bus verge changes, eight inspected pairs and the remaining gates. The D-drive preflight counted 21.514 GB including the historical inventory and projected 24.514 GB. The 43 GB operating target, 48 GB ceiling and D-only project writes apply to both accounts.
 
 28 December 2026 · Resume from the [recovered production and 144 Hz gates](design/PHASE_05_ACCEPTANCE.md#recovery-of-the-four-144-hz-trials). The journeys, eight corrected camera recordings and reproducible stadium export passed. Both matched Cricket timing comparisons failed. The measured candidate is `QI321chBs7eEAqAwgeePT`.
+
+28 December 2026 · From published `6c0d567`, the [presentation recovery](design/PHASE_05_ACCEPTANCE.md#presentation-recovery-at-144-hz) verifies four completed 144 Hz reports and eight reviewed image pairs. One timing comparison passed and the other missed three thresholds. The two verified stadium surface files and their reproducible baker are available on main at this milestone.

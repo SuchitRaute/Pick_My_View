@@ -90,6 +90,12 @@ PostgreSQL’s trigram index helps find part of a word in a session listing. A c
 
 21 December 2026 · Instancing draws many copies of one shape with separate locations and colours. The stadium already uses this for its seat pans. [Phase 5](PHASE_05_EXPLAINED.md)
 
+22 December · A texture tile repeats a small patch over a large surface. The Cricket field repeats a 32,102-byte grass tile while the underlying mesh controls where each mowing stripe begins. [Texture source and sizes](../docs/three-d/ASSET_PIPELINE.md#stadium-daylight-and-turf-provenance)
+
+**A draw call** is a request to draw a batch of geometry. A stadium can draw a stand of matching chairs with a single request and give each chair its own location and colour. The GPU still processes the visible triangles. Counting both calls and triangles helps explain why a fullscreen pair can slow down. [Cricket measurements](../docs/design/PHASE_05.md#cricket-engineering-checkpoint)
+
+An instanced mesh lets the graphics card draw the same row of seats in many places. A collision box tells the camera how much space the row occupies. When a row is stretched to fit a curved stand, its box must stretch and turn with it. The [gallery test described in the modeling register](../docs/design/PHASE_05.md#gallery-recovery-23-december-2026) checks this even when a supporting object also changes size and orientation.
+
 23 December 2026 · A p99 frame interval describes the slow end of the timing distribution. It caught a jump from 14.7 to 20.5 milliseconds that the p95 check missed. [Phase 5 sample](../docs/design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026)
 
 26 December 2026 · A point light represents a lamp at one position in the scene. Each comparison camera selects the lamps in its own cabin or deck. This lets the suite and balcony cabin light their own furniture when both appear on screen. [Examples](../docs/design/evidence/phase-05/dec26-occupied-views.webp)
@@ -97,6 +103,9 @@ PostgreSQL’s trigram index helps find part of a word in a session listing. A c
 
 A display-presentation trace records when the compositor presents a frame. The Phase 5 protocol compares those timestamps with the browser's submissions to measure repeated images and late frames.
 
+
 28 December · A shader is a program the graphics processor uses to draw a surface. Compiling a shader during a seat entrance can delay that frame. The Cricket trial prepares shaders for the occupied cameras before the entrance and measures startup separately from steady movement.
 
 A p95 frame interval tells you how long 95% of the gaps between submitted frames were, or less. In the recovered two-seat Cricket fullscreen trials, the median p95 was 20.95 ms. The slower 1% tail started at a median p99 of 27.40 ms. [Timing table](../docs/design/PHASE_05_ACCEPTANCE.md#recovery-of-the-four-144-hz-trials)
+
+28 December · Multisampling smooths an edge by combining several samples in one pixel. The presentation trial keeps four samples in the stadium scene before displaying the finished image. [Paired results](../docs/design/PHASE_05_ACCEPTANCE.md#presentation-recovery-at-144-hz)

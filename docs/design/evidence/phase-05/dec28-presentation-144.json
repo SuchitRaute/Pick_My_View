@@ -1,0 +1,326 @@
+[
+  {
+    "report": "phase5-dec28-presentation-144-0-candidate",
+    "sha256": "e95eccb105cc78198a71e1a7adb54d0466c46c4d7d901bdb86305d837c0d7c56",
+    "build": "HrDhwsiWt7-bc1f3og2JH",
+    "browser": "160.0.8195.19",
+    "adapter": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9",
+    "medians": [
+      {
+        "eyes": 1,
+        "stage": "rotation",
+        "samples": 3,
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 131.636,
+        "p95": 7.2,
+        "p99": 8.5,
+        "cpuSubmitMs": 1.362,
+        "gpuMs": 2.551
+      },
+      {
+        "eyes": 1,
+        "stage": "fullscreen",
+        "samples": 3,
+        "pixels": [
+          1311,
+          593
+        ],
+        "avgFps": 120.898,
+        "p95": 13.9,
+        "p99": 14.1,
+        "cpuSubmitMs": 1.494,
+        "gpuMs": 3.856
+      },
+      {
+        "eyes": 2,
+        "stage": "rotation",
+        "samples": 3,
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 128.257,
+        "p95": 13.9,
+        "p99": 14.1,
+        "cpuSubmitMs": 2.446,
+        "gpuMs": 2.812
+      },
+      {
+        "eyes": 2,
+        "stage": "fullscreen",
+        "samples": 3,
+        "pixels": [
+          1311,
+          593
+        ],
+        "avgFps": 75.175,
+        "p95": 20.8,
+        "p99": 21,
+        "cpuSubmitMs": 2.659,
+        "gpuMs": 6.323
+      },
+      {
+        "eyes": 2,
+        "stage": "extended",
+        "samples": 1,
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 89.023,
+        "p95": 14.2,
+        "p99": 20.9,
+        "cpuSubmitMs": 1.935,
+        "gpuMs": 5.589
+      }
+    ]
+  },
+  {
+    "report": "phase5-dec28-presentation-144-1-reference",
+    "sha256": "67cc49cbb9db805d77b93596bc3ddf18f431c00381d01026eb41b7bb3351d4a7",
+    "build": "t9A5-DtBKizGH85Zt5o9m",
+    "browser": "160.0.8195.19",
+    "adapter": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9",
+    "medians": [
+      {
+        "eyes": 1,
+        "stage": "rotation",
+        "samples": 3,
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 142.666,
+        "p95": 7.3,
+        "p99": 8.3,
+        "cpuSubmitMs": 1.767,
+        "gpuMs": 2.719
+      },
+      {
+        "eyes": 1,
+        "stage": "fullscreen",
+        "samples": 3,
+        "pixels": [
+          1311,
+          593
+        ],
+        "avgFps": 128.926,
+        "p95": 14,
+        "p99": 14.4,
+        "cpuSubmitMs": 2.006,
+        "gpuMs": 4.484
+      },
+      {
+        "eyes": 2,
+        "stage": "rotation",
+        "samples": 3,
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 116.605,
+        "p95": 14,
+        "p99": 14.7,
+        "cpuSubmitMs": 3.642,
+        "gpuMs": 3.882
+      },
+      {
+        "eyes": 2,
+        "stage": "fullscreen",
+        "samples": 3,
+        "pixels": [
+          1311,
+          593
+        ],
+        "avgFps": 79.516,
+        "p95": 20.9,
+        "p99": 21.2,
+        "cpuSubmitMs": 5.144,
+        "gpuMs": 7.798
+      },
+      {
+        "eyes": 2,
+        "stage": "extended",
+        "samples": 1,
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 114.06,
+        "p95": 14,
+        "p99": 20.8,
+        "cpuSubmitMs": 2.964,
+        "gpuMs": 4.86
+      }
+    ]
+  },
+  {
+    "report": "phase5-dec28-presentation-144-2-reference",
+    "sha256": "5c3b6925e19071118d8bab98d26056cec7a694d07e81f0d0ce35c62d7d90a939",
+    "build": "t9A5-DtBKizGH85Zt5o9m",
+    "browser": "160.0.8195.19",
+    "adapter": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9",
+    "medians": [
+      {
+        "eyes": 1,
+        "stage": "rotation",
+        "samples": 3,
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 144.001,
+        "p95": 7.2,
+        "p99": 7.5,
+        "cpuSubmitMs": 0.849,
+        "gpuMs": 2.778
+      },
+      {
+        "eyes": 1,
+        "stage": "fullscreen",
+        "samples": 3,
+        "pixels": [
+          1311,
+          593
+        ],
+        "avgFps": 140.986,
+        "p95": 7.4,
+        "p99": 14,
+        "cpuSubmitMs": 1.503,
+        "gpuMs": 4.35
+      },
+      {
+        "eyes": 2,
+        "stage": "rotation",
+        "samples": 3,
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 141.671,
+        "p95": 7.2,
+        "p99": 13.8,
+        "cpuSubmitMs": 2.101,
+        "gpuMs": 3.588
+      },
+      {
+        "eyes": 2,
+        "stage": "fullscreen",
+        "samples": 3,
+        "pixels": [
+          1311,
+          593
+        ],
+        "avgFps": 90.958,
+        "p95": 20.7,
+        "p99": 21,
+        "cpuSubmitMs": 4.28,
+        "gpuMs": 7.225
+      },
+      {
+        "eyes": 2,
+        "stage": "extended",
+        "samples": 1,
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 139.265,
+        "p95": 7.4,
+        "p99": 14,
+        "cpuSubmitMs": 2.475,
+        "gpuMs": 4.35
+      }
+    ]
+  },
+  {
+    "report": "phase5-dec28-presentation-144-3-candidate",
+    "sha256": "baca9b036cd050c7e917fc4207bb469a6437359e174ee58a0ca19b6d37fff6c8",
+    "build": "HrDhwsiWt7-bc1f3og2JH",
+    "browser": "160.0.8195.19",
+    "adapter": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9",
+    "medians": [
+      {
+        "eyes": 1,
+        "stage": "rotation",
+        "samples": 3,
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 140.323,
+        "p95": 7.3,
+        "p99": 13.9,
+        "cpuSubmitMs": 1.404,
+        "gpuMs": 2.123
+      },
+      {
+        "eyes": 1,
+        "stage": "fullscreen",
+        "samples": 3,
+        "pixels": [
+          1311,
+          593
+        ],
+        "avgFps": 113.595,
+        "p95": 14,
+        "p99": 14.1,
+        "cpuSubmitMs": 1.47,
+        "gpuMs": 4.558
+      },
+      {
+        "eyes": 2,
+        "stage": "rotation",
+        "samples": 3,
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 128.587,
+        "p95": 13.9,
+        "p99": 14,
+        "cpuSubmitMs": 2.841,
+        "gpuMs": 2.943
+      },
+      {
+        "eyes": 2,
+        "stage": "fullscreen",
+        "samples": 3,
+        "pixels": [
+          1311,
+          593
+        ],
+        "avgFps": 80.182,
+        "p95": 20.8,
+        "p99": 21,
+        "cpuSubmitMs": 2.772,
+        "gpuMs": 6.114
+      },
+      {
+        "eyes": 2,
+        "stage": "extended",
+        "samples": 1,
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 109.426,
+        "p95": 14,
+        "p99": 20.7,
+        "cpuSubmitMs": 2.507,
+        "gpuMs": 3.718
+      }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "daylight": {
+    "url": "/surfaces/daylight-f316869a4f00.webp",
+    "sha256": "f316869a4f00b4793efacb51efb7355df2141c1fb16d617a23ef649e1bb767bd",
+    "bytes": 355566,
+    "sourceSha256": "e61c9123f1393c1c1501ab3acfa4906a7eadc6e632337d7d2740323fde5cea1d",
+    "license": "CC0-1.0",
+    "author": "Greg Zaal",
+    "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy"
+  },
+  "grass": {
+    "url": "/surfaces/mown-grass-ef01fdb66a86.webp",
+    "sha256": "ef01fdb66a86ddeef48873d817fe2c534a2e4caa6365bde8f53069f265cba76d",
+    "bytes": 32102,
+    "source": "scripts/bake-pitch.mjs",
+    "author": "PickMyView",
+    "license": "project-original"
+  }
+}

@@ -81,6 +81,12 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 
 21 December 2026 · A visually convincing stadium still requires an authorized survey to establish that a particular seat matches the real venue. [Phase 5](PHASE_05_EXPLAINED.md)
 
+22 December · A 60 Hz trial can show the same frame rate on two builds even when one needs more graphics time per frame. Looking at the timer and submitted triangles revealed a cost that the average frame rate concealed. [Cricket trial](../docs/design/PHASE_05.md#22-december--cricket-modeling-and-asset-identity)
+
+22 December · The 144 Hz fullscreen comparison exposed a slower frame in the upper tail. When you compare two versions, return the camera to the same starting position after warm-up. The time spent warming up can leave the camera facing a different stand. [Cricket comparison](../docs/design/PHASE_05.md#cricket-engineering-checkpoint)
+
+23 December · A successful build log can belong to an earlier model. The upper gallery file was saved after the interrupted build had finished. Comparing the build ID and source hashes prevented us from attaching its frame rates to the new seats. [Recovery evidence](../docs/design/PHASE_05.md#gallery-recovery-23-december-2026)
+
 23 December 2026 · An interview example from Cricket: smaller seat batches saved triangle work but cost more drawing commands. Six measurements per version showed slower paired fullscreen rendering. [Experiment](../docs/design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026)
 
 26 December 2026 · Two cameras can arrive at the correct seats even when their motion pauses along the way. The stadium traces recorded a 1.32-second gap in both panels. In an interview, ask when the participant first felt able to look around, then compare that point with the recorded frame times. [Camera and image review](../docs/design/PHASE_05_ACCEPTANCE.md)
@@ -88,6 +94,9 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 
 26 December · A display can repeat an image between updates. For the 240 Hz review, count distinct images displayed and keep the browser's drawing times alongside them.
 
+
 28 December · A camera recording showed a Cruise viewport change that arrived after the camera had already reached the seat. The resize test now sends the viewport command on the first moving camera event. It still checks that each moving eye actually saw more than one aspect ratio.
 
 28 December · One startup measurement came from an older build. Matching the raw profile to the build ID showed that the newer first draw took 451 ms. A repeat visit measures a different experience and needs its own run. [Recovery record](../docs/design/PHASE_05_ACCEPTANCE.md#recovery-of-the-four-144-hz-trials)
+
+28 December · The second reference run was faster than the first. Comparing each candidate with its paired reference exposed three slow frame-time measurements that a single comparison would have missed. [Trial results](../docs/design/PHASE_05_ACCEPTANCE.md#presentation-recovery-at-144-hz)

@@ -67,6 +67,12 @@ The [Phase 2.11 explanation](PHASE_02_EXPLAINED.md#phase-211--entering-the-selec
 
 21 December 2026 · [Phase 5 explained](PHASE_05_EXPLAINED.md) covers representative modeling and visual evidence.
 
+22 December · The [stadium example](PHASE_05_EXPLAINED.md) follows one seat from the inventory into the model and explains the difference between a sky photograph and a measured venue.
+
+The [Phase 5 explanation](PHASE_05_EXPLAINED.md) now shows how two fans in different stands can see different levels of chair detail on the same screen.
+
+The [Phase 5 explanation](PHASE_05_EXPLAINED.md) follows the stadium from a lower-tier study to a two-tier gallery. The current review covers what a customer sees from the seat, including the entrance into each comparison view.
+
 23 December 2026 · The [latest Phase 5 measurements](../docs/design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) explain why a smaller seat batch was rejected.
 
 26 December 2026 · The [Phase 5 explanation](PHASE_05_EXPLAINED.md) and [eight side-by-side views](../docs/design/evidence/phase-05/dec26-occupied-views.webp) show what changed in the studio.
@@ -74,6 +80,9 @@ The [Phase 2.11 explanation](PHASE_02_EXPLAINED.md#phase-211--entering-the-selec
 
 The [Phase 5 review packet](../docs/design/PHASE_05_REVIEW.md) lists the measurements, images and independent observations needed for each seat comparison.
 
+
 28 December · The [Phase 5 explanation](PHASE_05_EXPLAINED.md#28-december-2026) covers the new seat comparisons and what the camera checks can establish.
 
 The [current Phase 5 measurements](../docs/design/PHASE_05_ACCEPTANCE.md#recovery-of-the-four-144-hz-trials) cover the eight seat journeys, the stadium model and the timing of one- and two-seat views.
+
+The [Phase 5 explanation](PHASE_05_EXPLAINED.md#28-december--why-the-second-comparison-matters) explains why the Cricket pictures passed while the timing decision stayed open.

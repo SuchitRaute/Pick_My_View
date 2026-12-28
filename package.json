@@ -2,6 +2,9 @@
   "name": "pickmyview",
   "private": true,
   "overrides": {
+    "prisma": {
+      "mysql2": "3.25.0"
+    },
     "@prisma/config": {
       "effect": "3.22.6"
     },
@@ -68,6 +71,7 @@
     "postcss": "8.5.35",
     "prettier": "3.10.3",
     "prisma": "7.10.1",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "tsx": "^4",
     "typescript": "~5.9.3",
