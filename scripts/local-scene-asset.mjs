@@ -54,11 +54,15 @@ export async function inspectSceneAsset(bytes) {
     (doc.extensionsUsed ?? []).some((name) => !allowedExtensions.has(name))
   )
     throw Error("Scene exceeds local mesh profile");
-  const report = await validateBytes(bytes, { format: "glb", maxIssues: 100 });
+  // Each stand contributes instancing accessors which the validator can list
+  // as informational unused objects. Keep the report bounded and fail closed
+  // if the validator cannot finish reporting issues within that limit.
+  const report = await validateBytes(bytes, { format: "glb", maxIssues: 256 });
   if (report.issues.numErrors || report.issues.truncated)
     throw Error(
-      "Invalid exported mesh: " +
+      `Invalid exported mesh (errors=${report.issues.numErrors}, truncated=${report.issues.truncated}): ` +
         report.issues.messages
+          .sort((a, b) => a.severity - b.severity)
           .slice(0, 4)
           .map((m) => m.code)
           .join(", "),
