@@ -100,3 +100,5 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 28 December · One startup measurement came from an older build. Matching the raw profile to the build ID showed that the newer first draw took 451 ms. A repeat visit measures a different experience and needs its own run. [Recovery record](../docs/design/PHASE_05_ACCEPTANCE.md#recovery-of-the-four-144-hz-trials)
 
 28 December · The second reference run was faster than the first. Comparing each candidate with its paired reference exposed three slow frame-time measurements that a single comparison would have missed. [Trial results](../docs/design/PHASE_05_ACCEPTANCE.md#presentation-recovery-at-144-hz)
+
+28 December · Turning around from the bow seats shows different rails and nearby furniture from each position. In a review, ask which object first blocks the view when turning. Record the seat and direction before asking whether the view resembles a real vessel. [Review evidence](../docs/design/PHASE_05_ACCEPTANCE.md#final-closure-recovery--28-december-2026)

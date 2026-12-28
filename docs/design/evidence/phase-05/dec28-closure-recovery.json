@@ -1,0 +1,2220 @@
+{
+  "date": "2026-12-28",
+  "reference": "18530147fde63810fd668ef6e3da9a119958a6d9",
+  "recoveredSource": "c2eaac3b0b28edb164caf71b47e5c589922a18b0",
+  "modelCommit": "b86c0ae8c11fa1346c4d27f425fc65b187841179",
+  "modelLog": {
+    "path": "logs/phase5-closure-model-verification.log",
+    "sha256": "a2c0e8e0a8a9a02e5e638cb208b1a3d7ba7e049dd9ae57ef4062e5361f7109db"
+  },
+  "display": [
+    1920,
+    1200,
+    144
+  ],
+  "restoredHz": 60,
+  "pavilion": [
+    {
+      "report": "phase5-closure-pavilion-144-0-candidate",
+      "sha256": "bf838c51ca0eb8f6b77a0b29917aea1ee00617222357617e2a8464ec2e2dc536",
+      "build": "uksQHZWB_CPapTG1fAVg9",
+      "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9",
+      "cases": [
+        {
+          "eyes": 1,
+          "stage": "rotation",
+          "pixels": [
+            770,
+            519
+          ],
+          "avgFps": 143.334,
+          "p95": 7.1,
+          "p99": 7.6,
+          "cpuSubmitMs": 0.89,
+          "gpuMs": 1.639,
+          "calls": 21.86,
+          "triangles": 76087.833
+        },
+        {
+          "eyes": 1,
+          "stage": "fullscreen",
+          "pixels": [
+            1311,
+            593
+          ],
+          "avgFps": 144.003,
+          "p95": 7.1,
+          "p99": 7.5,
+          "cpuSubmitMs": 0.996,
+          "gpuMs": 2.331,
+          "calls": 22.958,
+          "triangles": 88557.667
+        },
+        {
+          "eyes": 2,
+          "stage": "rotation",
+          "pixels": [
+            770,
+            519
+          ],
+          "avgFps": 139.993,
+          "p95": 7.5,
+          "p99": 13.9,
+          "cpuSubmitMs": 1.883,
+          "gpuMs": 2.522,
+          "calls": 38.571,
+          "triangles": 131550.485
+        },
+        {
+          "eyes": 2,
+          "stage": "fullscreen",
+          "pixels": [
+            1311,
+            593
+          ],
+          "avgFps": 122.229,
+          "p95": 13.9,
+          "p99": 14.2,
+          "cpuSubmitMs": 2.424,
+          "gpuMs": 3.798,
+          "calls": 40.902,
+          "triangles": 149037.47
+        },
+        {
+          "eyes": 2,
+          "stage": "extended",
+          "pixels": [
+            770,
+            519
+          ],
+          "avgFps": 142.068,
+          "p95": 7.1,
+          "p99": 13.8,
+          "cpuSubmitMs": 1.339,
+          "gpuMs": 2.384,
+          "calls": 38.58,
+          "triangles": 131525.535
+        }
+      ]
+    },
+    {
+      "report": "phase5-closure-pavilion-144-1-reference",
+      "sha256": "495516b0b023dd523cbbfe8dc12cb3c7bd24b8322e2cc7734e2b8e66f482398f",
+      "build": "t9A5-DtBKizGH85Zt5o9m",
+      "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9",
+      "cases": [
+        {
+          "eyes": 1,
+          "stage": "rotation",
+          "pixels": [
+            770,
+            519
+          ],
+          "avgFps": 144.001,
+          "p95": 7.2,
+          "p99": 7.5,
+          "cpuSubmitMs": 0.724,
+          "gpuMs": 2.488,
+          "calls": 31.48,
+          "triangles": 32827.974
+        },
+        {
+          "eyes": 1,
+          "stage": "fullscreen",
+          "pixels": [
+            1311,
+            593
+          ],
+          "avgFps": 143.998,
+          "p95": 7.2,
+          "p99": 7.5,
+          "cpuSubmitMs": 0.905,
+          "gpuMs": 3.35,
+          "calls": 34.333,
+          "triangles": 33170.417
+        },
+        {
+          "eyes": 2,
+          "stage": "rotation",
+          "pixels": [
+            770,
+            519
+          ],
+          "avgFps": 142.337,
+          "p95": 7.2,
+          "p99": 13.8,
+          "cpuSubmitMs": 1.531,
+          "gpuMs": 3.711,
+          "calls": 51.88,
+          "triangles": 64483.34
+        },
+        {
+          "eyes": 2,
+          "stage": "fullscreen",
+          "pixels": [
+            1311,
+            593
+          ],
+          "avgFps": 125.944,
+          "p95": 13.9,
+          "p99": 14.2,
+          "cpuSubmitMs": 2.615,
+          "gpuMs": 6.359,
+          "calls": 58.24,
+          "triangles": 65072.571
+        },
+        {
+          "eyes": 2,
+          "stage": "extended",
+          "pixels": [
+            770,
+            519
+          ],
+          "avgFps": 143.968,
+          "p95": 7.2,
+          "p99": 7.6,
+          "cpuSubmitMs": 1.426,
+          "gpuMs": 3.247,
+          "calls": 51.996,
+          "triangles": 64500.2
+        }
+      ]
+    },
+    {
+      "report": "phase5-closure-pavilion-144-2-reference",
+      "sha256": "51c4f816a08b499885fdf9c2030f7be2fe9e48779a1fd19240e52b9e48a60da5",
+      "build": "t9A5-DtBKizGH85Zt5o9m",
+      "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9",
+      "cases": [
+        {
+          "eyes": 1,
+          "stage": "rotation",
+          "pixels": [
+            770,
+            519
+          ],
+          "avgFps": 143.993,
+          "p95": 7.1,
+          "p99": 7.5,
+          "cpuSubmitMs": 0.658,
+          "gpuMs": 1.783,
+          "calls": 31.5,
+          "triangles": 32831.75
+        },
+        {
+          "eyes": 1,
+          "stage": "fullscreen",
+          "pixels": [
+            1311,
+            593
+          ],
+          "avgFps": 143.998,
+          "p95": 7.2,
+          "p99": 7.6,
+          "cpuSubmitMs": 0.928,
+          "gpuMs": 3.259,
+          "calls": 34.333,
+          "triangles": 33170.417
+        },
+        {
+          "eyes": 2,
+          "stage": "rotation",
+          "pixels": [
+            770,
+            519
+          ],
+          "avgFps": 143.33,
+          "p95": 7.2,
+          "p99": 7.7,
+          "cpuSubmitMs": 1.521,
+          "gpuMs": 3.642,
+          "calls": 51.935,
+          "triangles": 64491.395
+        },
+        {
+          "eyes": 2,
+          "stage": "fullscreen",
+          "pixels": [
+            1311,
+            593
+          ],
+          "avgFps": 124.569,
+          "p95": 14,
+          "p99": 14.2,
+          "cpuSubmitMs": 2.625,
+          "gpuMs": 6.53,
+          "calls": 58.293,
+          "triangles": 65078.419
+        },
+        {
+          "eyes": 2,
+          "stage": "extended",
+          "pixels": [
+            770,
+            519
+          ],
+          "avgFps": 143.835,
+          "p95": 7.1,
+          "p99": 7.6,
+          "cpuSubmitMs": 1.439,
+          "gpuMs": 3.249,
+          "calls": 51.986,
+          "triangles": 64498.908
+        }
+      ]
+    },
+    {
+      "report": "phase5-closure-pavilion-144-3-candidate",
+      "sha256": "ddb37b29773ee99b71d4d17b86134a0529334d52bb85a69c27e49a228ea426e3",
+      "build": "uksQHZWB_CPapTG1fAVg9",
+      "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9",
+      "cases": [
+        {
+          "eyes": 1,
+          "stage": "rotation",
+          "pixels": [
+            770,
+            519
+          ],
+          "avgFps": 143.998,
+          "p95": 7.1,
+          "p99": 7.3,
+          "cpuSubmitMs": 0.873,
+          "gpuMs": 2.085,
+          "calls": 21.875,
+          "triangles": 76087.833
+        },
+        {
+          "eyes": 1,
+          "stage": "fullscreen",
+          "pixels": [
+            1311,
+            593
+          ],
+          "avgFps": 143.974,
+          "p95": 7.1,
+          "p99": 7.6,
+          "cpuSubmitMs": 0.999,
+          "gpuMs": 2.426,
+          "calls": 22.958,
+          "triangles": 88557.667
+        },
+        {
+          "eyes": 2,
+          "stage": "rotation",
+          "pixels": [
+            770,
+            519
+          ],
+          "avgFps": 131.94,
+          "p95": 13.9,
+          "p99": 14,
+          "cpuSubmitMs": 1.675,
+          "gpuMs": 3.002,
+          "calls": 38.59,
+          "triangles": 131562.076
+        },
+        {
+          "eyes": 2,
+          "stage": "fullscreen",
+          "pixels": [
+            1311,
+            593
+          ],
+          "avgFps": 122.644,
+          "p95": 13.9,
+          "p99": 14.1,
+          "cpuSubmitMs": 2.407,
+          "gpuMs": 3.693,
+          "calls": 40.88,
+          "triangles": 149075.793
+        },
+        {
+          "eyes": 2,
+          "stage": "extended",
+          "pixels": [
+            770,
+            519
+          ],
+          "avgFps": 142.734,
+          "p95": 7.1,
+          "p99": 7.9,
+          "cpuSubmitMs": 1.377,
+          "gpuMs": 2.363,
+          "calls": 38.585,
+          "triangles": 131527.504
+        }
+      ]
+    }
+  ],
+  "rooms": {
+    "builds": [
+      "t9A5-DtBKizGH85Zt5o9m",
+      "QI321chBs7eEAqAwgeePT"
+    ],
+    "rawReports": [
+      {
+        "path": "phase5-closure-rooms-144-reference/report.json",
+        "sha256": "dd74713dd732295320820ff50c49224d3b5ff43f5421a58a5dad51fe115c7cb4"
+      },
+      {
+        "path": "phase5-closure-rooms-144-candidate/report.json",
+        "sha256": "4fd0db0ccdfc9b3a06f8224e6ad85326f0fcd604861d65669bc2015d4b2824ce"
+      }
+    ],
+    "browser": "160.0.8195.19",
+    "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9",
+    "dpr": 1,
+    "repeats": 3,
+    "durationMs": 3000,
+    "results": [
+      {
+        "fixture": "movies",
+        "gate": "timing thresholds exceeded",
+        "timingFailures": [
+          [
+            2,
+            "rotation",
+            [
+              "p99"
+            ]
+          ]
+        ],
+        "cases": [
+          {
+            "eyes": 1,
+            "stage": "rotation",
+            "pixels": [
+              1238,
+              383
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144.005,
+              144.003
+            ],
+            "p95": [
+              7.3,
+              7.2
+            ],
+            "p99": [
+              7.7,
+              7.6
+            ],
+            "cpuSubmitMs": [
+              0.091,
+              0.167
+            ],
+            "gpuMs": [
+              1.704,
+              3.02
+            ],
+            "triangles": [
+              3134,
+              32268
+            ],
+            "calls": [
+              2,
+              5
+            ]
+          },
+          {
+            "eyes": 1,
+            "stage": "fullscreen",
+            "pixels": [
+              1347,
+              383
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              142.356,
+              142.976
+            ],
+            "p95": [
+              7.3,
+              7.2
+            ],
+            "p99": [
+              13.8,
+              7.7
+            ],
+            "cpuSubmitMs": [
+              0.102,
+              0.158
+            ],
+            "gpuMs": [
+              1.694,
+              3.651
+            ],
+            "triangles": [
+              3134,
+              32268
+            ],
+            "calls": [
+              2,
+              5
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "rotation",
+            "pixels": [
+              1238,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144.007,
+              142.332
+            ],
+            "p95": [
+              7.2,
+              7.2
+            ],
+            "p99": [
+              7.7,
+              13.9
+            ],
+            "cpuSubmitMs": [
+              0.209,
+              0.295
+            ],
+            "gpuMs": [
+              1.711,
+              3.845
+            ],
+            "triangles": [
+              6268,
+              64536
+            ],
+            "calls": [
+              4,
+              10
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "fullscreen",
+            "pixels": [
+              1347,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144.003,
+              143.988
+            ],
+            "p95": [
+              7.4,
+              7.2
+            ],
+            "p99": [
+              7.6,
+              7.3
+            ],
+            "cpuSubmitMs": [
+              0.251,
+              0.309
+            ],
+            "gpuMs": [
+              2.638,
+              2.207
+            ],
+            "triangles": [
+              6268,
+              64536
+            ],
+            "calls": [
+              4,
+              10
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "extended",
+            "pixels": [
+              1238,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              142.301,
+              143.133
+            ],
+            "p95": [
+              7.3,
+              7.3
+            ],
+            "p99": [
+              8.5,
+              7.7
+            ],
+            "cpuSubmitMs": [
+              0.229,
+              0.311
+            ],
+            "gpuMs": [
+              2.568,
+              3.071
+            ],
+            "triangles": [
+              6268,
+              64536
+            ],
+            "calls": [
+              4,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "fixture": "airlines",
+        "gate": "airlines draw workload",
+        "timingFailures": [],
+        "cases": [
+          {
+            "eyes": 1,
+            "stage": "rotation",
+            "pixels": [
+              453,
+              383
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144.0,
+              144.02
+            ],
+            "p95": [
+              7.2,
+              7.2
+            ],
+            "p99": [
+              7.6,
+              7.4
+            ],
+            "cpuSubmitMs": [
+              0.046,
+              0.243
+            ],
+            "gpuMs": [
+              0.465,
+              1.307
+            ],
+            "triangles": [
+              1596,
+              29252
+            ],
+            "calls": [
+              1,
+              7
+            ]
+          },
+          {
+            "eyes": 1,
+            "stage": "fullscreen",
+            "pixels": [
+              1347,
+              383
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              143.983,
+              144.005
+            ],
+            "p95": [
+              7.3,
+              7.1
+            ],
+            "p99": [
+              7.5,
+              7.4
+            ],
+            "cpuSubmitMs": [
+              0.042,
+              0.257
+            ],
+            "gpuMs": [
+              1.53,
+              2.934
+            ],
+            "triangles": [
+              1596,
+              29252
+            ],
+            "calls": [
+              1,
+              7
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "rotation",
+            "pixels": [
+              1156,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              138.653,
+              143.659
+            ],
+            "p95": [
+              7.3,
+              7.2
+            ],
+            "p99": [
+              13.9,
+              7.4
+            ],
+            "cpuSubmitMs": [
+              0.134,
+              0.544
+            ],
+            "gpuMs": [
+              1.632,
+              2.364
+            ],
+            "triangles": [
+              3192,
+              58504
+            ],
+            "calls": [
+              2,
+              14
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "fullscreen",
+            "pixels": [
+              1347,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144,
+              142.667
+            ],
+            "p95": [
+              7.2,
+              7.2
+            ],
+            "p99": [
+              7.7,
+              8.5
+            ],
+            "cpuSubmitMs": [
+              0.095,
+              0.47
+            ],
+            "gpuMs": [
+              2.436,
+              2.956
+            ],
+            "triangles": [
+              3192,
+              58504
+            ],
+            "calls": [
+              2,
+              14
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "extended",
+            "pixels": [
+              1156,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              143.901,
+              143.802
+            ],
+            "p95": [
+              7.2,
+              7.3
+            ],
+            "p99": [
+              7.5,
+              7.5
+            ],
+            "cpuSubmitMs": [
+              0.099,
+              0.409
+            ],
+            "gpuMs": [
+              2.171,
+              2.566
+            ],
+            "triangles": [
+              3192,
+              58504
+            ],
+            "calls": [
+              2,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "fixture": "cruises",
+        "gate": "cruises draw workload",
+        "timingFailures": [],
+        "cases": [
+          {
+            "eyes": 1,
+            "stage": "rotation",
+            "pixels": [
+              760,
+              383
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              143.979,
+              144.003
+            ],
+            "p95": [
+              7.2,
+              7.2
+            ],
+            "p99": [
+              7.5,
+              7.5
+            ],
+            "cpuSubmitMs": [
+              0.049,
+              0.354
+            ],
+            "gpuMs": [
+              1.053,
+              2.096
+            ],
+            "triangles": [
+              6756,
+              31474
+            ],
+            "calls": [
+              1,
+              8
+            ]
+          },
+          {
+            "eyes": 1,
+            "stage": "fullscreen",
+            "pixels": [
+              1347,
+              383
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144.005,
+              143.998
+            ],
+            "p95": [
+              7.2,
+              7.2
+            ],
+            "p99": [
+              7.5,
+              7.4
+            ],
+            "cpuSubmitMs": [
+              0.044,
+              0.362
+            ],
+            "gpuMs": [
+              1.859,
+              3.3
+            ],
+            "triangles": [
+              6756,
+              31474
+            ],
+            "calls": [
+              1,
+              8
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "rotation",
+            "pixels": [
+              1238,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              143.693,
+              143.996
+            ],
+            "p95": [
+              7.1,
+              7.2
+            ],
+            "p99": [
+              7.5,
+              7.6
+            ],
+            "cpuSubmitMs": [
+              0.126,
+              0.632
+            ],
+            "gpuMs": [
+              1.547,
+              2.886
+            ],
+            "triangles": [
+              13512,
+              62948
+            ],
+            "calls": [
+              2,
+              16
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "fullscreen",
+            "pixels": [
+              1347,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144.005,
+              144.003
+            ],
+            "p95": [
+              7.1,
+              7.2
+            ],
+            "p99": [
+              7.2,
+              7.5
+            ],
+            "cpuSubmitMs": [
+              0.105,
+              0.717
+            ],
+            "gpuMs": [
+              2.487,
+              2.604
+            ],
+            "triangles": [
+              13512,
+              62948
+            ],
+            "calls": [
+              2,
+              16
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "extended",
+            "pixels": [
+              1238,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              143.934,
+              142.869
+            ],
+            "p95": [
+              7.2,
+              7.3
+            ],
+            "p99": [
+              7.6,
+              7.7
+            ],
+            "cpuSubmitMs": [
+              0.107,
+              0.614
+            ],
+            "gpuMs": [
+              2.574,
+              2.824
+            ],
+            "triangles": [
+              13512,
+              62948
+            ],
+            "calls": [
+              2,
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "fixture": "yachts",
+        "gate": "yachts draw workload",
+        "timingFailures": [],
+        "cases": [
+          {
+            "eyes": 1,
+            "stage": "rotation",
+            "pixels": [
+              760,
+              383
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144.0,
+              144.005
+            ],
+            "p95": [
+              7.4,
+              7.3
+            ],
+            "p99": [
+              7.7,
+              7.5
+            ],
+            "cpuSubmitMs": [
+              0.051,
+              0.347
+            ],
+            "gpuMs": [
+              0.534,
+              1.817
+            ],
+            "triangles": [
+              6600,
+              34736
+            ],
+            "calls": [
+              1,
+              8
+            ]
+          },
+          {
+            "eyes": 1,
+            "stage": "fullscreen",
+            "pixels": [
+              1347,
+              383
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144.005,
+              144
+            ],
+            "p95": [
+              7.2,
+              7.2
+            ],
+            "p99": [
+              7.5,
+              7.6
+            ],
+            "cpuSubmitMs": [
+              0.044,
+              0.304
+            ],
+            "gpuMs": [
+              0.812,
+              3.351
+            ],
+            "triangles": [
+              6600,
+              34736
+            ],
+            "calls": [
+              1,
+              8
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "rotation",
+            "pixels": [
+              1238,
+              527
+            ],
+            "matchedIdleCadence": false,
+            "avgFps": [
+              144,
+              143.671
+            ],
+            "p95": [
+              7.2,
+              7.2
+            ],
+            "p99": [
+              7.5,
+              7.7
+            ],
+            "cpuSubmitMs": [
+              0.136,
+              0.613
+            ],
+            "gpuMs": [
+              1.318,
+              2.729
+            ],
+            "triangles": [
+              13200,
+              69472
+            ],
+            "calls": [
+              2,
+              16
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "fullscreen",
+            "pixels": [
+              1347,
+              527
+            ],
+            "matchedIdleCadence": false,
+            "avgFps": [
+              143.99,
+              143.67
+            ],
+            "p95": [
+              7.2,
+              7.3
+            ],
+            "p99": [
+              7.6,
+              7.5
+            ],
+            "cpuSubmitMs": [
+              0.085,
+              0.55
+            ],
+            "gpuMs": [
+              1.82,
+              2.845
+            ],
+            "triangles": [
+              13200,
+              69472
+            ],
+            "calls": [
+              2,
+              16
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "extended",
+            "pixels": [
+              1238,
+              527
+            ],
+            "matchedIdleCadence": false,
+            "avgFps": [
+              143.801,
+              143.934
+            ],
+            "p95": [
+              7.3,
+              7.2
+            ],
+            "p99": [
+              7.5,
+              7.5
+            ],
+            "cpuSubmitMs": [
+              0.114,
+              0.633
+            ],
+            "gpuMs": [
+              1.715,
+              2.765
+            ],
+            "triangles": [
+              13200,
+              69472
+            ],
+            "calls": [
+              2,
+              16
+            ]
+          }
+        ]
+      },
+      {
+        "fixture": "buses",
+        "gate": "buses draw workload",
+        "timingFailures": [],
+        "cases": [
+          {
+            "eyes": 1,
+            "stage": "rotation",
+            "pixels": [
+              1193,
+              383
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              143.995,
+              144.01
+            ],
+            "p95": [
+              7.2,
+              7.2
+            ],
+            "p99": [
+              7.5,
+              7.4
+            ],
+            "cpuSubmitMs": [
+              0.048,
+              0.298
+            ],
+            "gpuMs": [
+              0.935,
+              2.771
+            ],
+            "triangles": [
+              1728,
+              17512.924
+            ],
+            "calls": [
+              1,
+              8.376
+            ]
+          },
+          {
+            "eyes": 1,
+            "stage": "fullscreen",
+            "pixels": [
+              1347,
+              383
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144.005,
+              144
+            ],
+            "p95": [
+              7.2,
+              7.1
+            ],
+            "p99": [
+              7.5,
+              7.4
+            ],
+            "cpuSubmitMs": [
+              0.045,
+              0.276
+            ],
+            "gpuMs": [
+              1.044,
+              3.069
+            ],
+            "triangles": [
+              1728,
+              17512
+            ],
+            "calls": [
+              1,
+              8.375
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "rotation",
+            "pixels": [
+              1193,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144.003,
+              143.995
+            ],
+            "p95": [
+              7.2,
+              7.1
+            ],
+            "p99": [
+              7.5,
+              7.5
+            ],
+            "cpuSubmitMs": [
+              0.098,
+              0.568
+            ],
+            "gpuMs": [
+              1.627,
+              2.608
+            ],
+            "triangles": [
+              3456,
+              34880.536
+            ],
+            "calls": [
+              2,
+              16.543
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "fullscreen",
+            "pixels": [
+              1347,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              143.998,
+              143.995
+            ],
+            "p95": [
+              7.2,
+              7.1
+            ],
+            "p99": [
+              7.6,
+              7.4
+            ],
+            "cpuSubmitMs": [
+              0.124,
+              0.484
+            ],
+            "gpuMs": [
+              2.096,
+              2.384
+            ],
+            "triangles": [
+              3456,
+              34933.746
+            ],
+            "calls": [
+              2,
+              16.626
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "extended",
+            "pixels": [
+              1193,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              143.868,
+              143.701
+            ],
+            "p95": [
+              7.2,
+              7.2
+            ],
+            "p99": [
+              7.5,
+              7.6
+            ],
+            "cpuSubmitMs": [
+              0.1,
+              0.426
+            ],
+            "gpuMs": [
+              1.913,
+              2.171
+            ],
+            "triangles": [
+              3456,
+              34879.269
+            ],
+            "calls": [
+              2,
+              16.541
+            ]
+          }
+        ]
+      },
+      {
+        "fixture": "railways",
+        "gate": "railways draw workload",
+        "timingFailures": [],
+        "cases": [
+          {
+            "eyes": 1,
+            "stage": "rotation",
+            "pixels": [
+              1238,
+              383
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              143.995,
+              144.0
+            ],
+            "p95": [
+              7.2,
+              7.1
+            ],
+            "p99": [
+              7.5,
+              7.5
+            ],
+            "cpuSubmitMs": [
+              0.053,
+              0.276
+            ],
+            "gpuMs": [
+              1.169,
+              1.413
+            ],
+            "triangles": [
+              1992,
+              17962
+            ],
+            "calls": [
+              1,
+              9
+            ]
+          },
+          {
+            "eyes": 1,
+            "stage": "fullscreen",
+            "pixels": [
+              1347,
+              383
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144,
+              143.995
+            ],
+            "p95": [
+              7.2,
+              7.1
+            ],
+            "p99": [
+              7.4,
+              7.6
+            ],
+            "cpuSubmitMs": [
+              0.043,
+              0.265
+            ],
+            "gpuMs": [
+              1.269,
+              1.521
+            ],
+            "triangles": [
+              1992,
+              17962
+            ],
+            "calls": [
+              1,
+              9
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "rotation",
+            "pixels": [
+              1238,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144.001,
+              143.981
+            ],
+            "p95": [
+              7.2,
+              7.2
+            ],
+            "p99": [
+              7.6,
+              7.8
+            ],
+            "cpuSubmitMs": [
+              0.142,
+              0.373
+            ],
+            "gpuMs": [
+              1.46,
+              2.463
+            ],
+            "triangles": [
+              3984,
+              35924
+            ],
+            "calls": [
+              2,
+              18
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "fullscreen",
+            "pixels": [
+              1347,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              143.998,
+              143.671
+            ],
+            "p95": [
+              7.2,
+              7.1
+            ],
+            "p99": [
+              7.5,
+              7.6
+            ],
+            "cpuSubmitMs": [
+              0.103,
+              0.389
+            ],
+            "gpuMs": [
+              2.209,
+              2.888
+            ],
+            "triangles": [
+              3984,
+              35924
+            ],
+            "calls": [
+              2,
+              18
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "extended",
+            "pixels": [
+              1238,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              143.935,
+              143.835
+            ],
+            "p95": [
+              7.2,
+              7.2
+            ],
+            "p99": [
+              7.5,
+              7.6
+            ],
+            "cpuSubmitMs": [
+              0.1,
+              0.49
+            ],
+            "gpuMs": [
+              2.028,
+              2.382
+            ],
+            "triangles": [
+              3984,
+              35924
+            ],
+            "calls": [
+              2,
+              18
+            ]
+          }
+        ]
+      },
+      {
+        "fixture": "entertainment",
+        "gate": "entertainment draw workload",
+        "timingFailures": [],
+        "cases": [
+          {
+            "eyes": 1,
+            "stage": "rotation",
+            "pixels": [
+              1238,
+              383
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              143.995,
+              143.993
+            ],
+            "p95": [
+              7.3,
+              7.2
+            ],
+            "p99": [
+              7.4,
+              7.6
+            ],
+            "cpuSubmitMs": [
+              0.053,
+              0.203
+            ],
+            "gpuMs": [
+              0.84,
+              2.024
+            ],
+            "triangles": [
+              2964,
+              18808
+            ],
+            "calls": [
+              1,
+              6
+            ]
+          },
+          {
+            "eyes": 1,
+            "stage": "fullscreen",
+            "pixels": [
+              1347,
+              383
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144.014,
+              143.996
+            ],
+            "p95": [
+              7.2,
+              7.2
+            ],
+            "p99": [
+              7.4,
+              7.6
+            ],
+            "cpuSubmitMs": [
+              0.046,
+              0.199
+            ],
+            "gpuMs": [
+              1.078,
+              1.744
+            ],
+            "triangles": [
+              2964,
+              18808
+            ],
+            "calls": [
+              1,
+              6
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "rotation",
+            "pixels": [
+              1238,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              143.995,
+              144.0
+            ],
+            "p95": [
+              7.3,
+              7.2
+            ],
+            "p99": [
+              7.6,
+              7.7
+            ],
+            "cpuSubmitMs": [
+              0.134,
+              0.523
+            ],
+            "gpuMs": [
+              1.69,
+              1.972
+            ],
+            "triangles": [
+              5928,
+              37616
+            ],
+            "calls": [
+              2,
+              12
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "fullscreen",
+            "pixels": [
+              1347,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144.005,
+              144
+            ],
+            "p95": [
+              7.2,
+              7.2
+            ],
+            "p99": [
+              7.5,
+              7.5
+            ],
+            "cpuSubmitMs": [
+              0.087,
+              0.508
+            ],
+            "gpuMs": [
+              1.839,
+              1.926
+            ],
+            "triangles": [
+              5928,
+              37616
+            ],
+            "calls": [
+              2,
+              12
+            ]
+          },
+          {
+            "eyes": 2,
+            "stage": "extended",
+            "pixels": [
+              1238,
+              527
+            ],
+            "matchedIdleCadence": true,
+            "avgFps": [
+              144.002,
+              143.635
+            ],
+            "p95": [
+              7.3,
+              7.2
+            ],
+            "p99": [
+              7.5,
+              7.7
+            ],
+            "cpuSubmitMs": [
+              0.104,
+              0.413
+            ],
+            "gpuMs": [
+              1.693,
+              1.674
+            ],
+            "triangles": [
+              5928,
+              37616
+            ],
+            "calls": [
+              2,
+              12
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "directionalViews": {
+    "build": "QI321chBs7eEAqAwgeePT",
+    "browser": "160.0.8195.19",
+    "dpr": 1,
+    "rows": [
+      {
+        "fixture": "cricket",
+        "path": "/studio?backend=webgl&revision=wankhede-study-v1&seat=2-0-3&pin=2-0-2&compare=1",
+        "poses": [
+          {
+            "pose": "side",
+            "keysFromReset": 13,
+            "eyes": [
+              {
+                "label": "2-0-3",
+                "anchor": [
+                  70.68016594407054,
+                  4,
+                  15.505854331214158
+                ],
+                "fov": 53,
+                "aspect": 0.7418111753371869
+              },
+              {
+                "label": "2-0-2",
+                "anchor": [
+                  69.91691491922,
+                  4,
+                  17.828031820802753
+                ],
+                "fov": 53,
+                "aspect": 0.7418111753371869
+              }
+            ],
+            "sha256": "785523479de22c4e873fc87b1d3856e562e711026caf6ac65762a2c7dbdea5fa"
+          },
+          {
+            "pose": "rear",
+            "keysFromReset": 26,
+            "eyes": [
+              {
+                "label": "2-0-3",
+                "anchor": [
+                  70.68016594407054,
+                  4,
+                  15.505854331214158
+                ],
+                "fov": 53,
+                "aspect": 0.7418111753371869
+              },
+              {
+                "label": "2-0-2",
+                "anchor": [
+                  69.91691491922,
+                  4,
+                  17.828031820802753
+                ],
+                "fov": 53,
+                "aspect": 0.7418111753371869
+              }
+            ],
+            "sha256": "37ceec5ef8baf739f0e1ae1c8da8455d327dee004f783c7d735a277130c90bc1"
+          }
+        ],
+        "forward": "77ce3fc0a8539d4117fc668dc097ac7a72bc1a9243359c5c1d8ae93e0bb1a6b0"
+      },
+      {
+        "fixture": "movies",
+        "path": "/movies/shows/dock-0-0?city=Mumbai&screening=dock-0-0.auditorium-v1&seats=B4%2CD5&view=D5&pin=B4",
+        "poses": [
+          {
+            "pose": "side",
+            "keysFromReset": 13,
+            "eyes": [
+              {
+                "label": "D5",
+                "anchor": [
+                  -0.98,
+                  1.81,
+                  9.75
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              },
+              {
+                "label": "B4",
+                "anchor": [
+                  -1.84,
+                  1.3699999999999999,
+                  6.449999999999999
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              }
+            ],
+            "sha256": "d535f76b6dfea58e230d6c43f454612cf94031e094a8bc7ec6d54649ff22fc55"
+          },
+          {
+            "pose": "rear",
+            "keysFromReset": 26,
+            "eyes": [
+              {
+                "label": "D5",
+                "anchor": [
+                  -0.98,
+                  1.81,
+                  9.75
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              },
+              {
+                "label": "B4",
+                "anchor": [
+                  -1.84,
+                  1.3699999999999999,
+                  6.449999999999999
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              }
+            ],
+            "sha256": "39c506fcd613a81b965f10487acefc26ac96dc99cfb6d1502af06cb148cd21a6"
+          }
+        ],
+        "forward": "d50d85482eb05e1fbfca360be750d08c28b7f6d3e27f9e3c03689e16289bf5b4"
+      },
+      {
+        "fixture": "airlines",
+        "path": "/airlines/CD401/cabin?from=BOM&to=DXB&trip=one-way&date=2027-01-10&returnDate=2027-01-12&passengers=1&cabin=First&stops=direct&carrier=&aircraft=&amenity=&departure=&arrival=&price=&duration=&sort=departure&rev=v1-g4qy4g&view=1B&pinSegment=CD401-2027-01-10-0&pins=1A%2C1B",
+        "poses": [
+          {
+            "pose": "side",
+            "keysFromReset": 13,
+            "eyes": [
+              {
+                "label": "1A",
+                "anchor": [
+                  0,
+                  1.16,
+                  0
+                ],
+                "fov": 65,
+                "aspect": 1.096774193548387
+              },
+              {
+                "label": "1B",
+                "anchor": [
+                  1.36,
+                  1.16,
+                  0
+                ],
+                "fov": 65,
+                "aspect": 1.096774193548387
+              }
+            ],
+            "sha256": "db463ef12476796cfd3c5a17ffc4fa7e55cb90e6ea1046c5deffcdeab59b37db"
+          },
+          {
+            "pose": "rear",
+            "keysFromReset": 26,
+            "eyes": [
+              {
+                "label": "1A",
+                "anchor": [
+                  0,
+                  1.16,
+                  0
+                ],
+                "fov": 65,
+                "aspect": 1.096774193548387
+              },
+              {
+                "label": "1B",
+                "anchor": [
+                  1.36,
+                  1.16,
+                  0
+                ],
+                "fov": 65,
+                "aspect": 1.096774193548387
+              }
+            ],
+            "sha256": "3db3874697bb8b61f96d3556cb3d292cd73d4c5990316f210599a56afb628ec3"
+          }
+        ],
+        "forward": "f5442bec8ffaa00c4455395cda0daf33495287b14e8db3f97223586541079a89"
+      },
+      {
+        "fixture": "cruises",
+        "path": "/cruises/konkan?guests=4&package=Standard&preference=quiet+family+open+horizon&rev=b39181540a8004cc19f9&deck=Promenade&view=402&pins=401%2C402",
+        "poses": [
+          {
+            "pose": "side",
+            "keysFromReset": 13,
+            "eyes": [
+              {
+                "label": "Balcony cabin 401",
+                "anchor": [
+                  0.95,
+                  5.16,
+                  0.5
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              },
+              {
+                "label": "Suite 402",
+                "anchor": [
+                  12.95,
+                  5.16,
+                  0.5
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              }
+            ],
+            "sha256": "2b29bcbb6b565c0cc01bdd855077de5293991c373d181830f38838a6ded4c8e0"
+          },
+          {
+            "pose": "rear",
+            "keysFromReset": 26,
+            "eyes": [
+              {
+                "label": "Balcony cabin 401",
+                "anchor": [
+                  0.95,
+                  5.16,
+                  0.5
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              },
+              {
+                "label": "Suite 402",
+                "anchor": [
+                  12.95,
+                  5.16,
+                  0.5
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              }
+            ],
+            "sha256": "9ce342b8c7b727cf72a44fc227121d57d228e6334b71ac6c006c57f61acf34de"
+          }
+        ],
+        "forward": "56043a72cb3b277eaaa240f2a8c36e9b7e1c0da6aca6c8204674304a1916c25a"
+      },
+      {
+        "fixture": "yachts",
+        "path": "/yachts/lagoon?guests=4&package=Hosted+dining&preference=quiet+family+open+horizon&rev=96fed15dd702551d737e&deck=Sun+deck&view=V2&pins=V1%2CV2",
+        "poses": [
+          {
+            "pose": "side",
+            "keysFromReset": 13,
+            "eyes": [
+              {
+                "label": "Outdoor bow seats V1",
+                "anchor": [
+                  0.95,
+                  5.16,
+                  0.5
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              },
+              {
+                "label": "Viewing area V2",
+                "anchor": [
+                  12.35,
+                  5.88,
+                  -2.5
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              }
+            ],
+            "sha256": "f55c39946b30a091901835445557261b15cec7d6d122b9c8dcf308188739d179"
+          },
+          {
+            "pose": "rear",
+            "keysFromReset": 26,
+            "eyes": [
+              {
+                "label": "Outdoor bow seats V1",
+                "anchor": [
+                  0.95,
+                  5.16,
+                  0.5
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              },
+              {
+                "label": "Viewing area V2",
+                "anchor": [
+                  12.35,
+                  5.88,
+                  -2.5
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              }
+            ],
+            "sha256": "4dbcc55fdf93f7abfaddd04d00eaef32bee96245e2b2d2fe1595e336021f9fd1"
+          }
+        ],
+        "forward": "b0a0abcb0c00ad3cdba9029bbcfa4d586352b7f00de011b40365ea8a6b0b6132"
+      },
+      {
+        "fixture": "buses",
+        "path": "/buses/moon/interior?from=Mumbai&to=Goa&date=2026-12-19&pickup=Mumbai+Central&drop=Goa+Junction&revision=f8a48cdd333aab6b&deck=1&level=1&view=D1-A4U&pin=D1-A1U",
+        "poses": [
+          {
+            "pose": "side",
+            "keysFromReset": 13,
+            "eyes": [
+              {
+                "label": "D1-A4U",
+                "anchor": [
+                  2.16,
+                  1.78,
+                  2
+                ],
+                "fov": 65,
+                "aspect": 1.1309297912713472
+              },
+              {
+                "label": "D1-A1U",
+                "anchor": [
+                  0,
+                  1.78,
+                  2
+                ],
+                "fov": 65,
+                "aspect": 1.1309297912713472
+              }
+            ],
+            "sha256": "6b26e6ef87e3e02ee31899c985a5f90ecd2f379fb972334c3dd5959e6c0b5fa2"
+          },
+          {
+            "pose": "rear",
+            "keysFromReset": 26,
+            "eyes": [
+              {
+                "label": "D1-A4U",
+                "anchor": [
+                  2.16,
+                  1.78,
+                  2
+                ],
+                "fov": 65,
+                "aspect": 1.1309297912713472
+              },
+              {
+                "label": "D1-A1U",
+                "anchor": [
+                  0,
+                  1.78,
+                  2
+                ],
+                "fov": 65,
+                "aspect": 1.1309297912713472
+              }
+            ],
+            "sha256": "fb88abf606e37355dd33209a7d02c76dc7c70fecb3a804330faa1113a0f8a938"
+          }
+        ],
+        "forward": "8287a7029b559b4d1f16916e79561c1dd335f3f0c887a5afbf520d4ec4fade1d"
+      },
+      {
+        "fixture": "railways",
+        "path": "/railways/ghat/coach?date=2026-12-19&class=CC&scope=ghat.2026-12-19.CC.v1&party=1&pref=Balanced&budget=3000&access=Any&view=CC-2&pin=CC-1",
+        "poses": [
+          {
+            "pose": "side",
+            "keysFromReset": 13,
+            "eyes": [
+              {
+                "label": "CC-2",
+                "anchor": [
+                  1.52,
+                  1.16,
+                  2.05
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              },
+              {
+                "label": "CC-1",
+                "anchor": [
+                  0.76,
+                  1.16,
+                  2.05
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              }
+            ],
+            "sha256": "bf87744f3678d312e4d9c01ac933372a4974dffb74e32bae13b96321f644d87a"
+          },
+          {
+            "pose": "rear",
+            "keysFromReset": 26,
+            "eyes": [
+              {
+                "label": "CC-2",
+                "anchor": [
+                  1.52,
+                  1.16,
+                  2.05
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              },
+              {
+                "label": "CC-1",
+                "anchor": [
+                  0.76,
+                  1.16,
+                  2.05
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              }
+            ],
+            "sha256": "20de669e9b9541ed03e113eaa976812c223e070ce0504cb4899bb7616c5eba45"
+          }
+        ],
+        "forward": "2c1dd231b108fa44f02e65250a46904915a7bbc58d60dc623de4776f67cc6718"
+      },
+      {
+        "fixture": "entertainment",
+        "path": "/entertainment/afterlight/tickets?session=slot-1&scope=afterlight.Reserved.layout-1.slot-1&section=Stalls&active=A2&pick=A1%2CA2&qty=1&pin=A1",
+        "poses": [
+          {
+            "pose": "side",
+            "keysFromReset": 13,
+            "eyes": [
+              {
+                "label": "A2",
+                "anchor": [
+                  -4,
+                  1.16,
+                  5
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              },
+              {
+                "label": "A1",
+                "anchor": [
+                  -5.6000000000000005,
+                  1.16,
+                  5
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              }
+            ],
+            "sha256": "8a436089fdc09eda2ebf8fe8ae2ba1082e70f8978e1fa12ad7c65f61f1e7a442"
+          },
+          {
+            "pose": "rear",
+            "keysFromReset": 26,
+            "eyes": [
+              {
+                "label": "A2",
+                "anchor": [
+                  -4,
+                  1.16,
+                  5
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              },
+              {
+                "label": "A1",
+                "anchor": [
+                  -5.6000000000000005,
+                  1.16,
+                  5
+                ],
+                "fov": 65,
+                "aspect": 1.174573055028463
+              }
+            ],
+            "sha256": "54af90c31349995e7269fca45f14463ed6ff3240eaeecab4b615160365857d5a"
+          }
+        ],
+        "forward": "e9020202ac4d8c987cf53d62442e1db4527dceb9a591b459cab32fd482a65542"
+      }
+    ]
+  }
+}

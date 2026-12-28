@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const [reference, candidate, ...requested] = process.argv.slice(2);
@@ -7,7 +8,7 @@ assert.ok(
 );
 const load = async (path) => JSON.parse(await readFile(path, "utf8"));
 const [before, after] = await Promise.all([load(reference), load(candidate)]);
-for (const key of [
+const settings = [
   "version",
   "browser",
   "channel",
@@ -20,8 +21,51 @@ for (const key of [
   "repeats",
   "harness",
   "fixtures",
-])
+];
+for (const key of settings)
   assert.deepEqual(after[key], before[key], "Incompatible benchmark " + key);
+const geometryOption = requested.indexOf("--room-geometry");
+let geometry;
+if (geometryOption >= 0) {
+  assert.equal(
+    geometryOption,
+    requested.length - 2,
+    "Pass the geometry report last",
+  );
+  const [, path] = requested.splice(geometryOption);
+  geometry = await load(path);
+  assert.equal(
+    before.build,
+    "t9A5-DtBKizGH85Zt5o9m",
+    "Phase 4 timing reference",
+  );
+  assert.equal(
+    geometry.build,
+    "QI321chBs7eEAqAwgeePT",
+    "Reviewed room geometry",
+  );
+  assert.notEqual(geometry.build, after.build, "Use an independent candidate");
+  assert.equal(
+    createHash("sha256")
+      .update(await readFile(path))
+      .digest("hex"),
+    "4fd0db0ccdfc9b3a06f8224e6ad85326f0fcd604861d65669bc2015d4b2824ce",
+    "Reviewed room report identity",
+  );
+  assert.equal(
+    createHash("sha256")
+      .update(await readFile(reference))
+      .digest("hex"),
+    "dd74713dd732295320820ff50c49224d3b5ff43f5421a58a5dad51fe115c7cb4",
+    "Phase 4 timing report identity",
+  );
+  for (const key of settings)
+    assert.deepEqual(
+      geometry[key],
+      before[key],
+      "Incompatible geometry " + key,
+    );
+}
 const fixtures = JSON.parse(
   await readFile(new URL("./render-fixtures.json", import.meta.url)),
 );
@@ -37,7 +81,8 @@ for (const { name } of fixtures) {
         .sort((a, b) => a.rep - b.rep);
     const old = select(before),
       next = select(after);
-    for (const rows of [old, next])
+    const workload = geometry ? select(geometry) : old;
+    for (const rows of [old, next, workload])
       assert.deepEqual(
         rows.map((r) => r.rep),
         Array.from({ length: after.repeats }, (_, i) => i),
@@ -61,10 +106,21 @@ for (const { name } of fixtures) {
           "Drawing buffer changed: review fidelity and establish a new matched baseline",
         );
         if (name !== "cricket" && name !== "movies") {
-          assert.equal(b[i].calls, a[i].calls, name + " draw workload");
+          const referenceWork = workload[i][stage];
+          assert.equal(referenceWork.gpu, b[i].gpu, name + " geometry adapter");
+          assert.deepEqual(
+            referenceWork.pixels,
+            b[i].pixels,
+            name + " geometry viewport",
+          );
+          assert.equal(
+            b[i].calls,
+            referenceWork.calls,
+            name + " draw workload",
+          );
           assert.equal(
             b[i].triangles,
-            a[i].triangles,
+            referenceWork.triangles,
             name + " triangle workload",
           );
         }

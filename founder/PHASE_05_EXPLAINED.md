@@ -36,3 +36,7 @@ In the recovered Cruise test the browser changed shape while the camera was movi
 ### 28 December · Why the second comparison matters
 
 The Cricket trial samples the edge of each chair four times while drawing the scene. The final step puts that finished image on the screen. Doing the edge work just once preserved the exact seat pictures in the browser test. One timing comparison passed. In the other, turning from one seat doubled the gap at the slow end of the measurements from 7.5 to 13.9 milliseconds. Ask reviewers to turn towards the same landmark from both seats so their observations can be tied to a repeatable movement. [Results](../docs/design/PHASE_05_ACCEPTANCE.md#presentation-recovery-at-144-hz)
+
+### What the published stadium model proves
+
+Starting from the exact files prepared for publication, the exporter rebuilt the same stadium file and all 1,152 named seat positions. Someone checking the model later can verify both fingerprints. The side and rear pictures also show why a forward picture alone gives an incomplete impression. In the airline cabin, one turned view faces a nearby partition. Ask a reviewer to identify the seat and the direction they faced before comparing that view with a measured cabin. [Model and picture evidence](../docs/design/PHASE_05_ACCEPTANCE.md#final-closure-recovery--28-december-2026)

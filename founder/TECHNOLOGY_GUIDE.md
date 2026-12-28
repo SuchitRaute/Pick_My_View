@@ -109,3 +109,5 @@ A display-presentation trace records when the compositor presents a frame. The P
 A p95 frame interval tells you how long 95% of the gaps between submitted frames were, or less. In the recovered two-seat Cricket fullscreen trials, the median p95 was 20.95 ms. The slower 1% tail started at a median p99 of 27.40 ms. [Timing table](../docs/design/PHASE_05_ACCEPTANCE.md#recovery-of-the-four-144-hz-trials)
 
 28 December · Multisampling smooths an edge by combining several samples in one pixel. The presentation trial keeps four samples in the stadium scene before displaying the finished image. [Paired results](../docs/design/PHASE_05_ACCEPTANCE.md#presentation-recovery-at-144-hz)
+
+A geometry reference records the shapes a camera should draw. A timing reference records how quickly the camera must draw its view. Phase 5 uses the reviewed room models for the first comparison and the Phase 4 build for the second. [Founder decision](../docs/prompts/2026-12-28-phase-5-final-closure.md)

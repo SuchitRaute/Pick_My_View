@@ -103,3 +103,9 @@ Reuse the platform database for editorial demo snapshots. A local import transac
 26 December 2026 · Associate room lamps with the authored deck or cabin. Each eye selects the sources for its space while the scene retains two reusable point lights and the same geometry buffers. The equality check includes sky, daylight and lamp attributes so moving to a seat with unchanged surroundings preserves the canvas. [Regression and fixture evidence](../design/PHASE_05_ACCEPTANCE.md)
 
 28 December 2026 · Keep shader-startup diagnostics and seat-switch allocation checks separate. The Cricket canvas attaches before the first presentation, so measuring a cold swap can count first-use allocations or report zero draws. The [Phase 5 production candidate](../design/PHASE_05_ACCEPTANCE.md#28-december-2026--production-candidate) waits for preparation before measuring swaps, retains the independent Phase 4 framebuffer pins and requires per-eye in-motion projection evidence.
+
+## 28 December 2026 · Independent stadium export and room comparison references
+
+The exporter imports the stadium authoring model directly so a tested asset can ship independently of a presentation experiment. The runtime keeps its eye-specific detail selection and collision handling in the viewer layer.
+
+For Airlines, Buses, Cruises, Entertainment, Railways and Yachts, use native Phase 4 timings and the reviewed QI321ch draw workload. Require identical draw calls and triangles for corresponding workloads, equal pixel dimensions and adapter, matched idle callback cadence, zero stationary draws and the existing FPS, p95 and p99 limits. Movies and Cricket retain their existing camera-dependent workload handling. The [founder decision](../prompts/2026-12-28-phase-5-final-closure.md) and [recovery register](../design/PHASE_05_ACCEPTANCE.md#final-closure-recovery--28-december-2026) identify the references.

@@ -111,3 +111,5 @@ The original stadium can now be exported twice with identical bytes and checked 
 28 December · The production journeys finished, and all eight camera recordings reached both selected seats. Cricket’s paired fullscreen view averaged fewer submissions in the matched trials. The [recovery record](../docs/design/PHASE_05_ACCEPTANCE.md#recovery-of-the-four-144-hz-trials) keeps this decision open.
 
 28 December · Recovered all four presentation trials. Eight reviewed pairs reproduced, and three timing thresholds remain open on the second comparison. The stadium sky and grass files passed their size and fingerprint checks. [Phase 5 register](../docs/design/PHASE_05_ACCEPTANCE.md#presentation-recovery-at-144-hz)
+
+28 December · Published the reproducible stadium model on main at `b86c0ae`. All seven room timing runs finished. The [closure record](../docs/design/PHASE_05_ACCEPTANCE.md#final-closure-recovery--28-december-2026) separates the slower Movies frames from changes in the amount of geometry drawn.

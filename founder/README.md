@@ -86,3 +86,5 @@ The [Phase 5 review packet](../docs/design/PHASE_05_REVIEW.md) lists the measure
 The [current Phase 5 measurements](../docs/design/PHASE_05_ACCEPTANCE.md#recovery-of-the-four-144-hz-trials) cover the eight seat journeys, the stadium model and the timing of one- and two-seat views.
 
 The [Phase 5 explanation](PHASE_05_EXPLAINED.md#28-december--why-the-second-comparison-matters) explains why the Cricket pictures passed while the timing decision stayed open.
+
+The [Phase 5 closure explanation](PHASE_05_EXPLAINED.md#what-the-published-stadium-model-proves) explains what the 1,152 anchors and the room measurements establish.
