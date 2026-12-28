@@ -104,3 +104,5 @@ Implementation evidence for the existing F01, F02, F15, N05, N06 and N07 respons
 Phase 4 exercises F03–F05 in platform mode with venue-local dates, domain filters, normalized text, stable cursor ordering and seven separate navigation targets. [Search and acceptance](../design/PHASE_04.md)
 
 The [Phase 6 register](../design/PHASE_06.md) tracks F07, F09, F10, F17–F21, IMM-07, CIN-211 and N01 for first-person inspection, accessible recovery, matched comparisons and measured rendering.
+
+The [Phase 7 checklist](../design/PHASE_07.md) extends F07, F09, F10, F17–F19, IMM-07, CIN-211, N01, N08, N09 and N12 to full-turn, optional orientation, digital ambience and seated stereo. Physical headset, mobile and presentation qualification require device evidence.

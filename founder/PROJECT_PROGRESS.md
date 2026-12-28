@@ -123,3 +123,5 @@ The founder authorized Phase 6 from published Phase 5 main at `7184918`. The act
 29 December · The recovered build passed the camera, cinematic entry, eight-fixture and visibility checks for milestones 6.2–6.5. The production journeys also passed. The [Phase 6 register](../docs/design/PHASE_06.md) tracks the native performance decision separately.
 
 29 December · Phase 6 reached **6/6 local milestones** on build `M4SNotNguwPo3PEv-b_9E`. All seven room fixtures passed their first matched timing pair. Cricket passed its reverse-order comparison. The original failures and the archived 8.4 ms Cricket p99 remain visible. Phase 7 awaits founder authorization. [Local acceptance and fixture table](../docs/design/PHASE_06.md#local-acceptance-on-29-december-2026)
+
+29 December · The founder authorized [Phase 7](PHASE_07_EXPLAINED.md) after the six local Phase 6 decisions. The compatibility and storage review passed. The active roadmap ends at Phase 11, India launch. Phase 12 stays deferred.

@@ -1,0 +1,734 @@
+# PICKMYVIEW — PHASE 7 MASTER DEVELOPMENT PROMPT
+
+## IMMERSIVE 360°, 4D-STYLE EXPERIENCE AND VIRTUAL REALITY
+
+The founder hereby authorizes Phase 7 development following the successful completion and publication of Phase 6's local implementation milestone.
+
+Repository: https://github.com/SuchitRaute/Pick_My_View
+
+Target branch: main
+
+Continue the existing project. Do not restart previous phases, unnecessarily rebuild validated systems or discard existing implementation.
+
+## 1. Verify the Phase 6 Handover
+
+Latest published commit:
+
+`561e58a84c472b8779e7600524ff3ad405ad29cd`
+
+Accepted production build:
+
+`M4SNotNguwPo3PEv-b_9E`
+
+Latest reported achievements:
+
+- All six Phase 6 local milestones passed.
+- All eight representative fixtures across seven domains passed local validation.
+- 88/88 regression tests passed.
+- 22/22 PostgreSQL integration tests carried forward with matching inputs.
+- Both TypeScript checks, ESLint and formatting passed.
+- All 285 candidate inputs matched the published production source.
+- All 16 reviewed framebuffer images matched.
+- All 32 accepted one-eye and two-eye timing cases passed.
+- All 2,304 camera and ordered draw-command replay steps matched.
+- All 48 candidate idle windows recorded zero frame submissions.
+- Independent eye anchors, matched lenses, cinematic arrivals, interruption, reset and reduced motion were verified.
+- Cinema screen-coverage and modeled sightline improvements were validated.
+- Inclusive project storage: 23.329 GB.
+- Remaining headroom below the 43 GB working target: 19.671 GB.
+- Controllable project writes, browser binaries and browser profiles used D:.
+- Local main, origin/main and live GitHub main matched.
+- Working tree was clean.
+
+Before implementation:
+
+- Verify current Git status and commit identities.
+- Read AGENTS.md, PROJECT_CONTEXT.md, DEVELOPMENT_ROADMAP.md, PHASE_05.md, PHASE_06.md and founder progress records.
+- Retrieve the original Phase 7 requirements.
+- Verify the Phase 6 acceptance evidence.
+- Establish a single consolidated Phase 7 acceptance checklist.
+- Measure current inclusive storage.
+- Preserve all previously validated functionality and evidence.
+
+Do not repeat successful unchanged Phase 5 or Phase 6 tests without a technical reason.
+
+## 2. Permanent Updated Roadmap — 11 Active Phases
+
+Maintain the founder-approved roadmap:
+
+1. Research, Planning and System Architecture.
+2. Premium UI/UX and Frontend Development.
+3. Backend, Database and Authentication.
+4. Advanced Discovery, Search and Filtering.
+5. Advanced 3D Venue and Vehicle Modelling.
+6. Realistic First-Person Seat Experience.
+7. Immersive 360°, 4D-Style Experience and Virtual Reality.
+8. Authorized Booking Integrations.
+9. AI/ML and Intelligent Recommendation System.
+10. Cybersecurity, Performance and Quality Assurance.
+11. Production Deployment and India Launch.
+
+Phase 11 is the final active development phase.
+
+Phase 12 — Global Expansion and Enterprise Scaling — remains officially deferred.
+
+Do not initiate international expansion, global enterprise commercialization or additional domains without explicit founder authorization.
+
+Preserve this decision in:
+
+- AGENTS.md.
+- docs/PROJECT_CONTEXT.md.
+- docs/roadmap/DEVELOPMENT_ROADMAP.md.
+- founder/PROJECT_PROGRESS.md.
+- Relevant technical specifications and future handover records.
+
+## 3. Phase 7 Primary Objective
+
+Transform PickMyView's validated first-person seat-view foundation into a complete interactive immersive experience.
+
+Users must be able to:
+
+- Select a seat.
+- Enter its realistic first-person perspective.
+- Look naturally in every direction.
+- Explore the surrounding environment.
+- Compare different seating positions.
+- Experience the environment in fullscreen.
+- Use mobile orientation controls where supported.
+- Enter an immersive VR session on supported headsets.
+- Exit immersive mode and return to the same selected seat.
+
+The experience should make users feel physically present in their selected environment.
+
+Preserve genuine interactive 3D rendering rather than replacing environments with static panoramic images.
+
+## 4. Permanent Seven-Domain Scope Freeze
+
+Maintain exactly these seven approved domains:
+
+1. Cricket.
+2. Movies.
+3. Entertainment.
+4. Railways.
+5. Buses.
+6. Airlines.
+7. Cruises & Yachts.
+
+Cruises and Yachts may remain separate validation fixtures within the same approved domain.
+
+Do not introduce Football/FIFA, Basketball, Baseball, Badminton, Motorsport or other domains.
+
+Maintain Cricket as the visible category label while preserving existing routes and saved selections.
+
+Preserve the approved Cricket venues:
+
+- Wankhede Stadium.
+- Eden Gardens.
+- Narendra Modi Stadium.
+
+Cricket-level first-person immersion remains the minimum experience standard for every approved domain.
+
+## 5. Complete Interactive 360-Degree Viewing
+
+Implement complete panoramic exploration around the selected seat using the existing real-time 3D renderer.
+
+Requirements:
+
+- Full horizontal 360-degree head rotation.
+- Natural upward and downward viewing.
+- Smooth mouse and touch controls.
+- Accurate seated camera anchors.
+- Realistic field of view.
+- Stable camera orientation.
+- Reliable camera reset and recentering.
+- Immersive fullscreen viewing.
+- Natural visibility of nearby seats and surroundings.
+- No camera clipping through walls, floors, ceilings or geometry.
+- Stable behavior during rapid input and seat switching.
+- No artificial image stretching or distorted perspectives.
+
+Preserve the selected seat's physical position while allowing natural head rotation.
+
+Ensure the transition across the full horizontal rotation boundary is seamless.
+
+Do not enable unrestricted physical movement through geometry merely to advertise 360-degree support.
+
+## 6. Mobile Motion and Gyroscope Controls
+
+Implement optional device-orientation-based viewing on compatible mobile devices.
+
+Support:
+
+- Natural horizontal and vertical look movement.
+- Device orientation and gyroscope controls.
+- Portrait and landscape layouts.
+- Permission requests triggered by explicit user interaction.
+- Sensor calibration and recentering.
+- Reliable orientation changes.
+- Touch-control fallback.
+- Clear unsupported-device behavior.
+- Recovery from denied permissions.
+- Safe suspension when the page becomes hidden.
+
+Never force motion controls on users.
+
+Preserve user privacy and do not collect unnecessary sensor data.
+
+Validate behavior on actual supported devices where available.
+
+Use simulated device-orientation tests for local coverage, but never misrepresent simulation as physical-device qualification.
+
+## 7. WebXR and Virtual Reality Integration
+
+Implement a standards-based WebXR immersive experience using the existing renderer and validated architecture where technically appropriate.
+
+Verify actual browser, renderer and WebXR compatibility before selecting dependencies.
+
+Support:
+
+- WebXR capability detection.
+- Explicit Enter VR controls.
+- Supported immersive-vr sessions.
+- Native stereoscopic headset rendering.
+- Natural head tracking.
+- Runtime-compatible positional tracking where supported.
+- Correct per-eye projection matrices.
+- Runtime eye separation and headset field of view.
+- Stable seated reference spaces.
+- Recenter functionality.
+- Reliable exit from VR.
+- Session start, end and interruption handling.
+- Visibility and focus handling.
+- Context-loss recovery.
+- Controller input where supported.
+- Gaze-based accessible alternatives where appropriate.
+
+Maintain the selected seat and comparison state before, during and after immersive sessions.
+
+Use secure browser contexts for WebXR functionality.
+
+Do not require VR hardware for ordinary PickMyView functionality.
+
+If the browser or device does not support immersive WebXR, provide the complete interactive non-VR experience as a fallback.
+
+Do not unnecessarily replace the entire existing rendering architecture simply to introduce WebXR.
+
+## 8. VR Comfort and Safety
+
+Prioritize physically believable seated exploration and user comfort.
+
+- Avoid forced camera movement while users are wearing a headset.
+- Do not override native head-tracking poses.
+- Avoid unnecessary artificial camera acceleration or rotation.
+- Use stationary seated viewpoints as the default.
+- Support comfortable seat changes through appropriately designed fades or repositioning.
+- Preserve reduced-motion settings in applicable modes.
+- Provide clear recenter and exit controls.
+- Avoid visual clipping near the eyes.
+- Prevent abrupt viewpoint changes.
+- Respect the headset runtime's presentation requirements.
+
+Preserve beautiful cinematic transitions in normal desktop and mobile viewing.
+
+Use VR-specific comfort transitions rather than automatically replaying long cinematic camera flights inside the headset.
+
+Never claim complete motion-sickness prevention.
+
+## 9. 4D-Style Immersive Experience
+
+Implement believable optional environmental effects that enhance presence without compromising safety, performance or visual fidelity.
+
+Where appropriate, consider:
+
+- Natural environmental movement.
+- Subtle atmospheric effects.
+- Realistic lighting changes.
+- Authorized ambient spatial sound.
+- Believable water movement.
+- Exterior scenery movement.
+- Subtle vehicle-environment simulation.
+
+Domain-specific examples:
+
+- Cricket: realistic stadium atmosphere and environmental lighting.
+- Movies: believable auditorium and screen ambience.
+- Entertainment: realistic venue and stage atmosphere.
+- Railways: appropriate exterior scenery and environmental movement.
+- Buses: believable roadside surroundings.
+- Airlines: realistic exterior sky and cabin atmosphere.
+- Cruises & Yachts: natural ocean surroundings and environmental movement.
+
+Keep effects optional and appropriate to each environment.
+
+Do not reproduce copyrighted entertainment content or use unauthorized assets.
+
+Clearly describe these capabilities as 4D-style digital immersion. Do not claim physical motion, force feedback, scent, temperature or other hardware effects unless such hardware is genuinely supported and verified.
+
+Avoid forced simulated shaking or motion inside VR sessions.
+
+## 10. Preserve Maximum Photorealistic Quality
+
+Phase 7 must preserve and improve the visual quality achieved in Phases 5 and 6.
+
+Maintain:
+
+- Realistic 3D geometry.
+- Accurate physical proportions.
+- High-quality PBR materials.
+- Realistic textures.
+- Believable lighting, shadows and reflections.
+- Detailed seats and furnishings.
+- Accurate environmental surroundings.
+- Natural depth and perspective.
+- Existing validated eye positions.
+- Accurate visibility and obstruction representation.
+
+Ensure that looking in additional directions does not reveal unfinished geometry, missing surfaces, broken objects or visually inconsistent scenery.
+
+Improve only genuinely necessary missing details.
+
+Do not turn Phase 7 into an unnecessary complete asset reconstruction project.
+
+Use appropriately licensed assets and rights-cleared references.
+
+Do not claim independently verified real-world accuracy for representative geometry.
+
+## 11. Preserve Phase 6 First-Person Experience
+
+Do not regress:
+
+- Accurate seat-specific eye positions.
+- Matched comparison lenses.
+- Cinematic collision-safe seat entry.
+- Head-look controls.
+- Lens-aware drag sensitivity.
+- Camera interruption and reselection.
+- Camera reset.
+- Reduced-motion alternatives.
+- Modeled sightline and obstruction analysis.
+- Cinema screen-coverage scoring.
+- Comfort and visibility provenance.
+- Side-by-side comparisons.
+
+Entering or leaving 360-degree or VR modes must not lose the selected seat, user preferences or relevant comparison state.
+
+Maintain existing canvas retention and efficient seat-switching behavior wherever compatible with the immersive session lifecycle.
+
+## 12. Maximum FPS — Permanent Non-Negotiable Requirement
+
+Target the highest sustainable FPS supported by available hardware.
+
+Preserve the accepted Phase 6 native-resolution matched benchmark:
+
+| Fixture | FPS | p95 | p99 |
+|---|---:|---:|---:|
+| Cricket | 137.98 | 7.6 ms | 14.0 ms |
+| Movies | 143.67 | 7.1 ms | 7.4 ms |
+| Entertainment | 144.00 | 7.1 ms | 7.5 ms |
+| Railways | 144.00 | 7.2 ms | 7.6 ms |
+| Buses | 144.00 | 7.1 ms | 7.4 ms |
+| Airlines | 144.00 | 7.1 ms | 7.6 ms |
+| Cruises | 143.67 | 7.2 ms | 7.6 ms |
+| Yachts | 144.00 | 7.1 ms | 7.5 ms |
+
+These results represent browser frame submissions for two occupied eyes in fullscreen at native DPR 1 on the tested 144 Hz Intel WebGL2 configuration.
+
+Preserve both the original and counterbalanced Cricket benchmark records.
+
+The archived Phase 5 Cricket p99 of 8.4 ms remains better than the Phase 6 result of 14.0 ms. Retain this as an open performance improvement opportunity. Investigate it when relevant to Phase 7 performance without unnecessarily reopening accepted Phase 6 work.
+
+Mandatory performance requirements:
+
+- Target 240 FPS or higher on capable desktop hardware.
+- Never introduce an artificial 60 FPS cap.
+- Preserve native-resolution desktop rendering.
+- Do not silently reduce textures, geometry, materials or lighting to inflate FPS.
+- Preserve previous shader, framebuffer and rendering optimizations.
+- Minimize draw calls and redundant GPU workloads.
+- Reuse geometry, materials and textures.
+- Prevent unnecessary memory allocations.
+- Avoid unnecessary canvas recreation.
+- Prevent memory leaks and startup stalls.
+- Preserve efficient asset loading.
+- Maintain smooth camera movement and seat switching.
+- Measure actual FPS, p95, p99, CPU/GPU workloads and frame consistency.
+
+For VR:
+
+- Follow the headset's native supported refresh rate and WebXR session presentation clock.
+- Use runtime-provided XR frame scheduling.
+- Preserve required stereo rendering and tracking updates.
+- Do not apply desktop idle-submission constraints to mandatory headset compositor frames.
+- Preserve zero unnecessary idle submissions in comparable non-XR modes.
+- Distinguish native headset presentation, browser submissions, dropped frames and reprojection.
+- Do not silently lower XR resolution or visual fidelity to manufacture passing results.
+- Do not claim physical 240 Hz qualification unless verified on appropriate hardware.
+
+Preserve the founder-approved Phase 5 timing and geometry reference methodology, exact Bus replay comparisons and Phase 6 matched-heading benchmark methodology.
+
+Do not weaken existing acceptance thresholds.
+
+Restore original Windows refresh settings after testing.
+
+## 13. D-Drive-Only Storage — Highest Permanent Priority
+
+Absolute inclusive local project storage maximum: 48 GB.
+
+Normal operating target: 43 GB.
+
+Mandatory reserve: 5 GB.
+
+Last validated inclusive usage: 23.329 GB.
+
+All project-related data must remain on D:, including:
+
+- Source code.
+- Dependencies.
+- Git repositories and history.
+- 3D assets and textures.
+- VR and WebXR dependencies.
+- AI models and datasets.
+- Browser binaries and browser profiles.
+- Package caches.
+- Production builds.
+- Temporary files.
+- Test outputs.
+- Logs.
+- Screenshots and recordings.
+- Verification artifacts.
+- Backups.
+
+Mandatory controls:
+
+- Run inclusive storage preflight before development.
+- Account for historical project-related caches.
+- Calculate projected peak usage before major operations.
+- Verify storage after every meaningful milestone.
+- Reuse existing assets, dependencies and builds.
+- Avoid unnecessary duplicate repositories and artifacts.
+- Use validated lossless or fidelity-preserving asset optimization.
+- Remove only confirmed disposable project-generated artifacts when necessary.
+- Never delete unrelated user files.
+- Never exceed 48 GB.
+- Never sacrifice visual quality, FPS, functionality or development scope to meet storage requirements.
+- Never intentionally write project data to C:.
+- Report unavoidable C-drive writes and obtain founder authorization.
+
+Do not install large VR SDKs, unnecessary assets or unrelated development dependencies.
+
+Do not purchase hardware or cloud resources without explicit approval.
+
+If actual D-drive access is unavailable, disclose that limitation rather than falsely claiming storage compliance.
+
+## 14. Preserve Both Approved UI/UX Themes
+
+Maintain:
+
+Electric Ocean:
+
+- Ocean Blue and Tangerine.
+- Light discovery, search and booking interfaces.
+
+Cinematic Dark:
+
+- Premium immersive 3D environment.
+- Seat previews, comparisons and VR-related interfaces.
+
+Add appropriate immersive controls for:
+
+- 360-degree viewing.
+- Fullscreen.
+- Mobile orientation.
+- VR entry and exit.
+- Recenter and reset.
+- Comfort-related preferences.
+
+Avoid cluttering the existing interface.
+
+Preserve accessibility, keyboard navigation, responsiveness and desktop, mobile and landscape compatibility.
+
+Provide clear status information for unsupported capabilities and permission issues.
+
+Do not unnecessarily redesign validated UI components.
+
+## 15. Preserve Existing Product Functionality and Architecture
+
+Maintain:
+
+- Next.js App Router.
+- Strict TypeScript.
+- Existing Three.js and rendering architecture.
+- Validated 3D asset pipeline.
+- PostgreSQL and backend infrastructure.
+- Authentication and user profiles.
+- Search, filters and favorites.
+- User preferences and saved selections.
+- Natural-language seat recommendations.
+- Preference-based ranking and explanations.
+- Visibility and obstruction scoring.
+- Group and family seating.
+- Seat comparisons.
+- Provider handoff and return-state recovery.
+- Existing accessibility controls.
+- Existing application and JavaScript bundle budgets.
+- Security and testing infrastructure.
+
+Load immersive-specific code lazily where appropriate so ordinary discovery and booking routes do not become unnecessarily heavy.
+
+Do not replace working architecture without demonstrated technical justification.
+
+## 16. Preserve the Aggregator Business Model
+
+PickMyView remains an immersive seat discovery, visualization, comparison and intelligent recommendation aggregator.
+
+- Redirect users to authorized booking providers.
+- Do not introduce unauthorized direct ticket selling.
+- Preserve simulated handoffs until live provider integration is authorized.
+- Maintain India-first development.
+- Do not initiate global expansion or enterprise commercialization.
+
+Live authorized provider integration remains assigned to Phase 8.
+
+Advanced trained AI/ML remains primarily assigned to Phase 9.
+
+## 17. External Qualification and Hardware Dependencies
+
+Preserve outstanding Phase 5 external requirements:
+
+- Independent realism review.
+- Rights-cleared physical venue measurements.
+- Sustained physical 240 Hz presentation traces.
+
+Official Phase 5 external fixture acceptance remains 0/8 unless genuine new supporting evidence becomes available.
+
+Phase 7 may also require physical qualification using:
+
+- Compatible VR headsets.
+- Supported mobile devices.
+- Device orientation sensors.
+- Physical headset tracking and native presentation traces.
+
+Complete all locally achievable implementation and validation without repeatedly requesting unavailable hardware or evidence.
+
+Prepare reproducible qualification procedures.
+
+Use appropriate emulation or automated tests for local WebXR session lifecycle and interaction coverage.
+
+Clearly distinguish:
+
+1. Implementation completion.
+2. Automated and local validation.
+3. Simulated WebXR validation.
+4. Physical headset qualification.
+5. External realism and device qualification.
+6. Official final acceptance.
+
+Never claim physical headset compatibility merely because WebXR emulation passed.
+
+Never fabricate qualification results or weaken acceptance requirements.
+
+## 18. Accelerated Phase 7 Development Strategy
+
+Use the improved execution strategy from Phase 6.
+
+- Establish a single consolidated checklist.
+- Audit and reuse existing validated functionality.
+- Implement a common immersive architecture across all domains.
+- Avoid implementing duplicate VR systems for every domain.
+- Batch related improvements.
+- Use targeted tests during development.
+- Consolidate production builds and expensive validation.
+- Reuse valid existing benchmark evidence where applicable.
+- Avoid repeated audits of unchanged components.
+- Profile before optimizing.
+- Avoid unnecessary installations and duplicate assets.
+- Do not repeatedly poll long-running background tasks.
+- Execute independent tasks concurrently where safe.
+- Avoid competing workloads during performance measurements.
+- Time-box unproductive experiments.
+- Keep reporting concise.
+- Make reasonable implementation decisions autonomously within approved requirements.
+
+Never compromise photorealism, FPS, functionality, immersion, storage or validation for speed.
+
+## 19. Proposed Phase 7 Execution Milestones
+
+Use the original Phase 7 specification as the authoritative requirements source.
+
+Organize implementation into the following execution milestones, adjusting internal dependencies where justified.
+
+### Milestone 7.1 — Architecture and Compatibility
+
+- Verify Phase 6 handover.
+- Audit existing camera, renderer and asset systems.
+- Verify WebXR compatibility.
+- Establish performance and storage baselines.
+- Define the acceptance checklist.
+
+### Milestone 7.2 — Complete 360-Degree Immersion
+
+- Implement complete interactive head-look.
+- Validate full environmental viewing.
+- Improve fullscreen immersion.
+- Preserve seat anchors and camera safety.
+- Validate coverage across every approved domain.
+
+### Milestone 7.3 — Mobile Motion Experience
+
+- Integrate optional gyroscope and orientation controls.
+- Implement permission and fallback handling.
+- Validate recentering, touch controls and responsive behavior.
+
+### Milestone 7.4 — WebXR and VR
+
+- Implement immersive session entry and exit.
+- Integrate stereo rendering and headset tracking.
+- Validate seated reference spaces, session lifecycle and controls.
+- Preserve existing seat and application state.
+
+### Milestone 7.5 — 4D-Style Environmental Immersion
+
+- Add appropriate optional environmental effects.
+- Preserve realistic visuals and user comfort.
+- Validate all eight representative fixtures.
+- Avoid unnecessary GPU workload.
+
+### Milestone 7.6 — Performance and Compatibility
+
+- Compare against Phase 6 native-resolution baselines.
+- Validate non-VR and XR-specific performance.
+- Confirm no artificial FPS caps.
+- Investigate confirmed regressions.
+- Validate accessibility and device fallback behavior.
+
+### Milestone 7.7 — Final Validation and Publication
+
+- Complete required local acceptance checks.
+- Prepare physical-device qualification procedures.
+- Verify storage compliance.
+- Update all technical and founder documentation.
+- Publish validated implementation to GitHub main.
+
+These milestones are organizational groupings, not additional major project phases.
+
+Do not duplicate implementation already present in the repository.
+
+## 20. Phase 7 Acceptance Gates
+
+Before declaring local Phase 7 completion, verify:
+
+- All seven approved domains and eight representative fixtures.
+- Seamless horizontal 360-degree exploration.
+- Natural vertical head movement.
+- Stable selected-seat anchors.
+- Accurate camera positioning and collision safety.
+- Cinematic non-VR transitions.
+- Mobile orientation permissions and fallback controls.
+- Fullscreen entry, exit and recovery.
+- WebXR support detection.
+- Immersive session lifecycle.
+- Stereo rendering and reference-space behavior.
+- Tracking, recenter and exit functionality.
+- Unsupported-device fallback.
+- State preservation across viewing modes.
+- Reduced-motion and accessible alternatives.
+- Native-resolution desktop rendering.
+- Visual fidelity and photorealistic quality.
+- Performance against the retained Phase 6 baseline.
+- Memory stability and resource cleanup.
+- No unnecessary idle draws outside XR.
+- Existing seat comparison and provider handoff journeys.
+- Complete regression suite.
+- TypeScript, ESLint and formatting.
+- Production build.
+- Applicable database and security checks.
+- D-drive-only storage compliance.
+- Mandatory technical and founder documentation.
+
+Preserve all physical-device and external qualification requirements separately when unavailable.
+
+Never invent evidence or completion percentages.
+
+## 21. Permanent GitHub Publication Policy
+
+Repository: https://github.com/SuchitRaute/Pick_My_View
+
+Branch: main
+
+- Commit and push every validated development milestone.
+- Preserve Git history and necessary recovery branches.
+- Review staged content for credentials, secrets and unintended files.
+- Never force-push or discard uncommitted founder work.
+- Preserve existing validated implementation.
+- Verify local and remote commit hashes after publication.
+- Confirm the final working-tree status.
+- Respect mandatory environment approval controls.
+- Preserve validated local work and report exact blockers if publication is prevented.
+
+Do not publish failed experiments as completed functionality.
+
+## 22. Preserve Remaining Active Phases
+
+Phase 8:
+
+- Authorized booking integrations.
+- Provider inventory and seat mapping.
+- Secure authorized handoff.
+
+Phase 9:
+
+- Advanced AI/ML and intelligent recommendation system.
+
+Phase 10:
+
+- Cybersecurity, performance and quality assurance.
+
+Phase 11:
+
+- Production deployment and India launch.
+
+Phase 12 remains deferred indefinitely.
+
+No international expansion or enterprise commercialization without explicit founder authorization.
+
+## 23. Final Phase 7 Founder Report
+
+At completion, provide:
+
+- Acceptance-based Phase 7 completion percentage.
+- Completed milestone list.
+- Results across all eight fixtures.
+- 360-degree viewing functionality.
+- Mobile motion-control results.
+- WebXR and VR implementation status.
+- Simulated versus physical headset validation.
+- 4D-style immersive effects completed.
+- Photorealistic quality status.
+- FPS, p95 and p99 comparisons against Phase 6.
+- XR-native presentation and frame-pacing evidence where available.
+- Regression test count.
+- Final inclusive storage usage.
+- D-drive-only compliance.
+- Production build identity.
+- Published GitHub commit.
+- Local and remote synchronization.
+- Exact outstanding external and physical-device qualification requirements.
+- Phase 8 readiness.
+
+Do not claim official completion of requirements that lack genuine evidence.
+
+## FINAL EXECUTION DIRECTIVE
+
+Begin Phase 7 immediately from the verified Phase 6 handover.
+
+Build the highest-quality interactive 360-degree, 4D-style and WebXR immersive seat experience across our seven approved domains.
+
+Preserve maximum photorealism, maximum achievable FPS, native-resolution quality, cinematic first-person experiences, both approved UI themes, existing AI functionality and the permanent 48 GB D-drive-only storage policy.
+
+Maintain the updated 11-phase roadmap ending with India launch.
+
+Use the accelerated execution strategy. Do not restart completed work, perform unnecessary repeated validation or sacrifice quality for speed.
+
+Complete all locally achievable Phase 7 requirements, preserve outstanding physical-device qualification dependencies and publish every validated milestone to GitHub main.
+
+Do not begin Phase 8 without explicit founder authorization.

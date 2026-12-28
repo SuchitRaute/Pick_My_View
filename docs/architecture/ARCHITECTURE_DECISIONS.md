@@ -135,3 +135,7 @@ A seated turn rotates the view around the selected eye. The room and stadium ada
 Cricket changed the direction produced by an occupied horizontal key. Use the founder-approved reference-only key reversal for Cricket, retain equal keys for the room fixtures and preserve the original comparison. Verify actual rendered directions, lenses, anchors, native targets and ordered WebGL commands in a separate untimed replay. Preserve the original FPS, p95, p99, idle, extended-run and native-resolution gates. [Decision and evidence](../design/PHASE_06.md)
 
 29 December · Retain the measured Phase 6 renderer for local handover. Reversing the Cricket trial order reproduced the camera and draw sequence and brought the two-eye fullscreen CPU submission gap down to 0.06 ms. All matched timing limits passed on reversal. The first failed pair and the archived 8.4 ms p99 remain in the [counterbalanced comparison](../design/PHASE_06.md#cricket-counterbalance-and-profiler-findings).
+
+## 29 December 2026 · Immersive rendering
+
+Use one shared control surface and an explicit WebGL2 headset session. Three.js r184’s common XR manager rejects WebGPU. Keep the flat viewer’s selected backend, native camera and render targets available for return, and give the headset runtime sole ownership of stereo pacing. [Phase 7](../design/PHASE_07.md)
