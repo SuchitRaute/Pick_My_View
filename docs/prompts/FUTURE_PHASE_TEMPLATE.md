@@ -24,3 +24,5 @@ For work after Phase 2.8, inspect the [booking phase decision](../design/PHASE_0
 When resuming after Phase 2.10, verify the [integration evidence](../design/PHASE_02_10.md) against the candidate build and lockfile. Preserve provider restoration, identity-scoped voyage links, quota-failure sign-out and shared Cricket navigation. Obtain founder authorization before Phase 2.11.
 
 After Phase 2.11, identify the published handover commit and build evidence, consult [the final frontend handover](../roadmap/PHASE_2_HANDOFF.md#phase-211-developer-handover) and the [standing authorization](2026-12-20-autonomous-execution.md), and verify the next phase has explicit founder approval. Carry forward the eight camera fixtures, clean-export identity, measured cadence and human/physical qualifications.
+
+Follow the [eleven active phases](../roadmap/DEVELOPMENT_ROADMAP.md) through India launch. Phase 12 is deferred. Use the [Phase 6 register](../design/PHASE_06.md) for the camera baseline and pending physical qualifications.

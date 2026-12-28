@@ -123,3 +123,7 @@ For Airlines, Buses, Cruises, Entertainment, Railways and Yachts, use native Pha
 The Cricket viewer prepares the occupied cameras, shaders and local surface textures before attaching the canvas. Changes to seat, comparison, camera or graphics settings request a frame. A parent render that only replaces a callback no longer submits an idle frame. The scene target retains four samples per pixel. Each eye retains its own seat and gallery instance buffers across small turns. A conservative angular margin covers geometry that can enter the view before the next visibility calculation.
 
 The founder approved a per-step Bus comparison because the number of frames spent at each heading varies between wall-clock samples. Reset the camera, send the same 24 keys to each build, and compare every ordered WebGL draw command, primitive, vertex count and instance count. Repeat three times for one and two eyes in windowed and fullscreen modes. Require the same adapter, native pixel dimensions and browser. Timing and idle checks still use the Phase 4 reference. [Founder instruction](../prompts/2026-12-28-phase-5-integrated-resume.md)
+
+## Phase 6 camera ownership and roadmap scope
+
+Keep Cricket’s stadium adapter and the shared room adapter. Both already expose immutable seat anchors and use the swept collision planner. Share control conventions and extend the existing camera and journey tests. The founder deferred Phase 12 to keep resources on the seven-domain India launch. [Decision and acceptance gates](../design/PHASE_06.md)

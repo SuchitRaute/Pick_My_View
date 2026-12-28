@@ -115,3 +115,5 @@ A geometry reference records the shapes a camera should draw. A timing reference
 **Bus camera replay.** The test turns right 12 times and left 12 times. After every turn it records the drawing instructions for that exact view. It repeats the sequence for one and two seats at two window sizes, which lets the team check that a faster frame still draws the reviewed Bus geometry. [Phase 5 fixture register](../docs/design/PHASE_05_ACCEPTANCE.md#integrated-qualification-on-28-december)
 
 Browser submissions per second count how often the app sends a frame to draw. A physical presentation trace records which frames reached the display and when. Phase 5 has local browser evidence at 144 Hz. A 240 Hz claim requires measurements from a capable display. [Measured rates](../docs/design/PHASE_05_ACCEPTANCE.md#local-implementation-closure)
+
+The eye anchor gives the modeled location of a passenger’s eyes. Field of view is the angle the camera can see from that location. Two seats can use the same lens and still show different obstructions. [Phase 6](PHASE_06_EXPLAINED.md)

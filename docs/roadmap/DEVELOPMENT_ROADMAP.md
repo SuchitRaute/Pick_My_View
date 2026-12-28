@@ -3,24 +3,25 @@ Estimates are focused developer-weeks, excluding approvals, studies and partner 
 
 | Phase | Dependency | Deliverable and exit evidence | Complexity / planning effort |
 |---|---|---|---|
-| 1 Planning | Master brief | Indexed requirements, diagrams, risks and reviewed handoff | Medium, documentation |
-| 2 Premium UI | Explicit Phase 2 approval, review of prior local prototype | Responsive discovery, list, comparison and handoff prototype. Keyboard and reduced-motion tasks pass with fixtures. | Medium, 3–5 weeks |
-| 3 Backend | Stable UI contracts | Identity, scoped admin, schema and migrations. Restore and denial fixtures pass. | High, 4–7 |
-| 4 Discovery | Catalogue and session schema | Search, cursor paging, local dates and sourced snapshots. Empty/stale/load tests pass. | Medium, 2–4 |
-| 5 Interactive models | Rights-cleared source, browser shell | Versioned Wankhede stadium assets, dual backends, adaptive streaming. Capture cold load, memory and desktop/mobile frame matrix. | High, 5–10 |
-| 6 First-person view | Stable layout IDs and anchors | Calibrated A/B views and interruption-safe camera. Validate accuracy, latency and pacing on each supported tier. | High, 3–6 |
-| 7 Immersive XR | Qualified flat viewer, headset access | Seated stereo, comfort controls and runtime fallback. Record native cadence, reprojection and soak. | High, 3–6 |
-| 8 Provider integration | Contract, allowlist and mapping | Authorized handoff, withdrawal and deduped conversion fixtures verified with partner. | High, 3–6 plus negotiation |
-| 9 AI assistance | Sourced inventory and evaluation set | Constrained ranking and explanations with fallback, factuality and budget gates. | High, 4–8 |
-| 10 Hardening | Representative build and hardware | Physical benchmarks, security/accessibility review, load, restore and regression report. | High, 3–6 |
-| 11 India launch | Rights, partner, privacy and operational sign-off | Staged limited pilot, monitoring, rollback drill and explicit launch decision. | High, 2–4 plus review |
-| 12 Global rollout within approved domains | Pilot evidence and local/operator rights | Reuse approved domain contracts for new regions, test a new currency/language and validate each venue. | High, estimate separately by domain |
+| 1 Research, Planning and System Architecture | Master brief | Indexed requirements, diagrams, risks and reviewed handoff | Medium, documentation |
+| 2 Premium UI/UX and Frontend Development | Explicit Phase 2 approval, review of prior local prototype | Responsive discovery, list, comparison and handoff prototype. Keyboard and reduced-motion tasks pass with fixtures. | Medium, 3–5 weeks |
+| 3 Backend, Database and Authentication | Stable UI contracts | Identity, scoped admin, schema and migrations. Restore and denial fixtures pass. | High, 4–7 |
+| 4 Advanced Discovery, Search and Filtering | Catalogue and session schema | Search, cursor paging, local dates and sourced snapshots. Empty/stale/load tests pass. | Medium, 2–4 |
+| 5 Advanced 3D Venue and Vehicle Modelling | Rights-cleared source, browser shell | Versioned Wankhede stadium assets, dual backends, adaptive streaming. Capture cold load, memory and desktop/mobile frame matrix. | High, 5–10 |
+| 6 Realistic First-Person Seat Experience | Stable layout IDs and anchors | Calibrated A/B views and interruption-safe camera. Validate accuracy, latency and pacing on each supported tier. | High, 3–6 |
+| 7 Immersive 360°, 4D-style Experience and Virtual Reality | Qualified flat viewer, headset access | Seated stereo, comfort controls and runtime fallback. Record native cadence, reprojection and soak. | High, 3–6 |
+| 8 Authorized Booking Integrations | Contract, allowlist and mapping | Authorized handoff, withdrawal and deduped conversion fixtures verified with partner. | High, 3–6 plus negotiation |
+| 9 AI/ML and Intelligent Recommendation System | Sourced inventory and evaluation set | Constrained ranking and explanations with fallback, factuality and budget gates. | High, 4–8 |
+| 10 Cybersecurity, Performance and Quality Assurance | Representative build and hardware | Physical benchmarks, security/accessibility review, load, restore and regression report. | High, 3–6 |
+| 11 Production Deployment and India Launch | Rights, partner, privacy and operational sign-off | Staged limited pilot, monitoring, rollback drill and explicit launch decision. | High, 2–4 plus review |
 
-Apply Phases 5–11 per venue. Wankhede leads the pilot. Eden Gardens and Narendra Modi Stadium each repeat the geometry, device and provider gates within the cricket MVP. Phase 12 extends regional and operator coverage within the seven approved domains. Trial failures change the supported tier, workload, release scope or schedule. Retain the full seven-domain roadmap.
+Phase 11 ends the active roadmap. Historical Phase 12, Global Expansion and Enterprise Scaling, is deferred. International rollout and enterprise commercialization require a new founder decision.
+
+Apply Phases 5–11 per venue. Wankhede leads the pilot. Eden Gardens and Narendra Modi Stadium each repeat the geometry, device and provider gates within the cricket MVP. Trial failures change the supported tier, workload, release scope or schedule. Retain the full seven-domain roadmap.
 
 For Phase 2 use the complete [prototype exit checklist](PHASE_2_HANDOFF.md), including screen-reader and back navigation, source labels and the 220 KiB compressed shell gate. Record actual outcomes in the [progress tracker](../../founder/PROJECT_PROGRESS.md).
 
-After the India pilot, evaluate 4D-style effects, crowds/audio and dynamic weather as separate proposals with comfort, licensing and device gates. Phase 7 owns VR qualification. Any direct booking or payment flow requires a separate commercial and operational decision.
+Phase 7 owns interactive 360°, 4D-style comfort research, mobile orientation and VR/WebXR qualification. Any direct booking or payment flow requires a separate commercial and operational decision.
 
 The [Bus phase record](../design/PHASE_02_07_04.md) covers lightweight illustrative interiors. Phase 2.7.5 Airlines requires a separate founder decision. The Phase 2 immersive exit gate and Phases 5–7 geometry, first-person and XR gates remain scheduled.
 Phase 2.7.5 Airline milestones and evidence are recorded in the [Airline handover](../design/PHASE_02_07_05.md#airline-acceptance).
@@ -54,3 +55,5 @@ The [Phase 3 backend ledger](../design/PHASE_03.md) owns the database, identity,
 23 December 2026 · Phase 5 continues with independent Cricket and Movies engineering trials. The [fullscreen decision](../design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) records the rejected seat-culling change.
 
 28 December · Phase 5 local implementation and validation closed across eight representative fixtures. Official acceptance awaits independent realism assessments, rights-cleared measurements and physical 240 Hz evidence. Phase 6 awaits founder authorization. [Decision](../design/PHASE_05_ACCEPTANCE.md#local-implementation-closure)
+
+28 December · The founder authorized the [Phase 6 first-person milestones](../design/PHASE_06.md) within the eleven active phases.

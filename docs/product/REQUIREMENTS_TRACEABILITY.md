@@ -102,3 +102,5 @@ The tables above retain the original acceptance criteria and their production ow
 Implementation evidence for the existing F01, F02, F15, N05, N06 and N07 responsibilities is available in the [Phase 3 gate register](../design/PHASE_03.md). The record distinguishes local authentication, database restoration and browser qualification from remaining production and physical-device work.
 
 Phase 4 exercises F03–F05 in platform mode with venue-local dates, domain filters, normalized text, stable cursor ordering and seven separate navigation targets. [Search and acceptance](../design/PHASE_04.md)
+
+The [Phase 6 register](../design/PHASE_06.md) tracks F07, F09, F10, F17–F21, IMM-07, CIN-211 and N01 for first-person inspection, accessible recovery, matched comparisons and measured rendering.

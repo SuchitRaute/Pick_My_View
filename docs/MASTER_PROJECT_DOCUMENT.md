@@ -145,7 +145,7 @@ On 16 December 2026 the founder froze active scope at **Cricket, Movies, Enterta
 | 2 · Fully functional platform | Modular backend, database, identity and authorization, APIs, data management and authorized provider redirection | Phases 3–4 and 8 |
 | 3 · Intelligent platform | Personalized assistance, natural-language preferences, explainable recommendations and comparisons using evaluated AI/ML | Phase 2.8 covers interfaces; Phase 9 owns AI assistance. |
 | 4 · Advanced immersive platform | Collision-safe cinematic transitions, verified photorealistic geometry, realistic first-person views, complete 360-degree experiences and VR/WebXR | Phase 2 final audit, then Phases 5–7 with device qualification |
-| 5 · Production-grade platform | Security, scalability, reliability, performance, testing, monitoring and deployment readiness | Phases 10–11, followed by Phase 12 rollout within approved domains |
+| 5 · Production-grade platform | Security, scalability, reliability, performance, testing, monitoring and deployment readiness | Phases 10–11 through India launch. Historical Phase 12 is deferred |
 
 The numbered roadmap governs dependencies. Existing Electric Ocean and Cinematic Dark themes, accessibility, the India-first provider model and D-drive storage controls apply at every level. Active rendering targets the highest sustainable display rate. The 240 FPS qualification target requires capable hardware and physical measurements. Physical-device, spoken screen-reader and 240 FPS qualification remain open. [Numbered roadmap](roadmap/DEVELOPMENT_ROADMAP.md)
 
@@ -166,3 +166,5 @@ The founder authorized the [Phase 3 backend foundation](design/PHASE_03.md) on 2
 The [Phase 3 backend record](design/PHASE_03.md) documents the PostgreSQL, identity and venue administration implementation and evidence. The seven-domain freeze and authorized-provider commercial boundary continue to govern the product.
 
 21 December 2026 · The [Phase 5 modeling register](design/PHASE_05.md) covers the eight fixtures in the seven-domain freeze.
+
+The founder authorized Phase 6 from published Phase 5 main at `7184918`. The active roadmap ends at Phase 11, Production Deployment and India Launch. Phase 12, Global Expansion and Enterprise Scaling, is deferred pending separate founder authorization. [Active roadmap](roadmap/DEVELOPMENT_ROADMAP.md)
