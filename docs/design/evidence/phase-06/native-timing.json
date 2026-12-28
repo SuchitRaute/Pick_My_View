@@ -1,0 +1,1167 @@
+{
+  "displayHz": 144,
+  "originalCricket": {
+    "reference": {
+      "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-cricket-second/report.json",
+      "sha256": "01ac6decbb6c0ebb11d6ac719a5b32fda93861163167f7fdb1ac732342c74c8b"
+    },
+    "candidate": {
+      "path": "temp/phase6-M4S-144/key-for-key-cricket/report.json",
+      "sha256": "663c860b42f1800608601f8ea5a4a7566b42b4dfb4184b26786930bd4d9214c3"
+    },
+    "verdict": {
+      "path": "temp/phase6-M4S-144/key-for-key-cricket-verdict.json",
+      "sha256": "a0a4ba5631b8568143a96c3c81371365b8e7eba81a2cedf7a31d95850cf4a008",
+      "code": 1,
+      "stdout": "{\n  \"investigate\": [\n    {\n      \"name\": \"cricket\",\n      \"eyes\": 2,\n      \"stage\": \"fullscreen\",\n      \"fps\": 142.66145467909521,\n      \"current\": 133.61015303218028,\n      \"p95\": 7.200000000000728,\n      \"tail\": 13.899999999999636,\n      \"p99\": 8.400000000000546,\n      \"candidateP99\": 14.099999999999454\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    "referenceBuild": "oI3wvZvCkh7zdbami4C7g",
+    "candidateBuild": "M4SNotNguwPo3PEv-b_9E",
+    "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9"
+  },
+  "metrics": [
+    "median browser submissions/s",
+    "median p95 ms",
+    "median p99 ms"
+  ],
+  "fixtures": {
+    "cricket": {
+      "reference": {
+        "path": "temp/phase6-M4S-144/reference-cricket/report.json",
+        "sha256": "bc2c370a2786cd33c5731ad5e1c683c945d9022352b7e351ef21328d3ffaf86e"
+      },
+      "candidate": {
+        "path": "temp/phase6-M4S-144/candidate-cricket/report.json",
+        "sha256": "3e57a15ffcf51f51691735c47e176e1aca528264db262cd3f9db50aa7ea0c935"
+      },
+      "verdict": {
+        "path": "temp/phase6-M4S-144/matched-cricket-verdict.json",
+        "sha256": "a8e607e7c3654ef13a06826d93d94513dad5c9b82456c82661b95f573d127b5e",
+        "code": 1,
+        "stdout": "{\n  \"investigate\": [\n    {\n      \"name\": \"cricket\",\n      \"eyes\": 1,\n      \"stage\": \"fullscreen\",\n      \"fps\": 143.00511209863345,\n      \"current\": 141.97696222877045,\n      \"p95\": 7.200000000000728,\n      \"tail\": 7.300000000001091,\n      \"p99\": 7.800000000000182,\n      \"candidateP99\": 13.899999999999636\n    },\n    {\n      \"name\": \"cricket\",\n      \"eyes\": 2,\n      \"stage\": \"fullscreen\",\n      \"fps\": 138.65223347031505,\n      \"current\": 119.89283322170128,\n      \"p95\": 7.799999999999272,\n      \"tail\": 14,\n      \"p99\": 14.100000000000364,\n      \"candidateP99\": 14.100000000000364\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "referenceBuild": "oI3wvZvCkh7zdbami4C7g",
+      "candidateBuild": "M4SNotNguwPo3PEv-b_9E",
+      "harness": "ae2d14cb66f72e9824d1db2c939fb84f437a41413e63aababb9fd9bce8d8d58a",
+      "historicalReference": {
+        "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-cricket-second/report.json",
+        "sha256": "01ac6decbb6c0ebb11d6ac719a5b32fda93861163167f7fdb1ac732342c74c8b"
+      },
+      "sequence": "Phase 5 horizontal inputs mirrored",
+      "matchedCameraSteps": 288,
+      "idleSubmissions": 0,
+      "cases": [
+        {
+          "eyes": 1,
+          "mode": "rotation",
+          "archived": [
+            144.007,
+            7.1,
+            7.3
+          ],
+          "reference": [
+            143.673,
+            7.2,
+            7.6
+          ],
+          "candidate": [
+            144.003,
+            7.1,
+            7.6
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 1,
+          "mode": "fullscreen",
+          "archived": [
+            144.003,
+            7.2,
+            7.4
+          ],
+          "reference": [
+            143.005,
+            7.2,
+            7.8
+          ],
+          "candidate": [
+            141.977,
+            7.3,
+            13.9
+          ],
+          "matchedTimingPass": false,
+          "archivedTimingPass": false
+        },
+        {
+          "eyes": 2,
+          "mode": "rotation",
+          "archived": [
+            143.998,
+            7.1,
+            7.5
+          ],
+          "reference": [
+            144.001,
+            7.3,
+            7.7
+          ],
+          "candidate": [
+            143.669,
+            7.1,
+            7.4
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "fullscreen",
+          "archived": [
+            142.661,
+            7.2,
+            8.4
+          ],
+          "reference": [
+            138.652,
+            7.8,
+            14.1
+          ],
+          "candidate": [
+            119.893,
+            14,
+            14.1
+          ],
+          "matchedTimingPass": false,
+          "archivedTimingPass": false
+        }
+      ],
+      "reverseOrder": {
+        "reference": {
+          "path": "temp/phase6-M4S-144/reverse-reference-cricket/report.json",
+          "sha256": "d4b80d5fa41099946cf8279fce862c82143f0176235e1cda6ca2c1b9d4428202"
+        },
+        "candidate": {
+          "path": "temp/phase6-M4S-144/reverse-candidate-cricket/report.json",
+          "sha256": "a0ac52b100546983fdccdd4996da1fb55ebe895bf4b1a64dda9630154dd5e486"
+        },
+        "verdict": {
+          "path": "temp/phase6-M4S-144/reverse-cricket-verdict.json",
+          "sha256": "e2efddf0615d1355cf1b206f417a522d857d0dfc36a55648236dae26fe3108e9",
+          "code": 0,
+          "stdout": "{\n  \"investigate\": []\n}\n",
+          "stderr": ""
+        },
+        "referenceBuild": "oI3wvZvCkh7zdbami4C7g",
+        "candidateBuild": "M4SNotNguwPo3PEv-b_9E",
+        "harness": "ae2d14cb66f72e9824d1db2c939fb84f437a41413e63aababb9fd9bce8d8d58a",
+        "matchedCameraSteps": 288,
+        "idleSubmissions": 0,
+        "cases": [
+          {
+            "eyes": 1,
+            "mode": "rotation",
+            "archived": [
+              144.007,
+              7.1,
+              7.3
+            ],
+            "reference": [
+              143.664,
+              7.1,
+              7.5
+            ],
+            "candidate": [
+              143.988,
+              7.1,
+              7.4
+            ],
+            "matchedTimingPass": true,
+            "archivedTimingPass": true
+          },
+          {
+            "eyes": 1,
+            "mode": "fullscreen",
+            "archived": [
+              144.003,
+              7.2,
+              7.4
+            ],
+            "reference": [
+              142.986,
+              7.2,
+              7.7
+            ],
+            "candidate": [
+              143.664,
+              7.2,
+              7.5
+            ],
+            "matchedTimingPass": true,
+            "archivedTimingPass": true
+          },
+          {
+            "eyes": 2,
+            "mode": "rotation",
+            "archived": [
+              143.998,
+              7.1,
+              7.5
+            ],
+            "reference": [
+              143.664,
+              7.1,
+              7.6
+            ],
+            "candidate": [
+              142.675,
+              7.1,
+              7.5
+            ],
+            "matchedTimingPass": true,
+            "archivedTimingPass": true
+          },
+          {
+            "eyes": 2,
+            "mode": "fullscreen",
+            "archived": [
+              142.661,
+              7.2,
+              8.4
+            ],
+            "reference": [
+              139.317,
+              7.3,
+              13.9
+            ],
+            "candidate": [
+              137.984,
+              7.6,
+              14
+            ],
+            "matchedTimingPass": true,
+            "archivedTimingPass": false
+          }
+        ]
+      },
+      "localQualification": "Passed on reversed matched order"
+    },
+    "movies": {
+      "reference": {
+        "path": "temp/phase6-M4S-144/reference-movies/report.json",
+        "sha256": "f221d219af528e05e748061685e390f9c10a0b83ab32b083efeedb15364c68f8"
+      },
+      "candidate": {
+        "path": "temp/phase6-M4S-144/candidate-movies/report.json",
+        "sha256": "072683fb869a5dbcef2ed45e4de1f91a1c9eca0a9759980c466ec0bef51e6d5c"
+      },
+      "verdict": {
+        "path": "temp/phase6-M4S-144/matched-movies-verdict.json",
+        "sha256": "e2efddf0615d1355cf1b206f417a522d857d0dfc36a55648236dae26fe3108e9",
+        "code": 0,
+        "stdout": "{\n  \"investigate\": []\n}\n",
+        "stderr": ""
+      },
+      "referenceBuild": "oI3wvZvCkh7zdbami4C7g",
+      "candidateBuild": "M4SNotNguwPo3PEv-b_9E",
+      "harness": "ae2d14cb66f72e9824d1db2c939fb84f437a41413e63aababb9fd9bce8d8d58a",
+      "historicalReference": {
+        "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-rooms/report.json",
+        "sha256": "ac5b1bf4c146a4e9276ff1dc3b8f169feef170bf857454f3893df30a40ffc0fa"
+      },
+      "sequence": "Identical keys on both builds",
+      "matchedCameraSteps": 288,
+      "idleSubmissions": 0,
+      "cases": [
+        {
+          "eyes": 1,
+          "mode": "rotation",
+          "archived": [
+            144.0,
+            7.1,
+            7.4
+          ],
+          "reference": [
+            143.998,
+            7.1,
+            7.5
+          ],
+          "candidate": [
+            143.998,
+            7.1,
+            7.3
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 1,
+          "mode": "fullscreen",
+          "archived": [
+            144.005,
+            7.1,
+            7.3
+          ],
+          "reference": [
+            143.998,
+            7.1,
+            7.5
+          ],
+          "candidate": [
+            144,
+            7.1,
+            7.4
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "rotation",
+          "archived": [
+            142.991,
+            7.1,
+            7.6
+          ],
+          "reference": [
+            142.69,
+            7.2,
+            7.8
+          ],
+          "candidate": [
+            143.669,
+            7.1,
+            7.6
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "fullscreen",
+          "archived": [
+            143.983,
+            7.1,
+            7.6
+          ],
+          "reference": [
+            143.966,
+            7.2,
+            7.4
+          ],
+          "candidate": [
+            143.667,
+            7.1,
+            7.4
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        }
+      ],
+      "localQualification": "Passed on first matched pair"
+    },
+    "airlines": {
+      "reference": {
+        "path": "temp/phase6-M4S-144/reference-airlines/report.json",
+        "sha256": "c56392a96329b90b5811539dd90e7196771851c48eb74c0ac7bf0ae9fc68ee18"
+      },
+      "candidate": {
+        "path": "temp/phase6-M4S-144/candidate-airlines/report.json",
+        "sha256": "87e02f6bd248f8062683b2e4fb952860d73fdaec3548168b6b8381542c3b6209"
+      },
+      "verdict": {
+        "path": "temp/phase6-M4S-144/matched-airlines-verdict.json",
+        "sha256": "e2efddf0615d1355cf1b206f417a522d857d0dfc36a55648236dae26fe3108e9",
+        "code": 0,
+        "stdout": "{\n  \"investigate\": []\n}\n",
+        "stderr": ""
+      },
+      "referenceBuild": "oI3wvZvCkh7zdbami4C7g",
+      "candidateBuild": "M4SNotNguwPo3PEv-b_9E",
+      "harness": "ae2d14cb66f72e9824d1db2c939fb84f437a41413e63aababb9fd9bce8d8d58a",
+      "historicalReference": {
+        "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-rooms/report.json",
+        "sha256": "ac5b1bf4c146a4e9276ff1dc3b8f169feef170bf857454f3893df30a40ffc0fa"
+      },
+      "sequence": "Identical keys on both builds",
+      "matchedCameraSteps": 288,
+      "idleSubmissions": 0,
+      "cases": [
+        {
+          "eyes": 1,
+          "mode": "rotation",
+          "archived": [
+            144.0,
+            7.1,
+            7.3
+          ],
+          "reference": [
+            143.998,
+            7.1,
+            7.6
+          ],
+          "candidate": [
+            143.664,
+            7.1,
+            7.4
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 1,
+          "mode": "fullscreen",
+          "archived": [
+            143.667,
+            7.1,
+            7.5
+          ],
+          "reference": [
+            144.003,
+            7.2,
+            7.6
+          ],
+          "candidate": [
+            143.67,
+            7.1,
+            7.5
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "rotation",
+          "archived": [
+            143.998,
+            7.1,
+            7.2
+          ],
+          "reference": [
+            143.669,
+            7.1,
+            7.5
+          ],
+          "candidate": [
+            144.0,
+            7.1,
+            7.4
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "fullscreen",
+          "archived": [
+            143.664,
+            7.1,
+            7.5
+          ],
+          "reference": [
+            144,
+            7.2,
+            7.7
+          ],
+          "candidate": [
+            144,
+            7.1,
+            7.6
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        }
+      ],
+      "localQualification": "Passed on first matched pair"
+    },
+    "cruises": {
+      "reference": {
+        "path": "temp/phase6-M4S-144/reference-cruises/report.json",
+        "sha256": "b4cc0754a5907c259e2f1ffcec422b708811fbf16825ccf363a325d0da2d814c"
+      },
+      "candidate": {
+        "path": "temp/phase6-M4S-144/candidate-cruises/report.json",
+        "sha256": "9a302e5c2fc6239ee306aa930bad0ff476e707dd5db53bda41da6bccdb686cd8"
+      },
+      "verdict": {
+        "path": "temp/phase6-M4S-144/matched-cruises-verdict.json",
+        "sha256": "e2efddf0615d1355cf1b206f417a522d857d0dfc36a55648236dae26fe3108e9",
+        "code": 0,
+        "stdout": "{\n  \"investigate\": []\n}\n",
+        "stderr": ""
+      },
+      "referenceBuild": "oI3wvZvCkh7zdbami4C7g",
+      "candidateBuild": "M4SNotNguwPo3PEv-b_9E",
+      "harness": "ae2d14cb66f72e9824d1db2c939fb84f437a41413e63aababb9fd9bce8d8d58a",
+      "historicalReference": {
+        "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-rooms/report.json",
+        "sha256": "ac5b1bf4c146a4e9276ff1dc3b8f169feef170bf857454f3893df30a40ffc0fa"
+      },
+      "sequence": "Identical keys on both builds",
+      "matchedCameraSteps": 288,
+      "idleSubmissions": 0,
+      "cases": [
+        {
+          "eyes": 1,
+          "mode": "rotation",
+          "archived": [
+            144,
+            7.2,
+            7.7
+          ],
+          "reference": [
+            143.998,
+            7.1,
+            7.4
+          ],
+          "candidate": [
+            143.998,
+            7.1,
+            7.5
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 1,
+          "mode": "fullscreen",
+          "archived": [
+            143.998,
+            7.3,
+            7.6
+          ],
+          "reference": [
+            144.0,
+            7.1,
+            7.4
+          ],
+          "candidate": [
+            143.657,
+            7.1,
+            7.6
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "rotation",
+          "archived": [
+            144.005,
+            7.1,
+            7.5
+          ],
+          "reference": [
+            144.0,
+            7.1,
+            7.4
+          ],
+          "candidate": [
+            144.005,
+            7.2,
+            7.6
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "fullscreen",
+          "archived": [
+            144,
+            7.1,
+            7.4
+          ],
+          "reference": [
+            144,
+            7.1,
+            7.4
+          ],
+          "candidate": [
+            143.667,
+            7.2,
+            7.6
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        }
+      ],
+      "localQualification": "Passed on first matched pair"
+    },
+    "yachts": {
+      "reference": {
+        "path": "temp/phase6-M4S-144/reference-yachts/report.json",
+        "sha256": "4353b7c7f8810278e4b19b29ee5606d95f05eabbf9292049832258ff69151ba5"
+      },
+      "candidate": {
+        "path": "temp/phase6-M4S-144/candidate-yachts/report.json",
+        "sha256": "27fbab8e3576f36d495bc912995ba56a6c6c76721c1806cd1f171e1f8c9c217f"
+      },
+      "verdict": {
+        "path": "temp/phase6-M4S-144/matched-yachts-verdict.json",
+        "sha256": "e2efddf0615d1355cf1b206f417a522d857d0dfc36a55648236dae26fe3108e9",
+        "code": 0,
+        "stdout": "{\n  \"investigate\": []\n}\n",
+        "stderr": ""
+      },
+      "referenceBuild": "oI3wvZvCkh7zdbami4C7g",
+      "candidateBuild": "M4SNotNguwPo3PEv-b_9E",
+      "harness": "ae2d14cb66f72e9824d1db2c939fb84f437a41413e63aababb9fd9bce8d8d58a",
+      "historicalReference": {
+        "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-yachts-candidate/report.json",
+        "sha256": "a54bf9ab5e7440c3536bb80e8d284e4b56199ad1f0a6fb04f4bf2dc9b6357966"
+      },
+      "sequence": "Identical keys on both builds",
+      "matchedCameraSteps": 288,
+      "idleSubmissions": 0,
+      "cases": [
+        {
+          "eyes": 1,
+          "mode": "rotation",
+          "archived": [
+            144.0,
+            7.1,
+            7.4
+          ],
+          "reference": [
+            144.005,
+            7.1,
+            7.7
+          ],
+          "candidate": [
+            144.005,
+            7.2,
+            7.6
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 1,
+          "mode": "fullscreen",
+          "archived": [
+            144,
+            7.1,
+            7.4
+          ],
+          "reference": [
+            143.998,
+            7.1,
+            7.5
+          ],
+          "candidate": [
+            143.664,
+            7.1,
+            7.5
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "rotation",
+          "archived": [
+            144,
+            7.1,
+            7.3
+          ],
+          "reference": [
+            143.338,
+            7.1,
+            7.6
+          ],
+          "candidate": [
+            143.998,
+            7.2,
+            7.6
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "fullscreen",
+          "archived": [
+            144,
+            7.1,
+            7.5
+          ],
+          "reference": [
+            143.99,
+            7.1,
+            7.2
+          ],
+          "candidate": [
+            144,
+            7.1,
+            7.5
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        }
+      ],
+      "localQualification": "Passed on first matched pair"
+    },
+    "buses": {
+      "reference": {
+        "path": "temp/phase6-M4S-144/reference-buses/report.json",
+        "sha256": "15adcfaf32bf553bf78f1c9ff19b39ef2b4d696ad8dde8c6d18458f054b09e49"
+      },
+      "candidate": {
+        "path": "temp/phase6-M4S-144/candidate-buses/report.json",
+        "sha256": "80ac72f0a6fed3c0571bfcb01baaf624c94f28ebb4368a192fcf5adbfe81a4fb"
+      },
+      "verdict": {
+        "path": "temp/phase6-M4S-144/matched-buses-verdict.json",
+        "sha256": "e2efddf0615d1355cf1b206f417a522d857d0dfc36a55648236dae26fe3108e9",
+        "code": 0,
+        "stdout": "{\n  \"investigate\": []\n}\n",
+        "stderr": ""
+      },
+      "referenceBuild": "oI3wvZvCkh7zdbami4C7g",
+      "candidateBuild": "M4SNotNguwPo3PEv-b_9E",
+      "harness": "ae2d14cb66f72e9824d1db2c939fb84f437a41413e63aababb9fd9bce8d8d58a",
+      "historicalReference": {
+        "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-rooms/report.json",
+        "sha256": "ac5b1bf4c146a4e9276ff1dc3b8f169feef170bf857454f3893df30a40ffc0fa"
+      },
+      "sequence": "Identical keys on both builds",
+      "matchedCameraSteps": 288,
+      "idleSubmissions": 0,
+      "cases": [
+        {
+          "eyes": 1,
+          "mode": "rotation",
+          "archived": [
+            144.0,
+            7.1,
+            7.2
+          ],
+          "reference": [
+            143.671,
+            7.2,
+            7.7
+          ],
+          "candidate": [
+            143.667,
+            7.1,
+            7.4
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 1,
+          "mode": "fullscreen",
+          "archived": [
+            143.659,
+            7.1,
+            7.4
+          ],
+          "reference": [
+            144.005,
+            7.1,
+            7.6
+          ],
+          "candidate": [
+            143.652,
+            7.1,
+            7.6
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "rotation",
+          "archived": [
+            144.0,
+            7.2,
+            7.6
+          ],
+          "reference": [
+            143.662,
+            7.1,
+            7.7
+          ],
+          "candidate": [
+            143.667,
+            7.1,
+            7.4
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "fullscreen",
+          "archived": [
+            143.99,
+            7.2,
+            7.5
+          ],
+          "reference": [
+            144,
+            7.2,
+            7.6
+          ],
+          "candidate": [
+            144,
+            7.1,
+            7.4
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        }
+      ],
+      "localQualification": "Passed on first matched pair"
+    },
+    "railways": {
+      "reference": {
+        "path": "temp/phase6-M4S-144/reference-railways/report.json",
+        "sha256": "d795a22dfec199220404215263bcd5e8b0e65932434b626dae24716f9fae8523"
+      },
+      "candidate": {
+        "path": "temp/phase6-M4S-144/candidate-railways/report.json",
+        "sha256": "fa6756a821a240c5dea0f4128ac2f58be610a24e36c2cfa04be33af609e649fc"
+      },
+      "verdict": {
+        "path": "temp/phase6-M4S-144/matched-railways-verdict.json",
+        "sha256": "e2efddf0615d1355cf1b206f417a522d857d0dfc36a55648236dae26fe3108e9",
+        "code": 0,
+        "stdout": "{\n  \"investigate\": []\n}\n",
+        "stderr": ""
+      },
+      "referenceBuild": "oI3wvZvCkh7zdbami4C7g",
+      "candidateBuild": "M4SNotNguwPo3PEv-b_9E",
+      "harness": "ae2d14cb66f72e9824d1db2c939fb84f437a41413e63aababb9fd9bce8d8d58a",
+      "historicalReference": {
+        "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-rooms/report.json",
+        "sha256": "ac5b1bf4c146a4e9276ff1dc3b8f169feef170bf857454f3893df30a40ffc0fa"
+      },
+      "sequence": "Identical keys on both builds",
+      "matchedCameraSteps": 288,
+      "idleSubmissions": 0,
+      "cases": [
+        {
+          "eyes": 1,
+          "mode": "rotation",
+          "archived": [
+            143.995,
+            7.1,
+            7.5
+          ],
+          "reference": [
+            144.003,
+            7.2,
+            7.7
+          ],
+          "candidate": [
+            144.003,
+            7.2,
+            7.7
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 1,
+          "mode": "fullscreen",
+          "archived": [
+            144,
+            7.1,
+            7.6
+          ],
+          "reference": [
+            143.996,
+            7.2,
+            7.6
+          ],
+          "candidate": [
+            143.998,
+            7.2,
+            7.5
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "rotation",
+          "archived": [
+            144.0,
+            7.2,
+            7.6
+          ],
+          "reference": [
+            143.667,
+            7.1,
+            7.7
+          ],
+          "candidate": [
+            143.998,
+            7.2,
+            7.5
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "fullscreen",
+          "archived": [
+            144,
+            7.1,
+            7.5
+          ],
+          "reference": [
+            143.671,
+            7.2,
+            7.7
+          ],
+          "candidate": [
+            144.001,
+            7.2,
+            7.6
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        }
+      ],
+      "localQualification": "Passed on first matched pair"
+    },
+    "entertainment": {
+      "reference": {
+        "path": "temp/phase6-M4S-144/reference-entertainment/report.json",
+        "sha256": "936880ba3bdf86d9765ecdd7df0a4880f389732cb851e174cf179d234c2a3789"
+      },
+      "candidate": {
+        "path": "temp/phase6-M4S-144/candidate-entertainment/report.json",
+        "sha256": "d6a710ac66bfdedecbeefc53fc556fa5583a31b64258b8bced2042f63a41f99f"
+      },
+      "verdict": {
+        "path": "temp/phase6-M4S-144/matched-entertainment-verdict.json",
+        "sha256": "e2efddf0615d1355cf1b206f417a522d857d0dfc36a55648236dae26fe3108e9",
+        "code": 0,
+        "stdout": "{\n  \"investigate\": []\n}\n",
+        "stderr": ""
+      },
+      "referenceBuild": "oI3wvZvCkh7zdbami4C7g",
+      "candidateBuild": "M4SNotNguwPo3PEv-b_9E",
+      "harness": "ae2d14cb66f72e9824d1db2c939fb84f437a41413e63aababb9fd9bce8d8d58a",
+      "historicalReference": {
+        "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-rooms/report.json",
+        "sha256": "ac5b1bf4c146a4e9276ff1dc3b8f169feef170bf857454f3893df30a40ffc0fa"
+      },
+      "sequence": "Identical keys on both builds",
+      "matchedCameraSteps": 288,
+      "idleSubmissions": 0,
+      "cases": [
+        {
+          "eyes": 1,
+          "mode": "rotation",
+          "archived": [
+            143.981,
+            7.1,
+            7.5
+          ],
+          "reference": [
+            143.333,
+            7.2,
+            7.8
+          ],
+          "candidate": [
+            144.003,
+            7.1,
+            7.5
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 1,
+          "mode": "fullscreen",
+          "archived": [
+            144.005,
+            7.1,
+            7.4
+          ],
+          "reference": [
+            143.995,
+            7.2,
+            7.6
+          ],
+          "candidate": [
+            144.0,
+            7.1,
+            7.3
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "rotation",
+          "archived": [
+            143.995,
+            7.1,
+            7.6
+          ],
+          "reference": [
+            143.995,
+            7.2,
+            7.5
+          ],
+          "candidate": [
+            143.998,
+            7.1,
+            7.5
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        },
+        {
+          "eyes": 2,
+          "mode": "fullscreen",
+          "archived": [
+            144.005,
+            7.1,
+            7.7
+          ],
+          "reference": [
+            143.338,
+            7.2,
+            7.7
+          ],
+          "candidate": [
+            143.998,
+            7.1,
+            7.5
+          ],
+          "matchedTimingPass": true,
+          "archivedTimingPass": true
+        }
+      ],
+      "localQualification": "Passed on first matched pair"
+    }
+  },
+  "environment": {
+    "display": [
+      1920,
+      1200,
+      144
+    ],
+    "viewportAndDpr": [
+      1366,
+      850,
+      1
+    ],
+    "browser": "160.0.8195.19",
+    "channel": "chromium",
+    "cpu": "Intel(R) Core(TM) 5 210H",
+    "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "preference": "auto",
+    "durationMs": 3000,
+    "repeats": 3,
+    "extendedMinimumMs": 30000
+  },
+  "inputAndGateCommits": {
+    "reference": "7184918",
+    "production": "447b6fd",
+    "comparison": "1ae638d"
+  },
+  "logs": [
+    {
+      "path": "logs/phase6-recovery-timing-2.log",
+      "sha256": "17623a27fcd6f1a3ef8172e13c9fd5c4fe8ea36a6990827937570669e93940cb"
+    },
+    {
+      "path": "logs/phase6-reverse-timing.log",
+      "sha256": "8569c039a28afcf33fb2ca33d577af0cc799d31faacc05f063429c6879fde8b3"
+    }
+  ],
+  "gates": {
+    "minimumFpsFraction": 0.8,
+    "maximumP95AndP99": "max(reference * 1.25, reference + 2 ms), independently",
+    "idleSubmissions": 0,
+    "nativeReplay": "Equal ordered camera/geometry fingerprints and native pixels on both sides for 24 steps, three repetitions, two eye counts and two modes per fixture."
+  },
+  "cricketProfiler": {
+    "reference-cricket": [
+      {
+        "eyes": 1,
+        "cpuSubmitMs": 1.196,
+        "gpuMs": 2.353,
+        "gpuSamples": 81
+      },
+      {
+        "eyes": 2,
+        "cpuSubmitMs": 2.639,
+        "gpuMs": 3.755,
+        "gpuSamples": 79
+      }
+    ],
+    "candidate-cricket": [
+      {
+        "eyes": 1,
+        "cpuSubmitMs": 1.586,
+        "gpuMs": 2.258,
+        "gpuSamples": 80
+      },
+      {
+        "eyes": 2,
+        "cpuSubmitMs": 3.533,
+        "gpuMs": 3.76,
+        "gpuSamples": 68
+      }
+    ],
+    "reverse-candidate-cricket": [
+      {
+        "eyes": 1,
+        "cpuSubmitMs": 1.11,
+        "gpuMs": 2.261,
+        "gpuSamples": 81
+      },
+      {
+        "eyes": 2,
+        "cpuSubmitMs": 3.038,
+        "gpuMs": 3.658,
+        "gpuSamples": 78
+      }
+    ],
+    "reverse-reference-cricket": [
+      {
+        "eyes": 1,
+        "cpuSubmitMs": 0.959,
+        "gpuMs": 2.303,
+        "gpuSamples": 81
+      },
+      {
+        "eyes": 2,
+        "cpuSubmitMs": 2.981,
+        "gpuMs": 3.716,
+        "gpuSamples": 79
+      }
+    ]
+  },
+  "visualDiagnostics": [
+    {
+      "path": "temp/phase6-recovery-visual/comparison.json",
+      "sha256": "7bb8f983cce19b5cc0d15add0971ed1321bba3247354996b0b9ad5b4d6bcd3a3"
+    },
+    {
+      "path": "temp/phase6-recovery-visual/high-dpi.json",
+      "sha256": "0e9f0ab9404cc9159af8001a25afb907305dfdb9a25d5cff81bbf25de8692693"
+    },
+    {
+      "path": "temp/phase6-recovery-visual/switches-1.json",
+      "sha256": "572554fc250454c2a00e3ad8b38a0159d50f01c3ee0ab70dd8fa02e556baf01b"
+    },
+    {
+      "path": "temp/phase6-recovery-visual/cricket-memory-1.json",
+      "sha256": "f3fc461b85a12a6195bb8a3255372d8d1275cad1a584a9a76ac0afdc9cee2a87"
+    }
+  ]
+}

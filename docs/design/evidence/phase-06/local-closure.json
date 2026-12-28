@@ -1,0 +1,64 @@
+{
+  "productionBuild": "M4SNotNguwPo3PEv-b_9E",
+  "localMilestonesPassed": 6,
+  "fixtureDecisionsPassed": 8,
+  "nativeTimingReceiptSHA256": "141176dc3593fa34d5be2be71f8d8dacadd997f8cab77212e1cdef89b820ff6a",
+  "productionReceiptSHA256": "6d7bbc0eccdeb2520681df72fba97a1b5aa735a6761d24713e8b459475472682",
+  "methodReceiptSHA256": "8b701fb2cb3abd465cfb6f290879ca3bf595c9ee85b37ead4e92093e9ba35d8d",
+  "storage": {
+    "snapshots": {
+      "recovery": {
+        "file": "logs/phase6-recovery-storage.json",
+        "sha256": "65a55431a0cb4b4bd882a781aca64ae6eca72db8146d43e84dcd01357aa1991d",
+        "allocatedBytes": 23256414784,
+        "projectedBytes": 26256414784,
+        "volumeFreeBytes": 177527644160,
+        "workspaceBytes": 1954899128,
+        "dedicatedStorageBytes": 21299209608,
+        "historicalCBytes": 2306048
+      },
+      "closurePreflight": {
+        "file": "logs/phase6-closure-preflight.json",
+        "sha256": "f8add247bde52915b3f5aafc7a48c47b67ba169196af478cb1bc8ce43583ac45",
+        "allocatedBytes": 23329393184,
+        "projectedBytes": 23829393184,
+        "volumeFreeBytes": 177453785088,
+        "workspaceBytes": 1955134160,
+        "dedicatedStorageBytes": 21371952976,
+        "historicalCBytes": 2306048
+      },
+      "final": {
+        "file": "logs/phase6-final-closure-storage.json",
+        "sha256": "579df5419f41764babb10f8d2e2aa2b86581ea179e85ee900c81aa01f02a127f",
+        "allocatedBytes": 23329438240,
+        "projectedBytes": 23329438240,
+        "volumeFreeBytes": 177453772800,
+        "workspaceBytes": 1955175120,
+        "dedicatedStorageBytes": 21371957072,
+        "historicalCBytes": 2306048
+      }
+    },
+    "highestSampledBytes": 23329438240,
+    "workingTargetBytes": 43000000000,
+    "hardLimitBytes": 48000000000,
+    "remainingToWorkingTargetBytes": 19670561760,
+    "remainingToHardLimitBytes": 24670561760,
+    "recoveryProjectedGrowthBytes": 3000000000,
+    "closureProjectedGrowthBytes": 500000000,
+    "cleanupBytes": 0
+  },
+  "sourceAndEvidenceVerified": {
+    "productionCommit": "447b6fd",
+    "productionInputs": 285,
+    "referenceCommit": "7184918",
+    "referenceInputs": 281,
+    "regressionsPassed": 88,
+    "databaseTestsCarriedForward": 22,
+    "cameraJourneys": 8,
+    "reviewedFramebufferPNGs": 16,
+    "acceptedTimingCases": 32,
+    "matchedStepsAcrossAcceptedPairs": 2304,
+    "zeroSubmissionIdleWindowsAcrossAcceptedCandidatePairs": 48,
+    "externalFixturesQualified": 0
+  }
+}

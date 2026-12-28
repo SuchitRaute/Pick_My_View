@@ -32,3 +32,5 @@ Platform-mode session search, its local fixture import and verification are docu
 28 December 2026 · All eight representative fixtures passed local Phase 5 validation. The [Phase 5 handover](docs/design/PHASE_05_ACCEPTANCE.md#local-implementation-closure) records measured rates, remaining external qualifications and the Phase 6 decision.
 
 The founder authorized [Phase 6 first-person development](docs/design/PHASE_06.md). The active roadmap ends with the Phase 11 India launch.
+
+[Phase 6 local acceptance](docs/design/PHASE_06.md#local-acceptance-on-29-december-2026) records the eight first-person fixtures, native frame timings and remaining external qualifications. Phase 7 awaits founder authorization.

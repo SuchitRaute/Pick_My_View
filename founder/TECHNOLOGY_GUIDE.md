@@ -119,3 +119,5 @@ Browser submissions per second count how often the app sends a frame to draw. A 
 The eye anchor gives the modeled location of a passenger’s eyes. Field of view is the angle the camera can see from that location. Two seats can use the same lens and still show different obstructions. [Phase 6](PHASE_06_EXPLAINED.md)
 
 29 December · A sightline is a ray from the modeled eye toward a target. Its first intersection with an opaque model bound estimates the distance to an obstruction. Glass and window-frame placeholders are excluded from this estimate. [Visibility and camera evidence](../docs/design/PHASE_06.md)
+
+**Counterbalanced timing** measures both builds in opposite orders. For Cricket, Phase 5 ran first in one pair and Phase 6 ran first in the other. CPU submission time measures work inside the instrumented drawing portion of a callback. GPU timer queries sample the graphics processor separately. A p99 frame interval is the time at or below which 99% of sampled intervals fell. [Cricket results](../docs/design/PHASE_06.md#cricket-counterbalance-and-profiler-findings)

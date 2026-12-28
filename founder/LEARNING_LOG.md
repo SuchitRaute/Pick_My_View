@@ -110,3 +110,5 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 Phase 6 started with a check of the previous build and measurements. To compare seats fairly, keep the lens fixed and record where the eye is as well as where it points. [Founder explanation](PHASE_06_EXPLAINED.md)
 
 29 December · In the older Cricket build the same arrow could point the camera toward a different stadium section. For a fair speed comparison, record which way both cameras actually face and how much geometry is drawn at each step. Keep the original same-key result so the effect of the control change remains visible. [Camera checkpoint](../docs/design/PHASE_06.md)
+
+29 December · A timing failure is worth preserving even when it does not repeat. The first matched Cricket pair exceeded two frame-time limits. Reversing build order kept the view fixed and showed a 14.0 ms two-eye fullscreen p99 against 13.9 ms on the older build. Ask a participant which seat and direction felt slow so their observation can be reproduced. [Phase 6 explanation](PHASE_06_EXPLAINED.md#what-passed-at-closure)

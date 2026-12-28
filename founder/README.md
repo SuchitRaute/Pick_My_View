@@ -96,3 +96,5 @@ For the Phase 5 local handover, start with [what passed and what a survey would 
 Start Phase 6 with [looking around from a selected seat](PHASE_06_EXPLAINED.md).
 
 For the recovered camera build, read [what the production camera checks showed](PHASE_06_EXPLAINED.md#what-the-production-camera-checks-showed).
+
+The [Phase 6 closure explanation](PHASE_06_EXPLAINED.md#what-passed-at-closure) covers the eight seat-view fixtures and what the Cricket timing comparison established.

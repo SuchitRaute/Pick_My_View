@@ -1,0 +1,65 @@
+# PICKMYVIEW — PHASE 6 ACCELERATED FINAL CLOSURE
+
+Resume from the latest published checkpoint `1ae638d`.
+
+
+
+Milestone 6.1 was published at `f9fb3b5`, and milestones 6.2–6.5 were published at `447b6fd`.
+
+
+
+Recover production build `M4SNotNguwPo3PEv-b_9E` and verify the actual Git state.
+
+
+
+All previous Phase 6 master prompt requirements and permanent founder instructions remain mandatory.
+
+## Recover existing validation
+
+Inspect:
+
+- `D:/DevStorage/PickMyView/logs/phase6-recovery-timing-2.log`
+- `D:/DevStorage/PickMyView/temp/phase6-M4S-144/`
+- Existing Phase 6 build, camera, regression, visual and performance reports.
+
+Reuse the 88 passing tests, 285 matched inputs, eight camera validations, eight framebuffer comparisons and completed production journeys wherever their source and build identities remain applicable.
+
+## Remaining priority — Milestone 6.6
+
+- Recover all completed matched-heading performance results.
+- Finish the counterbalanced Cricket benchmark.
+- Investigate confirmed FPS, p95 and p99 regressions using profiler evidence.
+- Preserve the original failed key-for-key and matched-heading results.
+- Preserve the approved mirrored Phase 5 Cricket inputs.
+- Keep identical inputs for the seven room fixtures.
+- Preserve exact camera-heading, geometry and ordered draw-command comparisons.
+- Retain every existing performance, native-resolution and idle-submission gate.
+- Verify the remaining fixture timing decisions.
+- Complete consolidated final validation, storage audit and GitHub publication.
+
+Do not reopen milestones 6.1–6.5 unless a confirmed regression requires correction.
+
+
+
+Avoid unnecessary experiments, repeated successful tests and redundant benchmarks.
+
+## Permanent requirements
+
+- Active roadmap ends at Phase 11 — India Launch.
+- Phase 12 global expansion remains deferred.
+- Exactly seven approved domains.
+- Maximum photorealistic and immersive quality.
+- Maximum achievable FPS, targeting 240 FPS on capable hardware.
+- No artificial FPS cap or silent quality reduction.
+- Native-resolution rendering.
+- D-drive-only storage, 48 GB absolute maximum, 43 GB working target and 5 GB reserve.
+- Preserve both approved themes, existing AI functionality, seat comparisons, accessibility and aggregator business model.
+- Preserve future Phase 7 360° immersion and VR/WebXR requirements.
+- Keep Phase 5 external qualification dependencies documented.
+- Commit and push every validated milestone to GitHub main.
+
+Complete Phase 6 efficiently without compromising any acceptance criteria.
+
+
+
+Provide the final acceptance report and wait for explicit founder authorization before beginning Phase 7.
