@@ -1,0 +1,29 @@
+{
+  "build": "oI3wvZvCkh7zdbami4C7g",
+  "logRoot": "D:/DevStorage/PickMyView/logs",
+  "sha256": {
+    "phase5-oI3-consolidated-camera.log": "669fbbee7f15a067df4b5e9686e1cb9f8213b832a1f96c79210aa2fcd491b1bf",
+    "phase5-oI3-consolidated-export.log": "88c047fb6d797df0a07ed9c2c3b4a292051afde3ec0c38791b044232e551701b",
+    "phase5-oI3-consolidated-format.log": "05422e6f8cb9f400457a8dc1b54cab215213dce6099df01b3c895ff25480ebac",
+    "phase5-oI3-consolidated-lint.log": "b69f59e4c79ee59c5204baa5c2418596c91e66a114e5339642a29da27dcd13cf",
+    "phase5-oI3-consolidated-smoke.log": "5ef09aebdb859e585499cba7443e49911343f54d371ff291873ec662cf45f29a",
+    "phase5-oI3-consolidated-types.log": "1a8af2188ece76bd8216923e2b93a6e8e3453176e1300fb73b3f302710060cd1",
+    "phase5-oI3-consolidated-unit.log": "d62efe1e29954c3d28574e99815dce2665c20ba40bf973249d993fb040204430",
+    "phase5-ready-visual.log": "b9712822c8b17eaec53f95e5a71555d81e2d1954d04964fcf8b81207dc5680d8",
+    "phase5-ready-build.log": "a4a490b8d003a69fe029a7c86e1016905917da014c5c4f363eac24a13cf7d844",
+    "phase5-ready-gates.json": "fc74639f24f7bad9ee2bc3dc03ca218d4305748074cd78e66571de46e5c2043c",
+    "phase5-dec28-db.log": "a86fd899a560ba785e4d4ec58b3f3afa34af583ddb6151bb1c3fd9c4fa335be1",
+    "phase5-dec28-audit.json": "5a0596d77a1f3c8dca948bba74a0d6021e75f0a071e513b8c6d184abb6dc3350",
+    "phase5-local-closure-format.log": "2655a3224c9821f5e5ab30da522d1df9af0f6a4329c50a698f03cc8dee5cce70",
+    "phase5-local-closure-storage.json": "6513b472c6d96c8448cecf9dfaa4a4f581fcf95221caafef4f0e208abb225fb7"
+  },
+  "historicalDependencyAuditDate": "2026-12-28",
+  "inputScope": "281 indexed source and configuration files, normalized for line endings",
+  "promptAttachmentSha256": "0cdb0fd2d6521b8e901ed9fcbce3ff2bb35fd02e125d87b62c30cc27df0dfb5e",
+  "storage": {
+    "allocated_bytes": 22956462480,
+    "projected_bytes": 25956462480,
+    "volume_free_bytes": 177828974592,
+    "includedHistoricalCBytes": 2306048
+  }
+}

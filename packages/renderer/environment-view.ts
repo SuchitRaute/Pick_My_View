@@ -1,7 +1,23 @@
+import {
+  cushionGeometry,
+  curtainGeometry,
+  oceanGeometry,
+  wovenFabric,
+  deckGrain,
+  foliageGeometry,
+  ventGeometry,
+  speakerConeGeometry,
+  windowFrameGeometry,
+  asphaltSurface,
+  carpetPile,
+  contactShadows,
+} from "./furnishings";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { entryNear, planRoute, routePosition, type Route } from "./entry";
 import { renderScale, type RenderMode } from "./performance";
 import * as T from "three";
 import { sameSurroundings, type Environment } from "./environment";
+import surfaces from "./stadium-surfaces.json";
 
 // All active room canvases submit their dirty views on one browser frame.
 const pendingViews = new Set<() => void>();
@@ -25,23 +41,114 @@ export function mountEnvironment(
   const renderer = new T.WebGLRenderer({ canvas, antialias: true });
   const scene = new T.Scene();
   scene.background = new T.Color(model.sky);
-  scene.add(new T.HemisphereLight(0xfff3de, 0x526681, 1.8));
-  const light = new T.DirectionalLight(0xffe7c7, 2.1);
+  scene.add(
+    new T.HemisphereLight(0xf5f4ef, 0x64738b, model.daylight ? 1.45 : 0.9),
+  );
+  const light = new T.DirectionalLight(0xffe7c7, model.daylight ? 1.8 : 0.65);
   light.position.set(-4, 9, 3);
   scene.add(light);
-  const material = new T.MeshStandardMaterial({ roughness: 0.78 });
-  const geometry = new T.BoxGeometry();
-  const mesh = new T.InstancedMesh(geometry, material, model.blocks.length);
+  // Both eyes see the fixed lamps belonging to their respective deck or room.
+  // Keep the shader's light count constant when switching between spaces.
+  const lamps = Array.from(
+    { length: 2 },
+    () => new T.PointLight(0xffffff, 0, 22),
+  );
+  scene.add(...lamps);
+  const bySpace = new Map<
+    string | undefined,
+    NonNullable<Environment["lights"]>
+  >();
+  for (const source of model.lights ?? []) {
+    const group = bySpace.get(source.space) ?? [];
+    group.push(source);
+    bySpace.set(source.space, group);
+  }
+  let activeLights: Environment["lights"];
+  function setLights(space?: string) {
+    const next = bySpace.get(space);
+    if (activeLights === next) return;
+    activeLights = next;
+    lamps.forEach((lamp, i) => {
+      const source = next?.[i];
+      lamp.intensity = source?.intensity ?? 0;
+      if (source) {
+        lamp.color.set(source.color);
+        lamp.position.set(...source.at);
+        lamp.updateMatrix();
+      }
+    });
+  }
   const transform = new T.Object3D();
   const color = new T.Color();
-  model.blocks.forEach((block, i) => {
-    transform.position.set(...block.at);
-    transform.scale.set(...block.size);
-    transform.updateMatrix();
-    mesh.setMatrixAt(i, transform.matrix);
-    mesh.setColorAt(i, color.set(block.color));
-  });
-  scene.add(mesh);
+  const batches: T.InstancedMesh<T.BufferGeometry, T.MeshStandardMaterial>[] =
+    [];
+  const geometryFor = {
+    box: () => new T.BoxGeometry(),
+    cushion: cushionGeometry,
+    curtain: curtainGeometry,
+    water: oceanGeometry,
+    foliage: foliageGeometry,
+    vent: ventGeometry,
+    rim: () => new T.TorusGeometry(0.44, 0.06, 8, 40).scale(1, 1, 1 / 0.12),
+    speakerCone: speakerConeGeometry,
+    timber: () => new T.BoxGeometry(),
+    panel: () => new RoundedBoxGeometry(1, 1, 1, 2, 0.055),
+    glass: () => new T.BoxGeometry(),
+    asphalt: () => new T.BoxGeometry(),
+    carpet: () => new T.BoxGeometry(),
+    windowFrame: windowFrameGeometry,
+  };
+  const reflective: T.MeshStandardMaterial[] = [];
+  for (const shape of Object.keys(
+    geometryFor,
+  ) as (keyof typeof geometryFor)[]) {
+    const blocks = model.blocks.filter(
+      (block) => (block.shape ?? "box") === shape,
+    );
+    if (!blocks.length) continue;
+    const geometry = geometryFor[shape]();
+    const material = new T.MeshStandardMaterial({
+      vertexColors: ["foliage", "water", "windowFrame"].includes(shape),
+      roughness:
+        shape === "water"
+          ? 0.24
+          : shape === "panel"
+            ? 0.42
+            : shape === "box"
+              ? 0.78
+              : 0.94,
+      map:
+        shape === "cushion"
+          ? wovenFabric()
+          : shape === "timber"
+            ? deckGrain()
+            : shape === "asphalt"
+              ? asphaltSurface()
+              : shape === "carpet"
+                ? carpetPile()
+                : null,
+      side: shape === "curtain" ? T.DoubleSide : T.FrontSide,
+    });
+    if (shape === "glass") {
+      material.transparent = true;
+      material.opacity = 0.14;
+      material.depthWrite = false;
+      material.roughness = 0.12;
+    }
+    if (shape === "glass" || shape === "water") reflective.push(material);
+    const mesh = new T.InstancedMesh(geometry, material, blocks.length);
+    blocks.forEach((block, i) => {
+      transform.position.set(...block.at);
+      transform.scale.set(...block.size);
+      transform.updateMatrix();
+      mesh.setMatrixAt(i, transform.matrix);
+      mesh.setColorAt(i, color.set(block.color));
+    });
+    scene.add(mesh);
+    batches.push(mesh);
+  }
+  const shadows = contactShadows(model.blocks);
+  if (shadows) scene.add(shadows);
   const camera = new T.PerspectiveCamera(65, 1, 0.025, 400);
   const gl = renderer.getContext();
   const limit = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) as number;
@@ -184,6 +291,7 @@ export function mountEnvironment(
         y = stacked ? h - (i + 1) * height : 0;
       renderer.setViewport(x, y, width, height);
       renderer.setScissor(x, y, width, height);
+      setLights(eye.space);
       camera.position.set(...eye.at);
       const entry = entries[i];
       if (entry) {
@@ -199,6 +307,10 @@ export function mountEnvironment(
         0,
         "YXZ",
       );
+      if (skyDome) {
+        skyDome.position.copy(camera.position);
+        skyDome.updateMatrix();
+      }
       const near = entryNear(
         0.025,
         camera.fov,
@@ -243,6 +355,45 @@ export function mountEnvironment(
   }
   let screen: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial> | undefined;
   let disposed = false;
+  let skyDome: T.Mesh<T.SphereGeometry, T.MeshBasicMaterial> | undefined;
+  if (model.daylight) {
+    const geometry = new T.SphereGeometry(80, 32, 24);
+    const uv = geometry.getAttribute("uv");
+    // Sample only sky above the photographed land. The horizon uses the
+    // lower sky band so a representative coach cannot acquire a foreign venue.
+    for (let i = 0; i < uv.count; i++) {
+      const elevation = Math.max(0, uv.getY(i) - 0.5);
+      uv.setY(i, 0.565 + elevation * 0.84);
+    }
+    const map = new T.TextureLoader().load(surfaces.daylight.url, () => {
+      if (disposed || !skyDome) return;
+      skyDome.visible = true;
+      // The vessel glazing and water reuse the loaded daylight photograph.
+      for (const material of reflective) {
+        material.envMap = map;
+        material.envMapIntensity = 0.48;
+        material.needsUpdate = true;
+      }
+      invalidate();
+    });
+    if (reflective.length) map.mapping = T.EquirectangularReflectionMapping;
+    map.colorSpace = T.SRGBColorSpace;
+    map.wrapS = T.RepeatWrapping;
+    skyDome = new T.Mesh(
+      geometry,
+      new T.MeshBasicMaterial({
+        map,
+        side: T.BackSide,
+        depthWrite: false,
+        fog: false,
+      }),
+    );
+    skyDome.frustumCulled = false;
+    skyDome.renderOrder = -1;
+    skyDome.visible = false;
+    scene.add(skyDome);
+    scene.fog = new T.FogExp2(0xbacdd4, 0.0055);
+  }
   if (model.screen) {
     const s = model.screen;
     const texture = new T.TextureLoader().load(s.image, () => {
@@ -253,6 +404,8 @@ export function mountEnvironment(
       new T.PlaneGeometry(s.width, s.height),
       new T.MeshBasicMaterial({ map: texture }),
     );
+    // Fill screen depth before shading the auditorium hidden behind it.
+    screen.renderOrder = -1;
     screen.position.set(...s.at);
     scene.add(screen);
   }
@@ -300,6 +453,17 @@ export function mountEnvironment(
     },
     dispose() {
       disposed = true;
+      if (skyDome) {
+        skyDome.material.map?.dispose();
+        skyDome.material.dispose();
+        skyDome.geometry.dispose();
+      }
+      if (shadows) {
+        shadows.material.map?.dispose();
+        shadows.material.dispose();
+        shadows.geometry.dispose();
+        shadows.dispose();
+      }
       screen?.geometry.dispose();
       screen?.material.map?.dispose();
       screen?.material.dispose();
@@ -308,9 +472,12 @@ export function mountEnvironment(
       document.removeEventListener("visibilitychange", invalidate);
       delete canvas.dataset.renderedEyes;
       pendingViews.delete(draw);
-      mesh.dispose();
-      geometry.dispose();
-      material.dispose();
+      for (const batch of batches) {
+        batch.dispose();
+        batch.geometry.dispose();
+        batch.material.map?.dispose();
+        batch.material.dispose();
+      }
       renderer.dispose();
       if (!canvas.isConnected) renderer.forceContextLoss();
     },

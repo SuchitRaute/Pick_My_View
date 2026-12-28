@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as T from "three/webgpu";
+import { equirectUV, screenUV, texture as sampleTexture } from "three/tsl";
 import { renderScale } from "../../../../packages/renderer/performance";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import {
@@ -9,6 +10,7 @@ import {
   travelFraction,
 } from "../../../../packages/renderer/camera";
 import { stadiumAsset } from "../../../../packages/renderer/asset";
+import surfaces from "../../../../packages/renderer/stadium-surfaces.json";
 import {
   entryNear,
   planRoute,
@@ -18,6 +20,7 @@ import {
 } from "../../../../packages/renderer/entry";
 import {
   buildStadium,
+  installSeatDetail,
   stadiumSolids,
   stadiumApproach,
 } from "../../../../packages/renderer/stadium";
@@ -36,13 +39,25 @@ type Props = {
   onFail: () => void;
 };
 export default function Viewer(props: Props) {
+  const [preparing, setPreparing] = useState(true);
+  const [surfaceMissing, setSurfaceMissing] = useState(false);
   const host = useRef<HTMLDivElement>(null),
     latest = useRef(props),
     wake = useRef<(() => void) | null>(null);
   useEffect(() => {
     latest.current = props;
-    wake.current?.();
   }, [props]);
+  useEffect(() => {
+    wake.current?.();
+  }, [
+    props.seat,
+    props.selected,
+    props.pair,
+    props.quality,
+    props.reset,
+    props.fov,
+    props.section,
+  ]);
   useEffect(() => {
     const el = host.current;
     if (!el) return;
@@ -57,7 +72,8 @@ export default function Viewer(props: Props) {
       const sustained = traceMode === "sustained";
       const measure = sustained || traceMode === "1";
       const renderer = new T.WebGPURenderer({
-        antialias: true,
+        // The canvas presents one full-screen triangle. Scene edges are sampled in the target below.
+        antialias: false,
         alpha: false,
         forceWebGL:
           params.get("backend") === "webgl" ||
@@ -75,7 +91,13 @@ export default function Viewer(props: Props) {
         return;
       }
       const initialized = performance.now();
-      const { scene, seatMesh, backs, decks } = buildStadium();
+      const stadium = buildStadium({ batchPavilion: true });
+      const { scene, seatSections, decks, turfMaterial } = stadium;
+      const setSeatDetail = installSeatDetail(stadium);
+      const pickable = [
+        ...seatSections.flatMap(({ pan, back }) => [pan, back]),
+        ...decks,
+      ];
       let solids: ReturnType<typeof stadiumSolids> | undefined;
       let secondEntry: Route | null = null;
       let primaryRoute: Route | null = null;
@@ -87,7 +109,6 @@ export default function Viewer(props: Props) {
 
       let lastPair: string | undefined;
       let lastReset = props.reset;
-      container.appendChild(renderer.domElement);
       renderer.domElement.dataset.revision = stadiumAsset.revision;
       const lost = () => {
         if (!disposed) latest.current.onFail();
@@ -117,7 +138,7 @@ export default function Viewer(props: Props) {
           1 - (2 * (e.clientY - r.top)) / r.height,
         );
         ray.setFromCamera(mouse, camera);
-        return ray.intersectObjects([seatMesh, backs, ...decks], false)[0];
+        return ray.intersectObjects(pickable, false)[0];
       }
       const contacts = new Set<number>();
       let tap: { id: number; x: number; y: number } | null = null;
@@ -147,7 +168,9 @@ export default function Viewer(props: Props) {
         const result = hit(e);
         if (!result) return;
         if (result.instanceId !== undefined)
-          latest.current.onSeat(seats[result.instanceId]);
+          latest.current.onSeat(
+            seats[result.object.userData.firstSeat + result.instanceId],
+          );
         else if (typeof result.object.userData.stand === "number")
           latest.current.onStand(result.object.userData.stand);
       }
@@ -157,10 +180,7 @@ export default function Viewer(props: Props) {
         if (latest.current.seat || e.buttons) return;
         const result = hit(e);
         const previous = hovered;
-        hovered =
-          result?.instanceId !== undefined
-            ? seats[result.instanceId].stand
-            : (result?.object.userData.stand ?? null);
+        hovered = result?.object.userData.stand ?? null;
         if (previous !== hovered) wake.current?.();
         renderer.domElement.style.cursor = result ? "pointer" : "grab";
       }
@@ -254,6 +274,7 @@ export default function Viewer(props: Props) {
       let prev = "initial",
         elapsed = 1,
         last = 0,
+        travelTime = 0,
         sample = 0,
         slow = 0,
         fast = 0;
@@ -292,7 +313,26 @@ export default function Viewer(props: Props) {
         else if (!split) canvas.animate([{ opacity: 0 }, { opacity: 1 }], 220);
       }
       const direction = new T.Spherical();
+      // Keep native MSAA and linear half-float color. Only the color attachment
+      // is sampled for presentation, so the multisample depth stays on the GPU.
+      const output = new T.RenderTarget(1, 1, {
+        type: T.HalfFloatType,
+        colorSpace: T.LinearSRGBColorSpace,
+        samples: 4,
+        resolveDepthBuffer: false,
+      });
+      const present = new T.RenderPipeline(
+        renderer,
+        sampleTexture(output.texture, screenUV),
+      );
+      function panelViewport(x: number, w: number, split: boolean) {
+        output.viewport.set(x, 0, w, canvas.height);
+        output.scissor.copy(output.viewport);
+        output.scissorTest = split;
+      }
       let running = false;
+      let ready = false,
+        firstPresentation = true;
       const pause = () => {
         if (running) void renderer.setAnimationLoop(null);
         running = false;
@@ -307,7 +347,6 @@ export default function Viewer(props: Props) {
         const tracing = measure && !canvas.dataset.trace;
         if (
           !dirty &&
-          previousProps === latest.current &&
           previousHover === hovered &&
           elapsed >= 1 &&
           !secondEntry &&
@@ -334,6 +373,9 @@ export default function Viewer(props: Props) {
         dirty = false;
         const dt = last ? Math.min(0.08, (now - last) / 1000) : 0;
         last = now;
+        // Move both eyes only on presented callbacks. A startup stall or a
+        // hidden tab must not consume the entire remaining entrance.
+        travelTime += dt * 1000;
 
         if (dt > 0.035) slow++;
         if (dt > 0 && dt < 0.013) fast++;
@@ -391,7 +433,7 @@ export default function Viewer(props: Props) {
                 Math.atan2(dest.x, dest.z),
                 solids,
                 radius,
-                now,
+                travelTime,
               );
               if (primaryRoute) {
                 if (
@@ -440,14 +482,14 @@ export default function Viewer(props: Props) {
             const start = primaryRoute.legs[0].started;
             elapsed = Math.min(
               1,
-              Math.max(0, (now - start) / (primaryRoute.end - start)),
+              Math.max(0, (travelTime - start) / (primaryRoute.end - start)),
             );
           } else elapsed = Math.min(1, elapsed + dt / 0.65);
           const t = travelFraction(elapsed * 0.65);
           controls.enabled = false;
           if (primaryRoute) {
             camera.position.set(
-              ...routePosition(primaryRoute, now, sampledPosition),
+              ...routePosition(primaryRoute, travelTime, sampledPosition),
             );
             camera.quaternion.slerpQuaternions(
               initialDirection,
@@ -501,9 +543,13 @@ export default function Viewer(props: Props) {
           elapsed < 1 ? primaryClearance : 0.2,
         );
         camera.updateProjectionMatrix();
+        output.setSize(canvas.width, canvas.height);
+        const panelPixels = split
+          ? Math.floor((panel * canvas.width) / width)
+          : canvas.width;
+        panelViewport(0, panelPixels, split);
         renderer.setScissorTest(split);
-        renderer.setViewport(0, 0, panel, height);
-        renderer.setScissor(0, 0, panel, height);
+        renderer.setRenderTarget(output);
         const submitStart = measure && !loadMs ? performance.now() : 0;
         if (traceEntry && seat)
           canvas.dispatchEvent(
@@ -522,6 +568,7 @@ export default function Viewer(props: Props) {
               },
             }),
           );
+        setSeatDetail(camera, canvas.height);
         renderer.render(scene, camera);
         if (split && seat && pair) {
           const immediate = motion.matches || reset !== lastReset;
@@ -545,7 +592,7 @@ export default function Viewer(props: Props) {
               Math.atan2(pair.position[0], pair.position[2]),
               solids,
               radius,
-              now,
+              travelTime,
             );
           }
           if (
@@ -560,10 +607,10 @@ export default function Viewer(props: Props) {
             reveal(1, true);
           other.position.set(...pair.position);
           if (secondEntry) {
-            if (now >= secondEntry.end) secondEntry = null;
+            if (travelTime >= secondEntry.end) secondEntry = null;
             else
               other.position.set(
-                ...routePosition(secondEntry, now, sampledPosition),
+                ...routePosition(secondEntry, travelTime, sampledPosition),
               );
           }
           camera.getWorldDirection(forward);
@@ -586,8 +633,7 @@ export default function Viewer(props: Props) {
             secondEntry?.clearance ?? 0.2,
           );
           other.updateProjectionMatrix();
-          renderer.setViewport(panel, 0, width - panel, height);
-          renderer.setScissor(panel, 0, width - panel, height);
+          panelViewport(panelPixels, canvas.width - panelPixels, true);
           if (traceEntry)
             canvas.dispatchEvent(
               new CustomEvent("pmv-camera", {
@@ -605,7 +651,15 @@ export default function Viewer(props: Props) {
                 },
               }),
             );
+          setSeatDetail(other, canvas.height);
           renderer.render(scene, other);
+        }
+        renderer.setRenderTarget(null);
+        renderer.setScissorTest(false);
+        present.render();
+        if (firstPresentation) {
+          firstPresentation = false;
+          setPreparing(false);
         }
         lastReset = reset;
         lastPair = split ? pair?.id : undefined;
@@ -647,14 +701,69 @@ export default function Viewer(props: Props) {
       };
       const invalidate = () => {
         dirty = true;
-        if (!running && !disposed && visible && !document.hidden) {
+        if (ready && !running && !disposed && visible && !document.hidden) {
           running = true;
           void renderer.setAnimationLoop(draw);
         }
       };
       wake.current = invalidate;
+      // Establish both samplers before the first submission. Local images replace
+      // the solid texels without adding a new shader variant mid-entrance.
+      const loads = new T.LoadingManager();
+      const surfacesReady = new Promise<void>((resolve) => {
+        loads.onLoad = resolve;
+      });
+      const loader = new T.TextureLoader(loads);
+      function solidTexture(red: number, green: number, blue: number) {
+        const texture = new T.DataTexture(
+          new Uint8Array([red, green, blue, 255]),
+          1,
+          1,
+        );
+        texture.colorSpace = T.SRGBColorSpace;
+        texture.wrapS = T.RepeatWrapping;
+        texture.needsUpdate = true;
+        return texture;
+      }
+      const fallbackSky = solidTexture(200, 218, 224);
+      const fallbackTurf = solidTexture(255, 255, 255);
+      fallbackTurf.wrapT = T.RepeatWrapping;
+      const skySampler = sampleTexture(fallbackSky, equirectUV());
+      scene.backgroundNode = skySampler;
+      turfMaterial.map = fallbackTurf;
+      const surfaceFailed = () => {
+        if (!disposed) setSurfaceMissing(true);
+      };
+      const daylight = loader.load(
+        surfaces.daylight.url,
+        (texture) => {
+          if (disposed) return;
+          texture.colorSpace = T.SRGBColorSpace;
+          // The daylight image lights no surfaces. Sample it directly so its
+          // arrival does not render six cubemap faces during the entrance.
+          texture.wrapS = T.RepeatWrapping;
+          renderer.initTexture(texture);
+          skySampler.value = texture;
+          invalidate();
+        },
+        undefined,
+        surfaceFailed,
+      );
+      const grass = loader.load(
+        surfaces.grass.url,
+        (texture) => {
+          if (disposed) return;
+          texture.colorSpace = T.SRGBColorSpace;
+          texture.wrapS = texture.wrapT = T.RepeatWrapping;
+          renderer.initTexture(texture);
+          turfMaterial.map = texture;
+          invalidate();
+        },
+        undefined,
+        surfaceFailed,
+      );
       document.addEventListener("visibilitychange", invalidate);
-      cleanup = () => {
+      const release = () => {
         wake.current = null;
         document.removeEventListener("visibilitychange", invalidate);
         pause();
@@ -679,9 +788,58 @@ export default function Viewer(props: Props) {
         });
         geometries.forEach((geometry) => geometry.dispose());
         materials.forEach((m) => m.dispose());
+        daylight.dispose();
+        grass.dispose();
+        fallbackSky.dispose();
+        fallbackTurf.dispose();
+        present.dispose();
+        output.dispose();
         renderer.dispose();
         canvas.remove();
       };
+      // Compile with the same lighting, materials and target used by the first
+      // draw. Keep the entrance clock stopped until shader linking has finished.
+      try {
+        const { seat, pair, fov } = latest.current;
+        const initialPosition = camera.position.clone();
+        const initialRotation = camera.quaternion.clone();
+        camera.coordinateSystem = other.coordinateSystem =
+          renderer.coordinateSystem;
+        output.setSize(canvas.width, canvas.height);
+        renderer.setRenderTarget(output);
+        scene.updateMatrixWorld(true);
+        const prepareEye = async (
+          eye: T.PerspectiveCamera,
+          place: Props["seat"],
+        ) => {
+          eye.aspect = width / ((seat && pair ? 2 : 1) * height);
+          eye.fov = fov;
+          if (place) {
+            eye.position.set(...place.position);
+            eye.lookAt(0, 0.15, 0);
+          }
+          eye.updateProjectionMatrix();
+          setSeatDetail(eye, canvas.height);
+          await renderer.compileAsync(scene, eye);
+        };
+        await prepareEye(camera, seat);
+        if (!disposed && seat && pair) await prepareEye(other, pair);
+        await surfacesReady;
+        camera.position.copy(initialPosition);
+        camera.quaternion.copy(initialRotation);
+      } catch (error) {
+        release();
+        throw error;
+      }
+      renderer.setRenderTarget(null);
+      if (disposed) {
+        release();
+        return;
+      }
+      cleanup = release;
+      // Attach the interactive canvas when its camera, shaders and local surfaces are ready.
+      container.appendChild(canvas);
+      ready = true;
       invalidate();
     }
     start(el).catch(() => {
@@ -698,6 +856,17 @@ export default function Viewer(props: Props) {
       ref={host}
       role="group"
       aria-label="Illustrative cricket stadium. Use the seat controls for keyboard navigation."
-    />
+    >
+      {preparing && !surfaceMissing && (
+        <span className="surface-status" role="status">
+          Preparing stadium lighting…
+        </span>
+      )}
+      {surfaceMissing && (
+        <span className="surface-status" role="status">
+          Some stadium textures are unavailable. You can still explore in 3D.
+        </span>
+      )}
+    </div>
   );
 }

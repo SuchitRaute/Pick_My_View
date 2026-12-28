@@ -80,3 +80,5 @@ A six-column near-seat batching experiment used intact shells, shared material a
 The gallery recording contains 148 primary and 131 comparison samples through first arrival. The longest inter-frame gap was 2.95 seconds. The largest single-step fractions of path length were 3.8% and 4.7%. Both arrived at the selected anchors. Startup smoothness remains open. The reviewed paired stadium image shows the new upper banks, roof and sky. The pitch and distant rows still look illustrative. All eight realism decisions remain open.
 
 26 December 2026 · The [current fixture register](PHASE_05_ACCEPTANCE.md) records the recovered seven-file publication, the subsequent room-lighting build, eight occupied-position comparisons, independent qualification requirements and measured startup delay.
+
+28 December · The [local implementation handover](PHASE_05_ACCEPTANCE.md#local-implementation-closure) records the eight measured fixtures, final static checks, source identity and remaining external approvals.

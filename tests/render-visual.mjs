@@ -57,6 +57,14 @@ async function switchSeat(page, name, { host, canvas, cricket }) {
   const control = cricket
     ? page.getByRole("button", { name: "Swap perspectives", exact: true })
     : page.locator(selectors[name]).first();
+  // The canvas is attached before Cricket finishes compiling its shaders.
+  // A cold start must finish before the seat-switch buffer counter is armed.
+  if (cricket)
+    await host
+      .getByText("Preparing stadium lighting", { exact: false })
+      .waitFor({
+        state: "hidden",
+      });
   await sample(500, true);
   await page.waitForTimeout(200);
   // Mark the current canvas and count new geometry buffers during the switch.
@@ -108,7 +116,7 @@ const baseline = process.argv[2];
 assert.ok(baseline, "Pass the retained baseline production checkout");
 const builds = [resolve(baseline), process.cwd()];
 assert.notEqual(builds[0], builds[1]);
-const root = "test-results/render-visual";
+const root = process.env.PMV_VISUAL_OUTPUT || "test-results/render-visual";
 await mkdir(root, { recursive: true });
 const fixtures = JSON.parse(
   await readFile(new URL("./render-fixtures.json", import.meta.url)),
@@ -155,6 +163,14 @@ try {
       });
       await page.addInitScript(installProbe);
       await page.addInitScript(installFrameCapture);
+      await page.addInitScript(() => {
+        const observer = new EventTarget();
+        window.__THREE_DEVTOOLS__ = observer;
+        observer.addEventListener("observe", ({ detail }) => {
+          if (detail.isWebGPURenderer)
+            window.stadiumMemory = () => ({ ...detail.info.memory });
+        });
+      });
       const switches = [];
       for (const fixture of fixtures) {
         const { canvas, host, cricket } = await openFixture(
@@ -169,6 +185,8 @@ try {
           exact: true,
         });
         const target = await canvas.elementHandle();
+        // The captured reset frame must include locally loaded sky and film textures.
+        await page.waitForLoadState("networkidle");
         await reset.evaluate((button, el) => {
           button.addEventListener(
             "click",
@@ -196,6 +214,24 @@ try {
         const hash = createHash("sha256").update(png).digest("hex");
         if (i === 0) samples.push({ name: fixture.name, reference: hash });
         else samples.find((row) => row.name === fixture.name).candidate = hash;
+        if (cricket) {
+          const memory = await page.evaluate(() => window.stadiumMemory());
+          assert.ok(memory.geometries > 0 && memory.total > 0);
+          await writeFile(
+            join(root, "cricket-memory-" + i + ".json"),
+            JSON.stringify(
+              {
+                build: (
+                  await readFile(join(cwd, "apps/web/.next/BUILD_ID"), "utf8")
+                ).trim(),
+                eyes: 2,
+                memory,
+              },
+              null,
+              2,
+            ),
+          );
+        }
       }
       for (const fixture of fixtures) {
         const view = await openFixture(
@@ -205,21 +241,24 @@ try {
           fixture.name === "cricket" ? 2 : 1,
         );
         const moved = await switchSeat(page, fixture.name, view);
+        assert.equal(moved.sameCanvas, true, fixture.name + " retained canvas");
+        assert.equal(
+          moved.newBuffers,
+          0,
+          fixture.name + " seat switch allocated buffers",
+        );
+        if (fixture.name === "cricket")
+          assert.equal(
+            moved.repeatBuffers,
+            0,
+            "repeated stadium seat switch allocated buffers",
+          );
         switches.push({ name: fixture.name, ...moved });
       }
       await writeFile(
         join(root, "switches-" + i + ".json"),
         JSON.stringify(switches, null, 2),
       );
-      if (i === 1)
-        for (const change of switches) {
-          assert.ok(change.sameCanvas, change.name + " retained canvas");
-          assert.equal(
-            change.repeatBuffers ?? change.newBuffers,
-            0,
-            change.name + " retained geometry",
-          );
-        }
       if (i === 1) {
         const dense = await browser.newPage({
           viewport: { width: 1366, height: 850 },
@@ -280,13 +319,38 @@ try {
     join(root, "comparison.json"),
     JSON.stringify(samples, null, 2),
   );
-  const different = samples.filter((row) => row.reference !== row.candidate);
-  assert.deepEqual(
-    different.map((row) => row.name),
-    [],
-    "Inspect differing paired canvas images before acceptance",
+  const reviewed = JSON.parse(
+    await readFile(new URL("./reviewed-render-frames.json", import.meta.url)),
   );
-  console.log(samples.length + " paired fixture images matched exactly");
+  const historical = JSON.parse(
+    await readFile(
+      new URL(
+        "../docs/design/evidence/phase-04/framebuffers.json",
+        import.meta.url,
+      ),
+    ),
+  );
+  for (const row of samples) {
+    const original = historical.find((frame) => frame.name === row.name);
+    assert.equal(
+      row.reference,
+      original?.candidate,
+      row.name + " Phase 4 reference",
+    );
+    if (Object.hasOwn(reviewed, row.name)) {
+      const { reference, candidate } = reviewed[row.name];
+      assert.match(reference, /^[a-f0-9]{64}$/);
+      assert.match(candidate, /^[a-f0-9]{64}$/);
+      assert.deepEqual(row, { name: row.name, reference, candidate });
+    } else {
+      assert.equal(
+        row.candidate,
+        row.reference,
+        row.name + " changed without visual review",
+      );
+    }
+  }
+  console.log(samples.length + " paired fixture images checked");
 } finally {
   await browser.close();
 }

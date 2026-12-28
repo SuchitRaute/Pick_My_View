@@ -40,3 +40,11 @@ The Cricket trial samples the edge of each chair four times while drawing the sc
 ### What the published stadium model proves
 
 Starting from the exact files prepared for publication, the exporter rebuilt the same stadium file and all 1,152 named seat positions. Someone checking the model later can verify both fingerprints. The side and rear pictures also show why a forward picture alone gives an incomplete impression. In the airline cabin, one turned view faces a nearby partition. Ask a reviewer to identify the seat and the direction they faced before comparing that view with a measured cabin. [Model and picture evidence](../docs/design/PHASE_05_ACCEPTANCE.md#final-closure-recovery--28-december-2026)
+
+### 28 December · Checking a moving view
+
+The recovered Cricket build reached both selected seats and kept the GPU quiet in all 12 stationary timing samples. Its two-camera fullscreen reverse trial had a median of 142.7 browser submissions per second on the 144 Hz display. For Bus, every drawing instruction matched at all 288 camera steps. In a founder interview, ask a reviewer to turn from the aisle toward the windscreen and point out the first obstruction. The replay gives the team a repeatable camera direction for following up on that observation. [Phase 5 fixture register](../docs/design/PHASE_05_ACCEPTANCE.md#integrated-qualification-on-28-december)
+
+### Local implementation handover
+
+All eight sample environments passed the local checks. For example, a rider can compare two Bus berths while turning toward the windscreen. The two camera replays drew the same objects on every one of 288 steps. A survey would establish whether the real windscreen and berths have those dimensions. In an interview, ask the rider which obstruction changed their seat choice and record the seat ID and view direction so an independent reviewer can reproduce it. [Fixture results and remaining approvals](../docs/design/PHASE_05_ACCEPTANCE.md#local-implementation-closure)

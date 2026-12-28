@@ -1,0 +1,429 @@
+Copy this **final consolidated Phase 5 resume prompt** directly into your Codex dashboard. It includes the latest checkpoint, every permanent project requirement, founder-approved testing methods and the accelerated final closure strategy.
+
+\# PICKMYVIEW — FINAL CONSOLIDATED PHASE 5 RESUME AND CLOSURE\
+\
+Resume PickMyView from the latest interrupted development checkpoint. Phase 5 is approaching local completion. Do not restart, recreate completed work or unnecessarily reopen validated renderer development.\
+\
+Repository: https\://github.com/SuchitRaute/Pick_My_View\
+\
+Target branch: main\
+\
+\## 1. Recover the Latest Checkpoint\
+\
+The previous Codex session was interrupted because the workspace exhausted its usage allowance.\
+\
+Latest reported production candidate:\
+\
+\`oI3wvZvCkh7zdbami4C7g\`\
+\
+Latest known published checkpoint from earlier sessions:\
+\
+\`a3fb08661eed55a7986eea8eb8d79cd57720132f\`\
+\
+Known recovery branch:\
+\
+\`phase5/recovered-qi321ch\` at \`c2eaac3\`\
+\
+Verify the actual current local and remote commits rather than assuming these historical identifiers remain current.\
+\
+Latest verified achievements reported by the previous session:\
+\
+\- All eight fixture local performance gates passed.\
+\- All 281 staged application, package, script, test and configuration files matched the retained production candidate after line-ending normalization.\
+\- All 16 framebuffer images matched their reviewed hashes.\
+\- All 288 Bus camera replay steps matched the approved geometry reference.\
+\- Cricket passed both forward and reverse timing comparisons.\
+\- Cricket recorded zero idle submissions and passed native-resolution FPS, p95 and p99 requirements.\
+\- Movies median two-eye windowed p99 improved from 13.9 ms to 7.5 ms at the same 64,536 triangles.\
+\- Entertainment, Railways, Airlines, Buses, Cruises and Yachts passed their respective local performance gates.\
+\- Yacht recorded zero submissions across all six idle windows.\
+\- Yacht maximum reference-to-candidate cadence difference was 3.66 callbacks/s.\
+\- Windows display refresh rate was restored to 60 Hz.\
+\- Production journeys, responsive layouts, accessibility, keyboard navigation, seat comparisons, provider handoff and retry behavior passed.\
+\- Both Cricket camera arrivals and reduced-motion behavior were verified.\
+\- Earlier validation recorded 85 passing regression tests.\
+\- Earlier database validation recorded 22 passing integration tests and successful populated migration and restore drills.\
+\- Stadium GLB and descriptor were reproducible.\
+\- Stadium asset validation reported zero errors and warnings.\
+\- Stadium GLB size: 777,536 bytes.\
+\- Stadium manifest contains 1,152 unique seat anchors.\
+\- Last reported inclusive storage: 22.274 GB.\
+\- Last reported projected storage: 25.274 GB.\
+\
+Do not treat earlier test counts or storage measurements as current until their applicability is verified.\
+\
+\## 2. Recover Final Validation Results\
+\
+Before implementing anything:\
+\
+\- Read AGENTS.md.\
+\- Read docs/PROJECT_CONTEXT.md.\
+\- Read docs/design/PHASE_05.md.\
+\- Read docs/design/PHASE_05_ACCEPTANCE.md.\
+\- Read docs/design/PHASE_05_REVIEW\.md.\
+\- Read founder progress records and previous consolidated founder instructions.\
+\- Inspect current Git status, index, staged files, untracked files and remote main.\
+\- Check whether interrupted background validation processes completed.\
+\
+Recover logs matching:\
+\
+\`D:/DevStorage/PickMyView/logs/phase5-oI3-consolidated-\*\`\
+\
+Specifically verify:\
+\
+\- Camera validation.\
+\- Unit and regression tests.\
+\- TypeScript checks.\
+\- ESLint.\
+\- Formatting checks.\
+\- Stadium export verification.\
+\- Production build identity.\
+\- Final visual comparison.\
+\- Applicable database and security checks.\
+\- Final inclusive storage audit.\
+\
+Also inspect:\
+\
+\`D:/DevStorage/PickMyView/logs/phase5-ready-visual.log\`\
+\
+Reuse completed results when source identities, build identities, configurations and validation inputs match.\
+\
+Do not repeat successful unchanged tests or benchmarks without a genuine technical reason.\
+\
+\## 3. Accelerated Final Closure Strategy\
+\
+Phase 5 has already consumed considerable development time and Codex usage.\
+\
+Switch fully to final closure.\
+\
+\- Maintain one consolidated checklist of outstanding mandatory requirements.\
+\- Complete only genuinely unfinished validation or required fixes.\
+\- Do not reopen passed renderer optimizations unnecessarily.\
+\- Do not introduce new experimental features.\
+\- Do not perform optional visual redesigns.\
+\- Reuse validated builds, assets, dependencies and evidence.\
+\- Avoid duplicate logs, screenshots and temporary files.\
+\- Avoid repeatedly polling background processes.\
+\- Batch remaining checks into efficient validation groups.\
+\- Run independent checks concurrently where safe.\
+\- Do not run competing workloads during performance measurements.\
+\- Keep progress reporting concise.\
+\- Make reasonable technical decisions autonomously within approved requirements.\
+\
+Never accelerate development by compromising photorealism, immersion, FPS, storage, functionality or mandatory validation coverage.\
+\
+If a remaining check fails, investigate the specific failure rather than restarting the entire validation process.\
+\
+\## 4. Preserve Founder-Approved Qualification Methods\
+\
+The founder explicitly approved the following separate reference methodology:\
+\
+\- Retain Phase 4 as the timing and performance reference.\
+\- Use the reviewed QI321ch production build as the geometry reference.\
+\- Preserve all applicable image, geometry, timing and workload assertions.\
+\- Preserve the earlier failed comparisons in the acceptance records for traceability.\
+\
+The founder also explicitly approved exact per-step Bus geometry comparison:\
+\
+\- Compare draw-call counts and triangle counts at each step of the same camera replay.\
+\- Preserve the original failed average-workload comparison.\
+\- Retain all Phase 4 timing limits.\
+\- Do not weaken geometry or performance requirements.\
+\
+These approvals do not authorize removing other acceptance criteria or changing thresholds to manufacture passing results.\
+\
+All eight local performance decisions have reportedly passed. Preserve this evidence and verify its applicability before final closure.\
+\
+\## 5. Permanent Seven-Domain Scope Freeze\
+\
+Maintain exactly these seven approved domains:\
+\
+1\. Cricket\
+2\. Movies\
+3\. Entertainment\
+4\. Railways\
+5\. Buses\
+6\. Airlines\
+7\. Cruises & Yachts\
+\
+Cruises and Yachts may remain separate validation fixtures within the same approved domain.\
+\
+Do not add Football/FIFA, Basketball, Baseball, Badminton, Motorsport or any additional domain without explicit founder approval.\
+\
+Cricket venues include Wankhede Stadium, Eden Gardens and Narendra Modi Stadium.\
+\
+Maintain Cricket as the visible category label while preserving backward-compatible routes and saved selections.\
+\
+Complete and mature the existing base platform before expanding scope.\
+\
+\## 6. Maximum Photorealistic Quality\
+\
+Preserve and continue meeting all approved photorealistic requirements:\
+\
+\- Realistic three-dimensional geometry.\
+\- Physically believable scales and proportions.\
+\- Detailed seating and furnishings.\
+\- Realistic materials and textures.\
+\- Believable lighting, reflections and shadows.\
+\- Accurate first-person eye positions.\
+\- Realistic viewing angles and depth.\
+\- Accurate position-dependent visibility.\
+\- Detailed environmental surroundings.\
+\- Natural camera movement and transitions.\
+\
+The experience must make users feel physically seated at their selected position.\
+\
+Cricket's first-person seat selection and comparison remains the minimum immersive standard for every approved domain.\
+\
+Do not substitute flat illustrations, generic static images or superficial visual effects for genuine interactive 3D environments.\
+\
+Preserve all reviewed framebuffer image pairs and approved scene geometry unless a necessary, validated correction requires an update.\
+\
+Distinguish procedural and reference-based geometry from independently verified real-world measurements.\
+\
+Never claim verified real-world venue accuracy without supporting evidence.\
+\
+\## 7. Maximum FPS — Permanent Non-Negotiable Requirement\
+\
+Maintain the highest sustainable FPS supported by available hardware.\
+\
+\- Target 240 FPS or higher on capable hardware.\
+\- Never impose an artificial 60 FPS cap.\
+\- Preserve native-resolution rendering.\
+\- Never silently reduce texture quality, geometry, lighting or rendering quality to increase FPS.\
+\- Preserve efficient GPU resource reuse and canvas retention.\
+\- Avoid unnecessary geometry-buffer allocations.\
+\- Prevent memory leaks, frame-time spikes and redundant rendering.\
+\- Maintain smooth camera movements and seat transitions.\
+\- Preserve all successful startup, framebuffer, shader and geometry optimizations.\
+\
+Track actual average FPS, p95 and p99 frame intervals, startup latency, frame consistency, memory usage and GPU/CPU behavior when applicable.\
+\
+Do not introduce performance regressions.\
+\
+Preserve the original display refresh settings after testing.\
+\
+Do not claim physical 240 Hz presentation qualification based solely on software timing or 144 Hz measurements.\
+\
+\## 8. D-Drive-Only Storage — Highest Permanent Priority\
+\
+Absolute inclusive storage maximum: 48 GB.\
+\
+Normal working target: 43 GB.\
+\
+Mandatory reserve: 5 GB.\
+\
+All PickMyView project-related data must remain exclusively on the D: drive, including:\
+\
+\- Source code.\
+\- Dependencies.\
+\- Git repositories and history.\
+\- Assets and textures.\
+\- 3D models.\
+\- AI models and datasets.\
+\- Package caches.\
+\- Browser profiles and caches.\
+\- Production builds.\
+\- Temporary files.\
+\- Testing outputs.\
+\- Logs.\
+\- Screenshots.\
+\- Verification artifacts.\
+\- Backups.\
+\
+Mandatory rules:\
+\
+\- Verify inclusive storage before expensive operations and after major milestones.\
+\- Account for projected peak storage.\
+\- Include historical project-related caches in storage accounting.\
+\- Reuse validated assets, builds and dependencies.\
+\- Avoid unnecessary duplication.\
+\- Remove only confirmed disposable project-generated artifacts when required.\
+\- Never delete unrelated user files.\
+\- Never exceed the 48 GB absolute storage limit.\
+\- Never reduce photorealism, FPS, functionality or development scope to meet storage requirements.\
+\- Do not intentionally write project-related data to C:.\
+\- Report unavoidable C-drive writes and obtain founder authorization.\
+\- If actual Windows D-drive access is unavailable, disclose that limitation rather than claiming compliance.\
+\
+Keep these permanent requirements documented in AGENTS.md and PROJECT_CONTEXT.md for every future phase.\
+\
+\## 9. Preserve Both Approved UI/UX Themes\
+\
+Maintain:\
+\
+Electric Ocean:\
+\
+\- Ocean Blue and Tangerine.\
+\- Light discovery, search and booking experience.\
+\
+Cinematic Dark:\
+\
+\- Dark immersive 3D viewing environment.\
+\- Seat previews and comparisons.\
+\
+Preserve visual consistency, responsiveness, accessibility and intuitive navigation.\
+\
+Do not unnecessarily redesign validated interfaces.\
+\
+Maintain desktop, mobile and landscape compatibility.\
+\
+\## 10. Preserve All Existing Product Functionality\
+\
+Do not remove, weaken or regress:\
+\
+\- AI natural-language seat recommendations.\
+\- Preference-based rankings with explanations.\
+\- Visibility scoring based on distance, angle and obstructions.\
+\- Matched-lens side-by-side seat comparisons.\
+\- Group and family seating recommendations.\
+\- Search and filtering.\
+\- Favorites and saved selections.\
+\- User profile preferences.\
+\- Accessibility and keyboard controls.\
+\- Responsive layouts.\
+\- Provider handoff and return-state recovery.\
+\- Simulated booking and recovery journeys.\
+\- Previously validated product functionality.\
+\- Existing JavaScript bundle and application performance budgets.\
+\
+Preserve the existing Next.js, TypeScript, testing and rendering architecture unless an essential technical correction is required.\
+\
+\## 11. Preserve the Business Model\
+\
+PickMyView remains a seat discovery, immersive visualization, comparison and AI recommendation aggregator.\
+\
+\- Redirect users to existing ticketing and booking providers.\
+\- Do not introduce unauthorized direct ticket sales.\
+\- Preserve simulated provider integrations where live integrations are unavailable.\
+\- Maintain India-first development with future global scalability.\
+\- Preserve the long-term portfolio-to-startup objective.\
+\
+\## 12. External Phase 5 Qualification\
+\
+The following externally dependent evidence remains pending unless new verified evidence has been supplied:\
+\
+\- Independent realism assessment and approval.\
+\- Rights-cleared physical venue measurements.\
+\- Physical 240 Hz presentation traces.\
+\
+The independent review packet has already been prepared and published.\
+\
+Do not repeatedly request unavailable evidence or block independent local work.\
+\
+Preserve the external requirements, review briefs and reproducible qualification procedures.\
+\
+Clearly distinguish:\
+\
+1\. Implementation completion.\
+2\. Local validation completion.\
+3\. External qualification completion.\
+4\. Official final fixture acceptance.\
+5\. Official Phase 5 completion.\
+\
+All eight local performance gates passing does not automatically constitute independent realism approval or physical 240 Hz qualification.\
+\
+Never fabricate evidence, weaken acceptance requirements or falsely declare official Phase 5 completion.\
+\
+Once every locally achievable requirement is completed, close the local implementation milestone and report outstanding external dependencies separately.\
+\
+\## 13. Preserve Future-Phase Requirements\
+\
+Do not forget, remove or prematurely mark complete:\
+\
+\- Smooth, cinematic and collision-safe seat-entry transitions.\
+\- Continued maximum photorealistic improvements through Phases 5–6.\
+\- Complete interactive 360-degree immersive viewing.\
+\- Phase 7 VR and WebXR support.\
+\- Maximum achievable rendering performance across all approved domains.\
+\- Continued AI seat recommendation improvements.\
+\- Startup-ready scalable architecture.\
+\
+Do not unnecessarily expand Phase 5 into Phase 6 or Phase 7.\
+\
+\## 14. GitHub Publication — Permanent Requirement\
+\
+The founder previously explicitly approved the reviewed recovery files and subsequent validated Phase 5 milestone pushes.\
+\
+Repository:\
+\
+https\://github.com/SuchitRaute/Pick_My_View\
+\
+Branch: main\
+\
+\- Commit and push every validated development milestone.\
+\- Preserve all Git history and recovery branches until their work is safely integrated.\
+\- Verify all staged files before committing.\
+\- Check for secrets, credentials and unintended content.\
+\- Never force-push or rewrite history.\
+\- Never discard uncommitted founder work.\
+\- Verify local and live GitHub commit hashes match after publication.\
+\- Ensure the completed milestone is reproducible from main.\
+\- Confirm the final working-tree status.\
+\- Respect mandatory execution-environment approval controls.\
+\- If publication is blocked, preserve validated changes and report the exact blocker.\
+\
+Do not publish unvalidated experimental renderer changes as completed functionality.\
+\
+\## 15. Final Closure Checklist\
+\
+Complete these steps in order:\
+\
+1\. Recover the latest Git and production build checkpoint.\
+2\. Recover completed background validation results.\
+3\. Confirm all 281 staged files still match the retained candidate or account for any subsequent changes.\
+4\. Verify all 16 reviewed framebuffer images.\
+5\. Preserve all 288 exact Bus camera replay comparisons.\
+6\. Confirm all eight passing local performance decisions.\
+7\. Complete remaining camera and reduced-motion validation.\
+8\. Confirm unit, regression, TypeScript, lint and formatting results.\
+9\. Confirm production build and stadium export validation.\
+10\. Confirm applicable database, accessibility and security validation.\
+11\. Verify final D-drive storage usage and projected peak compliance.\
+12\. Update the Phase 5 acceptance register and technical documentation.\
+13\. Update founder progress records and handover documentation.\
+14\. Commit and push all validated changes to GitHub main.\
+15\. Verify local and remote commit hashes.\
+16\. Report locally completed requirements and outstanding external qualification separately.\
+\
+Do not unnecessarily rerun benchmarks or tests for unchanged, verified code.\
+\
+\## 16. Final Founder Report\
+\
+Provide a concise final report containing:\
+\
+\- Phase 5 implementation completion percentage based on actual acceptance requirements.\
+\- Local validation completion status.\
+\- All eight fixture results.\
+\- Final regression test count.\
+\- Final FPS, p95 and p99 performance results.\
+\- Photorealistic and immersive quality status.\
+\- Final inclusive storage consumption.\
+\- D-drive-only compliance.\
+\- Latest production build identity.\
+\- Final published GitHub commit.\
+\- Local and remote synchronization status.\
+\- Exact remaining external qualification requirements.\
+\- Phase 6 readiness and any genuine blockers.\
+\
+Do not invent completion percentages or claim unverified results.\
+\
+\## FINAL EXECUTION DIRECTIVE\
+\
+Resume immediately from the actual latest checkpoint.\
+\
+Phase 5 is in final closure, not initial development.\
+\
+Complete remaining locally achievable requirements as efficiently as possible. Do not restart completed work, introduce optional features, repeat verified benchmarks unnecessarily or reopen passed renderer optimizations.\
+\
+Maintain maximum photorealism, maximum achievable FPS, native resolution, full immersive quality, seven-domain scope, existing functionality and the permanent 48 GB D-drive-only storage policy.\
+\
+Publish the validated local Phase 5 milestone to GitHub main.\
+\
+Preserve externally pending qualification requirements without fabricating evidence or weakening acceptance criteria.\
+\
+Complete the final handover and wait for explicit founder authorization before beginning Phase 6.\
+
+**This is your final consolidated prompt.** You do not need to paste any earlier prompts separately.
+
+Based on the latest reported checkpoint, the goal is to finish the remaining local validation and publication in approximately **30–70 minutes**, assuming the recovered background tests have passed. External qualification remains separate.

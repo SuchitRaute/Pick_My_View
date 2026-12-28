@@ -113,3 +113,7 @@ The original stadium can now be exported twice with identical bytes and checked 
 28 December · Recovered all four presentation trials. Eight reviewed pairs reproduced, and three timing thresholds remain open on the second comparison. The stadium sky and grass files passed their size and fingerprint checks. [Phase 5 register](../docs/design/PHASE_05_ACCEPTANCE.md#presentation-recovery-at-144-hz)
 
 28 December · Published the reproducible stadium model on main at `b86c0ae`. All seven room timing runs finished. The [closure record](../docs/design/PHASE_05_ACCEPTANCE.md#final-closure-recovery--28-december-2026) separates the slower Movies frames from changes in the amount of geometry drawn.
+
+28 December · All eight fixtures passed the local browser performance checks. Cricket stayed idle with a parked camera, Bus drew the same geometry at every reviewed step and Yacht passed when both builds were measured consecutively. All eight image pairs matched. Venue measurements, independent realism review and physical 240 Hz traces are still pending. [Phase 5 acceptance register](../docs/design/PHASE_05_ACCEPTANCE.md#integrated-qualification-on-28-december)
+
+28 December · The local Phase 5 implementation and validation milestone closed for 8/8 representative fixtures. All 85 regressions passed. The unchanged database inputs carried forward 22 passing integration tests. All eight official decisions await external evidence. Phase 6 awaits founder authorization. [Handover](../docs/design/PHASE_05_ACCEPTANCE.md#local-implementation-closure)

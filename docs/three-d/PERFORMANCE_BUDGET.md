@@ -34,4 +34,8 @@ For low-end fallback, qualify 30 and 60 FPS separately using the selected target
 
 Phase 5 owns scene loading, resource use and baseline frame traces. Phase 6 adds interruption latency and seat-to-seat path accuracy. Phase 7 owns native stereo cadence and comfort. Phase 10 repeats these runs on the release candidate. Archive the build hash, manifest hash, device configuration, raw traces, screenshots, failed gates and achieved tier with each decision.
 
+The [Phase 5 Cricket trial](../design/PHASE_05.md#cricket-engineering-checkpoint) includes a paired fullscreen case that passed pacing at 60 Hz and failed at 144 Hz. Record both refresh rates, actual drawing-buffer dimensions and GPU/CPU cost when reviewing the revised seat batches. Reset the view after warm-up for each measured stage.
+
+23 December 2026 · Match the build, source manifest, lockfile, scene descriptor and camera reset before using the Cricket gallery comparison. Compare windowed and fullscreen tails separately for each camera count. The [gallery recovery](../design/PHASE_05.md#gallery-recovery-23-december-2026) identifies the unqualified earlier build.
+
 23 December 2026 · The [paired fullscreen recovery](../design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) records six counterbalanced samples per build. Draw count, CPU time and GPU time increased enough to reject the smaller near-seat batches.

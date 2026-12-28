@@ -111,3 +111,7 @@ A p95 frame interval tells you how long 95% of the gaps between submitted frames
 28 December · Multisampling smooths an edge by combining several samples in one pixel. The presentation trial keeps four samples in the stadium scene before displaying the finished image. [Paired results](../docs/design/PHASE_05_ACCEPTANCE.md#presentation-recovery-at-144-hz)
 
 A geometry reference records the shapes a camera should draw. A timing reference records how quickly the camera must draw its view. Phase 5 uses the reviewed room models for the first comparison and the Phase 4 build for the second. [Founder decision](../docs/prompts/2026-12-28-phase-5-final-closure.md)
+
+**Bus camera replay.** The test turns right 12 times and left 12 times. After every turn it records the drawing instructions for that exact view. It repeats the sequence for one and two seats at two window sizes, which lets the team check that a faster frame still draws the reviewed Bus geometry. [Phase 5 fixture register](../docs/design/PHASE_05_ACCEPTANCE.md#integrated-qualification-on-28-december)
+
+Browser submissions per second count how often the app sends a frame to draw. A physical presentation trace records which frames reached the display and when. Phase 5 has local browser evidence at 144 Hz. A 240 Hz claim requires measurements from a capable display. [Measured rates](../docs/design/PHASE_05_ACCEPTANCE.md#local-implementation-closure)

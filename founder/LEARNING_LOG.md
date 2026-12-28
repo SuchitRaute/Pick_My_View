@@ -102,3 +102,7 @@ Entertainment interview lesson: a ticket can grant entry without assigning a pos
 28 December · The second reference run was faster than the first. Comparing each candidate with its paired reference exposed three slow frame-time measurements that a single comparison would have missed. [Trial results](../docs/design/PHASE_05_ACCEPTANCE.md#presentation-recovery-at-144-hz)
 
 28 December · Turning around from the bow seats shows different rails and nearby furniture from each position. In a review, ask which object first blocks the view when turning. Record the seat and direction before asking whether the view resembles a real vessel. [Review evidence](../docs/design/PHASE_05_ACCEPTANCE.md#final-closure-recovery--28-december-2026)
+
+28 December · A parked camera can still cost GPU time if a page update wakes it. Cricket now wakes when a setting or view changes. The recovered timing samples count the actual submissions while each selected seat is stationary. [Phase 5 fixture register](../docs/design/PHASE_05_ACCEPTANCE.md#integrated-qualification-on-28-december)
+
+28 December · Two Windows line endings caused the room viewer's formatting check to fail. Fixing those endings left the executable JavaScript and the staged source identical. The full formatting check then passed, so the original camera and speed measurements still apply. [Evidence](../docs/design/PHASE_05_ACCEPTANCE.md#local-implementation-closure)

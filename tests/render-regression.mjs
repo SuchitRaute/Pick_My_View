@@ -24,16 +24,19 @@ const settings = [
 ];
 for (const key of settings)
   assert.deepEqual(after[key], before[key], "Incompatible benchmark " + key);
-const geometryOption = requested.indexOf("--room-geometry");
-let geometry;
-if (geometryOption >= 0) {
-  assert.equal(
-    geometryOption,
-    requested.length - 2,
-    "Pass the geometry report last",
-  );
-  const [, path] = requested.splice(geometryOption);
-  geometry = await load(path);
+function reportOption(flag) {
+  const index = requested.indexOf(flag);
+  if (index === -1) return;
+  const path = requested[index + 1];
+  assert.ok(path && !path.startsWith("--"), "Pass a report after " + flag);
+  requested.splice(index, 2);
+  return path;
+}
+const geometryPath = reportOption("--room-geometry");
+const replayPath = reportOption("--bus-replay");
+let geometry, busReplay;
+if (geometryPath) {
+  geometry = await load(geometryPath);
   assert.equal(
     before.build,
     "t9A5-DtBKizGH85Zt5o9m",
@@ -47,24 +50,63 @@ if (geometryOption >= 0) {
   assert.notEqual(geometry.build, after.build, "Use an independent candidate");
   assert.equal(
     createHash("sha256")
-      .update(await readFile(path))
+      .update(await readFile(geometryPath))
       .digest("hex"),
     "4fd0db0ccdfc9b3a06f8224e6ad85326f0fcd604861d65669bc2015d4b2824ce",
     "Reviewed room report identity",
   );
-  assert.equal(
-    createHash("sha256")
-      .update(await readFile(reference))
-      .digest("hex"),
-    "dd74713dd732295320820ff50c49224d3b5ff43f5421a58a5dad51fe115c7cb4",
-    "Phase 4 timing report identity",
-  );
-  for (const key of settings)
-    assert.deepEqual(
-      geometry[key],
-      before[key],
-      "Incompatible geometry " + key,
+  for (const key of settings) {
+    if (key === "fixtures") {
+      assert.ok(
+        before.fixtures.length &&
+          before.fixtures.every((name) => geometry.fixtures.includes(name)),
+        "Unreviewed room fixture",
+      );
+    } else
+      assert.deepEqual(
+        geometry[key],
+        before[key],
+        "Incompatible geometry " + key,
+      );
+  }
+  if (before.fixtures.length === geometry.fixtures.length) {
+    assert.deepEqual(before.fixtures, geometry.fixtures);
+    assert.equal(
+      createHash("sha256")
+        .update(await readFile(reference))
+        .digest("hex"),
+      "dd74713dd732295320820ff50c49224d3b5ff43f5421a58a5dad51fe115c7cb4",
+      "Phase 4 timing report identity",
     );
+  }
+}
+if (replayPath) {
+  assert.ok(
+    geometry && before.fixtures.includes("buses"),
+    "Bus replay requires the reviewed room reference",
+  );
+  const replay = await load(replayPath);
+  assert.equal(replay.fixture, "buses");
+  assert.equal(
+    replay.harness,
+    createHash("sha256")
+      .update(
+        await readFile(new URL("./render-bus-workload.mjs", import.meta.url)),
+      )
+      .digest("hex"),
+  );
+  assert.equal(replay.before.build, geometry.build);
+  assert.equal(replay.after.build, after.build);
+  for (const report of [replay.before, replay.after]) {
+    assert.equal(report.browser, after.browser);
+    assert.equal(report.cases.length, 4 * after.repeats);
+  }
+  assert.deepEqual(
+    replay.after.cases,
+    replay.before.cases,
+    "Bus per-step draw workload",
+  );
+  busReplay = replay.after.cases;
 }
 const fixtures = JSON.parse(
   await readFile(new URL("./render-fixtures.json", import.meta.url)),
@@ -113,16 +155,44 @@ for (const { name } of fixtures) {
             b[i].pixels,
             name + " geometry viewport",
           );
-          assert.equal(
-            b[i].calls,
-            referenceWork.calls,
-            name + " draw workload",
-          );
-          assert.equal(
-            b[i].triangles,
-            referenceWork.triangles,
-            name + " triangle workload",
-          );
+          if (name === "buses" && busReplay) {
+            const row = busReplay.find(
+              (c) => c.eyes === eyes && c.stage === stage && c.rep === i,
+            );
+            assert.ok(row, "Missing Bus camera replay");
+            assert.deepEqual(row.pixels, b[i].pixels);
+            assert.equal(row.gpu, b[i].gpu);
+            assert.equal(row.steps.length, 24);
+            assert.ok(
+              row.steps.every(
+                (draws) =>
+                  draws.length > 0 &&
+                  draws.every(
+                    ([command, mode, vertices, instances]) =>
+                      [
+                        "drawArrays",
+                        "drawElements",
+                        "drawArraysInstanced",
+                        "drawElementsInstanced",
+                      ].includes(command) &&
+                      Number.isInteger(mode) &&
+                      vertices > 0 &&
+                      instances > 0,
+                  ),
+              ),
+            );
+          } else {
+            assert.equal(
+              b[i].calls,
+              referenceWork.calls,
+              name + " draw workload",
+            );
+            assert.equal(
+              b[i].triangles,
+              referenceWork.triangles,
+              name + " triangle workload",
+            );
+          }
         }
         assert.ok(b[i].avgFps > 0 && b[i].triangles > 0 && b[i].calls > 0);
       }

@@ -98,6 +98,14 @@ The founder selected the populated loopback PostgreSQL fixture for development m
 
 Reuse the platform database for editorial demo snapshots. A local import transaction binds the session, venue and source grant. Current publication and offer eligibility are evaluated at read time, including when resuming a cursor. A GIN trigram index supports partial searches without running a second search service. Detailed position and group constraints remain in the domain journey. [Design and gates](../design/PHASE_04.md)
 
+## 22 December 2026 · Stadium surface and layout revisions
+
+Keep the existing seat layout identity for links and booking restoration. Identify the local model descriptor by hashing the mesh identity, surface identities and inventory anchors together. Ship a small project-generated turf tile and a licensed, resized daylight background only on entering the viewer. Both comparison cameras use the existing scene and presentation clock. Store the authoring photograph on D and record its source and full hash. [Model register](../design/PHASE_05.md#22-december--cricket-modeling-and-asset-identity)
+
+Use each active camera's position, lens and pixel height to choose a stand's seat detail before submission. The near representation remains available to both the ray picker and route planner. A projected-size threshold permits finer detail on a high-resolution display or narrow lens. Fixed architectural chairs share geometry with the distant representation and remain outside booking inventory. [Evidence](../design/PHASE_05.md#cricket-engineering-checkpoint)
+
+23 December 2026 · Fit each instance collision box in its horizontal tangent frame after combining the instance and parent transforms. Projecting all transformed extents keeps diagonal rows tight and accounts for nonuniform scale and tilt. Advance both stadium entrance routes using the same bounded interval from the existing rendering callback. A long first submission previously consumed the second entrance before another moving pose could be drawn. [Gallery recovery](../design/PHASE_05.md#gallery-recovery-23-december-2026)
+
 23 December 2026 · Keep per-stand seat batches after the [six-column trial](../design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026). Compare median p99 independently alongside p95 for each eye count and viewport.
 
 26 December 2026 · Associate room lamps with the authored deck or cabin. Each eye selects the sources for its space while the scene retains two reusable point lights and the same geometry buffers. The equality check includes sky, daylight and lamp attributes so moving to a seat with unchanged surroundings preserves the canvas. [Regression and fixture evidence](../design/PHASE_05_ACCEPTANCE.md)
@@ -109,3 +117,9 @@ Reuse the platform database for editorial demo snapshots. A local import transac
 The exporter imports the stadium authoring model directly so a tested asset can ship independently of a presentation experiment. The runtime keeps its eye-specific detail selection and collision handling in the viewer layer.
 
 For Airlines, Buses, Cruises, Entertainment, Railways and Yachts, use native Phase 4 timings and the reviewed QI321ch draw workload. Require identical draw calls and triangles for corresponding workloads, equal pixel dimensions and adapter, matched idle callback cadence, zero stationary draws and the existing FPS, p95 and p99 limits. Movies and Cricket retain their existing camera-dependent workload handling. The [founder decision](../prompts/2026-12-28-phase-5-final-closure.md) and [recovery register](../design/PHASE_05_ACCEPTANCE.md#final-closure-recovery--28-december-2026) identify the references.
+
+## 28 December 2026 · Cricket readiness and Bus geometry comparison
+
+The Cricket viewer prepares the occupied cameras, shaders and local surface textures before attaching the canvas. Changes to seat, comparison, camera or graphics settings request a frame. A parent render that only replaces a callback no longer submits an idle frame. The scene target retains four samples per pixel. Each eye retains its own seat and gallery instance buffers across small turns. A conservative angular margin covers geometry that can enter the view before the next visibility calculation.
+
+The founder approved a per-step Bus comparison because the number of frames spent at each heading varies between wall-clock samples. Reset the camera, send the same 24 keys to each build, and compare every ordered WebGL draw command, primitive, vertex count and instance count. Repeat three times for one and two eyes in windowed and fullscreen modes. Require the same adapter, native pixel dimensions and browser. Timing and idle checks still use the Phase 4 reference. [Founder instruction](../prompts/2026-12-28-phase-5-integrated-resume.md)

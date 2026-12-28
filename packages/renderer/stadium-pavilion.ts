@@ -1,9 +1,10 @@
 import * as T from "three/webgpu";
+import { attribute } from "three/tsl";
 import { galleryRow } from "./stadium-gallery";
 
 // The gallery sits outside the last inventory row. Paired segment endpoints
 // follow the ellipse so roof and glazing seams coincide around the bowl.
-export function addPavilion(scene: T.Scene) {
+export function addPavilion(scene: T.Scene, batchMaterials = false) {
   const bays = 64;
   const steel = new T.MeshStandardMaterial({
     color: 0x66767a,
@@ -59,9 +60,9 @@ export function addPavilion(scene: T.Scene) {
   };
   const panels: number[] = [];
   const upperRows = Array.from({ length: 4 }, () => [] as T.Matrix4[]);
-  const groups = new Map<T.Material, T.Matrix4[]>();
+  const groups = new Map<T.MeshStandardMaterial, T.Matrix4[]>();
   const vertical = new T.Vector3(0, 1, 0);
-  function instance(material: T.Material, matrix: T.Matrix4) {
+  function instance(material: T.MeshStandardMaterial, matrix: T.Matrix4) {
     const group = groups.get(material);
     if (group) group.push(matrix);
     else groups.set(material, [matrix]);
@@ -71,7 +72,7 @@ export function addPavilion(scene: T.Scene) {
     r: number,
     y: number,
     size: T.Vector3,
-    material: T.Material,
+    material: T.MeshStandardMaterial,
   ) {
     const angle = (i * 2 * Math.PI) / bays;
     const rotation = Math.atan2(
@@ -92,7 +93,7 @@ export function addPavilion(scene: T.Scene) {
     end: T.Vector3,
     width: number,
     depth: number,
-    material: T.Material,
+    material: T.MeshStandardMaterial,
   ) {
     const axis = end.clone().sub(start);
     const matrix = new T.Matrix4().compose(
@@ -307,7 +308,7 @@ export function addPavilion(scene: T.Scene) {
     w: number,
     h: number,
     d: number,
-    material: T.Material,
+    material: T.MeshStandardMaterial,
   ) =>
     instance(material, new T.Matrix4().makeScale(w, h, d).setPosition(x, y, z));
   screenBox(-98, 26.2, 0, 0.72, 7.4, 16.8, steel);
@@ -345,11 +346,45 @@ export function addPavilion(scene: T.Scene) {
     return seating;
   });
   const section = new T.BoxGeometry();
+  const finishes = [...groups].filter(
+    ([material]) => material.emissive.getHex() === 0,
+  );
+  const count = finishes.reduce(
+    (sum, [, transforms]) => sum + transforms.length,
+    0,
+  );
+  if (batchMaterials) {
+    const finish = new T.MeshStandardNodeMaterial();
+    const factors = attribute<"vec2">("surfaceFactors", "vec2");
+    finish.roughnessNode = factors.x;
+    finish.metalnessNode = factors.y;
+    const shape = section.clone();
+    const values = new Float32Array(count * 2);
+    const batch = new T.InstancedMesh(shape, finish, count);
+    let index = 0;
+    for (const [material, transforms] of finishes) {
+      for (const transform of transforms) {
+        batch.setMatrixAt(index, transform);
+        batch.setColorAt(index, material.color);
+        values[index * 2] = material.roughness;
+        values[index * 2 + 1] = material.metalness;
+        index++;
+      }
+    }
+    shape.setAttribute(
+      "surfaceFactors",
+      new T.InstancedBufferAttribute(values, 2),
+    );
+    batch.userData.renderOnly = true;
+    batch.name = "Pavilion fittings";
+    scene.add(batch);
+  }
   for (const [material, transforms] of groups) {
     const instances = new T.InstancedMesh(section, material, transforms.length);
     transforms.forEach((transform, index) =>
       instances.setMatrixAt(index, transform),
     );
+    instances.visible = !batchMaterials || material.emissive.getHex() !== 0;
     instances.name = material.name;
     scene.add(instances);
   }

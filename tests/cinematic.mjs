@@ -107,6 +107,25 @@ try {
               Math.hypot(...s.position.map((v, k) => v - s.anchor[k])) > 0.1,
           ),
         );
+        if (cricket) {
+          const arrival = eye.findIndex((s) => !s.active);
+          assert.ok(
+            arrival > 1,
+            "Cricket entrance has moving samples before arrival",
+          );
+          const steps = eye
+            .slice(1, arrival + 1)
+            .map((s, k) =>
+              Math.hypot(
+                ...s.position.map((v, axis) => v - eye[k].position[axis]),
+              ),
+            );
+          const distance = steps.reduce((total, step) => total + step, 0);
+          assert.ok(
+            distance > 0 && Math.max(...steps) < distance / 4,
+            "Cricket eye " + i + " skipped a quarter of its recorded entrance",
+          );
+        }
         assert.deepEqual(eye.at(-1).position, eye.at(-1).anchor);
       }
       await canvas.screenshot({
@@ -157,12 +176,30 @@ try {
       );
       // Interrupt another arrival through the visible controls, then reopen it.
       await page.emulateMedia({ reducedMotion: "no-preference" });
-      const replay = await openFixture(page, origin, target, 2);
-      await page.waitForFunction(() =>
-        window.cameraSamples.some((s) => s.active),
+      // openFixture scrolls the canvas into view and may return after a short
+      // entry. Send the real viewport change on its first moving camera event.
+      await page.exposeFunction("resizeMovingViewport", () =>
+        page.setViewportSize({ width: 390, height: 844 }),
       );
+      await page.addInitScript(() => {
+        if (!new URLSearchParams(location.search).has("resizeEntry")) return;
+        function resize(event) {
+          if (!event.detail.active) return;
+          document.removeEventListener("pmv-camera", resize, true);
+          void window.resizeMovingViewport().then(() => {
+            window.entryViewportResized = true;
+          });
+        }
+        document.addEventListener("pmv-camera", resize, true);
+      });
+      const replay = await openFixture(
+        page,
+        origin,
+        { ...target, path: target.path + "&resizeEntry=1" },
+        2,
+      );
+      await page.waitForFunction(() => window.entryViewportResized === true);
       for (const [width, height] of [
-        [390, 844],
         [740, 360],
         [1100, 740],
       ]) {

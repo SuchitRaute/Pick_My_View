@@ -150,3 +150,53 @@ At intake, local and GitHub main matched `a3fb08661eed55a7986eea8eb8d79cd5772013
 **Room references.** All 42 reference and 42 candidate samples completed. The original Phase 4 to QI321ch comparison recorded a Movies two-eye windowed p99 of 7.7 to 13.9 ms. The other six fixtures met the numerical FPS, p95 and p99 limits. Each had a different draw workload from Phase 4. One Yacht two-eye sample also exceeded the idle-cadence matching allowance. The founder authorized Phase 4 as the timing reference and reviewed QI321ch as the geometry reference for those six rooms. Both measurement identities, the original failures and the exact draw-call and triangle assertions are retained.
 
 **Directional inspection.** All eight QI321ch pairs were captured at the forward, side and rear headings. Both occupied eye anchors remained fixed. The side view exposes berth rails and adjacent beds in Buses, the cabin partition in Airlines and the table behind the Yacht bow seats. Nearby seats and bulkheads fill much of several rear views. These are representative scenes. Independent judgments and venue dimensions remain outstanding. The D-drive intake allowance projected 25.274 GB and the next inclusive inventory measured 22.320 GB.
+
+## Integrated qualification on 28 December
+
+The [founder resume](../prompts/2026-12-28-phase-5-integrated-resume.md) identifies three open local fixture gates at intake. The checkout and GitHub main both resolved to `7ad2a0ee3d8d74c4ec947bd1a99230f3fe259b85`. The production candidate was already built in `D:/DevStorage/PickMyView/builds/phase5-final-ready`. Its BUILD_ID is `oI3wvZvCkh7zdbami4C7g`. The working checkout retained the QI321ch reference runtime. The running driver completed the Bus replay before the resume and continued its native timing sequence.
+
+The integrated source matches the retained build directory across 281 indexed application, package, script, test and root configuration inputs after Git line-ending normalization. The SHA-256 of the sorted path and normalized-content fingerprint list is `c2cb8f9819f9dd12dabfa22b095aad04626140a2293402acd81e016b2f22d958`. The normalized lockfile SHA-256 is `31ffcdb557c2e392d1569b911dd4907d10e53444c6deca64d543f140cac2aebd`. The workspace lockfile uses CRLF and its raw hash is recorded with the QI321ch evidence above.
+
+| Local gate | Recovered evidence |
+| --- | --- |
+| Cricket | The first candidate report passed against both retained Phase 4 reports. A fresh Phase 4 run followed by the candidate also passed. All 12 candidate idle windows recorded zero submissions. In the reverse comparison the two-eye fullscreen candidate median was 142.66 submissions/s with an 8.4 ms p99. The 30-second two-eye windowed sample recorded 143.90 submissions/s with a 7.4 ms p99. |
+| Bus geometry | Across 12 native cases the reviewed and candidate builds matched on all 288 steps, including the sequence, parameters and instance counts of each draw. The timing gate still compares the candidate with Phase 4 at the same canvas dimensions. |
+| Reviewed imagery | All 16 framebuffer PNGs matched their pinned hashes. All eight seat switches retained their canvas, with zero new geometry buffers. The additional Cricket repeat also allocated zero buffers. The production visual suite also passed its DPR 2 graphics-preference check. |
+| Database and dependencies | The integrated milestone changes no API, database test, migration harness or lockfile inputs relative to the recovered QI321ch source. The corresponding 22 passing PostgreSQL tests, populated migration, restore and zero-advisory dependency report were reused. |
+
+All performance figures here measure Chromium WebGL2 submissions on the Intel adapter at native DPR 1. Independent realism review, rights-cleared venue measurements and sustained physical 240 Hz presentation traces remain open for the eight official fixture decisions. [External review packet](PHASE_05_REVIEW.md)
+
+**Local timing decision.** All eight fixtures passed. Movies, Entertainment, Railways, Buses, Airlines and Cruises passed the recovered integrated room comparison. The initial Yacht comparison failed its idle-cadence match in the second two-eye repetition (130.83 callbacks/s on Phase 4 and 149.73 on the candidate). Both submitted zero idle frames. A consecutive pair on the same 144 Hz display passed every existing gate, including the exact QI321ch geometry checks, all six idle windows, FPS, p95 and p99. The largest idle-cadence difference in the fresh pair was 3.66 callbacks/s. The display driver restored 60 Hz and a separate video-controller query confirmed 1,920 × 1,200 at 60 Hz. [Report fingerprints, medians, Bus replay and original Yacht verdict](evidence/phase-05/dec28-integrated-qualification.json)
+
+## Local implementation closure
+
+The founder's [28 December closure instruction](../prompts/2026-12-28-phase-5-local-closure.txt) came from attachment `09351492-735f-4749-86d2-c2e97f445f88`. Build `oI3wvZvCkh7zdbami4C7g` completes the local representative implementation for eight of eight fixtures across seven domains (100% fixture coverage). All eight pass the local checklist. Official fixture approvals stand at 0/8. The program has no weighted percentage for overall Phase 5 completion.
+
+| Closure check | Verified evidence |
+| --- | --- |
+| Reproducible inputs | All 281 indexed inputs matched the retained production tree after line-ending normalization. The 16 reviewed framebuffer files matched their pinned hashes. Exact comparison of both Bus replays covered 288 steps in 12 cases. |
+| Production journeys | The first smoke attempt encountered an occupied port. The consolidated run reached its final responsive, keyboard, comparison, accessibility, simulated handoff and retry assertion. All eight recordings verified both camera arrivals and reduced motion. |
+| Static and regression gates | 85/85 regressions passed. API and web TypeScript and ESLint passed. The recovered formatting run flagged two CRLF endings in the room viewer. Normalizing them produced identical executable JavaScript and the full repository formatting command passed. The indexed renderer blob stayed identical. |
+| Database and security | The 28 December PostgreSQL run passed 22/22 tests, populated migration and backup restore. The dependency audit reported zero advisories on that date. The API, database test, migration script and dependency lock matched the tested recovery source. |
+| Stadium | The exporter reproduced the GLB and descriptor fingerprints recorded above. The retained GLB is 777,536 bytes. The descriptor identifies 1,152 unique seats. The validator passed with zero warnings. |
+
+**Native performance.** Each cell is the median of three two-eye trials on the 144 Hz Intel WebGL2 configuration at DPR 1. FPS measures browser submissions per second. Intervals are milliseconds. The table uses the reverse Cricket pair and the consecutive Yacht repeat. The linked evidence preserves earlier failures and the one-eye workloads.
+
+| Fixture | Local gate | Windowed FPS | p95 | p99 | Fullscreen FPS | p95 | p99 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cricket | Pass | 144.00 | 7.10 | 7.50 | 142.66 | 7.20 | 8.40 |
+| Movies | Pass | 142.99 | 7.10 | 7.60 | 143.98 | 7.10 | 7.60 |
+| Entertainment | Pass | 144.00 | 7.10 | 7.60 | 144.00 | 7.10 | 7.70 |
+| Railways | Pass | 144.00 | 7.20 | 7.60 | 144.00 | 7.10 | 7.50 |
+| Buses | Pass | 144.00 | 7.20 | 7.60 | 143.99 | 7.20 | 7.50 |
+| Airlines | Pass | 144.00 | 7.10 | 7.20 | 143.66 | 7.10 | 7.50 |
+| Cruises | Pass | 144.00 | 7.10 | 7.50 | 144.00 | 7.10 | 7.40 |
+| Yachts | Pass | 144.00 | 7.10 | 7.30 | 144.00 | 7.10 | 7.50 |
+
+The integrated Movies two-eye windowed p99 samples were 13.8, 7.6 and 7.6 ms. Their 7.6 ms median replaces the 7.5 ms figure reported at intake. The reviewed geometry reference measured 13.9 ms median at the same 64,536 triangles.
+
+Cricket's fresh one-eye and two-eye profiles measured 83.3 and 106.2 ms inside the first submission. Repeat profiles measured 36.0 and 37.1 ms. The paired memory probe reported 19,316,239 bytes of renderer-accounted resources. The Windows controller reported 60 Hz after the trials. [Timing reports, original verdicts and visual hashes](evidence/phase-05/dec28-integrated-qualification.json) · [Closure log fingerprints](evidence/phase-05/dec28-local-validation.json)
+
+**External decision.** All eight environments provide interactive eye-level previews with representative geometry. Each official fixture decision still needs independent realism approval, rights-cleared physical measurements and sustained physical 240 Hz presentation traces. The external packet specifies evidence for each venue, vehicle or vessel. Phase 5 stays open for those decisions. Phase 6 requires separate founder authorization. [Review packet and trace procedure](PHASE_05_REVIEW.md)
+
+**Storage at closure.** The inclusive prepublication inventory measured 22,956,462,480 bytes, including 2,306,048 bytes of historical shared C caches. A 3 GB allowance projected 25,956,462,480 bytes, below the 43 GB operating target and 48 GB ceiling. Controllable project writes used D. The retained build, raw reports, browser data and audit receipts remain on D.

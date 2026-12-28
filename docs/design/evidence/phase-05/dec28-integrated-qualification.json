@@ -1,0 +1,436 @@
+{
+  "candidate": "oI3wvZvCkh7zdbami4C7g",
+  "sourceIndex": {
+    "paths": 281,
+    "normalizedContentListSha256": "c2cb8f9819f9dd12dabfa22b095aad04626140a2293402acd81e016b2f22d958",
+    "normalizedLockSha256": "31ffcdb557c2e392d1569b911dd4907d10e53444c6deca64d543f140cac2aebd"
+  },
+  "timingReference": "t9A5-DtBKizGH85Zt5o9m",
+  "roomGeometryReference": "QI321chBs7eEAqAwgeePT",
+  "display": {
+    "width": 1920,
+    "height": 1200,
+    "trialHz": 144
+  },
+  "reports": {
+    "cricketFirst": {
+      "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-cricket-first/report.json",
+      "sha256": "7a59d71a15cabf7ca92db65ec369834a028c259266f7b4c0c1c1d9560a72d536",
+      "build": "oI3wvZvCkh7zdbami4C7g",
+      "rows": 6,
+      "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9"
+    },
+    "cricketSecond": {
+      "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-cricket-second/report.json",
+      "sha256": "01ac6decbb6c0ebb11d6ac719a5b32fda93861163167f7fdb1ac732342c74c8b",
+      "build": "oI3wvZvCkh7zdbami4C7g",
+      "rows": 6,
+      "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9"
+    },
+    "cricketReverseReference": {
+      "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-cricket-reference/report.json",
+      "sha256": "4a47e1d2efad1176ceb766e4b3ed88139a74c225571ca9480604c1c1311579aa",
+      "build": "t9A5-DtBKizGH85Zt5o9m",
+      "rows": 6,
+      "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9"
+    },
+    "cricketRetainedReference1": {
+      "path": "temp/phase5-closure-pavilion-144-1-reference/report.json",
+      "sha256": "495516b0b023dd523cbbfe8dc12cb3c7bd24b8322e2cc7734e2b8e66f482398f",
+      "build": "t9A5-DtBKizGH85Zt5o9m",
+      "rows": 6,
+      "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9"
+    },
+    "cricketRetainedReference2": {
+      "path": "temp/phase5-closure-pavilion-144-2-reference/report.json",
+      "sha256": "51c4f816a08b499885fdf9c2030f7be2fe9e48779a1fd19240e52b9e48a60da5",
+      "build": "t9A5-DtBKizGH85Zt5o9m",
+      "rows": 6,
+      "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9"
+    },
+    "rooms": {
+      "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-rooms/report.json",
+      "sha256": "ac5b1bf4c146a4e9276ff1dc3b8f169feef170bf857454f3893df30a40ffc0fa",
+      "build": "oI3wvZvCkh7zdbami4C7g",
+      "rows": 42,
+      "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9"
+    },
+    "roomsTiming": {
+      "path": "temp/phase5-closure-rooms-144-reference/report.json",
+      "sha256": "dd74713dd732295320820ff50c49224d3b5ff43f5421a58a5dad51fe115c7cb4",
+      "build": "t9A5-DtBKizGH85Zt5o9m",
+      "rows": 42,
+      "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9"
+    },
+    "roomsGeometry": {
+      "path": "temp/phase5-closure-rooms-144-candidate/report.json",
+      "sha256": "4fd0db0ccdfc9b3a06f8224e6ad85326f0fcd604861d65669bc2015d4b2824ce",
+      "build": "QI321chBs7eEAqAwgeePT",
+      "rows": 42,
+      "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9"
+    },
+    "yachtsReference": {
+      "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-yachts-reference/report.json",
+      "sha256": "da21ca0c6f4c45acee9fe4f4f9f4cbe8127e2c261d7d6a34d1567069358b8225",
+      "build": "t9A5-DtBKizGH85Zt5o9m",
+      "rows": 6,
+      "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9"
+    },
+    "yachtsCandidate": {
+      "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-yachts-candidate/report.json",
+      "sha256": "a54bf9ab5e7440c3536bb80e8d284e4b56199ad1f0a6fb04f4bf2dc9b6357966",
+      "build": "oI3wvZvCkh7zdbami4C7g",
+      "rows": 6,
+      "harness": "ac75f5c4fa71c9f58135cf7ef03988d0b2c2819ad020aaf5fd075c3628c6e7e9"
+    }
+  },
+  "chromium": "160.0.8195.19",
+  "adapter": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "devicePixelRatio": 1,
+  "verdictFile": {
+    "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-timing-verdicts.json",
+    "sha256": "37a4cc6dc92b9f5a465a970c0f08c4a8a3facace66e643bf068fd61928747b1c"
+  },
+  "cricket": {
+    "originalComparisons": [
+      "passed",
+      "passed"
+    ],
+    "reverseComparison": "passed",
+    "reverseReferenceMedians": {
+      "1EyeRotation": {
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 144.003,
+        "p95": 7.1,
+        "p99": 7.5,
+        "cpuSubmitMs": 0.702,
+        "gpuMs": 2.02
+      },
+      "1EyeFullscreen": {
+        "pixels": [
+          1311,
+          593
+        ],
+        "avgFps": 143.334,
+        "p95": 7.2,
+        "p99": 7.7,
+        "cpuSubmitMs": 0.969,
+        "gpuMs": 3.433
+      },
+      "2EyeRotation": {
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 143.991,
+        "p95": 7.2,
+        "p99": 7.6,
+        "cpuSubmitMs": 1.457,
+        "gpuMs": 3.04
+      },
+      "2EyeFullscreen": {
+        "pixels": [
+          1311,
+          593
+        ],
+        "avgFps": 119.939,
+        "p95": 14,
+        "p99": 14.1,
+        "cpuSubmitMs": 2.806,
+        "gpuMs": 6.582
+      }
+    },
+    "reverseCandidateMedians": {
+      "1EyeRotation": {
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 144.007,
+        "p95": 7.1,
+        "p99": 7.3,
+        "cpuSubmitMs": 0.591,
+        "gpuMs": 1.327
+      },
+      "1EyeFullscreen": {
+        "pixels": [
+          1311,
+          593
+        ],
+        "avgFps": 144.003,
+        "p95": 7.2,
+        "p99": 7.4,
+        "cpuSubmitMs": 0.639,
+        "gpuMs": 2.106
+      },
+      "2EyeRotation": {
+        "pixels": [
+          770,
+          519
+        ],
+        "avgFps": 143.998,
+        "p95": 7.1,
+        "p99": 7.5,
+        "cpuSubmitMs": 1.303,
+        "gpuMs": 2.3
+      },
+      "2EyeFullscreen": {
+        "pixels": [
+          1311,
+          593
+        ],
+        "avgFps": 142.661,
+        "p95": 7.2,
+        "p99": 8.4,
+        "cpuSubmitMs": 2.249,
+        "gpuMs": 3.784
+      }
+    },
+    "stationarySubmissions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "rooms": {
+    "movies": {
+      "initialComparison": "passed"
+    },
+    "entertainment": {
+      "initialComparison": "passed"
+    },
+    "railways": {
+      "initialComparison": "passed"
+    },
+    "buses": {
+      "initialComparison": "passed",
+      "candidateMedians": {
+        "1EyeRotation": {
+          "pixels": [
+            1193,
+            383
+          ],
+          "avgFps": 144.0,
+          "p95": 7.1,
+          "p99": 7.2,
+          "cpuSubmitMs": 0.271,
+          "gpuMs": 1.581
+        },
+        "1EyeFullscreen": {
+          "pixels": [
+            1347,
+            383
+          ],
+          "avgFps": 143.659,
+          "p95": 7.1,
+          "p99": 7.4,
+          "cpuSubmitMs": 0.33,
+          "gpuMs": 1.187
+        },
+        "2EyeRotation": {
+          "pixels": [
+            1193,
+            527
+          ],
+          "avgFps": 144.0,
+          "p95": 7.2,
+          "p99": 7.6,
+          "cpuSubmitMs": 0.581,
+          "gpuMs": 1.616
+        },
+        "2EyeFullscreen": {
+          "pixels": [
+            1347,
+            527
+          ],
+          "avgFps": 143.99,
+          "p95": 7.2,
+          "p99": 7.5,
+          "cpuSubmitMs": 0.514,
+          "gpuMs": 1.525
+        }
+      },
+      "idle": [
+        {
+          "eyes": 1,
+          "repetition": 0,
+          "referenceHz": 150.38,
+          "candidateHz": 151.11,
+          "candidateSubmissions": 0
+        },
+        {
+          "eyes": 2,
+          "repetition": 0,
+          "referenceHz": 138.58,
+          "candidateHz": 149.73,
+          "candidateSubmissions": 0
+        },
+        {
+          "eyes": 1,
+          "repetition": 1,
+          "referenceHz": 148.65,
+          "candidateHz": 151.52,
+          "candidateSubmissions": 0
+        },
+        {
+          "eyes": 2,
+          "repetition": 1,
+          "referenceHz": 150.0,
+          "candidateHz": 149.8,
+          "candidateSubmissions": 0
+        },
+        {
+          "eyes": 1,
+          "repetition": 2,
+          "referenceHz": 146.21,
+          "candidateHz": 149.86,
+          "candidateSubmissions": 0
+        },
+        {
+          "eyes": 2,
+          "repetition": 2,
+          "referenceHz": 137.99,
+          "candidateHz": 149.25,
+          "candidateSubmissions": 0
+        }
+      ]
+    },
+    "airlines": {
+      "initialComparison": "passed"
+    },
+    "cruises": {
+      "initialComparison": "passed"
+    },
+    "yachts": {
+      "initialComparison": "AssertionError [ERR_ASSERTION]: yachts incompatible idle callback cadence",
+      "repeatComparison": "passed",
+      "candidateMedians": {
+        "1EyeRotation": {
+          "pixels": [
+            760,
+            383
+          ],
+          "avgFps": 144.0,
+          "p95": 7.1,
+          "p99": 7.4,
+          "cpuSubmitMs": 0.291,
+          "gpuMs": 0.821
+        },
+        "1EyeFullscreen": {
+          "pixels": [
+            1347,
+            383
+          ],
+          "avgFps": 144,
+          "p95": 7.1,
+          "p99": 7.4,
+          "cpuSubmitMs": 0.314,
+          "gpuMs": 1.044
+        },
+        "2EyeRotation": {
+          "pixels": [
+            1238,
+            527
+          ],
+          "avgFps": 144,
+          "p95": 7.1,
+          "p99": 7.3,
+          "cpuSubmitMs": 0.585,
+          "gpuMs": 2.004
+        },
+        "2EyeFullscreen": {
+          "pixels": [
+            1347,
+            527
+          ],
+          "avgFps": 144,
+          "p95": 7.1,
+          "p99": 7.5,
+          "cpuSubmitMs": 0.539,
+          "gpuMs": 1.505
+        }
+      },
+      "idle": [
+        {
+          "eyes": 1,
+          "repetition": 0,
+          "referenceHz": 150.71,
+          "candidateHz": 149.73,
+          "candidateSubmissions": 0
+        },
+        {
+          "eyes": 2,
+          "repetition": 0,
+          "referenceHz": 151.31,
+          "candidateHz": 150.0,
+          "candidateSubmissions": 0
+        },
+        {
+          "eyes": 1,
+          "repetition": 1,
+          "referenceHz": 149.52,
+          "candidateHz": 151.58,
+          "candidateSubmissions": 0
+        },
+        {
+          "eyes": 2,
+          "repetition": 1,
+          "referenceHz": 150.18,
+          "candidateHz": 147.06,
+          "candidateSubmissions": 0
+        },
+        {
+          "eyes": 1,
+          "repetition": 2,
+          "referenceHz": 150.78,
+          "candidateHz": 149.46,
+          "candidateSubmissions": 0
+        },
+        {
+          "eyes": 2,
+          "repetition": 2,
+          "referenceHz": 147.72,
+          "candidateHz": 151.38,
+          "candidateSubmissions": 0
+        }
+      ]
+    }
+  },
+  "busReplay": {
+    "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-bus-replay.json",
+    "sha256": "4f7ee05fd3d43e4c18c4d85ecfc0ef897370ce15d4b30e97bf6b50444e529e19",
+    "harness": "92bf7b1dd6e92403dbc67db615e82badec42043e2bde4e0e9b5bece133054fda",
+    "before": "QI321chBs7eEAqAwgeePT",
+    "after": "oI3wvZvCkh7zdbami4C7g",
+    "cases": 12,
+    "steps": 288,
+    "exitCode": 0
+  },
+  "visual": {
+    "framebufferPairs": 8,
+    "candidateSwitches": {
+      "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-visual/switches-1.json",
+      "sha256": "d6c5b37b29d50bf232fe461c76faa3f0f111b571217502b68f164908c788407c"
+    },
+    "preferences": {
+      "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-visual/high-dpi.json",
+      "sha256": "0e9f0ab9404cc9159af8001a25afb907305dfdb9a25d5cff81bbf25de8692693"
+    },
+    "reviewedImages": {
+      "path": "temp/phase5-final-oI3wvZvCkh7zdbami4C7g-visual/comparison.json",
+      "sha256": "7bb8f983cce19b5cc0d15add0971ed1321bba3247354996b0b9ad5b4d6bcd3a3"
+    }
+  }
+}

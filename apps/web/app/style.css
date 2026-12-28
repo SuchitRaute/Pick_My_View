@@ -99,6 +99,18 @@ aside,
   width: 100%;
   height: 100%;
 }
+.surface-status {
+  position: absolute;
+  z-index: 1;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  right: 0.5rem;
+  width: fit-content;
+  padding: 0.35rem 0.6rem;
+  background: var(--background);
+  color: var(--text);
+  pointer-events: none;
+}
 .map {
   background: var(--surface);
   border-radius: 50%;

@@ -1,8 +1,9 @@
 import type { Block, Environment, Point } from "./environment";
 export function roomBuilder() {
   const blocks: Block[] = [];
-  function box(at: Point, size: Point, color: string) {
-    blocks.push({ at, size, color });
+  const lights: NonNullable<Environment["lights"]> = [];
+  function box(at: Point, size: Point, color: string, shape?: Block["shape"]) {
+    blocks.push({ at, size, color, shape });
   }
   function chair(
     x: number,
@@ -12,9 +13,14 @@ export function roomBuilder() {
     wide = 0.56,
     facing = 1,
   ) {
-    box([x, y + 0.42, z], [wide, 0.13, 0.55], color);
-    box([x, y + 0.75, z + facing * 0.29], [wide, 0.72, 0.13], color);
-    box([x, y + 0.98, z + facing * 0.29], [wide * 0.78, 0.24, 0.19], color);
+    box([x, y + 0.42, z], [wide, 0.13, 0.55], color, "cushion");
+    box([x, y + 0.75, z + facing * 0.29], [wide, 0.72, 0.13], color, "cushion");
+    box(
+      [x, y + 0.98, z + facing * 0.29],
+      [wide * 0.78, 0.24, 0.19],
+      color,
+      "cushion",
+    );
     for (const side of [-1, 1])
       box(
         [x + side * wide * 0.47, y + 0.61, z],
@@ -23,8 +29,12 @@ export function roomBuilder() {
       );
     box([x, y + 0.2, z], [wide * 0.56, 0.35, 0.36], "#454854");
   }
-  function finish(eyes: Environment["eyes"], sky = "#92b8cc"): Environment {
-    return { blocks, eyes, sky };
+  function finish(
+    eyes: Environment["eyes"],
+    sky = "#92b8cc",
+    daylight = false,
+  ): Environment {
+    return { blocks, eyes, sky, lights, daylight };
   }
-  return { box, chair, finish };
+  return { box, chair, finish, lights };
 }

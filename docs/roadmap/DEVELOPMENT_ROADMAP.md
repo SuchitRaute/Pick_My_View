@@ -47,4 +47,10 @@ The [Phase 3 backend ledger](../design/PHASE_03.md) owns the database, identity,
 
 21 December 2026 · The founder authorized Phase 5 across seven domains with independent cruise and yacht reviews. [Phase 5 milestones](../design/PHASE_05.md)
 
+22 December 2026 · The [Cricket modeling checkpoint](../design/PHASE_05.md#cricket-engineering-checkpoint) precedes the seven remaining fixture decisions. The active work includes paired fullscreen performance and inspection of the stadium from seat level.
+
+23 December 2026 · The [gallery recovery](../design/PHASE_05.md#gallery-recovery-23-december-2026) covers original upper-tier architecture, transformed collision proxies, and the paired entrance correction. Movies, Entertainment, Railways, Buses, Airlines, Cruise and Yacht each still require their own Phase 5 modeling and visual decision.
+
 23 December 2026 · Phase 5 continues with independent Cricket and Movies engineering trials. The [fullscreen decision](../design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) records the rejected seat-culling change.
+
+28 December · Phase 5 local implementation and validation closed across eight representative fixtures. Official acceptance awaits independent realism assessments, rights-cleared measurements and physical 240 Hz evidence. Phase 6 awaits founder authorization. [Decision](../design/PHASE_05_ACCEPTANCE.md#local-implementation-closure)

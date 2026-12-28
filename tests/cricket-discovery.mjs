@@ -43,6 +43,17 @@ export async function cricketJourney(browser, origin) {
       );
       console.log("Cold cricket discovery", { width, bytes });
       assert.ok(bytes > 0 && bytes <= 220 * 1024);
+      assert.equal(
+        await page.evaluate(() =>
+          performance
+            .getEntriesByType("resource")
+            .some((entry) =>
+              new URL(entry.name).pathname.startsWith("/surfaces/"),
+            ),
+        ),
+        false,
+        "Discovery downloaded immersive surface textures",
+      );
       await capture("discovery");
       await page
         .getByRole("combobox", { name: /^City/ })

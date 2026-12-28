@@ -58,8 +58,19 @@ Resume Phase 4 from the [founder instruction](docs/prompts/2026-12-21-phase-4-re
 
 21 December 2026 · Phase 5 is authorized by the [founder master instruction](docs/prompts/2026-12-21-phase-5.md). Resume from the [modeling register](docs/design/PHASE_05.md) and verified Git HEAD. Phase 6 requires a separate decision.
 
+22 December 2026 · Resume from the [Cricket asset and camera record](docs/design/PHASE_05.md#22-december--cricket-modeling-and-asset-identity). Match the source, lockfile, build and scene descriptor before reusing evidence. The [resubmitted master instruction](docs/prompts/2026-12-22-phase-5-resume.md) retains the eight separate fixture decisions.
+
+Use the [interrupted Phase 5 instruction](docs/prompts/2026-12-22-phase-5-interrupted.md) and [recovered Cricket evidence](docs/design/PHASE_05.md#interrupted-run-recovery-22-december-2026). Check both refresh rates and the camera reset used by the harness before comparing results.
+
+23 December 2026 · Resume from the [gallery recovery record](docs/design/PHASE_05.md#gallery-recovery-23-december-2026) and the [exact founder instruction](docs/prompts/2026-12-23-phase-5-gallery-resume.md). The pre-gallery timing reports and later gallery exports have different identities.
+
 23 December 2026 · Use the [paired fullscreen recovery](docs/design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) and [23 December fullscreen resume](docs/prompts/2026-12-23-phase-5-fullscreen-resume.md). The founder confirmed representative geometry; external qualifications remain open.
 
 26 December 2026 · Both accounts resume from the [Phase 5 fixture decisions](docs/design/PHASE_05_ACCEPTANCE.md) and the [accelerated completion instruction](docs/prompts/2026-12-26-phase-5-resume.md). Use D for all controllable project data, logs, temporary storage and browser profiles. Apply the inclusive 43 GB operating target and 48 GB ceiling. Reuse evidence only when its build, source, camera and workload match.
 
+
 28 December 2026 · Resume Phase 5 from the [fixture validation checklist](docs/design/PHASE_05_ACCEPTANCE.md#28-december-2026--production-candidate) and the [consolidated founder instruction](docs/prompts/2026-12-28-phase-5-resume.md). Use D for project writes, include historical caches in capacity accounting and preserve the 5 GB reserve. Both accounts must match the candidate and reference identities before carrying results forward.
+
+28 December 2026 · Resume from the [integrated Phase 5 qualification](docs/design/PHASE_05_ACCEPTANCE.md#integrated-qualification-on-28-december) and [founder instruction](docs/prompts/2026-12-28-phase-5-integrated-resume.md). Verify the production build ID, native timing reference and reviewed geometry reference before reusing results. Phase 6 requires separate founder approval.
+
+28 December 2026 · Resume from the [Phase 5 local implementation handover](docs/design/PHASE_05_ACCEPTANCE.md#local-implementation-closure) and [founder closure directive](docs/prompts/2026-12-28-phase-5-local-closure.txt). Keep the seven-domain freeze, native uncapped rendering, reviewed images and camera anchors. Keep controllable writes on D, include historical caches, verify the 43 GB operating target and preserve 5 GB below the 48 GB ceiling. Official fixture approval and Phase 6 authorization remain open.

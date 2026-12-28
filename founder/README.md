@@ -88,3 +88,7 @@ The [current Phase 5 measurements](../docs/design/PHASE_05_ACCEPTANCE.md#recover
 The [Phase 5 explanation](PHASE_05_EXPLAINED.md#28-december--why-the-second-comparison-matters) explains why the Cricket pictures passed while the timing decision stayed open.
 
 The [Phase 5 closure explanation](PHASE_05_EXPLAINED.md#what-the-published-stadium-model-proves) explains what the 1,152 anchors and the room measurements establish.
+
+The [integrated Phase 5 explanation](PHASE_05_EXPLAINED.md#28-december--checking-a-moving-view) covers the parked Cricket camera and the 288-step Bus comparison.
+
+For the Phase 5 local handover, start with [what passed and what a survey would establish](PHASE_05_EXPLAINED.md#local-implementation-handover).

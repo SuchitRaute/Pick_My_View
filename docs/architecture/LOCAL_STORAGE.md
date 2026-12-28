@@ -37,4 +37,8 @@ For Phase 2.7.5, use the [Airline capacity record](../design/PHASE_02_07_05.md#c
 
 The [18 December correction](../design/IMMERSIVE_CORRECTION.md) extends Phase 2 interactive position and matched-camera evidence to all seven approved domains. Account for recordings, clean production builds and evidence copies in peak preflight.
 
+23 December 2026 · The inclusive preflight counted 19,248,550,384 bytes and allowed 3,000,000,000 bytes for verification. The interrupted pre-gallery build was retained on D before producing the new candidate. See the [gallery recovery](../design/PHASE_05.md#gallery-recovery-23-december-2026) for evidence identities.
+
 23 December 2026 · The [fullscreen preflight](../design/PHASE_05.md#paired-fullscreen-recovery-23-december-2026) measured 20.031 GB inclusive and projected 23.031 GB. The recovered gallery production output and four counterbalanced trial directories were retained on D.
+
+28 December 2026 · The Phase 5 local closure inventory measured 22,956,462,480 bytes inclusive and projected 25,956,462,480 bytes. The machine-local inventory includes the historical shared caches. [Validation receipt](../design/evidence/phase-05/dec28-local-validation.json)

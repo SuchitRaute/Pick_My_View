@@ -40,9 +40,33 @@ export async function immersiveJourney(browser, origin) {
         );
       const initial = await js();
       assert.ok(initial > 0 && initial <= 220 * 1024);
+      assert.equal(
+        await page.evaluate(() =>
+          performance
+            .getEntriesByType("resource")
+            .some((entry) =>
+              new URL(entry.name).pathname.startsWith("/surfaces/"),
+            ),
+        ),
+        false,
+      );
+      const missingSurfaces = new Set();
+      if (width === 390)
+        await page.route("**/surfaces/*.webp", async (route) => {
+          missingSurfaces.add(new URL(route.request().url()).pathname);
+          await route.abort();
+        });
       await button("3D view").click();
       const canvas = stage.locator("canvas[data-trace]");
       await canvas.waitFor({ timeout: 90000 });
+      if (width === 390) {
+        await stage
+          .getByRole("status")
+          .filter({ hasText: "Some stadium textures are unavailable" })
+          .waitFor();
+        assert.equal(missingSurfaces.size, 2);
+        await page.unroute("**/surfaces/*.webp");
+      }
       console.log(
         "Graphics bench",
         width,

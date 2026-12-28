@@ -3,7 +3,7 @@ import { columns, obstacles, rows, seats, stands } from "../cricket/model";
 import { fixedSeatShell, seatShell } from "./seat-shell";
 import { addPavilion } from "./stadium-pavilion";
 
-export function buildStadium() {
+export function buildStadium({ batchPavilion = false } = {}) {
   const scene = new T.Scene();
   scene.background = new T.Color(0xc8dae0);
   scene.fog = new T.FogExp2(0xc8dae0, 0.0027);
@@ -289,7 +289,7 @@ export function buildStadium() {
       mid[2],
     );
   }
-  const galleryBanks = addPavilion(scene);
+  const galleryBanks = addPavilion(scene, batchPavilion);
   scene.add(new T.HemisphereLight(0xf1f7ff, 0xc0baa2, 2));
   const sunlight = new T.DirectionalLight(0xffe0ac, 2.6);
   sunlight.position.set(-80, 110, 45);
