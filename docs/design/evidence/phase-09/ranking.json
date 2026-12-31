@@ -1,0 +1,762 @@
+{
+  "seed": 91357,
+  "version": "layout-choice-v1",
+  "features": [
+    "preferenceFit",
+    "quality",
+    "weakest",
+    "visibility",
+    "comfort",
+    "savings",
+    "valueSavings",
+    "evidence"
+  ],
+  "groups": 127,
+  "pairs": 9427,
+  "validation": {
+    "count": 5,
+    "baseline": 0.7690138885423558,
+    "trials": [
+      {
+        "epochs": 2,
+        "weights": [
+          4.624089,
+          4.4055011,
+          4.4055011,
+          2.3146824,
+          0.8865984,
+          -0.6253366,
+          5.4509674,
+          0
+        ],
+        "ndcg": 0.7691929327430026
+      },
+      {
+        "epochs": 8,
+        "weights": [
+          5.8729239,
+          5.8373528,
+          5.8373528,
+          3.0152385,
+          1.2399648,
+          -0.4044894,
+          6.9043104,
+          0
+        ],
+        "ndcg": 0.7691929327430026
+      },
+      {
+        "epochs": 16,
+        "weights": [
+          6.2223003,
+          6.0987452,
+          6.0987452,
+          3.1449349,
+          1.3356145,
+          -0.4789912,
+          7.2383391,
+          0
+        ],
+        "ndcg": 0.7691929327430026
+      }
+    ]
+  },
+  "chosen": {
+    "epochs": 2,
+    "weights": [
+      4.624089,
+      4.4055011,
+      4.4055011,
+      2.3146824,
+      0.8865984,
+      -0.6253366,
+      5.4509674,
+      0
+    ],
+    "ndcg": 0.7691929327430026
+  },
+  "test": {
+    "count": 16,
+    "original": {
+      "ndcg": 0.717012568503091,
+      "precision": 0.628125,
+      "recall": 0.6017609126984127,
+      "coverage": 1,
+      "data": [
+        {
+          "fixture": "cricket",
+          "priority": "value",
+          "ndcg": 0,
+          "precision": 0,
+          "recall": 0,
+          "coverage": 1
+        },
+        {
+          "fixture": "cricket",
+          "priority": "view",
+          "ndcg": 0.7428223494387413,
+          "precision": 0.4,
+          "recall": 0.4,
+          "coverage": 1
+        },
+        {
+          "fixture": "movies",
+          "priority": "value",
+          "ndcg": 0,
+          "precision": 0,
+          "recall": 0,
+          "coverage": 1
+        },
+        {
+          "fixture": "movies",
+          "priority": "view",
+          "ndcg": 0.973494864667227,
+          "precision": 0.8,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "airlines",
+          "priority": "value",
+          "ndcg": 0.5258744542787339,
+          "precision": 0.6,
+          "recall": 0.375,
+          "coverage": 1
+        },
+        {
+          "fixture": "airlines",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.5,
+          "coverage": 1
+        },
+        {
+          "fixture": "cruises",
+          "priority": "value",
+          "ndcg": 0.6166463990037038,
+          "precision": 0.5,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "cruises",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 0.75,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "yachts",
+          "priority": "value",
+          "ndcg": 0.6166463990037038,
+          "precision": 0.4,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "yachts",
+          "priority": "view",
+          "ndcg": 0.9967166296573448,
+          "precision": 0.6,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "buses",
+          "priority": "comfort",
+          "ndcg": 0,
+          "precision": 0,
+          "recall": 0,
+          "coverage": 1
+        },
+        {
+          "fixture": "buses",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "coverage": 1
+        },
+        {
+          "fixture": "railways",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "coverage": 1
+        },
+        {
+          "fixture": "railways",
+          "priority": "comfort",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "coverage": 1
+        },
+        {
+          "fixture": "entertainment",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.5555555555555556,
+          "coverage": 1
+        },
+        {
+          "fixture": "entertainment",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.4166666666666667,
+          "coverage": 1
+        }
+      ]
+    },
+    "price": {
+      "ndcg": 0.7993132684734068,
+      "precision": 0.740625,
+      "recall": 0.650719246031746,
+      "coverage": 1,
+      "data": [
+        {
+          "fixture": "cricket",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "coverage": 1
+        },
+        {
+          "fixture": "cricket",
+          "priority": "view",
+          "ndcg": 0.41595088653413337,
+          "precision": 0.6,
+          "recall": 0.6,
+          "coverage": 1
+        },
+        {
+          "fixture": "movies",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.5,
+          "coverage": 1
+        },
+        {
+          "fixture": "movies",
+          "priority": "view",
+          "ndcg": 0,
+          "precision": 0,
+          "recall": 0,
+          "coverage": 1
+        },
+        {
+          "fixture": "airlines",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.625,
+          "coverage": 1
+        },
+        {
+          "fixture": "airlines",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.5,
+          "coverage": 1
+        },
+        {
+          "fixture": "cruises",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 0.5,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "cruises",
+          "priority": "view",
+          "ndcg": 0.6509131561120757,
+          "precision": 0.75,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "yachts",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "yachts",
+          "priority": "view",
+          "ndcg": 0.7221482529282987,
+          "precision": 0.6,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "buses",
+          "priority": "comfort",
+          "ndcg": 0,
+          "precision": 0,
+          "recall": 0,
+          "coverage": 1
+        },
+        {
+          "fixture": "buses",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "coverage": 1
+        },
+        {
+          "fixture": "railways",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "coverage": 1
+        },
+        {
+          "fixture": "railways",
+          "priority": "comfort",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "coverage": 1
+        },
+        {
+          "fixture": "entertainment",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.5555555555555556,
+          "coverage": 1
+        },
+        {
+          "fixture": "entertainment",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.4166666666666667,
+          "coverage": 1
+        }
+      ]
+    },
+    "centrality": {
+      "ndcg": 0.6421607518235917,
+      "precision": 0.5906250000000001,
+      "recall": 0.570858134920635,
+      "coverage": 1,
+      "data": [
+        {
+          "fixture": "cricket",
+          "priority": "value",
+          "ndcg": 0,
+          "precision": 0,
+          "recall": 0,
+          "coverage": 1
+        },
+        {
+          "fixture": "cricket",
+          "priority": "view",
+          "ndcg": 0,
+          "precision": 0,
+          "recall": 0,
+          "coverage": 1
+        },
+        {
+          "fixture": "movies",
+          "priority": "value",
+          "ndcg": 0.14183939080668118,
+          "precision": 0.2,
+          "recall": 0.1,
+          "coverage": 1
+        },
+        {
+          "fixture": "movies",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 0.8,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "airlines",
+          "priority": "value",
+          "ndcg": 0.5258744542787339,
+          "precision": 0.6,
+          "recall": 0.375,
+          "coverage": 1
+        },
+        {
+          "fixture": "airlines",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.5,
+          "coverage": 1
+        },
+        {
+          "fixture": "cruises",
+          "priority": "value",
+          "ndcg": 0.6166463990037038,
+          "precision": 0.5,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "cruises",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 0.75,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "yachts",
+          "priority": "value",
+          "ndcg": 0.6166463990037038,
+          "precision": 0.4,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "yachts",
+          "priority": "view",
+          "ndcg": 0.9967166296573448,
+          "precision": 0.6,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "buses",
+          "priority": "comfort",
+          "ndcg": 0,
+          "precision": 0,
+          "recall": 0,
+          "coverage": 1
+        },
+        {
+          "fixture": "buses",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "coverage": 1
+        },
+        {
+          "fixture": "railways",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "coverage": 1
+        },
+        {
+          "fixture": "railways",
+          "priority": "comfort",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "coverage": 1
+        },
+        {
+          "fixture": "entertainment",
+          "priority": "view",
+          "ndcg": 0.6884243782136499,
+          "precision": 0.8,
+          "recall": 0.4444444444444444,
+          "coverage": 1
+        },
+        {
+          "fixture": "entertainment",
+          "priority": "value",
+          "ndcg": 0.6884243782136499,
+          "precision": 0.8,
+          "recall": 0.3333333333333333,
+          "coverage": 1
+        }
+      ]
+    },
+    "learned": {
+      "ndcg": 0.9717987348938643,
+      "precision": 0.828125,
+      "recall": 0.7297371031746032,
+      "coverage": 1,
+      "data": [
+        {
+          "fixture": "cricket",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "coverage": 1
+        },
+        {
+          "fixture": "cricket",
+          "priority": "view",
+          "ndcg": 0.7428223494387413,
+          "precision": 0.4,
+          "recall": 0.4,
+          "coverage": 1
+        },
+        {
+          "fixture": "movies",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.5,
+          "coverage": 1
+        },
+        {
+          "fixture": "movies",
+          "priority": "view",
+          "ndcg": 0.8617149692372247,
+          "precision": 0.6,
+          "recall": 0.75,
+          "coverage": 1
+        },
+        {
+          "fixture": "airlines",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.625,
+          "coverage": 1
+        },
+        {
+          "fixture": "airlines",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.5,
+          "coverage": 1
+        },
+        {
+          "fixture": "cruises",
+          "priority": "value",
+          "ndcg": 0.9721212198129313,
+          "precision": 0.5,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "cruises",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 0.75,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "yachts",
+          "priority": "value",
+          "ndcg": 0.9721212198129313,
+          "precision": 0.4,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "yachts",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 0.6,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "buses",
+          "priority": "comfort",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "coverage": 1
+        },
+        {
+          "fixture": "buses",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "coverage": 1
+        },
+        {
+          "fixture": "railways",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "coverage": 1
+        },
+        {
+          "fixture": "railways",
+          "priority": "comfort",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "coverage": 1
+        },
+        {
+          "fixture": "entertainment",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.5555555555555556,
+          "coverage": 1
+        },
+        {
+          "fixture": "entertainment",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.4166666666666667,
+          "coverage": 1
+        }
+      ]
+    },
+    "deployed": {
+      "ndcg": 0.9580239887088542,
+      "precision": 0.815625,
+      "recall": 0.7275049603174603,
+      "coverage": 1,
+      "data": [
+        {
+          "fixture": "cricket",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "coverage": 1
+        },
+        {
+          "fixture": "cricket",
+          "priority": "view",
+          "ndcg": 0.7428223494387413,
+          "precision": 0.4,
+          "recall": 0.4,
+          "coverage": 1
+        },
+        {
+          "fixture": "movies",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.5,
+          "coverage": 1
+        },
+        {
+          "fixture": "movies",
+          "priority": "view",
+          "ndcg": 0.973494864667227,
+          "precision": 0.8,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "airlines",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.625,
+          "coverage": 1
+        },
+        {
+          "fixture": "airlines",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.5,
+          "coverage": 1
+        },
+        {
+          "fixture": "cruises",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 0.5,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "cruises",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 0.75,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "yachts",
+          "priority": "value",
+          "ndcg": 0.9721212198129313,
+          "precision": 0.4,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "yachts",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 0.6,
+          "recall": 1,
+          "coverage": 1
+        },
+        {
+          "fixture": "buses",
+          "priority": "comfort",
+          "ndcg": 0.6399453854227659,
+          "precision": 0.6,
+          "recall": 0.42857142857142855,
+          "coverage": 1
+        },
+        {
+          "fixture": "buses",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "coverage": 1
+        },
+        {
+          "fixture": "railways",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "coverage": 1
+        },
+        {
+          "fixture": "railways",
+          "priority": "comfort",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "coverage": 1
+        },
+        {
+          "fixture": "entertainment",
+          "priority": "view",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.5555555555555556,
+          "coverage": 1
+        },
+        {
+          "fixture": "entertainment",
+          "priority": "value",
+          "ndcg": 1,
+          "precision": 1,
+          "recall": 0.4166666666666667,
+          "coverage": 1
+        }
+      ]
+    }
+  },
+  "hash": "fd0ef77183389453c44a4a1d08701c28cfb5aed76093ce1af1269c9731f9d880"
+}

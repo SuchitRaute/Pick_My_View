@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PositionView } from "../PositionView";
 import { vesselRequest } from "../../../../packages/renderer/position-request";
 import { notFound } from "next/navigation";
+import { seaPlaces } from "../../../../packages/intelligence/sea";
 import { Assistant } from "../intelligence/Assistant";
 import { sailings, type Domain } from "../../../../packages/voyages/catalogue";
 import {
@@ -383,25 +384,7 @@ export function Vessel({
             fixedParty: j.n,
             priceLabel: "Current group and package total",
             selected: [view.id, ...j.pins.map((o) => o.p.id)],
-            places: j.ranked.map(({ p, score, total }) => ({
-              id: p.id,
-              label: p.id + " · " + p.category,
-              price: total,
-              eligible: p.available,
-              accessible: p.accessible,
-              capacity: p.capacity,
-              quality: score,
-              detail:
-                p.deck + " · " + p.view + " · " + p.noise + " · " + p.privacy,
-              facts: [
-                ...(p.noise === "Quiet" ? ["Quiet"] : []),
-                ...(p.scene === "balcony" ? ["Balcony"] : []),
-                ...(p.view !== "Interior" ? ["Ocean view"] : []),
-                ...(p.family ? ["Family"] : []),
-                ...(p.privacy === "Private" ? ["Privacy"] : []),
-              ],
-              href: href({ view: p.id, deck: p.deck }),
-            })),
+            places: seaPlaces(j, href),
           }}
         />
         {best ? (

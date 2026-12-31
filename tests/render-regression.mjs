@@ -34,17 +34,24 @@ function reportOption(flag) {
 }
 const geometryPath = reportOption("--room-geometry");
 const replayPath = reportOption("--bus-replay");
+const phase8Control = reportOption("--phase8-control");
 const phase7Control = reportOption("--phase7-control");
 const phase6Control = reportOption("--phase6-control");
-assert.ok(!(phase6Control && phase7Control));
-const controlPath = phase7Control ?? phase6Control;
+assert.ok(
+  [phase6Control, phase7Control, phase8Control].filter(Boolean).length <= 1,
+);
+const controlPath = phase8Control ?? phase7Control ?? phase6Control;
 let timing = before;
 if (controlPath) {
   // Keep the signed-off reference report as the identity and workload anchor.
   // A fresh run of that build can supply the timing side of an explicit pair.
   assert.equal(
     before.build,
-    phase7Control ? "tA1lvF4BrQ_j36v08p3bZ" : "M4SNotNguwPo3PEv-b_9E",
+    phase8Control
+      ? "R-1IL6i810fK2DVub7Xuo"
+      : phase7Control
+        ? "tA1lvF4BrQ_j36v08p3bZ"
+        : "M4SNotNguwPo3PEv-b_9E",
   );
   assert.equal(before.headingRole, "candidate");
   const control = await load(controlPath);
@@ -132,9 +139,15 @@ if (replayPath) {
 const matched = before.headingRole || after.headingRole;
 if (matched) {
   assert.equal(after.headingRole, "candidate");
-  if (before.build === "tA1lvF4BrQ_j36v08p3bZ") {
+  const phase8 = before.build === "R-1IL6i810fK2DVub7Xuo";
+  if (phase8 || before.build === "tA1lvF4BrQ_j36v08p3bZ") {
     const receipt = await load(
-      new URL("../docs/design/evidence/phase-07/native.json", import.meta.url),
+      new URL(
+        phase8
+          ? "../docs/design/evidence/phase-08/native.json"
+          : "../docs/design/evidence/phase-07/native.json",
+        import.meta.url,
+      ),
     );
     assert.equal(before.headingRole, "candidate");
     assert.equal(before.build, receipt.build);

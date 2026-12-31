@@ -43,3 +43,92 @@
   outline: 3px solid #ef9f36;
   outline-offset: 2px;
 }
+
+.pmv-assistant section {
+  border-color: #779aa980;
+  border-radius: 14px;
+  line-height: 1.5;
+  font-size: 0.93rem;
+  text-align: left;
+}
+.pmv-assistant form label,
+.pmv-assistant fieldset > label:has(select),
+.pmv-assistant fieldset > label:has(input[type="number"]) {
+  display: grid;
+  margin-inline: 0;
+  width: 100%;
+  font-weight: 600;
+}
+.pmv-assistant input:not([type="checkbox"]),
+.pmv-assistant select {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #62899b;
+  border-radius: 7px;
+  font: inherit;
+  width: 100%;
+}
+.pmv-assistant input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #007081;
+}
+.pmv-assistant fieldset {
+  border: 0;
+  padding: 0;
+}
+.pmv-assistant legend,
+.pmv-assistant h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.pmv-assistant .assistant-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block: 0.8rem;
+}
+.pmv-assistant .assistant-terms label {
+  margin: 0;
+  border: 1px solid #779aa990;
+  padding: 0.4rem 0.6rem;
+  border-radius: 7px;
+}
+.pmv-assistant .assistant-terms label:has(:checked) {
+  background: #006674;
+  color: white;
+}
+.pmv-assistant button,
+.pmv-assistant li a {
+  min-height: 40px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.pmv-assistant button.assistant-apply {
+  background: #ff994f;
+  border-color: #ff994f;
+  color: #132738;
+}
+.pmv-assistant button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.pmv-assistant ol {
+  padding-inline-start: 1.45rem;
+}
+.pmv-assistant ol li {
+  border-top: 1px solid #779aa980;
+  padding-block: 1rem;
+}
+.pmv-assistant ol li::marker {
+  font-weight: 800;
+}
+.pmv-assistant ol p {
+  margin: 0.45rem 0;
+}
+.pmv-assistant [role="status"]:not(:empty) {
+  border-inline-start: 3px solid #ef9f36;
+  padding-inline-start: 0.6rem;
+}

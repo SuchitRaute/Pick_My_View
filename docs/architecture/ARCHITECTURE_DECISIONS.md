@@ -161,3 +161,7 @@ The [31 December Phase 8 decision](../design/PHASE_08.md#access-and-cost-decisio
 ## 31 December 2026 · Keep recommendation eligibility deterministic
 
 Apply hard requirements before ranking and ground explanations in the current simulation. Evaluate a small local preference model against the existing order. A hosted model would add spending and data transfer without supplying any missing seat facts. [Selection protocol](../design/PHASE_09.md#baseline-and-selection-protocol)
+
+## 31 December 2026 · Isolate local scoring and protect group choices
+
+Use the existing Nest service and a separate read-only [recommendation route](API_ARCHITECTURE.md#phase-9-recommendation-contract). A browser run reproduced a collision with the Cricket request when they shared a path. The server reconstructs the same layout as the page, validates hard constraints and uses eight locally fitted coefficients. The raw model's group regression and negative general savings coefficient motivated the [safeguards](../ai/RECOMMENDATION_SYSTEM.md#scoring). No third-party model, persistent interaction store, new infrastructure or payment authority is necessary.

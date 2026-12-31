@@ -7,10 +7,10 @@ The [founder master instruction](../prompts/2026-12-31-phase-9-master.txt) arriv
 | Work | Gate | Local decision |
 | --- | --- | --- |
 | 9.1 Baseline | Verify source, scope, costs, capacity and evaluation design | Passed |
-| 9.2 Features | Versioned fictional inventory, missing facts, reproducible data splits | Open |
-| 9.3 Learning | Compare deterministic, simple and trained rankers, exercise fallback | Open |
-| 9.4 Language | English, Hindi, Hinglish, conflicts, budgets and clarifications | Open |
-| 9.5 Personalization | Optional preferences and feedback, factual reasons, review and reset | Open |
+| 9.2 Features | Versioned fictional inventory, missing facts, reproducible data splits | Passed |
+| 9.3 Learning | Compare deterministic, simple and trained rankers, exercise fallback | Passed |
+| 9.4 Language | English, Hindi, Hinglish, conflicts, budgets and clarifications | Passed |
+| 9.5 Personalization | Optional preferences and feedback, factual reasons, review and reset | Passed |
 | 9.6 Integration | Eight fixtures, assistant, comparison and simulated handoff | Open |
 | 9.7 Qualification | Held-out evaluation, security, inference resources and native timings under load | Open |
 | 9.8 Handover | Regression, API, build, storage, documentation and main publication | Open |
@@ -28,3 +28,22 @@ Use the original ordering on the same eligible pool as the primary control. Incl
 ## Provider and roadmap limits
 
 The targets in section 22 of the [instruction](../prompts/2026-12-31-phase-9-master.txt) are prospects only. All seven domains have zero external redirect, sandbox or live grants. Reuse the simulated catalogue and preserve mapping limits and provider rechecks. An assistant result confers no booking authority. Real recommendations still require consented data and independent evaluation. Phase 10 requires explicit authorization. The active roadmap ends at Phase 11 India launch. Phase 12 stays deferred.
+
+## Implementation and evaluation
+
+[Runtime architecture](../ai/AI_ARCHITECTURE.md#phase-9-local-implementation) · [API contract](../architecture/API_ARCHITECTURE.md#phase-9-recommendation-contract) · [Training and comparisons](../ai/RECOMMENDATION_SYSTEM.md#reproducing-the-local-comparison)
+
+The production candidate is `K13VTw_w-PmiIpoT3EMgJ`. The initial build `Jj8EPWemzVWjl7GCLFJ9r` registered the new request at the existing Cricket path. The first browser test received 400 and timed out waiting for a result. The corrected API uses its own route and retains both request contracts. The client verifies approved IDs against the full layout so a partial soft match can show its missing features. No geometry, renderer, shader, asset or lockfile input changed.
+
+| Fixture | Eligibility and factual basis | Original → guarded nDCG@5 by task |
+| --- | --- | --- |
+| Cricket | Revision, stand, same row, group price, modeled pitch rays, distance, elevation and angle. Shade is illustrative. | Value 0.000 → 1.000, view 0.743 → 0.743 |
+| Movies | Show and auditorium, block boundaries, modeled screen span, distance and two angles | Value 0.000 → 1.000, adjacent pair 0.973 → 0.973 |
+| Entertainment | Session, section, row, block, stock, stage span and modeled obstruction. Passes and zones use capacity. | View 1.000 → 1.000, value 1.000 → 1.000 |
+| Railways | Train, date, class, berth preference and available class status. Unknown access cannot satisfy an access requirement. | View 1.000 → 1.000, comfort 1.000 → 1.000 |
+| Buses | Trip, deck, side, row, level, comfort, seat or berth and fee | Comfort 0.000 → 0.640, value 1.000 → 1.000 |
+| Airlines | Equipment revision, segment, cabin, block and seat fee. Extra legroom is a modeled flag. | Value 0.526 → 1.000, view 1.000 → 1.000 |
+| Cruises | Sailing, deck, selected package, cabin capacity and horizon | Value 0.617 → 1.000, view 1.000 → 1.000 |
+| Yachts | Charter, capacity, dining and deck position | Value 0.617 → 0.972, view 0.997 → 1.000 |
+
+All 16 tasks had results and all evaluated top positions had a recorded domain score. The [24 language examples](../../tests/recommendations.test.ts) passed in English, Hindi and Hinglish, eight each. The eleven explicit amount assertions passed. The tests check specified fields per example. Thirteen ambiguous, unsupported or hostile inputs required review. A second suite checked 56 constraint combinations and 90 returned groups, including empty sets. No tested hard violation or unsupported reason was found. Additional cases cover invented IDs, stale scopes, changed prices, unverified access, forged weights, expired snapshots and explicit personalization. The [controller security test](../../tests/api/recommendations.ts) exercises the in-flight and per-minute limits under the API compiler settings.

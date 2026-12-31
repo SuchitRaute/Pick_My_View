@@ -39,6 +39,7 @@ test("interprets combined terms, group size and per-seat rupees", () => {
   assert.deepEqual(prefs, {
     ...defaults,
     party: 2,
+    adjacent: true,
     budget: 3000,
     unit: "each",
     terms: ["Extra legroom"],

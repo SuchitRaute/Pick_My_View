@@ -1,0 +1,17 @@
+{
+  "version": "layout-choice-v1",
+  "features": [
+    "preferenceFit",
+    "quality",
+    "weakest",
+    "visibility",
+    "comfort",
+    "savings",
+    "valueSavings",
+    "evidence"
+  ],
+  "weights": [
+    4.624089, 4.4055011, 4.4055011, 2.3146824, 0.8865984, -0.6253366, 5.4509674,
+    0
+  ]
+}

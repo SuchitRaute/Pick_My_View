@@ -124,3 +124,5 @@ Phase 6 started with a check of the previous build and measurements. To compare 
 31 December 2026 · A fast response can still leave a visitor unsure whether a seat is theirs. In the [Phase 8 interview exercise](PHASE_08_EXPLAINED.md#what-still-needs-approval), ask them to explain the receipt after a reload. Listen for who they think took payment and who controls the seat. A signed test message proves that the simulator sent it. A sale needs separate evidence from an authorized provider.
 
 31 December · Before showing a [family recommendation](PHASE_09_EXPLAINED.md), ask who the budget covers. Misreading a group total as a per-person limit can double what the family expects to pay.
+
+31 December · A higher average score hid a weaker cinema pair. Inspect each task and preserve the original result. A second lesson came from the evening browser test. Two different kinds of request used the same address, and the older one rejected the new message. Giving the shared assistant its own address preserved the original Cricket flow. [What changed](PHASE_09_EXPLAINED.md#what-changed)

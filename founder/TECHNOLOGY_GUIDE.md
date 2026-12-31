@@ -141,3 +141,9 @@ FPS counts how many frames the browser submits per second. The p95 and p99 numbe
 A saved recording lets us compare with an earlier day. A paired test runs both versions close together on the same machine. Cricket passed the paired test and missed its earlier timing twice. Keep both results when explaining [what changed](../docs/design/PHASE_08.md#native-comparisons). Only a physical trace can show what actually reached a display.
 
 A baseline is the result we already get. For [Phase 9](PHASE_09_EXPLAINED.md) we will compare the new order with the original one on the same eligible seats.
+
+## Evaluating seat suggestions
+
+Pairwise learning compares two eligible options at a time. A feature is something we can check, such as the distance from a screen or whether a seat is beside a window. The model learns how much weight each feature gets.
+
+Precision asks how many suggestions are useful. Recall asks how many useful choices appeared. nDCG@5 rewards putting the most useful choices near the top of the first five. The app shows up to three. [Practice scores and limits](PHASE_09_EXPLAINED.md#how-we-tested-the-learning)

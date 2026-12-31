@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { airPlaces } from "../../../../../../../packages/intelligence/air";
 import { Assistant } from "../../../../../features/intelligence/Assistant";
 import { PositionView } from "../../../../../features/PositionView";
 import { cabinRequest } from "../../../../../../../packages/renderer/position-request";
@@ -332,31 +333,7 @@ export default async function Cabin({
             priceLabel: "Seat fee only; flight fare is separate",
             fixedParty: s.passengers,
             selected: [view.id, ...pinned],
-            places: j.current.map((p) => ({
-              id: p.id,
-              label: p.id + " · " + p.deck,
-              price: p.fee,
-              eligible: eligible(p, prefs),
-              group: [p.deck, p.row, p.block].join("."),
-              index: p.col,
-              quality: score(p).total,
-              detail:
-                p.position +
-                " cabin · " +
-                (p.aligned
-                  ? "aligned window"
-                  : p.window
-                    ? "offset window"
-                    : "interior position"),
-              facts: [
-                ...(p.window ? ["Window"] : []),
-                ...(p.aisle ? ["Aisle"] : []),
-                ...(!p.window && !p.aisle ? ["Middle"] : []),
-                ...(p.extra ? ["Extra legroom"] : []),
-                ...(p.privacy >= 0.8 ? ["Privacy"] : []),
-              ],
-              href: j.url({ view: p.id }),
-            })),
+            places: airPlaces(j, s.cabin),
           }}
         />
         {best.length ? (

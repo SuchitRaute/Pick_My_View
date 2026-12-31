@@ -1,6 +1,7 @@
 "use client";
 import { Handoff } from "../booking/Handoff";
 
+import { cinemaPlaces } from "../../../../packages/intelligence/cinema";
 import { Assistant } from "../intelligence/Assistant";
 import { useState, useSyncExternalStore, useRef, useEffect } from "react";
 import {
@@ -415,30 +416,7 @@ export function Auditorium({
                 title,
                 priceLabel: "Illustrative seat price",
                 selected: [state.active, state.pin],
-                places: seats.map((s) => {
-                  const v = perspective(s);
-                  return {
-                    id: s.id,
-                    label: s.id + " · " + s.kind,
-                    price: s.price,
-                    eligible: s.available,
-                    accessible: s.kind === "Wheelchair space",
-                    group: s.row + "." + s.block,
-                    index: s.column,
-                    quality: v.score,
-                    detail:
-                      v.distance.toFixed(1) +
-                      " m to screen · " +
-                      v.horizontal.toFixed(1) +
-                      "° off centre · visibility " +
-                      v.score +
-                      "/100",
-                    facts: [
-                      ...(v.horizontal < 12 ? ["Central"] : []),
-                      ...(s.kind === "Premium" ? ["Premium"] : []),
-                    ],
-                  };
-                }),
+                places: cinemaPlaces(seats),
               })}
               inspect={(id) => update({ ...state, active: id })}
             />

@@ -108,3 +108,5 @@ The [Phase 8 founder report](PHASE_08_EXPLAINED.md#local-results-and-remaining-d
 The [demo handoff walkthrough](PHASE_08_EXPLAINED.md#what-happens-when-a-visitor-continues) explains what happens when the estimate expires, the network is interrupted or the provider cannot promise an exact seat.
 
 [Phase 9](PHASE_09_EXPLAINED.md) explains how to compare a learned recommendation with the original order.
+
+[Try the assistant](PHASE_09_EXPLAINED.md#what-changed) with a group budget in English, Hindi or Hinglish. Review how each option meets your requirements.

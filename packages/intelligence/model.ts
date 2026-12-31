@@ -15,6 +15,13 @@ export interface Place {
   accessible?: boolean;
   facts: string[];
   quality?: number;
+  geometry?: {
+    distance: number;
+    horizontal: number;
+    vertical: number;
+    span?: number;
+    obstruction?: number;
+  };
   detail: string;
   group?: string;
   index?: number;
@@ -37,12 +44,52 @@ export interface Preferences {
   budget: number | null;
   unit: "each" | "group" | "";
   access: boolean;
+  required?: string[];
+  adjacent?: boolean;
+  priority?: "view" | "comfort" | "value";
 }
 export const vocabulary: Record<string, RegExp> = {
+  "Sun deck": /\bsun deck\b/i,
+  Promenade: /\bpromenade\b/i,
+  "Hosted dining": /\bhosted dining\b/i,
+  "Interior cabin": /\binterior cabin\b/i,
+  "Balcony cabin": /\bbalcony cabin\b/i,
+  Suite: /\bsuite\b/i,
+  "Single berth": /\bsingle berth\b/i,
+  "Double berth": /\bdouble berth\b/i,
+  Seater: /\bseater\b/i,
+  Standard: /\bstandard\b/i,
+  Recliner: /recliner/i,
+  Companion: /\bcompanion\b/i,
+  "Premium economy": /premium economy/i,
+  Economy: /\beconomy\b/i,
+  Business: /\bbusiness\b/i,
+  First: /\bfirst class\b/i,
+  Pass: /\bpass(?:es)?\b/i,
+  Front: /\bfront\b(?! (?:stage|of the stage))/i,
+  Rear: /\b(?:rear|back row)\b/i,
+  "Mid cabin": /\b(?:mid|middle) (?:cabin|bus|section)\b/i,
+  "Aligned window": /aligned window/i,
+  "Open horizon": /open (?:sea|horizon)/i,
+  Stalls: /\bstalls\b/i,
+  "North stand": /north stand/i,
+  "South stand": /south stand/i,
+  "East stand": /(?:^|\s)east stand/i,
+  "West stand": /(?:^|\s)west stand/i,
+  "North-east stand": /north[- ]east stand/i,
+  "North-west stand": /north[- ]west stand/i,
+  "South-east stand": /south[- ]east stand/i,
+  "South-west stand": /south[- ]west stand/i,
+  ...Object.fromEntries(
+    ["CC", "EC", "2S", "EV", "1A", "2A", "3A", "3E", "SL"].map((code) => [
+      code,
+      new RegExp("\\b" + code + "\\b", "i"),
+    ]),
+  ),
   Shade: /\b(shade[d]?|covered)\b/i,
   Window: /\bwindow\b/i,
   Aisle: /\baisle\b/i,
-  Middle: /\bmiddle\b/i,
+  Middle: /\bmiddle\b(?! (?:cabin|bus|section))/i,
   Lower: /\blower\b/i,
   Upper: /\bupper\b/i,
   Sleeper: /\b(sleeper|berth)\b/i,
@@ -56,7 +103,7 @@ export const vocabulary: Record<string, RegExp> = {
   "Near stage": /front stage|close to the stage|near(?: the)? stage/i,
   Standing: /standing/i,
   Reserved: /reserved/i,
-  Premium: /premium/i,
+  Premium: /premium(?! economy)/i,
   "Clear sightline": /unobstructed|clear sightline|avoid obstruction/i,
 };
 export const defaults: Preferences = {
@@ -66,62 +113,54 @@ export const defaults: Preferences = {
   unit: "",
   access: false,
 };
-export function interpret(text: string, party = 1) {
-  const warnings: string[] = [];
-  const input = text
-    .slice(0, 320)
-    .trim()
-    .toLowerCase()
-    .replace(/\btwo\b/g, "2")
-    .replace(/\bthree\b/g, "3")
-    .replace(/\bfour\b/g, "4");
-  const excluded =
-    /\b(?:no|without|avoid|except)\s+(shade|window|aisle|balcony|privacy|upper|lower)\b/gi;
-  const positive = input.replace(excluded, "");
-  const money = input.match(
-    /(?:under|below|budget(?: of)?|up to|₹|rs\.?)\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d+)?)/,
-  );
-  const size = input.match(
-    /(?:family|group|party) of (\d+)|(\d+)\s+(?:(?:adjacent|airline|cinema|together)\s+)*(?:seats|people|guests|passengers)/,
-  );
-  const prefs: Preferences = {
-    terms: Object.keys(vocabulary).filter((k) => vocabulary[k].test(positive)),
-    party: Number(size?.[1] ?? size?.[2] ?? party),
-    budget: money ? Number(money[1].replaceAll(",", "")) : null,
-    unit: /each|per (person|seat|guest)/.test(input)
-      ? "each"
-      : /total|whole group|in all/.test(input)
-        ? "group"
-        : "",
-    access: /accessible|wheelchair|step.free|level access/.test(input),
-  };
-  if (/\bfamily\b/.test(input) && !size && party === 1)
-    warnings.push("Confirm how many people are traveling.");
-  if (/\b(?:budget|under|below|up to)\b/.test(input) && !money)
-    warnings.push("Enter a numeric budget and confirm its basis.");
-  if (!text.trim() || text.length > 320)
-    warnings.push("Enter a request of 1–320 characters.");
-  if (
-    /\b(no|without|avoid|except)\s+(shade|window|aisle|balcony|privacy|upper|lower)/i.test(
-      input,
-    )
-  )
-    warnings.push(
-      "Exclusions need clarification. Edit the interpreted preferences.",
-    );
-  if (
-    !prefs.terms.length &&
-    !money &&
-    !size &&
-    !prefs.access &&
-    !/view|angle|recommend|best|compare/.test(input)
-  )
-    warnings.push(
-      "No supported preference detected. Choose a modeled preference below.",
-    );
-  return { prefs, warnings };
+export { interpret } from "./language";
+export function requiredTerms(p: Preferences) {
+  return [
+    ...new Set([
+      ...(p.required ?? []),
+      ...p.terms.filter(
+        (t) =>
+          [
+            "CC",
+            "EC",
+            "2S",
+            "EV",
+            "1A",
+            "2A",
+            "3A",
+            "3E",
+            "SL",
+            "Economy",
+            "Premium economy",
+            "First",
+            "Business",
+            "Recliner",
+            "Standard",
+            "Premium",
+            "Standing",
+            "Reserved",
+            "Pass",
+            "Sleeper",
+            "Seater",
+            "Stalls",
+            "Sun deck",
+            "Promenade",
+            "Hosted dining",
+            "Interior cabin",
+            "Balcony cabin",
+            "Suite",
+            "Single berth",
+            "Double berth",
+          ].includes(t) || t.endsWith(" stand"),
+      ),
+    ]),
+  ];
 }
 export function validate(p: Preferences, inventory: Inventory) {
+  if (p.required?.some((t) => !p.terms.includes(t)))
+    return "Review your required features.";
+  if (p.adjacent && p.party < 2)
+    return "Choose at least two people for adjacent seats.";
   if (!Number.isInteger(p.party) || p.party < 1 || p.party > 8)
     return "Choose a group of 1–8.";
   if (inventory.fixedParty && inventory.fixedParty !== p.party)
@@ -136,7 +175,13 @@ export function validate(p: Preferences, inventory: Inventory) {
   if (p.terms.includes("Lower") && p.terms.includes("Upper"))
     return "Choose one berth level.";
   if (p.terms.some((t) => !inventory.places.some((s) => s.facts.includes(t))))
-    return "A requested feature has no supporting inventory evidence. Remove it to continue.";
+    return (
+      "No evidence for " +
+      p.terms
+        .filter((t) => !inventory.places.some((s) => s.facts.includes(t)))
+        .join(", ") +
+      " here. Try a different class or edit your preferences."
+    );
   return "";
 }
 export interface Request {
@@ -151,9 +196,10 @@ export interface Result {
   missing: string[];
   quality: number | null;
 }
-export function recommend(
+export function candidates(
   inventory: Inventory,
   request: Request,
+  restrictTo?: readonly string[],
 ): { results: Result[]; message: string } {
   const p = request.preferences;
   const message =
@@ -161,9 +207,12 @@ export function recommend(
       ? "Inventory changed. Review the current options."
       : validate(p, inventory);
   if (message) return { results: [], message };
+  const required = requiredTerms(p);
   const valid = inventory.places.filter(
     (s) =>
       s.eligible &&
+      (!restrictTo || restrictTo.includes(s.id)) &&
+      required.every((t) => s.facts.includes(t)) &&
       (!p.access || s.accessible === true) &&
       Number.isFinite(s.price) &&
       s.price >= 0,
@@ -177,7 +226,7 @@ export function recommend(
   for (const first of valid) {
     let members = [first];
     if (first.capacity !== undefined) {
-      if (first.capacity < p.party) continue;
+      if (p.adjacent || first.capacity < p.party) continue;
     } else if (p.party > 1) {
       if (first.group === undefined || first.index === undefined) continue;
       members = [];
@@ -221,9 +270,14 @@ export function recommend(
       a.members[0].id.localeCompare(b.members[0].id),
   );
   return {
-    results: results.slice(0, 3),
+    results,
     message: results.length
       ? ""
-      : "No eligible option. Review budget, access or group size, or choose another journey.",
+      : "No eligible option. Review the group size, access, category or maximum price. You can also choose another journey.",
   };
+}
+
+export function recommend(inventory: Inventory, request: Request) {
+  const { results, message } = candidates(inventory, request);
+  return { results: results.slice(0, 3), message };
 }

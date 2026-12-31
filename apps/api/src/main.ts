@@ -1,4 +1,5 @@
 import "reflect-metadata";
+import { RecommendationController } from "./intelligence/controller";
 import { eligibleRecommendations } from "../../../packages/booking/offers";
 import { BookingController } from "./booking/controller";
 import { randomUUID } from "node:crypto";
@@ -175,8 +176,8 @@ const bookingProvider = Object.hasOwn(
 @Module({
   controllers:
     process.env.PICKMYVIEW_MODE === "platform"
-      ? [CricketController]
-      : [CricketController, BookingController],
+      ? [CricketController, RecommendationController]
+      : [CricketController, BookingController, RecommendationController],
   imports:
     process.env.PICKMYVIEW_MODE === "platform"
       ? [

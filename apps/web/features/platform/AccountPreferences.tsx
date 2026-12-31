@@ -12,6 +12,15 @@ function requestProof() {
   );
 }
 
+function clearSessionPreferences() {
+  try {
+    for (const key of Object.keys(sessionStorage))
+      if (key.startsWith("pmv.assistant.v1.session."))
+        sessionStorage.removeItem(key);
+  } catch {
+    /* Storage may be disabled. */
+  }
+}
 export function AccountPreferences() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [signedOut, setSignedOut] = useState(false);
@@ -27,6 +36,7 @@ export function AccountPreferences() {
           signal: controller.signal,
         });
         if (response.status === 401) {
+          clearSessionPreferences();
           setSignedOut(true);
           setStatus("");
           return;
@@ -62,6 +72,7 @@ export function AccountPreferences() {
       );
       if (response.status === 401 || (logout && response.ok)) {
         setProfile(null);
+        clearSessionPreferences();
         setSignedOut(true);
         setStatus("Signed out.");
         return;
