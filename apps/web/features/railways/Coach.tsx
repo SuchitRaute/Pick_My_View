@@ -106,6 +106,7 @@ export function Coach({
         <p>{disclaimer} No reservation or payment has been made.</p>
         {s.request && (
           <Handoff
+            providerScope={s.scope}
             quote={{
               domain: "Railways",
               scope: s.stamp + "." + offer.status,

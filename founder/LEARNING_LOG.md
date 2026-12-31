@@ -118,3 +118,5 @@ Phase 6 started with a check of the previous build and measurements. To compare 
 31 December · Ask someone to deny motion access and keep exploring. Watch whether they find touch controls and can tell which way is forward after a pause. A simulated phone can verify the app's response. Observing a person with a real phone tells us whether it feels natural. [Interview lessons](PHASE_07_EXPLAINED.md#interview-lessons)
 
 31 December · The [provider review](PHASE_08_EXPLAINED.md) separated public documentation from actual access. Ask what customers think clicking a booking link has done.
+
+31 December · We tested what happens when a price is still current but the seat information has expired. The visitor needs a new check before continuing. We also tested repeated requests and a simulator message arriving too early. Ask users to explain the difference between viewing, continuing and buying in their own words. [Booking lesson](PHASE_08_EXPLAINED.md)

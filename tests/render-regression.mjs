@@ -34,12 +34,18 @@ function reportOption(flag) {
 }
 const geometryPath = reportOption("--room-geometry");
 const replayPath = reportOption("--bus-replay");
-const controlPath = reportOption("--phase6-control");
+const phase7Control = reportOption("--phase7-control");
+const phase6Control = reportOption("--phase6-control");
+assert.ok(!(phase6Control && phase7Control));
+const controlPath = phase7Control ?? phase6Control;
 let timing = before;
 if (controlPath) {
-  // Keep the signed-off Phase 6 report as the identity and workload anchor.
+  // Keep the signed-off reference report as the identity and workload anchor.
   // A fresh run of that build can supply the timing side of an explicit pair.
-  assert.equal(before.build, "M4SNotNguwPo3PEv-b_9E");
+  assert.equal(
+    before.build,
+    phase7Control ? "tA1lvF4BrQ_j36v08p3bZ" : "M4SNotNguwPo3PEv-b_9E",
+  );
   assert.equal(before.headingRole, "candidate");
   const control = await load(controlPath);
   for (const key of [...settings, "build", "headingRole", "headings"])
@@ -126,7 +132,24 @@ if (replayPath) {
 const matched = before.headingRole || after.headingRole;
 if (matched) {
   assert.equal(after.headingRole, "candidate");
-  if (before.build === "M4SNotNguwPo3PEv-b_9E") {
+  if (before.build === "tA1lvF4BrQ_j36v08p3bZ") {
+    const receipt = await load(
+      new URL("../docs/design/evidence/phase-07/native.json", import.meta.url),
+    );
+    assert.equal(before.headingRole, "candidate");
+    assert.equal(before.build, receipt.build);
+    assert.equal(before.harness, receipt.harness);
+    assert.equal(before.fixtures.length, 1);
+    const fixture = receipt.fixtures[before.fixtures[0]];
+    assert.equal(fixture.matchedPass, true);
+    const accepted = fixture.reverse?.candidate ?? fixture.initial;
+    assert.equal(
+      createHash("sha256")
+        .update(await readFile(reference))
+        .digest("hex"),
+      accepted.sha256,
+    );
+  } else if (before.build === "M4SNotNguwPo3PEv-b_9E") {
     // The accepted Phase 6 candidate already uses today's horizontal keys.
     // Only the older Phase 5 Cricket reference needs the mirrored sequence.
     assert.equal(before.headingRole, "candidate");

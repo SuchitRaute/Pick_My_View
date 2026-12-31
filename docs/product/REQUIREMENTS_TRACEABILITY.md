@@ -108,3 +108,7 @@ The [Phase 6 register](../design/PHASE_06.md) tracks F07, F09, F10, F17–F21, I
 The [Phase 7 checklist](../design/PHASE_07.md) extends F07, F09, F10, F17–F19, IMM-07, CIN-211, N01, N08, N09 and N12 to full-turn, optional orientation, digital ambience and seated stereo. Physical headset, mobile and presentation qualification require device evidence.
 
 31 December 2026 · [Phase 7 camera, phone, ambience and simulated headset evidence](../design/PHASE_07.md#recovery-on-31-december-2026) covers F07, F09, F10, F19 and IMM-07. The production journey and rendering records contribute to N01, N08, N09 and N12. Physical presentation, spoken accessibility, measured geometry and independent realism remain separate gates. [Qualification procedure](../design/PHASE_07.md#physical-qualification-protocol)
+
+## Phase 8 local evidence
+
+[Booking integration decisions](../design/PHASE_08.md) and [provider checks](../../tests/providers.test.ts) cover F11 independent expiry, F12 offer and destination integrity and the inventory filter used with existing F14 preferences. [Database integration](../../tests/api/platform.spec.cjs) exercises guest and member isolation, withdrawn rights, replay and signed simulator events. [Browser checks](../../tests/booking.mjs) cover visible source, price, keyboard controls, expiry, interruption and return. Commercial sign-off and the full Phase 9 ranking evaluation remain separate.

@@ -149,3 +149,9 @@ Keep Phase 6's accepted report pinned by hash. For a failed timing case allow a 
 ## 31 December 2026 · Booking authority
 
 Preserve Nest, PostgreSQL publication locks and the existing catalogue. Use one versioned provider boundary for the eight fictional fixtures. A fixture seat ID never identifies a partner unit. Only validated grants can resolve a destination. Partner confirmations require a distinct authenticated channel, separate from browser handoff status. [Phase 8 rationale](../design/PHASE_08.md)
+
+## 31 December 2026 · Isolate booking simulations and volatile offers
+
+Keep synthetic catalogue references in a bounded, process-local desk for rapid expiry and recovery. Persist only the existing publication-backed flow and its isolated test events in PostgreSQL. This avoids creating apparent provider identities from fictional seating and keeps refreshes outside the renderer. An authenticated event explicitly marked as simulated can never update commercial conversion. The [platform contract](API_ARCHITECTURE.md#phase-8-offer-review) describes both routes.
+
+Retain the established native comparator with Phase 7 reports pinned by build, receipt, harness, fixture and file digest. Independent control measurements must match the original camera and workload. Keep original failures. Update the Jest glob and minimatch overrides to remove the dependency audit findings without changing the application renderer.

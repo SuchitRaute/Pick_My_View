@@ -27,6 +27,7 @@ const detail: Record<number, [string, string]> = {
   410: ["WITHDRAWN", "The item is no longer eligible."],
   413: ["TOO_LARGE", "The request is too large."],
   429: ["RATE_LIMITED", "Try again later."],
+  504: ["PROVIDER_TIMEOUT", "Refresh the offer to try again."],
   503: ["UNAVAILABLE", "The service is temporarily unavailable."],
 };
 @Catch()

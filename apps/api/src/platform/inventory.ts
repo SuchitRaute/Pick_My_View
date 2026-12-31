@@ -20,6 +20,8 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import { Prisma } from "../../generated/client/client";
 import type { referral } from "../../generated/client/client";
+import { authenticateEvent } from "./simulation";
+import { approvedDestination } from "../booking/adapter";
 import { Identity } from "./identity";
 import { Database } from "./database";
 
@@ -167,6 +169,36 @@ function receipt(row: referral) {
 @Controller("v1/referrals")
 export class ReferralsController {
   constructor(@Inject(Identity) private readonly identity: Identity) {}
+
+  @Post("simulation-events")
+  @Header("Cache-Control", "private, no-store")
+  async simulatedEvent(@Req() req: Request) {
+    const event = authenticateEvent(req);
+    return this.identity.db.$transaction(async (tx) => {
+      const rows = await tx.$queryRaw<{ status: string; current: boolean }[]>`
+        SELECT status, (date_trunc('milliseconds',created_at)<=${new Date(event.occurredAt)} AND expires_at>clock_timestamp()) AS current
+        FROM referral WHERE provider_id=${event.providerId}::uuid AND id=${event.referralId}::uuid FOR UPDATE`;
+      if (!rows.length) throw new NotFoundException();
+      if (rows[0].status !== "simulated") throw new ConflictException();
+      if (!rows[0].current) throw new GoneException();
+      const saved = await tx.referral.findUniqueOrThrow({
+        where: { id: event.referralId },
+      });
+      await this.eligible(tx, {
+        linkId: saved.link_id,
+        providerId: saved.provider_id,
+        sessionId: saved.session_id,
+        layoutId: saved.layout_id,
+        unitId: saved.unit_id,
+        publicationVersion: saved.version,
+      });
+      const count = await tx.$executeRaw`
+        INSERT INTO simulated_confirmation(provider_id,referral_id,event_id,occurred_at)
+        VALUES (${event.providerId}::uuid,${event.referralId}::uuid,${event.eventId}::uuid,${new Date(event.occurredAt)}) ON CONFLICT DO NOTHING`;
+      if (!count) throw new ConflictException();
+      return { status: "simulated", confirmation: "test-only" };
+    });
+  }
 
   private async eligible(
     tx: Prisma.TransactionClient,
@@ -331,7 +363,28 @@ export class ReferralsController {
         data: { status: parsed.data.status },
       });
       if (!updated.count) throw new ConflictException();
-      return receipt({ ...row, status: parsed.data.status });
+      const origin = process.env.PICKMYVIEW_SITE_ORIGIN ?? "";
+      const destination =
+        parsed.data.status === "simulated"
+          ? approvedDestination(
+              origin + "/booking-demo",
+              {
+                origin,
+                path: "/booking-demo",
+                active: true,
+                until: row.expires_at.getTime(),
+                attribute: "ref",
+              },
+              row.id,
+              Date.now(),
+            )
+          : null;
+      if (parsed.data.status === "simulated" && !destination)
+        throw new GoneException();
+      return {
+        ...receipt({ ...row, status: parsed.data.status }),
+        destination,
+      };
     });
   }
 }

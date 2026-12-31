@@ -54,3 +54,43 @@
 .pmv-provider [role="status"]:empty {
   margin: 0;
 }
+
+.pmv-provider .pmv-quote {
+  display: grid;
+  gap: 0.35rem;
+  border-block: 1px solid #9ebccc;
+  padding-block: 0.85rem;
+  margin-block: 1rem;
+  font: inherit;
+  color: #132f46;
+  font-variant-numeric: tabular-nums;
+}
+.pmv-quote strong {
+  font-size: 1.12rem;
+  color: #134963;
+}
+.pmv-provider .pmv-quote span {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: inherit;
+}
+.pmv-provider button:disabled,
+.pmv-provider [aria-disabled="true"] {
+  cursor: wait;
+}
+.pmv-provider a[target="_blank"] {
+  text-decoration: underline;
+  color: #164b68;
+}
+.pmv-provider > button {
+  border: 1px solid #175171;
+  border-radius: 0.4rem;
+  padding: 0.55rem 0.75rem;
+  color: #164b68;
+  background: white;
+  min-height: 44px;
+  white-space: normal;
+  max-width: 100%;
+  font: inherit;
+  cursor: pointer;
+}

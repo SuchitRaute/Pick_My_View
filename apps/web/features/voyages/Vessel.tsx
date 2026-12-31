@@ -154,6 +154,7 @@ export function Vessel({
               the reservation and availability.
             </p>
             <Handoff
+              providerScope={[v.id, v.date, j.pack, "v1"].join("|")}
               quote={{
                 domain: domain === "cruises" ? "Cruises" : "Yachts",
                 scope: j.token,

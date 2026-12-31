@@ -105,7 +105,16 @@ export async function busJourney(browser, origin, viewerScripts) {
       await link("Use recommendation").click();
       await page.getByRole("link", { name: /Review demo handoff/ }).click();
       await reviewProvider(page, "bus-" + service);
+      const receiptHref = await link("Confirm demo handoff").getAttribute(
+        "href",
+      );
+      assert.ok(receiptHref);
+      const expected = new URL(receiptHref, page.url()).href;
       await link("Confirm demo handoff").click();
+      await page.waitForURL(expected);
+      await page
+        .getByText(/Simulated handoff complete with Demo referral desk/)
+        .waitFor();
       await page.reload();
       await page.getByRole("heading", { name: "Demo receipt" }).waitFor();
       if (service === "coral") {

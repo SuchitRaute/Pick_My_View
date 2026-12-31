@@ -104,3 +104,5 @@ The [Phase 6 closure explanation](PHASE_06_EXPLAINED.md#what-passed-at-closure) 
 The [Phase 7 walkthrough](PHASE_07_EXPLAINED.md#trying-the-controls) explains how to turn, use phone motion, try ambience and return from a headset.
 
 [Phase 8](PHASE_08_EXPLAINED.md) explains provider permission, seat preferences and the booking boundary.
+
+The [demo handoff walkthrough](PHASE_08_EXPLAINED.md#what-happens-when-a-visitor-continues) explains what happens when the estimate expires, the network is interrupted or the provider cannot promise an exact seat.

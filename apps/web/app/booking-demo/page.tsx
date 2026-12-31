@@ -1,3 +1,4 @@
+import { PublishedVisit } from "../../features/booking/PublishedVisit";
 import { Handoff } from "../../features/booking/Handoff";
 import {
   seats,
@@ -9,6 +10,7 @@ export default async function Booking({
   searchParams,
 }: {
   searchParams: Promise<{
+    ref?: string;
     seat?: string;
     pin?: string;
     compare?: string;
@@ -21,6 +23,7 @@ export default async function Booking({
   }>;
 }) {
   const params = await searchParams;
+  if (typeof params.ref === "string") return <PublishedVisit id={params.ref} />;
   const { seat, pin, compare, revision: requestedRevision, group } = params,
     s = seats.find((v) => v.id === seat && v.available);
   const prefs = reviewPreferences(params);

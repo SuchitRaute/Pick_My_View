@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PickMyView platform foundation",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "servers": [
     {
@@ -1510,6 +1510,384 @@
           }
         }
       }
+    },
+    "/booking/capabilities": {
+      "get": {
+        "operationId": "deskCapabilities",
+        "summary": "Local fixture provider capability limits",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Local fixture provider capability limits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "version",
+                    "providers",
+                    "source",
+                    "exactSeats",
+                    "confirmations",
+                    "platform"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "version": {
+                      "const": 1
+                    },
+                    "providers": {
+                      "type": "array",
+                      "items": {
+                        "enum": ["Demo booking desk", "Demo referral desk"]
+                      }
+                    },
+                    "source": {
+                      "const": "simulated"
+                    },
+                    "exactSeats": {
+                      "const": false
+                    },
+                    "confirmations": {
+                      "const": false
+                    },
+                    "platform": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/booking/offers": {
+      "post": {
+        "operationId": "deskOffer",
+        "summary": "Reprice a fixture selection for a guest or account",
+        "security": [
+          {
+            "memberSession": [],
+            "csrfProof": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PMV-Desk",
+            "required": true,
+            "schema": {
+              "enum": ["1"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reprice a fixture selection for a guest or account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["offer", "receipt"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "offer": {
+                      "$ref": "#/components/schemas/DeskOffer"
+                    },
+                    "receipt": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/DeskReceipt"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeskLookup"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/booking/referrals": {
+      "post": {
+        "operationId": "deskRefer",
+        "summary": "Recheck a simulated offer and record or replay a handoff",
+        "security": [
+          {
+            "memberSession": [],
+            "csrfProof": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PMV-Desk",
+            "required": true,
+            "schema": {
+              "enum": ["1"]
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Recheck a simulated offer and record or replay a handoff",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeskReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["offerId"],
+                "additionalProperties": false,
+                "properties": {
+                  "offerId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/booking/continue/{id}": {
+      "get": {
+        "operationId": "deskVisit",
+        "summary": "Recheck and redirect only to the local simulator",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Recheck and redirect only to the local simulator",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "pattern": "^/provider-demo[?]ref=[a-f0-9-]{36}$"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/booking/receipt/{id}": {
+      "get": {
+        "operationId": "deskDetails",
+        "summary": "Principal-scoped illustrative offer details",
+        "security": [
+          {
+            "memberSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Principal-scoped illustrative offer details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "provider",
+                    "domain",
+                    "party",
+                    "notice",
+                    "amountMinor",
+                    "expiresAt",
+                    "status"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "provider": {
+                      "enum": ["Demo booking desk", "Demo referral desk"]
+                    },
+                    "domain": {
+                      "enum": [
+                        "Cricket",
+                        "Movies",
+                        "Entertainment",
+                        "Railways",
+                        "Buses",
+                        "Airlines",
+                        "Cruises",
+                        "Yachts"
+                      ]
+                    },
+                    "party": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 8
+                    },
+                    "notice": {
+                      "type": "string"
+                    },
+                    "amountMinor": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "expiresAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Unix milliseconds"
+                    },
+                    "status": {
+                      "const": "simulated"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/referrals/simulation-events": {
+      "post": {
+        "operationId": "simulatedConfirmation",
+        "summary": "Simulator event only. Replayed or out-of-order events return 409.",
+        "security": [
+          {
+            "simulationSignature": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PMV-Timestamp",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{13}$"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Simulator event only. Replayed or out-of-order events return 409.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status", "confirmation"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "simulated"
+                    },
+                    "confirmation": {
+                      "enum": ["test-only"]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulationEvent"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1523,6 +1901,12 @@
         "type": "apiKey",
         "in": "header",
         "name": "X-CSRF-Token"
+      },
+      "simulationSignature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-PMV-Signature",
+        "description": "Hex HMAC-SHA256 over X-PMV-Timestamp, a period, and the raw request bytes. Disabled unless configured for a simulator."
       }
     },
     "responses": {
@@ -1641,6 +2025,17 @@
           "expiresAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "destination": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -1942,6 +2337,295 @@
           "scope",
           "member"
         ]
+      },
+      "DeskSelection": {
+        "type": "object",
+        "required": [
+          "version",
+          "domain",
+          "provider",
+          "scope",
+          "party",
+          "positions"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "const": 1
+          },
+          "domain": {
+            "enum": [
+              "Cricket",
+              "Movies",
+              "Entertainment",
+              "Railways",
+              "Buses",
+              "Airlines",
+              "Cruises",
+              "Yachts"
+            ]
+          },
+          "provider": {
+            "enum": ["Demo booking desk", "Demo referral desk"]
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 350
+          },
+          "party": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "positions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9._~-]{1,90}$"
+            }
+          }
+        }
+      },
+      "DeskLookup": {
+        "type": "object",
+        "required": ["selection"],
+        "additionalProperties": false,
+        "properties": {
+          "selection": {
+            "$ref": "#/components/schemas/DeskSelection"
+          },
+          "previous": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "DeskReceipt": {
+        "type": "object",
+        "required": [
+          "version",
+          "referralId",
+          "provider",
+          "createdAt",
+          "expiresAt",
+          "status",
+          "confirmation",
+          "destination"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "const": 1
+          },
+          "referralId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "provider": {
+            "enum": ["Demo booking desk", "Demo referral desk"]
+          },
+          "createdAt": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Unix milliseconds"
+          },
+          "expiresAt": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Unix milliseconds"
+          },
+          "status": {
+            "const": "simulated"
+          },
+          "confirmation": {
+            "enum": ["unavailable"]
+          },
+          "destination": {
+            "type": "string",
+            "pattern": "^/v1/booking/continue/[a-f0-9-]{36}$"
+          }
+        }
+      },
+      "DeskOffer": {
+        "type": "object",
+        "required": [
+          "version",
+          "id",
+          "provider",
+          "domain",
+          "mapping",
+          "notice",
+          "destinationLabel",
+          "asOf",
+          "expiresAt",
+          "price",
+          "stock"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "const": 1
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "provider": {
+            "enum": ["Demo booking desk", "Demo referral desk"]
+          },
+          "domain": {
+            "enum": [
+              "Cricket",
+              "Movies",
+              "Entertainment",
+              "Railways",
+              "Buses",
+              "Airlines",
+              "Cruises",
+              "Yachts"
+            ]
+          },
+          "mapping": {
+            "enum": ["section", "representative"]
+          },
+          "notice": {
+            "type": "string"
+          },
+          "destinationLabel": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Unix milliseconds"
+          },
+          "expiresAt": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Unix milliseconds"
+          },
+          "price": {
+            "type": "object",
+            "required": ["source", "observedAt", "expiresAt", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "enum": ["simulated", "unavailable"]
+              },
+              "observedAt": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Unix milliseconds"
+              },
+              "expiresAt": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Unix milliseconds"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "required": ["amountMinor", "currency", "exponent"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "amountMinor": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "currency": {
+                        "enum": ["INR"]
+                      },
+                      "exponent": {
+                        "enum": [2]
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "stock": {
+            "type": "object",
+            "required": ["source", "observedAt", "expiresAt", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "enum": ["simulated", "unavailable"]
+              },
+              "observedAt": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Unix milliseconds"
+              },
+              "expiresAt": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Unix milliseconds"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "available",
+                      "unavailable",
+                      "unknown",
+                      "waitlist",
+                      "RAC"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "SimulationEvent": {
+        "type": "object",
+        "required": [
+          "version",
+          "type",
+          "providerId",
+          "referralId",
+          "eventId",
+          "occurredAt"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "const": 1
+          },
+          "type": {
+            "enum": ["simulated.confirmed"]
+          },
+          "providerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "referralId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "eventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "occurredAt": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Unix milliseconds"
+          }
+        }
       }
     }
   }

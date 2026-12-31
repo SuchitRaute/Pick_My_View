@@ -1,9 +1,16 @@
 const { spawn, fork } = require("node:child_process");
-const { createHash, randomBytes, randomUUID } = require("node:crypto");
+const {
+  createHmac,
+  createHash,
+  randomBytes,
+  randomUUID,
+} = require("node:crypto");
 const { once } = require("node:events");
 const { setTimeout: delay } = require("node:timers/promises");
 const { Client } = require("pg");
 
+const callbackSecret = randomBytes(32).toString("hex"),
+  providerId = randomUUID();
 const origin = "https://localhost:15443";
 const port = process.env.PICKMYVIEW_TEST_API_PORT ?? "15441";
 const base = "http://127.0.0.1:" + port + "/v1";
@@ -66,6 +73,8 @@ beforeAll(async () => {
   server = spawn(process.execPath, ["apps/api/dist/apps/api/src/main.js"], {
     env: {
       ...process.env,
+      PMV_SIMULATION_CALLBACK_SECRET: callbackSecret,
+      PMV_SIMULATION_PROVIDER: providerId,
       PICKMYVIEW_MODE: "platform",
       PICKMYVIEW_SITE_ORIGIN: origin,
       PICKMYVIEW_API_PORT: port,
@@ -237,6 +246,72 @@ test("private reads require an unexpired opaque member session", async () => {
     ).status,
   ).toBe(401);
 });
+test("Guest and member offers, referral ownership, refresh, redirects and retry", async () => {
+  const selection = {
+    version: 1,
+    domain: "Movies",
+    provider: "Demo booking desk",
+    scope: "dock-0-0.auditorium-v1",
+    positions: ["B4"],
+    party: 1,
+  };
+  const headers = { "X-PMV-Desk": "1" };
+  const guest = await request("/account/guest", "POST");
+  const cookies = guest.headers.getSetCookie().map((c) => c.split(";")[0]);
+  const cookie = (name) =>
+    cookies.find((c) => c.startsWith("__Host-pmv-" + name + "=")).split("=")[1];
+  const anonymous = { token: cookie("session"), csrf: cookie("csrf") };
+  for (const actor of [anonymous, first]) {
+    const post = (data, extra = {}) =>
+      request("/booking/offers", "POST", actor, data, { ...headers, ...extra });
+    expect(
+      (await post({ selection }, { "X-CSRF-Token": "invalid" })).status,
+    ).toBe(403);
+    expect(
+      (await post({ selection }, { Origin: "https://unauthorized.invalid" }))
+        .status,
+    ).toBe(403);
+    expect((await post({ selection: { ...selection, price: 0 } })).status).toBe(
+      400,
+    );
+    expect(
+      (await post({ selection: { ...selection, scope: "old" } })).status,
+    ).toBe(409);
+    const result = await post({ selection });
+    expect(result.status).toBe(200);
+    const { offer } = await result.json();
+    expect(offer.stock.value).toBe("available");
+    const key = randomUUID();
+    const refer = (who, id = offer.id) =>
+      request(
+        "/booking/referrals",
+        "POST",
+        who,
+        { offerId: id },
+        { ...headers, "Idempotency-Key": key },
+      );
+    expect((await refer(second)).status).toBe(404);
+    const receipts = await Promise.all([refer(actor), refer(actor)]);
+    const [a, b] = await Promise.all(receipts.map((r) => r.json()));
+    expect(a.referralId).toBeTruthy();
+    expect(a.referralId).toBe(b.referralId);
+    expect(a.confirmation).toBe("unavailable");
+    const visit = await request(a.destination.slice(3), "GET", actor);
+    expect(visit.status).toBe(303);
+    expect(visit.headers.get("location")).toBe(
+      "/provider-demo?ref=" + a.referralId,
+    );
+    expect((await request(a.destination.slice(3), "GET", second)).status).toBe(
+      404,
+    );
+    const replay = await (
+      await post({ selection, previous: a.referralId })
+    ).json();
+    expect(replay.receipt).toEqual(a);
+    expect((await refer(actor, replay.offer.id)).status).toBe(409);
+  }
+});
+
 test("profile changes are account-scoped and protected by origin and CSRF", async () => {
   const patch = { locale: "hi-IN", reduced_motion: true };
   expect(
@@ -394,11 +469,10 @@ test("publication serializes competing reviewers and binds rights, history, audi
       )
     ).n,
   ).toBe(1);
-  const providerId = (
-    await one(
-      "INSERT INTO provider(label) VALUES ('Fixture simulator') RETURNING id",
-    )
-  ).id;
+  await one(
+    "INSERT INTO provider(id,label) VALUES ($1,'Fixture simulator') RETURNING id",
+    [providerId],
+  );
   const linkId = (
     await one(
       "INSERT INTO booking_link(provider_id,session_id,version,layout_id,permitted_origin,permitted_path,expires_at,source) VALUES ($1,$2,1,$3,$4,'/booking-demo',now()+interval '1 hour','demo') RETURNING id",
@@ -448,13 +522,55 @@ test("publication serializes competing reviewers and binds rights, history, audi
   expect(
     (await request("/referrals/" + a.referralId, "GET", second)).status,
   ).toBe(404);
+  const notice = {
+    version: 1,
+    providerId,
+    referralId: a.referralId,
+    eventId: randomUUID(),
+    type: "simulated.confirmed",
+    occurredAt: Date.now(),
+  };
+  function deliver(payload, time = Date.now(), signed = payload) {
+    const signature = createHmac("sha256", Buffer.from(callbackSecret, "hex"))
+      .update(time + "." + JSON.stringify(signed))
+      .digest("hex");
+    return request("/referrals/simulation-events", "POST", undefined, payload, {
+      "X-PMV-Timestamp": String(time),
+      "X-PMV-Signature": signature,
+    });
+  }
+  expect((await deliver(notice)).status).toBe(409);
+  expect((await deliver({ ...notice, providerId: randomUUID() })).status).toBe(
+    403,
+  );
   expect(
-    (
-      await request("/referrals/" + a.referralId + "/decision", "POST", first, {
-        status: "simulated",
-      })
-    ).status,
-  ).toBe(201);
+    (await deliver({ ...notice, eventId: randomUUID() }, Date.now(), notice))
+      .status,
+  ).toBe(403);
+  expect((await deliver(notice, Date.now() - 301000)).status).toBe(403);
+  expect(
+    (await request("/referrals/simulation-events", "POST", undefined, notice))
+      .status,
+  ).toBe(403);
+  const decision = await request(
+    "/referrals/" + a.referralId + "/decision",
+    "POST",
+    first,
+    { status: "simulated" },
+  );
+  expect(decision.status).toBe(201);
+  expect(await decision.json()).toMatchObject({
+    destination: origin + "/booking-demo?ref=" + a.referralId,
+    status: "simulated",
+  });
+  const deliveries = await Promise.all([deliver(notice), deliver(notice)]);
+  expect(deliveries.map((d) => d.status).sort()).toEqual([201, 409]);
+  expect((await deliver({ ...notice, eventId: randomUUID() })).status).toBe(
+    409,
+  );
+  expect(
+    (await one("SELECT count(*)::int AS n FROM simulated_confirmation")).n,
+  ).toBe(1);
   expect((await one("SELECT count(*)::int AS n FROM conversion")).n).toBe(0);
   await db.query(
     "UPDATE price SET observed_at=now()-interval '2 hours', expires_at=now()-interval '1 hour' WHERE id=$1",

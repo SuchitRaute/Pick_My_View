@@ -1,23 +1,40 @@
 "use client";
-import { useEffect, useState, useRef } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { useDemo } from "../platform/session";
 import {
-  quoteKey,
-  restoreReceipt,
-  offerLifetime,
   providers,
+  quoteKey,
+  offerLifetime,
   type BookingQuote,
   type Provider,
-  type Receipt,
 } from "../../../../packages/booking/model";
+import {
+  canRefer,
+  current,
+  type Selection,
+  type Attribution,
+} from "../../../../packages/booking/offers";
+import { DeskError, lookup, refer } from "./client";
 import "./handoff.css";
 
 type Props = {
   quote: BookingQuote;
+  providerScope?: string;
   confirmHref?: string;
   confirmLabel?: string;
   receiptLabel?: string;
 };
+type Checked = Awaited<ReturnType<typeof lookup>>;
+const time = (value: number) =>
+  new Intl.DateTimeFormat("en-IN", {
+    timeStyle: "medium",
+    timeZone: "Asia/Kolkata",
+  }).format(value) + " IST";
+const money = (amount: number) =>
+  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(
+    amount / 100,
+  );
+
 export function Handoff(props: Props) {
   const { member } = useDemo();
   const signature = quoteKey(props.quote);
@@ -36,8 +53,10 @@ export function Handoff(props: Props) {
     />
   );
 }
+
 function ProviderDesk({
   quote,
+  providerScope,
   signature,
   storageKey,
   confirmHref,
@@ -45,136 +64,221 @@ function ProviderDesk({
   receiptLabel = "Simulated receipt",
 }: Props & { signature: string; storageKey: string }) {
   const [provider, setProvider] = useState<Provider>(providers[0]);
-  const [receipt, setReceipt] = useState<Receipt | null>(null);
-  const [message, setMessage] = useState("");
-  const [ready, setReady] = useState(false);
+  const [checked, setChecked] = useState<Checked | null>(null);
+  const [message, say] = useState("");
+  const [busy, setBusy] = useState(false);
   const [expired, setExpired] = useState(false);
   const [interrupt, setInterrupt] = useState(false);
+  const [attempt, retry] = useState(0);
+  const [ready, setReady] = useState(false);
+  const pending = useRef<AbortController | null>(null);
   const deadline = useRef(0);
-  const submitted = useRef(false);
+  const previous = useRef<string | undefined>(undefined);
+  const clock = useRef(0);
+  const selection = JSON.stringify({
+    version: 1,
+    domain: quote.domain,
+    provider,
+    party: quote.party,
+    scope: providerScope ?? quote.scope,
+    positions: quote.positions,
+  } satisfies Selection);
+  const draft = storageKey + ".offer";
+  const remember = useCallback(
+    (next: Provider, expires: number, receipt?: Attribution) => {
+      try {
+        sessionStorage.setItem(
+          draft,
+          JSON.stringify({
+            quote: signature,
+            provider: next,
+            expires,
+            referral: receipt?.referralId,
+          }),
+        );
+      } catch {
+        say("Keep this page open. Session storage is unavailable.");
+      }
+    },
+    [draft, signature],
+  );
   useEffect(() => {
     const now = Date.now();
     deadline.current = now + offerLifetime;
     try {
-      const offerKey = storageKey + ".offer";
-      const storedOffer = sessionStorage.getItem(offerKey);
-      let draft: {
-        quote?: string;
-        expires?: number;
-        provider?: Provider;
-      } | null = null;
-      if (storedOffer !== null) {
-        try {
-          draft = JSON.parse(storedOffer);
-        } catch {
-          // A damaged draft must go through inventory review again.
-          draft = { quote: signature, expires: now };
+      const stored = sessionStorage.getItem(draft);
+      if (stored) {
+        const saved = JSON.parse(stored);
+        if (saved?.quote === signature) {
+          deadline.current =
+            Number.isSafeInteger(saved.expires) &&
+            saved.expires <= now + offerLifetime
+              ? saved.expires
+              : 0;
+          if (providers.includes(saved.provider)) setProvider(saved.provider);
+          if (
+            typeof saved.referral === "string" &&
+            /^[a-f0-9-]{36}$/.test(saved.referral)
+          )
+            previous.current = saved.referral;
         }
       }
-      if (draft?.quote === signature) {
-        deadline.current =
-          typeof draft.expires === "number" &&
-          Number.isSafeInteger(draft.expires) &&
-          draft.expires <= now + offerLifetime
-            ? draft.expires
-            : now;
-        setExpired(deadline.current <= now);
-        if (draft.provider && providers.includes(draft.provider))
-          setProvider(draft.provider);
-      } else {
-        sessionStorage.setItem(
-          offerKey,
-          JSON.stringify({ quote: signature, expires: deadline.current }),
-        );
-      }
-      const raw = sessionStorage.getItem(storageKey);
-      const saved = restoreReceipt(raw, signature, now);
-      if (saved) {
-        setReceipt(saved);
-        setProvider(saved.provider);
-        deadline.current = saved.expires;
-        submitted.current = true;
-      } else if (raw) {
-        setMessage(
-          "The previous receipt no longer matches this offer. Review the current details before confirming.",
-        );
-      }
     } catch {
-      setMessage(
-        "Session storage is unavailable. This preview will last until you leave the page.",
-      );
+      deadline.current = 0;
     }
+    setExpired(deadline.current <= now);
     setReady(true);
-    const timer = window.setTimeout(() => {
+  }, [draft, signature]);
+  useEffect(() => {
+    if (!ready || expired) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    let timer = 0;
+    const started = performance.now();
+    function refresh() {
+      if (!document.hidden && !pending.current) {
+        setChecked(null);
+        retry((n) => n + 1);
+      }
+    }
+    window.addEventListener("online", refresh, { signal });
+    window.addEventListener("pageshow", refresh, { signal });
+    document.addEventListener("visibilitychange", refresh, { signal });
+    lookup(JSON.parse(selection), previous.current, signal)
+      .then((data) => {
+        if (signal.aborted) return;
+        const { offer, receipt } = data;
+        clock.current = started - offer.asOf;
+        const duration = Math.min(
+          deadline.current - Date.now(),
+          Math.min(receipt?.expiresAt ?? Infinity, offer.expiresAt) -
+            offer.asOf -
+            (performance.now() - started),
+        );
+        if (duration <= 0) {
+          setExpired(true);
+          return;
+        }
+        deadline.current = Date.now() + Math.floor(duration);
+        if (previous.current && !receipt)
+          say(
+            "The previous receipt no longer matches. Check this offer before confirming.",
+          );
+        else say("");
+        previous.current = receipt?.referralId;
+        remember(offer.provider, deadline.current, receipt ?? undefined);
+        setChecked(data);
+        timer = window.setTimeout(() => {
+          setExpired(true);
+          setChecked(null);
+          pending.current?.abort();
+          pending.current = null;
+          setBusy(false);
+        }, duration);
+      })
+      .catch((error) => {
+        if (!signal.aborted) say(failure(error));
+      });
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+      pending.current?.abort();
+      pending.current = null;
+    };
+  }, [selection, ready, expired, attempt, remember]);
+  function failure(error: unknown) {
+    return error instanceof DeskError
+      ? error.message
+      : "Unable to check the demo provider. Your selection is safe to retry.";
+  }
+  const offer = checked?.offer,
+    receipt = checked?.receipt;
+  const now = offer?.asOf ?? 0;
+  const price = offer && current(offer.price, now);
+  const stock = offer && current(offer.stock, now);
+  const eligible =
+    !!offer && canRefer(offer, now) && price?.amountMinor === quote.total * 100;
+  function reset(next: Provider) {
+    if (pending.current) return;
+    previous.current = undefined;
+    deadline.current = Date.now() + offerLifetime;
+    setProvider(next);
+    setExpired(false);
+    setChecked(null);
+    say("");
+    remember(next, deadline.current);
+    retry((n) => n + 1);
+  }
+  async function confirm() {
+    if (!checked || !eligible || pending.current || receipt) return;
+    if (
+      Date.now() >= deadline.current ||
+      !canRefer(checked.offer, performance.now() - clock.current)
+    ) {
       setExpired(true);
-      setReceipt(null);
-      submitted.current = false;
-    }, deadline.current - now);
-    return () => clearTimeout(timer);
-  }, [signature, storageKey]);
-  function confirm() {
-    if (!ready || submitted.current) return;
-    if (Date.now() >= deadline.current) {
-      setExpired(true);
+      setChecked(null);
       return;
     }
     if (interrupt) {
       setInterrupt(false);
-      setMessage(
+      say(
         "The demo provider interrupted the handoff. Your selection is available to retry.",
       );
       return;
     }
-    const next: Receipt = {
-      version: 1,
-      provider,
-      quote: signature,
-      expires: deadline.current,
-    };
-    submitted.current = true;
-    setReceipt(next);
-    setMessage("");
+    const controller = new AbortController();
+    pending.current = controller;
+    setBusy(true);
+    say("");
     try {
-      sessionStorage.setItem(storageKey, JSON.stringify(next));
-    } catch {
-      setMessage(
-        "Session storage is unavailable. Keep this page open to see the receipt.",
-      );
-      return;
+      const saved = await refer(checked, controller.signal);
+      if (controller.signal.aborted) return;
+      previous.current = saved.referralId;
+      setChecked({ ...checked, receipt: saved });
+      remember(provider, deadline.current, saved);
+      if (confirmHref && sessionStorage.getItem(draft))
+        window.location.assign(confirmHref);
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        if (error instanceof DeskError) setChecked(null);
+        say(failure(error));
+      }
+    } finally {
+      if (!controller.signal.aborted) {
+        pending.current = null;
+        setBusy(false);
+      }
     }
-    if (confirmHref) window.location.assign(confirmHref);
   }
   return (
     <section className="pmv-provider" aria-label="Provider handoff">
       <h2>{receipt ? receiptLabel : "Choose a demo provider"}</h2>
       {receipt ? (
-        <p role="status">
-          Simulated handoff complete with {receipt.provider} for {quote.party}{" "}
-          {quote.party === 1 ? "person" : "people"}. Estimated total{" "}
-          {new Intl.NumberFormat("en-IN", {
-            style: "currency",
-            currency: "INR",
-          }).format(quote.total)}
-          .
-        </p>
+        <>
+          <p role="status">
+            Simulated handoff complete with {receipt.provider} for {quote.party}{" "}
+            {quote.party === 1 ? "person" : "people"}. Estimated total{" "}
+            {money(quote.total * 100)}.
+          </p>
+          <p>
+            No reservation, payment or confirmed conversion. Your selection
+            stays here.
+          </p>
+          <a
+            href={receipt.destination}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit simulated desk in a new tab
+          </a>
+        </>
       ) : expired ? (
         <>
           <p role="status">
             This demo offer expired. Refresh the review to check the current
             selection and price.
           </p>
-          <button
-            onClick={() => {
-              try {
-                sessionStorage.removeItem(storageKey + ".offer");
-              } catch {
-                // The refreshed inventory is also available without storage.
-              }
-              window.location.reload();
-            }}
-          >
-            Refresh review
-          </button>
+          <button onClick={() => reset(provider)}>Refresh review</button>
         </>
       ) : (
         <>
@@ -182,35 +286,51 @@ function ProviderDesk({
             Booking provider
             <select
               value={provider}
-              disabled={!ready}
-              onChange={(e) => {
-                const next = e.target.value as Provider;
-                setProvider(next);
-                try {
-                  sessionStorage.setItem(
-                    storageKey + ".offer",
-                    JSON.stringify({
-                      quote: signature,
-                      expires: deadline.current,
-                      provider: next,
-                    }),
-                  );
-                } catch {
-                  setMessage(
-                    "Keep this page open to retain your provider choice.",
-                  );
-                }
-              }}
+              disabled={!ready || busy}
+              onChange={(e) => reset(e.target.value as Provider)}
             >
               {providers.map((p) => (
                 <option key={p}>{p}</option>
               ))}
             </select>
           </label>
+          {offer ? (
+            <div className="pmv-quote">
+              <strong>
+                Simulated · {stock ?? "unknown"}
+                {price
+                  ? " · " + money(price.amountMinor)
+                  : " · Price unavailable"}
+              </strong>
+              <span>
+                Checked {time(offer.asOf)} · Expires {time(offer.expiresAt)}
+              </span>
+              <span>
+                {offer.mapping === "section"
+                  ? "Category level"
+                  : "Representative layout"}{" "}
+                · {offer.notice}
+              </span>
+              <span>
+                {offer.destinationLabel} · Estimate includes the listed charges
+                only. Taxes and final fees may vary.
+              </span>
+              {!eligible && (
+                <p role="alert">
+                  Price or stock could not be verified for this selection.
+                  Review the availability before continuing.
+                </p>
+              )}
+            </div>
+          ) : !message ? (
+            <p role="status">Checking the demo provider…</p>
+          ) : null}
+          <button disabled={busy} onClick={() => reset(provider)}>
+            Refresh availability and price
+          </button>
           <p>
-            Both desks simulate {quote.domain} referrals. In a live handoff, the
-            authorized provider would confirm the final price, availability and
-            allocation.
+            The provider controls final prices, seat assignments, payment,
+            tickets, cancellations and refunds. No seat is held.
           </p>
           <details>
             <summary>Try an interrupted handoff</summary>
@@ -218,6 +338,7 @@ function ProviderDesk({
               <input
                 type="checkbox"
                 checked={interrupt}
+                disabled={busy}
                 onChange={(e) => setInterrupt(e.target.checked)}
               />{" "}
               Interrupt the next attempt
@@ -227,22 +348,24 @@ function ProviderDesk({
             {confirmHref ? (
               <a
                 href={confirmHref}
+                aria-disabled={!eligible || busy}
                 onClick={(e) => {
                   e.preventDefault();
-                  confirm();
+                  void confirm();
                 }}
               >
                 {confirmLabel}
               </a>
             ) : (
-              <button disabled={!ready} onClick={confirm}>
+              <button disabled={!eligible || busy} onClick={confirm}>
                 {confirmLabel}
               </button>
             )}
             <button
+              disabled={busy}
               onClick={() => {
                 setInterrupt(false);
-                setMessage(
+                say(
                   "Handoff cancelled. You can edit the selection or confirm when ready.",
                 );
               }}
@@ -252,14 +375,14 @@ function ProviderDesk({
           </div>
         </>
       )}
-      <p role="status">{message}</p>
+      <p role="status">{busy ? "Checking the latest offer…" : message}</p>
       <details>
         <summary>Booking help</summary>
         <p>
           Simulated customer support from the demo booking desk. Use the return
-          link to inspect positions, change preferences or edit the party where
-          supported. Retry an interrupted handoff here. This local demonstration
-          issues no ticket and takes no payment.
+          link to inspect positions and comparisons. Retry an interrupted
+          handoff here. This demonstration issues no ticket and takes no
+          payment.
         </p>
       </details>
     </section>

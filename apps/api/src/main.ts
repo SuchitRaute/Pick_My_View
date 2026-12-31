@@ -1,4 +1,6 @@
 import "reflect-metadata";
+import { eligibleRecommendations } from "../../../packages/booking/offers";
+import { BookingController } from "./booking/controller";
 import { randomUUID } from "node:crypto";
 import type { Request, Response, NextFunction } from "express";
 import {
@@ -46,6 +48,7 @@ function preferences(input: unknown): Preferences {
     );
   return { budget: p.budget, party: p.party, shade: p.shade, access: p.access };
 }
+const seatsById = new Map(seats.map((seat) => [seat.id, seat]));
 @Controller("v1")
 class CricketController {
   @Get("matches") matches() {
@@ -83,6 +86,31 @@ class CricketController {
     const base = preferences(b.preferences),
       interpreted = await interpret(b.text, base);
     const confirmed = preferences(interpreted ?? parseRequest(b.text, base));
+    const observedAt = Date.now();
+    const snapshot = {
+      source: "simulated" as const,
+      observedAt,
+      expiresAt: observedAt + 120000,
+    };
+    const ranked = eligibleRecommendations(
+      rank(confirmed),
+      (id) => {
+        const s = seatsById.get(id);
+        if (!s) return;
+        return {
+          stock: {
+            ...snapshot,
+            value: s.available ? "available" : "unavailable",
+          },
+          price: {
+            ...snapshot,
+            value: { amountMinor: s.price * 100, currency: "INR", exponent: 2 },
+          },
+        };
+      },
+      confirmed.budget * 100,
+      Date.now(),
+    );
     return {
       revision,
       source: "demo",
@@ -90,7 +118,7 @@ class CricketController {
         ? "Local language model with rule-based ranking"
         : "Rule-based demo assistant",
       preferences: confirmed,
-      items: rank(confirmed).map((r) => ({
+      items: ranked.map((r) => ({
         id: r.seat.id,
         group: r.group,
         reason:
@@ -145,7 +173,10 @@ const bookingProvider = Object.hasOwn(
   ? providers[process.env.BOOKING_PROVIDER ?? "mock"]
   : providers.disabled;
 @Module({
-  controllers: [CricketController],
+  controllers:
+    process.env.PICKMYVIEW_MODE === "platform"
+      ? [CricketController]
+      : [CricketController, BookingController],
   imports:
     process.env.PICKMYVIEW_MODE === "platform"
       ? [
@@ -160,7 +191,16 @@ async function bootstrap() {
   const app = await NestFactory.create(CricketModule, { bodyParser: false });
   app.enableShutdownHooks();
   const { json } = await import("express");
-  app.use(json({ limit: "3kb" }));
+  app.use(
+    json({
+      limit: "3kb",
+      inflate: false,
+      verify(req, _res, body) {
+        if (req.url === "/v1/referrals/simulation-events")
+          (req as Request & { rawBody?: Buffer }).rawBody = body;
+      },
+    }),
+  );
   // Bound traffic to the single loopback API process.
   let windowStart = Date.now(),
     requests = 0;

@@ -2,6 +2,18 @@ import assert from "node:assert/strict";
 import AxeBuilder from "@axe-core/playwright";
 export async function reviewProvider(page, domain, inline = false) {
   const desk = page.getByRole("region", { name: "Provider handoff" });
+  await desk
+    .locator(".pmv-quote")
+    .filter({ hasText: /Simulated.*₹/ })
+    .waitFor({ timeout: 12000 });
+  assert.match(
+    await desk.locator(".pmv-quote").innerText(),
+    /Checked .*IST .*Expires .*IST/,
+  );
+  assert.equal(
+    await desk.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+    true,
+  );
   if (domain === "cricket") {
     await desk.getByText("Booking help", { exact: true }).click();
     await desk.getByText(/Simulated customer support/).waitFor();
@@ -25,6 +37,19 @@ export async function reviewProvider(page, domain, inline = false) {
         "Demo referral desk",
     );
   }
+  await desk.locator(".pmv-quote").waitFor();
+  assert.equal(
+    await desk.getByRole("alert").count(),
+    0,
+    domain + " review price or stock",
+  );
+  const timings = await page.evaluate(() =>
+    performance
+      .getEntriesByType("resource")
+      .filter((r) => r.name.endsWith("/v1/booking/offers"))
+      .map((r) => Math.round(r.duration)),
+  );
+  console.log("Offer round trips (ms)", domain, JSON.stringify(timings));
   await desk.getByRole("button", { name: "Cancel handoff" }).click();
   await desk.getByText(/Handoff cancelled/).waitFor();
   await desk.getByText("Try an interrupted handoff", { exact: true }).click();
@@ -68,6 +93,26 @@ export async function reviewProvider(page, domain, inline = false) {
       .getByText(/Simulated handoff complete with Demo referral desk/)
       .waitFor();
     await page.reload();
+    await desk
+      .getByText(/Simulated handoff complete with Demo referral desk/)
+      .waitFor();
+  }
+  if (inline) {
+    const link = desk.getByRole("link", {
+      name: "Visit simulated desk in a new tab",
+    });
+    const before = page.url();
+    const [visit] = await Promise.all([
+      page.context().waitForEvent("page"),
+      link.click(),
+    ]);
+    await visit.getByText(/Demo referral desk .*Estimated total/).waitFor();
+    assert.match(
+      visit.url(),
+      /^http:\/\/127\.0\.0\.1:3100\/provider-demo\?ref=[0-9a-f-]{36}$/,
+    );
+    await visit.close();
+    assert.equal(page.url(), before);
     await desk
       .getByText(/Simulated handoff complete with Demo referral desk/)
       .waitFor();

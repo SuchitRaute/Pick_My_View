@@ -127,3 +127,9 @@ WebXR lets a headset supply the two views and decide when each frame is due. Eac
 **Calibration** means taking a starting reading. If you put a phone down, turn it and come back to the page, PickMyView uses its new direction as the starting point. The first reading should leave the seat view still. A **reference space** serves a similar role for the headset. It describes where the wearer is relative to the start of the session. [Try the controls](PHASE_07_EXPLAINED.md#trying-the-controls)
 
 A provider adapter translates a provider's answers into the same information for every seat review. For example, it should tell us if an airline fare includes a seat fee. [Booking integrations](PHASE_08_EXPLAINED.md)
+
+## Booking checks
+
+An adapter translates a provider's inventory into one format. A layout revision identifies which cabin, auditorium or vehicle the positions belong to. A freshness timestamp tells us how long to show an offer. Both checks matter when a seat number stays the same after the vehicle changes.
+
+An idempotency key lets a server recognize a retry. A signature lets the server check that a simulator message came from the expected sender with its contents intact. A separate database rule rejects duplicate events. [Phase 8 walkthrough](PHASE_08_EXPLAINED.md)

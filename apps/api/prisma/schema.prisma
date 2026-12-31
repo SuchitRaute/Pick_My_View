@@ -312,26 +312,39 @@ model publication_history {
   @@unique([session_id, version, layout_id])
 }
 
+model simulated_confirmation {
+  provider_id String   @db.Uuid
+  referral_id String   @db.Uuid
+  event_id    String   @db.Uuid
+  occurred_at DateTime @db.Timestamptz(6)
+  received_at DateTime @default(now()) @db.Timestamptz(6)
+  referral    referral @relation(fields: [provider_id, referral_id], references: [provider_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([provider_id, event_id])
+  @@unique([provider_id, referral_id])
+}
+
 model referral {
-  id              String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  principal_scope String       @db.Uuid
-  request_key     String       @db.Uuid
-  body_hash       Bytes
-  provider_id     String       @db.Uuid
-  link_id         String       @db.Uuid
-  session_id      String       @db.Uuid
-  version         Int
-  layout_id       String       @db.Uuid
-  unit_id         String       @db.Uuid
-  created_at      DateTime     @default(now()) @db.Timestamptz(6)
-  status          String       @default("pending")
-  expires_at      DateTime     @db.Timestamptz(6)
-  amount_minor    BigInt
-  currency        String
-  exponent        Int          @db.SmallInt
-  conversion      conversion?
-  unit            unit         @relation(fields: [layout_id, unit_id], references: [layout_id, id], onDelete: NoAction, onUpdate: NoAction)
-  booking_link    booking_link @relation(fields: [link_id, provider_id, session_id, version, layout_id], references: [id, provider_id, session_id, version, layout_id], onDelete: NoAction, onUpdate: NoAction)
+  simulated_confirmation simulated_confirmation?
+  id                     String                  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  principal_scope        String                  @db.Uuid
+  request_key            String                  @db.Uuid
+  body_hash              Bytes
+  provider_id            String                  @db.Uuid
+  link_id                String                  @db.Uuid
+  session_id             String                  @db.Uuid
+  version                Int
+  layout_id              String                  @db.Uuid
+  unit_id                String                  @db.Uuid
+  created_at             DateTime                @default(now()) @db.Timestamptz(6)
+  status                 String                  @default("pending")
+  expires_at             DateTime                @db.Timestamptz(6)
+  amount_minor           BigInt
+  currency               String
+  exponent               Int                     @db.SmallInt
+  conversion             conversion?
+  unit                   unit                    @relation(fields: [layout_id, unit_id], references: [layout_id, id], onDelete: NoAction, onUpdate: NoAction)
+  booking_link           booking_link            @relation(fields: [link_id, provider_id, session_id, version, layout_id], references: [id, provider_id, session_id, version, layout_id], onDelete: NoAction, onUpdate: NoAction)
 
   @@unique([principal_scope, request_key])
   @@unique([provider_id, id])

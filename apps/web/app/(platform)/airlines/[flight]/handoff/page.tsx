@@ -78,6 +78,16 @@ export default async function FlightReview({
           provider would confirm seat allocation and any exit-row eligibility.
         </p>
         <Handoff
+          providerScope={[
+            o.key,
+            s.from?.code,
+            s.to?.code,
+            s.date,
+            s.trip,
+            s.returnDate,
+            s.cabin,
+            j.rev,
+          ].join("|")}
           quote={{
             domain: "Airlines",
             scope: j.receipt,

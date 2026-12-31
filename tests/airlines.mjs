@@ -144,7 +144,16 @@ export async function airlineJourney(browser, origin, viewerScripts) {
       }
       await link("Review demo handoff").click();
       await reviewProvider(page, "air-" + scenario);
+      const receiptHref = await link("Confirm simulated handoff").getAttribute(
+        "href",
+      );
+      assert.ok(receiptHref);
+      const expected = new URL(receiptHref, page.url()).href;
       await link("Confirm simulated handoff").click();
+      await page.waitForURL(expected);
+      await page
+        .getByText(/Simulated handoff complete with Demo referral desk/)
+        .waitFor();
       await page.reload();
       await page.getByRole("heading", { name: "Your demo receipt" }).waitFor();
       if (scenario === "group") {

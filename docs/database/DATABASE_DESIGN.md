@@ -33,3 +33,9 @@ The [Prisma schema](../../apps/api/prisma/schema.prisma) maps the six versioned 
 The drill applies the full history to an empty database, reapplies it, backs up a populated profile and restores it independently. Import tombstones newer than the backup in one transaction and run replay_account_erasure() before opening traffic. Replaying twice must remove the restored account once. The upgrade fixture also applies the preceding migrations, saves a Hindi preference and deploys the pending migration. Keep the prior backup and validate in an isolated restore before any operational recovery. [Phase 3 evidence](../design/PHASE_03.md)
 
 Migration seven adds a grant-bound discovery snapshot, a GIN trigram index and a start-time index. The [Phase 4 record](../design/PHASE_04.md) documents import, listing validity and keyset paging.
+
+## Local confirmation exercise
+
+The [additive migration](../../apps/api/prisma/migrations/202612310001_simulated_confirmation/migration.sql) stores simulator events apart from conversions. A compound foreign key requires the same provider and referral. The primary key rejects a repeated event for the provider and a second unique constraint rejects a second event for the same referral. Occurrence and receipt times are distinct. Records contain no user identity or payment fields. A simulator event cannot change the referral decision or write a sale. Keep this table out of commercial reporting.
+
+The inventory, layout, link and rights checks on published referrals continue to use PostgreSQL. The ephemeral fixture desk stores only the opaque principal, simulated choice, price and receipt for its short-lived recovery window. No catalogue seat becomes a published unit by inference.

@@ -1,4 +1,5 @@
 import { Controller, Get, Module } from "@nestjs/common";
+import { BookingController } from "../booking/controller";
 import contract from "./openapi.json";
 import { DiscoveryController } from "./discovery";
 import { Database } from "./database";
@@ -18,6 +19,7 @@ class ContractController {
 
 @Module({
   controllers: [
+    BookingController,
     AccountController,
     AdminController,
     FavoritesController,
@@ -27,6 +29,7 @@ class ContractController {
     ContractController,
   ],
   providers: [
+    { provide: "BookingIdentity", useExisting: Identity },
     Database,
     Identity,
     { provide: APP_FILTER, useClass: PlatformErrors },

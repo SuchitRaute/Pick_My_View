@@ -107,7 +107,16 @@ export async function voyageJourneys(browser, origin, viewerScripts) {
       urls.push(page.url());
       await link("Review simulated handoff").click();
       await reviewProvider(page, domain);
+      const receiptHref = await link("Confirm simulated handoff").getAttribute(
+        "href",
+      );
+      assert.ok(receiptHref);
+      const expected = new URL(receiptHref, page.url()).href;
       await link("Confirm simulated handoff").click();
+      await page.waitForURL(expected);
+      await page
+        .getByText(/Simulated handoff complete with Demo referral desk/)
+        .waitFor();
       const receipt = page.url();
       urls.push(receipt);
       await page.reload();

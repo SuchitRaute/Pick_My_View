@@ -39,3 +39,7 @@ erDiagram
 ```
 
 A session can have different providers with distinct scopes. Composite membership checks prevent mixing units from different configurations. [Full relation catalogue](DATABASE_DESIGN.md).
+
+## Simulator event relationship
+
+A published referral can have zero or one local test confirmation. `simulated_confirmation(provider_id, referral_id)` references the same pair on `referral`. Provider and event ID identify each statement from the simulator. The [database record](DATABASE_DESIGN.md#local-confirmation-exercise) explains why commercial conversion remains separate.
