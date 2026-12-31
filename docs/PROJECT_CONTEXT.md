@@ -1,8 +1,12 @@
 # Session handover
 
+**Latest · 31 December 2026.** [Phase 8 local acceptance](design/PHASE_08.md#local-acceptance-on-31-december-2026) passed 7/7 milestones. External grants remain open. Phase 9 awaits explicit founder authorization.
+
+## Checkpoint history
+
 **25 December 2026.** Resume Phase 5 from the [eight-fixture acceptance matrix](design/PHASE_05_ACCEPTANCE.md). It identifies the recovered build, the first accelerated candidate, the inspected framebuffers and the open local gates.
 
-**Current handover · 16 December 2026.** Phase 2.7.5 is authorized. Resume the [storage migration](architecture/PHASE_02_07_05_STORAGE.md) from main at 8822f95 and the [founder amendment](prompts/PHASE_02_07_05_RESUME.md). The live junction in the Phase 2.0 archive has been restored. The five storage gates precede Airline implementation.
+**Handover · 16 December 2026.** Phase 2.7.5 is authorized. Resume the [storage migration](architecture/PHASE_02_07_05_STORAGE.md) from main at 8822f95 and the [founder amendment](prompts/PHASE_02_07_05_RESUME.md). The live junction in the Phase 2.0 archive has been restored. The five storage gates precede Airline implementation.
 
 **Historical Bus handover · 16 December 2026.** Bus implementation and production journey checks are on main at 8a410b4. The documentation milestone directly following that commit is the Phase 2.7.4 handover. See the [32-gate Bus acceptance report](design/PHASE_02_07_04.md) and [founder progress](../founder/PROJECT_PROGRESS.md). Phase 2.7.5 Airlines awaits founder authorization.
 
@@ -160,3 +164,5 @@ The founder authorized Phase 6 from published Phase 5 main at `7184918`. The act
 31 December 2026 · Phase 8 is authorized from published `e5074a3`. The [provider register](design/PHASE_08.md) records the handover checks, rights review and inclusive 24.013 GB preflight. Active work ends with Phase 11 India launch. Phase 12 remains deferred and Phase 9 requires approval.
 
 31 December 2026 · Phase 8 implementation followed the provider register on main at `3e35a6b`. [Shared booking decisions](design/PHASE_08.md#local-adapters-and-booking-decisions) distinguish two local desk adapters, scoped publication referrals and the isolated test callback. Use [OpenAPI](../apps/api/src/platform/openapi.json) for platform contracts. The single production candidate is `R-1IL6i810fK2DVub7Xuo`. No production credentials, partner transaction or deployment was used.
+
+31 December 2026 · Under the [founder closure instruction](prompts/2026-12-31-phase-8-closure.md), verified local and GitHub main at `4066e83`, build `R-1IL6i810fK2DVub7Xuo`, 305 inputs and 34 original evidence files. The [Phase 8 decision](design/PHASE_08.md#local-acceptance-on-31-december-2026) retains 95/95 regressions, 23/23 PostgreSQL tests, eight immersive journeys, both Cricket failures against the archive and the passing same-session comparison. The replacement storage audit counted 24.509 GB including historical caches. Controllable writes stayed on D. API and commercial integration expenditure was ₹0. All seven domains use simulated desks and local demo links only. Carry forward Phase 5 and 7 device and realism gates and Phase 8 partner approval. Resume from the main commit containing this record. Phase 9 requires separate authorization. Phase 11 ends with India launch. Phase 12 is deferred.

@@ -1,0 +1,20 @@
+{
+  "build": "R-1IL6i810fK2DVub7Xuo",
+  "comparator": "6f03f5308a1585b05e0f9bb7e19d71d165784767ef3a4f52a14d744eb7f55a78",
+  "source": {
+    "path": "temp/phase8-native-R-1IL6i810fK2DVub7Xuo/buses/report.json",
+    "sha256": "a1501fea5ba8a6942c482d42f74ec74db3952c9f30e3f79c4f3ef055abcb95cf"
+  },
+  "reference": {
+    "path": "temp/phase7-native-tA1lvF4BrQ_j36v08p3bZ/buses/report.json",
+    "sha256": "a360b61bc0bcb7a8e50201314d5acf54ac4ff4d5cbb7ef52d302b1502bcca956"
+  },
+  "rejected": [
+    "reference-digest",
+    "dpr",
+    "stationary",
+    "camera",
+    "interruption",
+    "p99"
+  ]
+}

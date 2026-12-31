@@ -5,7 +5,7 @@ Start with the story of one seat choice, then follow it into the engineering doc
 | If you want to… | Read |
 |---|---|
 | Explain the project to a classmate or interviewer | [Phase 1, in plain English](PHASE_01_EXPLAINED.md) |
-| See what actually exists and what happens next | [Twelve-phase progress tracker](PROJECT_PROGRESS.md) |
+| See what actually exists and what happens next | [Eleven-phase progress tracker](PROJECT_PROGRESS.md) |
 | Understand a tool name from the architecture | [Technology guide](TECHNOLOGY_GUIDE.md) |
 | Practise explaining a design choice | [Learning log](LEARNING_LOG.md) |
 | Check exact requirements and owners | [Professional master index](../docs/MASTER_PROJECT_DOCUMENT.md) |
@@ -103,6 +103,6 @@ The [Phase 6 closure explanation](PHASE_06_EXPLAINED.md#what-passed-at-closure) 
 
 The [Phase 7 walkthrough](PHASE_07_EXPLAINED.md#trying-the-controls) explains how to turn, use phone motion, try ambience and return from a headset.
 
-[Phase 8](PHASE_08_EXPLAINED.md) explains provider permission, seat preferences and the booking boundary.
+The [Phase 8 founder report](PHASE_08_EXPLAINED.md#local-results-and-remaining-decisions) covers all eight journeys, ₹0 spend, the Cricket comparison and the permissions still needed before live bookings.
 
 The [demo handoff walkthrough](PHASE_08_EXPLAINED.md#what-happens-when-a-visitor-continues) explains what happens when the estimate expires, the network is interrupted or the provider cannot promise an exact seat.

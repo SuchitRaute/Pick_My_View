@@ -133,3 +133,9 @@ A provider adapter translates a provider's answers into the same information for
 An adapter translates a provider's inventory into one format. A layout revision identifies which cabin, auditorium or vehicle the positions belong to. A freshness timestamp tells us how long to show an offer. Both checks matter when a seat number stays the same after the vehicle changes.
 
 An idempotency key lets a server recognize a retry. A signature lets the server check that a simulator message came from the expected sender with its contents intact. A separate database rule rejects duplicate events. [Phase 8 walkthrough](PHASE_08_EXPLAINED.md)
+
+## Reading the Phase 8 comparison
+
+FPS counts how many frames the browser submits per second. The p95 and p99 numbers show the time that 95% and 99% of frame intervals stayed within. A larger number means longer waits. A high average can hide a pause that someone feels while turning.
+
+A saved recording lets us compare with an earlier day. A paired test runs both versions close together on the same machine. Cricket passed the paired test and missed its earlier timing twice. Keep both results when explaining [what changed](../docs/design/PHASE_08.md#native-comparisons). Only a physical trace can show what actually reached a display.

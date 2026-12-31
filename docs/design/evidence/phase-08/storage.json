@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-31",
+  "build": "R-1IL6i810fK2DVub7Xuo",
+  "commit": "4066e8318661fc771fc7d31bcc457b695d804c16",
+  "unit": "allocated bytes",
+  "sourceRoot": "D:/DevStorage/PickMyView",
+  "preflight": {
+    "path": "logs/phase8-preflight.json",
+    "sha256": "e388b06f1863afcd01c7d98d0d04a83ede6cff0e2efbcbac5f4ff877f994af99",
+    "allocated": 24013088104,
+    "growthAllowance": 3000000000,
+    "projected": 27013088104
+  },
+  "final": {
+    "path": "logs/phase8-final-storage.json",
+    "sha256": "9b9228f559f2f0680635fbf72292d8dafa3417f1ed3ca43b33286fb1fa339a99",
+    "scope": "Replacement inclusive snapshot before closure documentation and Git publication. Original output absent and no audit running.",
+    "allocated": 24509020080,
+    "groups": {
+      "workspace": 1953525608,
+      "dedicatedStorage": 22553184328,
+      "historicalSharedCaches": 2310144
+    },
+    "categories": {
+      "source_docs_other": 74766520,
+      "git": 72508272,
+      "evidence_logs_backups": 803385296,
+      "builds_and_temporary": 14594501976,
+      "assets_and_downloads": 596099960,
+      "dependencies_tools_caches": 8367758056
+    },
+    "volumeFree": 176262320128,
+    "belowOperatingTarget": 18490979920,
+    "belowCeiling": 23490979920,
+    "reserve": 5000000000
+  },
+  "highestSample": 24509020080,
+  "growthSincePreflight": 495931976,
+  "closureCleanup": 0,
+  "historicalInventory": {
+    "worktreesOnD": 3,
+    "sharedCacheRoots": 3,
+    "absentCacheRoots": 1,
+    "allocationUnchanged": true
+  }
+}

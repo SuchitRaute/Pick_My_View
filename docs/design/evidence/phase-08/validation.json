@@ -1,0 +1,251 @@
+{
+  "build": "R-1IL6i810fK2DVub7Xuo",
+  "commit": "4066e8318661fc771fc7d31bcc457b695d804c16",
+  "inputCount": 305,
+  "buildInputsSHA256": "b52e671a870b7a2c25daa0dc9f2eff1cca1df9b25c1ce91b65b34e3b222a3cb4",
+  "postBuildTestChanges": [
+    "tests/airlines.mjs",
+    "tests/api/platform.spec.cjs",
+    "tests/buses.mjs",
+    "tests/providers.test.ts",
+    "tests/voyages.mjs"
+  ],
+  "finalInputsNormalizedSHA256": "fb5ddf6902bafb83b2daf916e88e3a61334908ad10b10bdbea5749a73e3843d6",
+  "lockSHA256": "2618e1b349197cde88001cd6d1ea3c4e0f16dbacf101f66463cdeec8beff68d9",
+  "normalizedLockSHA256": "2618e1b349197cde88001cd6d1ea3c4e0f16dbacf101f66463cdeec8beff68d9",
+  "browser": "160.0.8195.19",
+  "regressionTests": 95,
+  "additionalMatrixTests": 1,
+  "dbIntegrationTests": 23,
+  "advisories": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "simulatedSessions": {
+    "cricket": {
+      "stereoSeats": 2,
+      "simulatedSessions": 2,
+      "turns": 4,
+      "matchesAcceptedReport": true
+    },
+    "movies": {
+      "stereoSeats": 2,
+      "simulatedSessions": 3,
+      "turns": 4,
+      "matchesAcceptedReport": true
+    },
+    "airlines": {
+      "stereoSeats": 2,
+      "simulatedSessions": 2,
+      "turns": 4,
+      "matchesAcceptedReport": true
+    },
+    "cruises": {
+      "stereoSeats": 2,
+      "simulatedSessions": 2,
+      "turns": 4,
+      "matchesAcceptedReport": true
+    },
+    "yachts": {
+      "stereoSeats": 2,
+      "simulatedSessions": 2,
+      "turns": 4,
+      "matchesAcceptedReport": true
+    },
+    "buses": {
+      "stereoSeats": 2,
+      "simulatedSessions": 2,
+      "turns": 4,
+      "matchesAcceptedReport": true
+    },
+    "railways": {
+      "stereoSeats": 2,
+      "simulatedSessions": 2,
+      "turns": 4,
+      "matchesAcceptedReport": true
+    },
+    "entertainment": {
+      "stereoSeats": 2,
+      "simulatedSessions": 2,
+      "turns": 4,
+      "matchesAcceptedReport": true
+    }
+  },
+  "recovery": {
+    "build": "R-1IL6i810fK2DVub7Xuo",
+    "browser": "160.0.8195.19",
+    "fixtures": {
+      "movies": {
+        "sensorListeners": 0,
+        "stereoFrames": 3,
+        "simulatedSessions": 2,
+        "restoredSeats": [
+          [
+            -0.98,
+            1.81,
+            9.75
+          ],
+          [
+            -1.84,
+            1.3699999999999999,
+            6.449999999999999
+          ]
+        ],
+        "errors": []
+      },
+      "cricket": {
+        "sensorListeners": 0,
+        "stereoFrames": 3,
+        "simulatedSessions": 2,
+        "restoredSeats": [
+          [
+            70.68016594407054,
+            4,
+            15.505854331214158
+          ],
+          [
+            69.91691491922,
+            4,
+            17.828031820802753
+          ]
+        ],
+        "errors": []
+      }
+    }
+  },
+  "timing": {
+    "metric": "Completed local POST /v1/booking/offers resource duration in rounded ms, excluding superseded airline run",
+    "byScenario": {
+      "cricket": [
+        9,
+        6
+      ],
+      "movies": [
+        10,
+        8
+      ],
+      "air-domestic": [
+        68,
+        8
+      ],
+      "air-premium": [
+        6,
+        9
+      ],
+      "air-group": [
+        8,
+        8
+      ],
+      "cruises": [
+        8,
+        4
+      ],
+      "yachts": [
+        4,
+        6
+      ],
+      "bus-ridge": [
+        10,
+        4
+      ],
+      "bus-moon": [
+        7,
+        10
+      ],
+      "bus-coral": [
+        6,
+        13
+      ],
+      "rail-CC": [
+        7,
+        6
+      ],
+      "rail-SL": [
+        5,
+        3
+      ],
+      "rail-1A": [
+        3,
+        4
+      ],
+      "afterlight": [
+        11,
+        10
+      ],
+      "river-radio": [
+        8,
+        8
+      ],
+      "print-room": [
+        12,
+        8
+      ]
+    },
+    "count": 32,
+    "median": 8.0,
+    "p95": 13,
+    "max": 68
+  },
+  "evidence": [
+    {
+      "path": "temp/phase8-lab/report.json",
+      "sha256": "ac7510d025283b9724ff9db08fb45fd9560e3f264c896983fd0eab3674e8e80b"
+    },
+    {
+      "path": "temp/phase8-recovery/recovery.json",
+      "sha256": "25e1c3dc016c913eb1c40188de838f05663ad83742af201cc8da825d3212fbf8"
+    },
+    {
+      "path": "logs/phase8-preflight.json",
+      "sha256": "e388b06f1863afcd01c7d98d0d04a83ede6cff0e2efbcbac5f4ff877f994af99"
+    },
+    {
+      "path": "logs/phase8-updated-audit.json",
+      "sha256": "6d4712cfa18e2fbc7ccd2236aee694cdd993971c267fa4b5fc6aff1adb6c20c8"
+    },
+    {
+      "path": "logs/phase8-types.log",
+      "sha256": "4b397742ceecabae15ffa4f97b86f4625cb16286e36c47a3e50029af15114e04"
+    },
+    {
+      "path": "logs/phase8-test.log",
+      "sha256": "ae5dbc9ac7f88233772b0e2d94f60d8aec20d3bf84374a6be6b3857070b4e478"
+    },
+    {
+      "path": "logs/phase8-format.log",
+      "sha256": "2655a3224c9821f5e5ab30da522d1df9af0f6a4329c50a698f03cc8dee5cce70"
+    },
+    {
+      "path": "logs/phase8-lint.log",
+      "sha256": "b69f59e4c79ee59c5204baa5c2418596c91e66a114e5339642a29da27dcd13cf"
+    },
+    {
+      "path": "logs/phase8-build.log",
+      "sha256": "15ef29e2744fffe5b5b12c88c376563e3ea5b8a726b6b27e38fd659b4b1b818c"
+    },
+    {
+      "path": "logs/phase8-database-2.log",
+      "sha256": "aa6249c20bc809de1a9755cb584ea1807c345c826e52a8d02c82086aaacdf7af"
+    },
+    {
+      "path": "logs/phase8-smoke.log",
+      "sha256": "1d74fb3fbe6f9512b0280dd85b2872dfd0aeca4aad4efe2d101ef9d500cbd8cc"
+    },
+    {
+      "path": "logs/phase8-smoke-resumed.log",
+      "sha256": "c3f765c44a271404344800307f2c0da86f6113ed19ace3dfd63ce4ee59520528"
+    },
+    {
+      "path": "logs/phase8-lab.log",
+      "sha256": "87e0b28ec62befb469840f3f46942087e92ed6cf928535213fb00a7b7d8ff50c"
+    },
+    {
+      "path": "logs/phase8-recovery.log",
+      "sha256": "5af2632026c985f10d29adaa39f6363b8961e0243e2c9f4e87a0107642e6490c"
+    }
+  ]
+}

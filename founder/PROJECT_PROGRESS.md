@@ -1,4 +1,8 @@
-# Project progress Â· 14 December 2026
+# Project progress
+
+**31 December 2026 · [Phase 8 passed all seven local milestones](PHASE_08_EXPLAINED.md#local-results-and-remaining-decisions).** The eight examples are simulations. Phase 9 requires founder authorization. The active roadmap ends with the Phase 11 India launch. Phase 12 remains deferred.
+
+## Earlier checkpoints from 14 December 2026
 
 **25 December 2026.** All eight pairs reached their selected positions in the recorded journeys. The [side-by-side production pictures and fixture decisions](../docs/design/PHASE_05_ACCEPTANCE.md) show what improved and what still needs work.
 
@@ -128,8 +132,10 @@ The founder authorized Phase 6 from published Phase 5 main at `7184918`. The act
 
 31 December Â· Phase 7 passed all seven local milestones on the eight fixtures across seven domains. The team verified all eight seated views, two phone and headset recovery paths, 16 simulated stereo seat trials and 90 passing regression checks. The [Phase 7 explanation](PHASE_07_EXPLAINED.md) separates these results from real headset, phone and venue checks. Phase 8 is awaiting approval. India launch in Phase 11 remains the endpoint. Global expansion in Phase 12 is deferred.
 
-31 December Â· [Phase 8](PHASE_08_EXPLAINED.md) is authorized. The provider review passed locally. Commercial access still requires permission. The roadmap ends with Phase 11 India launch. Phase 12 remains deferred.
+31 December · [Phase 8](PHASE_08_EXPLAINED.md) is authorized. The provider review passed locally. Commercial access still requires permission. The roadmap ends with Phase 11 India launch. Phase 12 remains deferred.
 
-31 December Â· The [shared desk](PHASE_08_EXPLAINED.md) now checks eight fictional fixtures across seven domains. It labels the estimate, provider, time limit and whether the position is representative. Test confirmations are separate from sales. No real distribution or commercial permission has been established.
+31 December · The [shared desk](PHASE_08_EXPLAINED.md) now checks eight fictional fixtures across seven domains. It labels the estimate, provider, time limit and whether the position is representative. Test confirmations are separate from sales. No real distribution or commercial permission has been established.
 
 31 December · Phase 8 local milestones 8.1 through 8.6 passed. The browser tested both themes, keyboard navigation, interruptions, receipts and comparisons. All 23 database integration tests passed. The eight simulated immersion journeys preserved the prior camera results. Performance comparison, storage and final publication remain in 8.7.
+
+31 December 2026 · Milestone 8.7 closed local validation on build `R-1IL6i810fK2DVub7Xuo` from `4066e83`. All eight examples passed matched comparisons. Cricket failed twice against the older recording and passed alongside the previous version. We verified 95/95 regressions, 23/23 database checks, ₹0 API and commercial spend, and 24.509 GB inclusive storage. Project writes stayed on D. [Evidence and open decisions](../docs/design/PHASE_08.md#local-acceptance-on-31-december-2026) include Phase 5 realism and physical measurements, Phase 7 hardware trials and partner approval for every domain.
