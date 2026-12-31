@@ -1,0 +1,100 @@
+{
+  "recovery": {
+    "build": "tA1lvF4BrQ_j36v08p3bZ",
+    "browser": "160.0.8195.19",
+    "fixtures": {
+      "movies": {
+        "sensorListeners": 0,
+        "stereoFrames": 3,
+        "simulatedSessions": 2,
+        "restoredSeats": [
+          [
+            -0.98,
+            1.81,
+            9.75
+          ],
+          [
+            -1.84,
+            1.3699999999999999,
+            6.449999999999999
+          ]
+        ],
+        "errors": []
+      },
+      "cricket": {
+        "sensorListeners": 0,
+        "stereoFrames": 3,
+        "simulatedSessions": 2,
+        "restoredSeats": [
+          [
+            70.68016594407054,
+            4,
+            15.505854331214158
+          ],
+          [
+            69.91691491922,
+            4,
+            17.828031820802753
+          ]
+        ],
+        "errors": []
+      }
+    }
+  },
+  "sha256": {
+    "temp/phase7-recovery-complete/recovery.json": "548d8d2d89e8f742aa846bb9ca4dbf8dd795da49307ff6496b7b36c8c7b87cf7",
+    "logs/phase7-recovery-complete.log": "5af2632026c985f10d29adaa39f6363b8961e0243e2c9f4e87a0107642e6490c",
+    "logs/phase7-interruptions.log": "ff8aa84589032cfffcccc5b271a6002a6d4ad4e023b3cead4c26d92d0e5383f3",
+    "logs/phase7-interruptions-cricket.log": "bc32c42a228c7dfc44d20adba4a7e3ea4c1a1cbc3722b565ed77620ecc207d1b",
+    "logs/phase7-continue-preflight.json": "f84ccd58ba1229767812d2394523bff2759c797846e467577ef5e8dc2520d033",
+    "logs/phase7-resume-before-publication.json": "19cdcdd7581bad1c7be7b64080b6e529fb5e56c587052e8705c873cd71e604eb",
+    "logs/phase7-final-storage.json": "70e1ade587f7fa180ce62f6a533e1410ab4fee6b351d2ffd53dff6a401486e10"
+  },
+  "storageSnapshots": [
+    {
+      "roots": {
+        "D:\\Projects\\PickMyView": 1955591952,
+        "D:\\DevStorage\\PickMyView": 22005292200,
+        "C:\\": 2310144
+      },
+      "allocated": 23963194296,
+      "projected": 24463194296,
+      "volumeFree": 176815947776,
+      "operatingHeadroom": 19036805704,
+      "absoluteHeadroom": 24036805704
+    },
+    {
+      "roots": {
+        "D:\\Projects\\PickMyView": 1955726424,
+        "D:\\DevStorage\\PickMyView": 22005367896,
+        "C:\\": 2310144
+      },
+      "allocated": 23963404464,
+      "projected": 24463404464,
+      "volumeFree": 176815849472,
+      "operatingHeadroom": 19036595536,
+      "absoluteHeadroom": 24036595536
+    }
+  ],
+  "originalPreflight": 23960682880,
+  "peakSample": 24011976784,
+  "testOnlyChanges": {
+    "render-regression.mjs": "51ac233b8cbb1d78f2d869d6cc5cb9859eb1f07331db3392681507e092a394b2",
+    "immersive-recovery.mjs": "3b70c09a78e80cd75f44d32147558fb7006f9978e2b3a0616b4e889ee2a293fe"
+  },
+  "indexedInputs": 294,
+  "physicalQualification": false,
+  "candidateJourneyOutputBytes": 48254976,
+  "lastFullSnapshotBytes": 23963554112,
+  "finalReview": {
+    "roots": {
+      "D:\\Projects\\PickMyView": 1955828824,
+      "D:\\DevStorage\\PickMyView": 22053837816,
+      "C:\\": 2310144
+    },
+    "allocated": 24011976784,
+    "operatingHeadroom": 18988023216,
+    "absoluteHeadroom": 23988023216
+  },
+  "reviewMethod": "Final inclusive snapshot plus the new journey output directory. Recounted Git, docs, founder, tests, logs and cache allocations after the journey. Excludes subsequent publication metadata."
+}

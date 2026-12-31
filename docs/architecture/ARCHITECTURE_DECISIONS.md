@@ -139,3 +139,9 @@ Cricket changed the direction produced by an occupied horizontal key. Use the fo
 ## 29 December 2026 · Immersive rendering
 
 Use one shared control surface and an explicit WebGL2 headset session. Three.js r184’s common XR manager rejects WebGPU. Keep the flat viewer’s selected backend, native camera and render targets available for return, and give the headset runtime sole ownership of stereo pacing. [Phase 7](../design/PHASE_07.md)
+
+## 31 December 2026 · Seated controls and recovery
+
+Keep the [immersive controls](../design/PHASE_07.md) shared between the two camera adapters. Relative phone bearings localize the north crossing, and a new first reading prevents a jump after backgrounding. Stop sensors before XR. A finite ambience cue borrows the current renderer clock and restores the authored scene at rest. The room renderer lends its WebGL2 context to the headset. Cricket isolates stereo from desktop culling and presentation shaders with a dedicated WebGL2 scene. The XR runtime supplies eye transforms and scheduling. Suppress unsafe leans instead of modifying tracking. Exit before changing seats so desktop entry animation cannot run inside the headset.
+
+Keep Phase 6's accepted report pinned by hash. For a failed timing case allow a separate same-build control in a consecutive pair only with matching harness, browser, hardware, buffer dimensions, camera and ordered draw replay. Preserve both results and all original thresholds. Browser submissions and simulated stereo provide separate evidence from display presentation.

@@ -1,5 +1,6 @@
 "use client";
 import "./position-view.css";
+import dynamic from "next/dynamic";
 import { RenderPreference, useRenderMode } from "./RenderPreference";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -9,6 +10,8 @@ import {
 import { headTurn } from "../../../packages/renderer/head-look";
 import type { sightlines } from "../../../packages/renderer/sightline";
 import type { mountEnvironment } from "../../../packages/renderer/environment-view";
+
+const Immersion = dynamic(() => import("./Immersion"), { ssr: false });
 
 export function PositionView({ model }: { model: PositionRequest }) {
   const mode = useRenderMode();
@@ -122,6 +125,22 @@ export function PositionView({ model }: { model: PositionRequest }) {
             onLostPointerCapture={(e) => {
               if (pointer.current?.id === e.pointerId) pointer.current = null;
             }}
+          />
+          <Immersion
+            key={model.labels.join("/")}
+            view={engine}
+            labels={model.labels}
+            ambience={
+              model.kind === "cinema"
+                ? "Screen glow"
+                : model.kind === "event"
+                  ? "Stage light sweep"
+                  : model.kind === "vessel"
+                    ? "Ocean swell and daylight"
+                    : model.args[0] === "aircraft"
+                      ? "Sunlight above the clouds"
+                      : "Passing light by the windows"
+            }
           />
           <div aria-hidden="true" className="position-labels">
             {model.labels.map((label) => (

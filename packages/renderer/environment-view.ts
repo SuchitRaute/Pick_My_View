@@ -24,6 +24,7 @@ import { renderScale, type RenderMode } from "./performance";
 import * as T from "three";
 import { sameSurroundings, type Environment } from "./environment";
 import surfaces from "./stadium-surfaces.json";
+import { atmosphere, type SeatedWorld } from "./immersion";
 
 // All active room canvases submit their dirty views on one browser frame.
 const pendingViews = new Set<() => void>();
@@ -86,6 +87,7 @@ export function mountEnvironment(
   }
   const transform = new T.Object3D();
   const color = new T.Color();
+  let ocean: T.InstancedMesh | undefined;
   const batches: T.InstancedMesh<T.BufferGeometry, T.MeshStandardMaterial>[] =
     [];
   const geometryFor = {
@@ -152,6 +154,7 @@ export function mountEnvironment(
     });
     scene.add(mesh);
     batches.push(mesh);
+    if (shape === "water") ocean = mesh;
   }
   const shadows = contactShadows(model.blocks);
   if (shadows) scene.add(shadows);
@@ -249,11 +252,32 @@ export function mountEnvironment(
     });
   }
   const position: [number, number, number] = [0, 0, 0];
+  let inHeadset = false;
+  const initialLight = light.intensity;
+  const ambience = atmosphere((amount) => {
+    light.intensity =
+      initialLight * (1 + (model.daylight ? -0.18 : 0.28) * amount);
+    if (screen) screen.material.color.setScalar(1 - 0.16 * amount);
+    if (ocean) {
+      ocean.position.y = 0.12 * amount;
+      ocean.rotation.y = 0.006 * amount;
+      ocean.updateMatrix();
+    }
+    if (skyDome) {
+      skyDome.rotation.y = 0.018 * amount;
+      skyDome.updateMatrix();
+    }
+  }, invalidate);
   begin(model);
   function draw() {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
-    if (!w || !h || document.hidden || !visible || disposed) return;
+    if (!w || !h || document.hidden || !visible || disposed || inHeadset)
+      return;
+    if (ambience.active) {
+      ambience.update(performance.now());
+      if (ambience.active) invalidate();
+    }
     const now = performance.now(),
       interval = now - previousDraw;
     entryTime += entryDeltaMs(now, previousDraw);
@@ -354,7 +378,8 @@ export function mountEnvironment(
       canvas.dataset.renderedEyes = String(model.eyes.length);
   }
   function invalidate() {
-    if (!document.hidden && visible && !disposed) scheduleView(draw);
+    if (!document.hidden && visible && !disposed && !inHeadset)
+      scheduleView(draw);
   }
   function rotate(dx: number, dy: number) {
     if (!dx && !dy) return;
@@ -433,6 +458,32 @@ export function mountEnvironment(
   invalidate();
   return {
     rotate,
+    environment: ambience.play,
+    headset(index: number): SeatedWorld {
+      const eye = model.eyes[index];
+      if (!eye || disposed || inHeadset) throw Error("Seat unavailable");
+      inHeadset = true;
+      pendingViews.delete(draw);
+      entries = [];
+      renderer.setScissorTest(false);
+      setLights(eye.space);
+      if (skyDome) {
+        skyDome.position.set(...eye.at);
+        skyDome.updateMatrix();
+      }
+      return {
+        renderer,
+        scene,
+        anchor: eye.at,
+        yaw: eye.yaw ?? 0,
+        solids,
+        release() {
+          inHeadset = false;
+          previousDraw = previousWidth = 0;
+          invalidate();
+        },
+      };
+    },
     drag(dx: number, dy: number) {
       const stacked = canvas.clientWidth < 560 && model.eyes.length > 1;
       const height = stacked
@@ -453,7 +504,10 @@ export function mountEnvironment(
             eye.at.some((value, axis) => value !== previous.at[axis])
           );
         });
-      if (moved) begin(next, model);
+      if (moved) {
+        ambience.play(false);
+        begin(next, model);
+      }
       model = next;
       if (!moved) return true;
       invalidate();

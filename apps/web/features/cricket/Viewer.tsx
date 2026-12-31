@@ -30,7 +30,12 @@ import {
   stadiumSolids,
   stadiumApproach,
 } from "../../../../packages/renderer/stadium";
-import { type Seat, seats } from "../../../../packages/cricket/model";
+import Immersion from "../Immersion";
+import {
+  atmosphere,
+  type ImmersiveView,
+} from "../../../../packages/renderer/immersion";
+import { label, type Seat, seats } from "../../../../packages/cricket/model";
 
 type Props = {
   seat: Seat | null;
@@ -47,6 +52,7 @@ type Props = {
 export default function Viewer(props: Props) {
   const [preparing, setPreparing] = useState(true);
   const [surfaceMissing, setSurfaceMissing] = useState(false);
+  const view = useRef<ImmersiveView | null>(null);
   const host = useRef<HTMLDivElement>(null),
     latest = useRef(props),
     wake = useRef<(() => void) | null>(null);
@@ -100,6 +106,18 @@ export default function Viewer(props: Props) {
       const stadium = buildStadium({ batchPavilion: true });
       const { scene, seatSections, decks, turfMaterial } = stadium;
       const setSeatDetail = installSeatDetail(stadium);
+      let inHeadset = false;
+      const sun = scene.children.find(
+        (item): item is T.DirectionalLight =>
+          item instanceof T.DirectionalLight,
+      )!;
+      const daylightIntensity = sun.intensity;
+      const ambience = atmosphere(
+        (amount) => {
+          sun.intensity = daylightIntensity * (1 - 0.19 * amount);
+        },
+        () => wake.current?.(),
+      );
       const pickable = [
         ...seatSections.flatMap(({ pan, back }) => [pan, back]),
         ...decks,
@@ -353,7 +371,7 @@ export default function Viewer(props: Props) {
         last = 0;
       };
       const draw = (now: number) => {
-        if (document.hidden || !visible) {
+        if (document.hidden || !visible || inHeadset) {
           pause();
           dirty = true;
           return;
@@ -361,6 +379,7 @@ export default function Viewer(props: Props) {
         const tracing = measure && !canvas.dataset.trace;
         if (
           !dirty &&
+          !ambience.active &&
           previousHover === hovered &&
           elapsed >= 1 &&
           !secondEntry &&
@@ -369,6 +388,7 @@ export default function Viewer(props: Props) {
           pause();
           return;
         }
+        if (ambience.active) ambience.update(now);
         const interval = last ? now - last : 0;
         if (tracing && interval > 0) {
           if (!firstIntervalMs) firstIntervalMs = interval;
@@ -727,7 +747,14 @@ export default function Viewer(props: Props) {
       };
       const invalidate = () => {
         dirty = true;
-        if (ready && !running && !disposed && visible && !document.hidden) {
+        if (
+          ready &&
+          !running &&
+          !disposed &&
+          visible &&
+          !document.hidden &&
+          !inHeadset
+        ) {
           running = true;
           void renderer.setAnimationLoop(draw);
         }
@@ -790,6 +817,7 @@ export default function Viewer(props: Props) {
       );
       document.addEventListener("visibilitychange", invalidate);
       const release = () => {
+        view.current = null;
         wake.current = null;
         document.removeEventListener("visibilitychange", invalidate);
         pause();
@@ -862,6 +890,74 @@ export default function Viewer(props: Props) {
         release();
         return;
       }
+      const offset = new T.Vector3();
+      const look = new T.Spherical();
+      view.current = {
+        environment: ambience.play,
+        rotate(dx, dy) {
+          if (
+            (!dx && !dy) ||
+            !controls.enabled ||
+            !latest.current.seat ||
+            inHeadset
+          )
+            return;
+          look.setFromVector3(
+            offset.copy(camera.position).sub(controls.target),
+          );
+          look.theta += dx;
+          look.phi = T.MathUtils.clamp(
+            look.phi + dy,
+            controls.minPolarAngle,
+            controls.maxPolarAngle,
+          );
+          camera.position
+            .copy(controls.target)
+            .add(offset.setFromSpherical(look));
+          controls.update();
+          invalidate();
+        },
+        reset() {
+          prev = "recenter";
+          lastReset = Number.NaN;
+          invalidate();
+        },
+        headset(index) {
+          const seat = index === 0 ? latest.current.seat : latest.current.pair;
+          if (!seat || disposed || inHeadset) throw Error("Seat unavailable");
+          solids ??= stadiumSolids(scene, decks);
+          // Full authored banks serve both runtime frusta, without reusing
+          // desktop visibility lists or the desktop presentation shader.
+          const world = buildStadium();
+          const sky = daylight.clone();
+          sky.mapping = T.EquirectangularReflectionMapping;
+          world.scene.background = sky;
+          const turf = grass.clone();
+          world.turfMaterial.map = turf;
+          inHeadset = true;
+          pause();
+          return {
+            scene: world.scene,
+            solids,
+            anchor: [...seat.position],
+            yaw: Math.atan2(seat.position[0], seat.position[2]),
+            release() {
+              world.scene.traverse((object) => {
+                if (object instanceof T.InstancedMesh) object.dispose();
+                if (object instanceof T.Mesh || object instanceof T.Line) {
+                  object.geometry.dispose();
+                  for (const material of [object.material].flat())
+                    material.dispose();
+                }
+              });
+              sky.dispose();
+              turf.dispose();
+              inHeadset = false;
+              invalidate();
+            },
+          };
+        },
+      };
       cleanup = release;
       // Attach the interactive canvas when its camera, shaders and local surfaces are ready.
       container.appendChild(canvas);
@@ -883,6 +979,18 @@ export default function Viewer(props: Props) {
       role="group"
       aria-label="Illustrative cricket stadium. Use the seat controls for keyboard navigation."
     >
+      {!preparing && props.seat && (
+        <Immersion
+          view={view}
+          key={props.seat.id + "/" + props.pair?.id}
+          labels={
+            props.pair
+              ? [label(props.seat), label(props.pair)]
+              : [label(props.seat)]
+          }
+          ambience="Cloud shade across the pitch"
+        />
+      )}
       {preparing && !surfaceMissing && (
         <span className="surface-status" role="status">
           Preparing stadium lighting…

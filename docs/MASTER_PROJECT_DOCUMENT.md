@@ -168,3 +168,5 @@ The [Phase 3 backend record](design/PHASE_03.md) documents the PostgreSQL, ident
 21 December 2026 · The [Phase 5 modeling register](design/PHASE_05.md) covers the eight fixtures in the seven-domain freeze.
 
 The founder authorized Phase 6 from published Phase 5 main at `7184918`. The active roadmap ends at Phase 11, Production Deployment and India Launch. Phase 12, Global Expansion and Enterprise Scaling, is deferred pending separate founder authorization. [Active roadmap](roadmap/DEVELOPMENT_ROADMAP.md)
+
+The [Phase 7 evidence and device protocol](design/PHASE_07.md) cover 360° viewing, optional digital ambience, phone motion and seated WebXR. The seven-domain scope and Phase 11 India launch endpoint remain in force.

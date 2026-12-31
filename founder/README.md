@@ -100,3 +100,5 @@ For the recovered camera build, read [what the production camera checks showed](
 The [Phase 6 closure explanation](PHASE_06_EXPLAINED.md#what-passed-at-closure) covers the eight seat-view fixtures and what the Cricket timing comparison established.
 
 [Looking all around a seat](PHASE_07_EXPLAINED.md) introduces Phase 7.
+
+The [Phase 7 walkthrough](PHASE_07_EXPLAINED.md#trying-the-controls) explains how to turn, use phone motion, try ambience and return from a headset.

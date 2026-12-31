@@ -123,3 +123,5 @@ The eye anchor gives the modeled location of a passenger’s eyes. Field of view
 **Counterbalanced timing** measures both builds in opposite orders. For Cricket, Phase 5 ran first in one pair and Phase 6 ran first in the other. CPU submission time measures work inside the instrumented drawing portion of a callback. GPU timer queries sample the graphics processor separately. A p99 frame interval is the time at or below which 99% of sampled intervals fell. [Cricket results](../docs/design/PHASE_06.md#cricket-counterbalance-and-profiler-findings)
 
 WebXR lets a headset supply the two views and decide when each frame is due. Each eye sees the same seat from a slightly different position. [Phase 7](PHASE_07_EXPLAINED.md)
+
+**Calibration** means taking a starting reading. If you put a phone down, turn it and come back to the page, PickMyView uses its new direction as the starting point. The first reading should leave the seat view still. A **reference space** serves a similar role for the headset. It describes where the wearer is relative to the start of the session. [Try the controls](PHASE_07_EXPLAINED.md#trying-the-controls)

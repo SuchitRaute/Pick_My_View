@@ -114,3 +114,5 @@ Phase 6 started with a check of the previous build and measurements. To compare 
 29 December · A timing failure is worth preserving even when it does not repeat. The first matched Cricket pair exceeded two frame-time limits. Reversing build order kept the view fixed and showed a 14.0 ms two-eye fullscreen p99 against 13.9 ms on the older build. Ask a participant which seat and direction felt slow so their observation can be reproduced. [Phase 6 explanation](PHASE_06_EXPLAINED.md#what-passed-at-closure)
 
 29 December · A headset has two views of one seat. A desktop seat comparison has two separate seats. Testing one does not qualify the other. [Phase 7](PHASE_07_EXPLAINED.md)
+
+31 December · Ask someone to deny motion access and keep exploring. Watch whether they find touch controls and can tell which way is forward after a pause. A simulated phone can verify the app's response. Observing a person with a real phone tells us whether it feels natural. [Interview lessons](PHASE_07_EXPLAINED.md#interview-lessons)

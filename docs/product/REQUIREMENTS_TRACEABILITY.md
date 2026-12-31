@@ -106,3 +106,5 @@ Phase 4 exercises F03–F05 in platform mode with venue-local dates, domain filt
 The [Phase 6 register](../design/PHASE_06.md) tracks F07, F09, F10, F17–F21, IMM-07, CIN-211 and N01 for first-person inspection, accessible recovery, matched comparisons and measured rendering.
 
 The [Phase 7 checklist](../design/PHASE_07.md) extends F07, F09, F10, F17–F19, IMM-07, CIN-211, N01, N08, N09 and N12 to full-turn, optional orientation, digital ambience and seated stereo. Physical headset, mobile and presentation qualification require device evidence.
+
+31 December 2026 · [Phase 7 camera, phone, ambience and simulated headset evidence](../design/PHASE_07.md#recovery-on-31-december-2026) covers F07, F09, F10, F19 and IMM-07. The production journey and rendering records contribute to N01, N08, N09 and N12. Physical presentation, spoken accessibility, measured geometry and independent realism remain separate gates. [Qualification procedure](../design/PHASE_07.md#physical-qualification-protocol)

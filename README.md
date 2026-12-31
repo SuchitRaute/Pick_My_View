@@ -34,3 +34,5 @@ Platform-mode session search, its local fixture import and verification are docu
 The founder authorized [Phase 6 first-person development](docs/design/PHASE_06.md). The active roadmap ends with the Phase 11 India launch.
 
 [Phase 6 local acceptance](docs/design/PHASE_06.md#local-acceptance-on-29-december-2026) records the eight first-person fixtures, native frame timings and remaining external qualifications. Phase 7 awaits founder authorization.
+
+[Phase 7 immersive viewing](docs/design/PHASE_07.md) covers the 360° controls, optional digital ambience, phone motion, seated WebXR and remaining physical qualification. [Founder walkthrough](founder/PHASE_07_EXPLAINED.md)

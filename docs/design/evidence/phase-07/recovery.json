@@ -1,0 +1,253 @@
+{
+  "build": "tA1lvF4BrQ_j36v08p3bZ",
+  "inputs": 293,
+  "normalizedPathsAndHashes": "d6137e07c78e0a3db642437868339e2838f87fa2fc0f7dc78b557ecc8b95614e",
+  "rawLockSHA256": "f2846077cf9131b4df4f79defc3348e9356a6738c4838114b7e8013f52ff134e",
+  "normalizedLockSHA256": "31ffcdb557c2e392d1569b911dd4907d10e53444c6deca64d543f140cac2aebd",
+  "browser": "160.0.8195.19",
+  "fixtures": {
+    "cricket": {
+      "cameraSubmissions": 336,
+      "maxQuarterTurnErrorDegrees": 7.811442297674397e-12,
+      "maxEyeShift": 0,
+      "simulatedStereoSeats": 2,
+      "sessionCount": 2,
+      "highDpi": {
+        "low": [
+          770,
+          519
+        ],
+        "high": [
+          1540,
+          1038
+        ]
+      }
+    },
+    "movies": {
+      "cameraSubmissions": 198,
+      "maxQuarterTurnErrorDegrees": 1.2722218725854067e-14,
+      "maxEyeShift": 0,
+      "simulatedStereoSeats": 2,
+      "sessionCount": 3,
+      "highDpi": {
+        "low": [
+          1238,
+          527
+        ],
+        "high": [
+          2476,
+          1054
+        ]
+      }
+    },
+    "airlines": {
+      "cameraSubmissions": 144,
+      "maxQuarterTurnErrorDegrees": 1.2722218725854067e-14,
+      "maxEyeShift": 0,
+      "simulatedStereoSeats": 2,
+      "sessionCount": 2,
+      "highDpi": {
+        "low": [
+          1156,
+          527
+        ],
+        "high": [
+          2312,
+          1054
+        ]
+      }
+    },
+    "cruises": {
+      "cameraSubmissions": 104,
+      "maxQuarterTurnErrorDegrees": 0,
+      "maxEyeShift": 0,
+      "simulatedStereoSeats": 2,
+      "sessionCount": 2,
+      "highDpi": {
+        "low": [
+          1238,
+          527
+        ],
+        "high": [
+          2476,
+          1054
+        ]
+      }
+    },
+    "yachts": {
+      "cameraSubmissions": 116,
+      "maxQuarterTurnErrorDegrees": 5.088887490341627e-14,
+      "maxEyeShift": 0,
+      "simulatedStereoSeats": 2,
+      "sessionCount": 2,
+      "highDpi": {
+        "low": [
+          1238,
+          527
+        ],
+        "high": [
+          2476,
+          1054
+        ]
+      }
+    },
+    "buses": {
+      "cameraSubmissions": 160,
+      "maxQuarterTurnErrorDegrees": 1.2722218725854067e-14,
+      "maxEyeShift": 0,
+      "simulatedStereoSeats": 2,
+      "sessionCount": 2,
+      "highDpi": {
+        "low": [
+          1193,
+          527
+        ],
+        "high": [
+          2386,
+          1054
+        ]
+      }
+    },
+    "railways": {
+      "cameraSubmissions": 164,
+      "maxQuarterTurnErrorDegrees": 1.2722218725854067e-14,
+      "maxEyeShift": 0,
+      "simulatedStereoSeats": 2,
+      "sessionCount": 2,
+      "highDpi": {
+        "low": [
+          1238,
+          527
+        ],
+        "high": [
+          2476,
+          1054
+        ]
+      }
+    },
+    "entertainment": {
+      "cameraSubmissions": 180,
+      "maxQuarterTurnErrorDegrees": 1.2722218725854067e-14,
+      "maxEyeShift": 0,
+      "simulatedStereoSeats": 2,
+      "sessionCount": 2,
+      "highDpi": {
+        "low": [
+          1238,
+          527
+        ],
+        "high": [
+          2476,
+          1054
+        ]
+      }
+    }
+  },
+  "firstAC": 5,
+  "inclusivePreflightBytes": 23960682880,
+  "projectedBytes": 26960682880,
+  "sha256": {
+    "logs/phase7-final-test.log": "bcdb9527739bdd1b14ec1d59eadd629925b577dd251913ef6487d5829fe44943",
+    "logs/phase7-final-typecheck.log": "294b81ca1206a843ca3aeb27a0b6a2185b041ef9a2ae98f6564c5d4884bbb4fd",
+    "logs/phase7-final-format.log": "2655a3224c9821f5e5ab30da522d1df9af0f6a4329c50a698f03cc8dee5cce70",
+    "logs/phase7-final-lint.log": "b69f59e4c79ee59c5204baa5c2418596c91e66a114e5339642a29da27dcd13cf",
+    "logs/phase7-final-build.log": "ce0215ffb5a71c2f2599c4dcfec2d36f51a391125c4e6f0636fee65b3e30857a",
+    "logs/phase7-final-camera.log": "350a2a1b3ab79c44d1fa43653131b1afabd12dd2e9d543de60edbb70fad0adfb",
+    "logs/phase7-resume-camera.log": "67941babec18f3c41aecba5dfd071c845e8c4485d676e76d7e8b02d0e445d16c",
+    "logs/phase7-final-lab.log": "87e0b28ec62befb469840f3f46942087e92ed6cf928535213fb00a7b7d8ff50c",
+    "logs/phase7-final-visual.log": "fa62222715fa3f37388130186068e9edf08cf8d7384296eda14427b5a23cc781",
+    "logs/phase7-recovered-visual.log": "d43b039ac31b29a8991609a4dd904f4acb691e64999a05dc5db3248f06e22a4d",
+    "temp/phase7-final-lab/report.json": "f8d7fb648c61568beeadeed46ddf40ffefba47a17a52003a6a4e41ef2f5a5a11",
+    "temp/phase7-final-visual/comparison.json": "7bb8f983cce19b5cc0d15add0971ed1321bba3247354996b0b9ad5b4d6bcd3a3",
+    "temp/phase7-final-visual/high-dpi.json": "0e9f0ab9404cc9159af8001a25afb907305dfdb9a25d5cff81bbf25de8692693",
+    "temp/phase7-final-visual/switches-1.json": "3d8f93e231bc500f92ca8d458d5a7958a796888c40db45afaf02089d4ced1572",
+    "temp/phase7-final-camera/first-ac.json": "298560496ebcbf9c43b193a117580673e78982f30afa163d58c4ba1029e26f03",
+    "temp/phase7-final-visual/cricket-0-buffer.png": "9e154f3e051ca5451ea0f6bd0af017df978dcfa54b8297c25b014ebbaaa68eac",
+    "temp/phase7-final-visual/cricket-1-buffer.png": "77ce3fc0a8539d4117fc668dc097ac7a72bc1a9243359c5c1d8ae93e0bb1a6b0",
+    "temp/phase7-final-camera/cricket-frames.json": "d7c8fcfd52ac90cb9b08d5f4c9c521ef315346a923eff4edfd21718aca2971fc",
+    "temp/phase7-final-camera/cricket-projection.json": "ab01b7ef9f42e865000447ebf3407bdbe38d295bb361673f344b7a0a8c6380f0",
+    "temp/phase7-final-camera/cricket.webm": "902f7850998ce947e558b5ec479e0ba3245546f4c09639e906111e3cbc14f474",
+    "temp/phase7-final-camera/cricket-arrival.png": "5bd55d16312e665b72fedad0c4bdd94de840b731d2a198b389d6aa317fb9baf4",
+    "temp/phase7-final-lab/cricket-1.png": "cea2357f70efe4a0572c5d8b0fdabdd80ef2bae5466fc947df2f285a67efec6d",
+    "temp/phase7-final-lab/cricket-2.png": "765707e9d848737be3bbf926924f828b06b5b032b294729871332cf1a3533904",
+    "temp/phase7-final-lab/cricket-3.png": "84787ec7a6b506698de44d135fe436053bb5c0c436cc85ca4d7e72694e09ee39",
+    "temp/phase7-final-lab/cricket-panel.png": "972655a23111890f0be9505efea8601b01f70be75a43a788c2052ccf4e4b9648",
+    "temp/phase7-final-visual/movies-0-buffer.png": "6bcc6526432371ff2ad3b8954c0beb75f1368cf91faa5f50fcc10221180a58ce",
+    "temp/phase7-final-visual/movies-1-buffer.png": "d50d85482eb05e1fbfca360be750d08c28b7f6d3e27f9e3c03689e16289bf5b4",
+    "temp/phase7-final-camera/movies-frames.json": "d90b92f816254a13556f466dfa4f47f6c4f9566156e2d6e75ab29f4c2fa82846",
+    "temp/phase7-final-camera/movies-projection.json": "4a0d3fcbf8eea6b8f369aca09dac522de8301a0b88e6a4dabd1160d19ba9ff00",
+    "temp/phase7-final-camera/movies.webm": "360e27e45ae8e0b0868953b9e2293821c0961fd6ab8016b9f591e26ff58f2c1a",
+    "temp/phase7-final-camera/movies-arrival.png": "9de4b926af56f5f2c99c97123f51f0c395ec7ba1eee3e7b238e792ce468420f3",
+    "temp/phase7-final-lab/movies-1.png": "68911f37c96e58d3f3f50380cc9f36c7e2dab1163d3ba01f1bbf4f5ac3192c9a",
+    "temp/phase7-final-lab/movies-2.png": "a2344d7eac2b76fbe540d9d1e48e0d7932a55ac9bd6b0ce624777b894e3bcfd6",
+    "temp/phase7-final-lab/movies-3.png": "73f5b4537d170d4b2a75450d180ade012841ed44ca5e5b718a6cdaba5d541eba",
+    "temp/phase7-final-lab/movies-panel.png": "689357635fa21db04e286348573a4b4383b2b52f3b849bd92e3de004e5db58b9",
+    "temp/phase7-final-visual/airlines-0-buffer.png": "cf18c7e5ae4beb69b6ba2d98abed5957d5fe3467eb48f376b52732f90c0a5dc9",
+    "temp/phase7-final-visual/airlines-1-buffer.png": "f5442bec8ffaa00c4455395cda0daf33495287b14e8db3f97223586541079a89",
+    "temp/phase7-final-camera/airlines-frames.json": "d44caf88e555e0da6459223aae6729cfd6452cbd31488c1e70a336e08ae53742",
+    "temp/phase7-final-camera/airlines-projection.json": "6c44c91ea70cb44d0c5e7b1d422d4de048ee7c992e40685deac16101bd31f997",
+    "temp/phase7-final-camera/airlines.webm": "77890b9a5116b8fe0c74b17c82044b2ec1318101c4a10b8f06ee714d49d88673",
+    "temp/phase7-final-camera/airlines-arrival.png": "73ed22b9835fa7cfdb94c643220f46674a45d6e3189a6b2e5be2a477a2d974eb",
+    "temp/phase7-final-lab/airlines-1.png": "d7399b79174018fd7818733b421dd280d7da9bfa12291327267a5d1fb3bdac25",
+    "temp/phase7-final-lab/airlines-2.png": "72d23a3b1a13628059d79e06062a762437de8c14a997600902d71bf48abee4c9",
+    "temp/phase7-final-lab/airlines-3.png": "7bce24f77846b9ce96cdac403ae0010b1921b038acb54d38fa1c294eeeea010f",
+    "temp/phase7-final-lab/airlines-panel.png": "ac427616f68ace37d7b3a82040eab83ff7a5a55318523af88b63622c3134b937",
+    "temp/phase7-final-visual/cruises-0-buffer.png": "b845560a77a33f1020f111b1e9bdc1d36886e5d144e454018cbaab66f8bb403e",
+    "temp/phase7-final-visual/cruises-1-buffer.png": "56043a72cb3b277eaaa240f2a8c36e9b7e1c0da6aca6c8204674304a1916c25a",
+    "temp/phase7-final-camera/cruises-frames.json": "20dc9e5a8be989f574935b884be73fdd3bb7aa0d7872d740c3417ad1085d66e3",
+    "temp/phase7-final-camera/cruises-projection.json": "38723679e6b81074fdde61dda7f8c7f01feddbb7d58719c601a8b38ac967a324",
+    "temp/phase7-final-camera/cruises.webm": "89c72fbfd284e09fe7b3436eb40499c37a88c98b02d14f3dc13b578735aa5607",
+    "temp/phase7-final-camera/cruises-arrival.png": "d95ae162b66b5d51d5ab4b5cf509b3d3d75061f06b5f2e4d0fc7d2a40ed2d3a3",
+    "temp/phase7-final-lab/cruises-1.png": "573b4d39c1851c27da67a0410436316dd12f5fdcb6b8f3c6f97c1299e44214c6",
+    "temp/phase7-final-lab/cruises-2.png": "1cd00f2f7550c010101e31ab307fef0cb31dffe4774f7a595a5657619eb04ca5",
+    "temp/phase7-final-lab/cruises-3.png": "9db63b66028e4c3ca7bad2e4bbceb6739fd883cce9a463bdffffe8ac18705c22",
+    "temp/phase7-final-lab/cruises-panel.png": "23e5e5745de02b70ecd0c12259910ef6ec50e38492086d7d63b2536167699cfa",
+    "temp/phase7-final-visual/yachts-0-buffer.png": "d3f3478a769455c45a22655a24153b239058ccf43086d0c0f0b66727646bb556",
+    "temp/phase7-final-visual/yachts-1-buffer.png": "b0a0abcb0c00ad3cdba9029bbcfa4d586352b7f00de011b40365ea8a6b0b6132",
+    "temp/phase7-final-camera/yachts-frames.json": "d013cd7c55f31213e02833af532de108e2eb50fd69007b92f5a0add77345362b",
+    "temp/phase7-final-camera/yachts-projection.json": "336c5d1b587a4a914245a84556514ef089db1089f6722112ed97ab6f91ecc88e",
+    "temp/phase7-final-camera/yachts.webm": "093b42ed44b277d5167aca4846a25565be548662b6a92b642778f7db69210352",
+    "temp/phase7-final-camera/yachts-arrival.png": "4eae7f82d2597baf47c1dd3de40afdf1601b511f351cc4bd55b2cced30abab64",
+    "temp/phase7-final-lab/yachts-1.png": "d41f9204a1b1c18c69ac420e8acf09dc549ee8850b3f52a29d836da3afd93d4b",
+    "temp/phase7-final-lab/yachts-2.png": "49932f459951d70e59b49ffb9cab05bfa5e948eab59d374dca18eba4cb7fb187",
+    "temp/phase7-final-lab/yachts-3.png": "c6ee44deca3ee01f6f27dd51789aeb76d397aa9fbcb75a4d201a88ac8e06f118",
+    "temp/phase7-final-lab/yachts-panel.png": "eff7811ed0dd829b8ff5da97f54b276916d5fd836e6e2a74c95ff5c40a95ba76",
+    "temp/phase7-final-visual/buses-0-buffer.png": "1ee9a7f6d3d32df6298707c51057e5cc16cb868ebdecaefd03312903bf7131bb",
+    "temp/phase7-final-visual/buses-1-buffer.png": "8287a7029b559b4d1f16916e79561c1dd335f3f0c887a5afbf520d4ec4fade1d",
+    "temp/phase7-final-camera/buses-frames.json": "8d4ff0f15db69542d5309bec279c06beee5532550f0a6ad7c6734564c105b236",
+    "temp/phase7-final-camera/buses-projection.json": "3b4fca0665555d70254ecb9993a0b6579befb2f2b748129baacf20f536e0876d",
+    "temp/phase7-final-camera/buses.webm": "4c69e8a9dc1810f38241e1d51c46e4f43ef927aeff05304e5cad8f4b911b3fe2",
+    "temp/phase7-final-camera/buses-arrival.png": "b57bbe5bcf902132d23a3dc5f1a99b1eca859646933efbadb5268cfdb5b4936b",
+    "temp/phase7-final-lab/buses-1.png": "abed37975ea342f5db7366761203a12408f9ac51d725ab52d960eee8f3aecd6f",
+    "temp/phase7-final-lab/buses-2.png": "dbf7ccbeff974b21986fe0ce0929e5657112134b4f83f8c8f0775115405bfc69",
+    "temp/phase7-final-lab/buses-3.png": "f02aec16117339bd05ba3c97283106ce87ef4d5c47658a91ead83b0a0e1d1ecd",
+    "temp/phase7-final-lab/buses-panel.png": "79fbfd7e22112d132733f07f26ad9fd8352896ac480cd774d8e996a313d947e1",
+    "temp/phase7-final-visual/railways-0-buffer.png": "cb7f0737084fe8d1ef72f297e3e9f752d7666bd00b52bb71c0f2dd3eec88e53c",
+    "temp/phase7-final-visual/railways-1-buffer.png": "2c1dd231b108fa44f02e65250a46904915a7bbc58d60dc623de4776f67cc6718",
+    "temp/phase7-final-camera/railways-frames.json": "a884710eae8b88b441dfd0f2a91e6a84823f67665070ff7139b90139c7339253",
+    "temp/phase7-final-camera/railways-projection.json": "67a65591ab33def1293e0a26f8b5bcbf1c97f1e4afdd937c48beca0748dffb43",
+    "temp/phase7-final-camera/railways.webm": "dc0f4af407af0780c6cff78ee380e71522be1be13a08e26c176d364182d42a4e",
+    "temp/phase7-final-camera/railways-arrival.png": "07a833eb80c48e1159e683baaa40daaa95c1eabdbc4116469ca69f8c04bcae11",
+    "temp/phase7-final-lab/railways-1.png": "f2a393072fb7ac2dd76bab90546daa781d97e49db87c5ea429422ab41d116280",
+    "temp/phase7-final-lab/railways-2.png": "6fce0f9a2af8a6dc954d5b20d2dcaf31ea38a711872c7400a91f07a4f6c1e2e3",
+    "temp/phase7-final-lab/railways-3.png": "3d70d61755187bd925604fd357b2e61cd16c41cef4b736b959ca977ab91b4a97",
+    "temp/phase7-final-lab/railways-panel.png": "556fa987929c88904bff981612cebdbe677fb8337f4a7b5f04a5af7bb66bdbaa",
+    "temp/phase7-final-visual/entertainment-0-buffer.png": "4e56adfdd9b4fbdb7825d3de1cb3e417c0c82c826ba781114ea7fd93be5de4b3",
+    "temp/phase7-final-visual/entertainment-1-buffer.png": "e9020202ac4d8c987cf53d62442e1db4527dceb9a591b459cab32fd482a65542",
+    "temp/phase7-resume-camera/entertainment-frames.json": "4a4b779ddff0075f348717ee513b9316c48362f727f5fb1917c3b49711e095f6",
+    "temp/phase7-resume-camera/entertainment-projection.json": "a48b1bac71b6087b2424827cee7d2891ab98e189b70365db2dba3779baf4df8f",
+    "temp/phase7-resume-camera/entertainment.webm": "205a36836a44cd7032c19713db519fe510e3ae10a29b0410861a8ca541af3bd2",
+    "temp/phase7-resume-camera/entertainment-arrival.png": "25c2a890d541fd4a017190b17d28df17098c0a8bbd7c9970b41b12a53e18ca01",
+    "temp/phase7-final-lab/entertainment-1.png": "a5905042a8233c1e0d549875fbfa169c0c0156cbd1ff76340d3cc55ba85f1cdf",
+    "temp/phase7-final-lab/entertainment-2.png": "1ee5b179c4e755bc394c00c081ad2b6616c8b78fd2e5a5e53262ddfd1e89910a",
+    "temp/phase7-final-lab/entertainment-3.png": "c030b3336e91b5507fc47e317ae5ff23da5186a91455532cee3378a37bf5df78",
+    "temp/phase7-final-lab/entertainment-panel.png": "82da6df51ec233b9a4de2a9e22214d6a48ed7a1d67d85b6ff040681b7f71a372",
+    "logs/phase7-candidate-smoke.log": "818e9cca177f940e023e5d81c0466c5ac75f9812924e4905dfb1c1731f21be65"
+  },
+  "excludedJourney": {
+    "path": "logs/phase7-smoke.log",
+    "sha256": "0bc8477d48e6a3f6c94b275107a81f41b31da16c03a5856717cb965d0d839503",
+    "build": "JWJyXyzbonCLXc9Ra1G13",
+    "reason": "Earlier checkout, excluded from candidate results"
+  }
+}

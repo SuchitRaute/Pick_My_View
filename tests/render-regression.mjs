@@ -34,6 +34,21 @@ function reportOption(flag) {
 }
 const geometryPath = reportOption("--room-geometry");
 const replayPath = reportOption("--bus-replay");
+const controlPath = reportOption("--phase6-control");
+let timing = before;
+if (controlPath) {
+  // Keep the signed-off Phase 6 report as the identity and workload anchor.
+  // A fresh run of that build can supply the timing side of an explicit pair.
+  assert.equal(before.build, "M4SNotNguwPo3PEv-b_9E");
+  assert.equal(before.headingRole, "candidate");
+  const control = await load(controlPath);
+  for (const key of [...settings, "build", "headingRole", "headings"])
+    assert.deepEqual(control[key], before[key], "Incompatible control " + key);
+  assert.equal(control.results.length, before.results.length);
+  assert.ok(control.results.at(-1).extended?.elapsedMs >= 30000);
+  assert.ok(control.results.at(-1).extended.submissions > 1);
+  timing = control;
+}
 let geometry, busReplay;
 if (geometryPath) {
   geometry = await load(geometryPath);
@@ -110,9 +125,32 @@ if (replayPath) {
 }
 const matched = before.headingRole || after.headingRole;
 if (matched) {
-  assert.equal(before.headingRole, "reference");
   assert.equal(after.headingRole, "candidate");
-  assert.equal(before.build, "oI3wvZvCkh7zdbami4C7g");
+  if (before.build === "M4SNotNguwPo3PEv-b_9E") {
+    // The accepted Phase 6 candidate already uses today's horizontal keys.
+    // Only the older Phase 5 Cricket reference needs the mirrored sequence.
+    assert.equal(before.headingRole, "candidate");
+    const receipt = await load(
+      new URL(
+        "../docs/design/evidence/phase-06/native-timing.json",
+        import.meta.url,
+      ),
+    );
+    assert.equal(before.fixtures.length, 1);
+    const fixture = receipt.fixtures[before.fixtures[0]];
+    const accepted = fixture.reverseOrder ?? fixture;
+    assert.equal(accepted.verdict.code, 0);
+    assert.equal(before.harness, accepted.harness);
+    assert.equal(
+      createHash("sha256")
+        .update(await readFile(reference))
+        .digest("hex"),
+      accepted.candidate.sha256,
+    );
+  } else {
+    assert.equal(before.headingRole, "reference");
+    assert.equal(before.build, "oI3wvZvCkh7zdbami4C7g");
+  }
   assert.notEqual(after.build, before.build);
   assert.equal(before.duration, 3000);
   assert.equal(before.repeats, 3);
@@ -121,12 +159,22 @@ if (matched) {
   assert.equal(before.mode, "auto");
   assert.deepEqual(before.viewport, { width: 1366, height: 850 });
   assert.ok(!geometry && !busReplay);
-  for (const report of [before, after]) {
+  for (const report of new Set([before, timing, after])) {
     for (const name of report.fixtures) {
       const rows = report.headings.filter((r) => r.name === name);
       assert.equal(rows.length, 4 * report.repeats);
       for (const row of report.results.filter((r) => r.name === name)) {
         assert.equal(row.idle.submissions, 0);
+        if (row.eyes === 2 && row.rep === report.repeats - 1) {
+          // A suspended browser can satisfy a minimum elapsed time with
+          // almost no work. Allow up to one second for the final callback.
+          assert.ok(
+            row.extended?.elapsedMs >= 30000 &&
+              row.extended.elapsedMs <= 31000 &&
+              row.extended.submissions > 1,
+            name + " incomplete or interrupted 30-second run",
+          );
+        }
         for (const stage of ["rotation", "fullscreen"]) {
           const proof = rows.filter(
             (r) =>
@@ -166,7 +214,7 @@ for (const { name } of fixtures) {
       report.results
         .filter((r) => r.name === name && r.eyes === eyes)
         .sort((a, b) => a.rep - b.rep);
-    const old = select(before),
+    const old = select(timing),
       next = select(after);
     const workload = geometry ? select(geometry) : old;
     for (const rows of [old, next, workload])
