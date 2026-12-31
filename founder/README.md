@@ -102,3 +102,5 @@ The [Phase 6 closure explanation](PHASE_06_EXPLAINED.md#what-passed-at-closure) 
 [Looking all around a seat](PHASE_07_EXPLAINED.md) introduces Phase 7.
 
 The [Phase 7 walkthrough](PHASE_07_EXPLAINED.md#trying-the-controls) explains how to turn, use phone motion, try ambience and return from a headset.
+
+[Phase 8](PHASE_08_EXPLAINED.md) explains provider permission, seat preferences and the booking boundary.

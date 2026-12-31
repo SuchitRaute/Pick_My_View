@@ -116,3 +116,5 @@ Phase 6 started with a check of the previous build and measurements. To compare 
 29 December · A headset has two views of one seat. A desktop seat comparison has two separate seats. Testing one does not qualify the other. [Phase 7](PHASE_07_EXPLAINED.md)
 
 31 December · Ask someone to deny motion access and keep exploring. Watch whether they find touch controls and can tell which way is forward after a pause. A simulated phone can verify the app's response. Observing a person with a real phone tells us whether it feels natural. [Interview lessons](PHASE_07_EXPLAINED.md#interview-lessons)
+
+31 December · The [provider review](PHASE_08_EXPLAINED.md) separated public documentation from actual access. Ask what customers think clicking a booking link has done.

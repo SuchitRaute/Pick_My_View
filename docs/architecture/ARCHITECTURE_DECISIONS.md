@@ -145,3 +145,7 @@ Use one shared control surface and an explicit WebGL2 headset session. Three.js 
 Keep the [immersive controls](../design/PHASE_07.md) shared between the two camera adapters. Relative phone bearings localize the north crossing, and a new first reading prevents a jump after backgrounding. Stop sensors before XR. A finite ambience cue borrows the current renderer clock and restores the authored scene at rest. The room renderer lends its WebGL2 context to the headset. Cricket isolates stereo from desktop culling and presentation shaders with a dedicated WebGL2 scene. The XR runtime supplies eye transforms and scheduling. Suppress unsafe leans instead of modifying tracking. Exit before changing seats so desktop entry animation cannot run inside the headset.
 
 Keep Phase 6's accepted report pinned by hash. For a failed timing case allow a separate same-build control in a consecutive pair only with matching harness, browser, hardware, buffer dimensions, camera and ordered draw replay. Preserve both results and all original thresholds. Browser submissions and simulated stereo provide separate evidence from display presentation.
+
+## 31 December 2026 · Booking authority
+
+Preserve Nest, PostgreSQL publication locks and the existing catalogue. Use one versioned provider boundary for the eight fictional fixtures. A fixture seat ID never identifies a partner unit. Only validated grants can resolve a destination. Partner confirmations require a distinct authenticated channel, separate from browser handoff status. [Phase 8 rationale](../design/PHASE_08.md)

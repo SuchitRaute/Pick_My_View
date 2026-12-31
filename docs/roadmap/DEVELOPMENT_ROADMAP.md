@@ -61,3 +61,5 @@ The [Phase 3 backend ledger](../design/PHASE_03.md) owns the database, identity,
 29 December 2026 · The founder authorized [Phase 7](../design/PHASE_07.md) from the accepted Phase 6 local build. The active sequence ends at Phase 11, India launch. Phase 12 remains deferred.
 
 31 December 2026 · Phase 7 passed all seven local milestones on the eight fixtures across seven domains. [Phase 7 handover](../design/PHASE_07.md#local-handover). Phase 8 requires explicit founder approval. The active roadmap ends with production deployment and India launch in Phase 11. Phase 12 stays deferred.
+
+31 December 2026 · The [Phase 8 master instruction](../prompts/2026-12-31-phase-8-master.txt) authorizes booking integrations. The [checklist](../design/PHASE_08.md) separates local simulation from partner acceptance. Phase 11 ends with India launch. Phase 12 remains deferred.

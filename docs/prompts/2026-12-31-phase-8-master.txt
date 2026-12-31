@@ -1,0 +1,873 @@
+# PICKMYVIEW — PHASE 8 MASTER DEVELOPMENT PROMPT
+
+## AUTHORIZED BOOKING INTEGRATIONS
+
+The founder hereby authorizes Phase 8 development following the successful completion and publication of Phase 7's local implementation milestone.
+
+Repository: https://github.com/SuchitRaute/Pick_My_View
+
+Target branch: main
+
+Continue the existing project. Do not restart completed phases, replace validated architecture unnecessarily or discard existing functionality.
+
+## 1. Verify the Phase 7 Handover
+
+Latest published commit:
+
+`e5074a3b1800ba43ffea89ac82454c06d95c15ef`
+
+Accepted production build:
+
+`tA1lvF4BrQ_j36v08p3bZ`
+
+Latest reported achievements:
+
+- All seven Phase 7 local milestones passed.
+- All eight representative fixtures passed local validation across seven approved domains.
+- 90/90 regression tests passed.
+- 22/22 database integration tests carried forward from matching inputs.
+- Both TypeScript checks, ESLint, formatting and production build passed.
+- All eight camera journeys passed.
+- All 16 reviewed framebuffer hashes matched.
+- All 16 simulated stereo seat trials passed.
+- Five additional simulated WebXR lifecycle sessions passed.
+- All 32 matched performance timing cases passed.
+- All 2,304 camera and drawing replay steps matched.
+- All 48 stationary windows recorded zero unnecessary submissions.
+- Sensor suspension, permissions, touch fallback, tracking interruption and graphics recovery passed.
+- Production journeys, accessibility, recommendations, comparisons and simulated provider handoffs passed.
+- Inclusive project storage: 24.012 GB.
+- Remaining capacity below the 43 GB working target: 18.988 GB.
+- Remaining capacity below the 48 GB absolute ceiling: 23.988 GB.
+- D-drive storage compliance verified.
+- Local and remote GitHub main synchronized.
+- Working tree clean.
+
+Before implementing:
+
+- Inspect Git status and local and remote commit hashes.
+- Read AGENTS.md, PROJECT_CONTEXT.md, DEVELOPMENT_ROADMAP.md and the original Phase 8 specification.
+- Read Phase 5, Phase 6 and Phase 7 acceptance records.
+- Read the API architecture, database design, security architecture and provider integration feasibility documentation.
+- Verify the Phase 7 handover.
+- Measure current inclusive storage.
+- Establish one consolidated Phase 8 acceptance checklist.
+- Preserve existing implementation and validation evidence.
+
+Do not repeat completed work unnecessarily.
+
+## 2. Permanent Updated Roadmap — 11 Active Phases
+
+Maintain the founder-approved roadmap:
+
+1. Research, Planning and System Architecture.
+2. Premium UI/UX and Frontend Development.
+3. Backend, Database and Authentication.
+4. Advanced Discovery, Search and Filtering.
+5. Advanced 3D Venue and Vehicle Modelling.
+6. Realistic First-Person Seat Experience.
+7. Immersive 360°, 4D-Style Experience and Virtual Reality.
+8. Authorized Booking Integrations.
+9. AI/ML and Intelligent Recommendation System.
+10. Cybersecurity, Performance and Quality Assurance.
+11. Production Deployment and India Launch.
+
+Phase 11 remains the final active development phase.
+
+Phase 12 — Global Expansion and Enterprise Scaling — remains officially deferred.
+
+Do not initiate international expansion, global enterprise commercialization or additional domains without explicit founder approval.
+
+Preserve this decision in AGENTS.md, PROJECT_CONTEXT.md, DEVELOPMENT_ROADMAP.md and founder progress records.
+
+## 3. Phase 8 Primary Objective
+
+Connect PickMyView's validated immersive seat discovery and comparison platform with authorized booking providers.
+
+The intended user journey is:
+
+Discover an event or journey → View its 3D environment → Experience a selected seat → Compare alternatives → Receive recommendations → Check authorized availability and price → Continue to the booking provider.
+
+Users should be able to make informed decisions before leaving PickMyView.
+
+Preserve the existing approximately 60-second discovery, preview, comparison and recommendation experience where applicable.
+
+Do not introduce unnecessary booking friction.
+
+## 4. Permanent Aggregator Business Model
+
+PickMyView remains a seat discovery, visualization, comparison and recommendation aggregator.
+
+It is not a direct ticket seller.
+
+Mandatory boundaries:
+
+- Existing booking providers retain ownership of their inventory.
+- Providers retain responsibility for reservations, seat assignment, payments, ticket issuance, cancellations and refunds.
+- PickMyView redirects users to authorized booking destinations.
+- Do not implement unauthorized direct ticket sales.
+- Do not introduce an unnecessary first-party checkout or payment-processing system.
+- Do not claim that a selected seat is reserved or guaranteed unless explicitly confirmed by an authorized provider.
+- Do not collect payment-card information or provider passwords.
+- Clearly disclose provider responsibilities to users.
+
+Support authorized affiliate and referral models where available.
+
+Do not fabricate commercial partnerships, commissions or conversion results.
+
+## 5. Permanent Seven-Domain Scope Freeze
+
+Maintain exactly these seven approved domains:
+
+1. Cricket.
+2. Movies.
+3. Entertainment.
+4. Railways.
+5. Buses.
+6. Airlines.
+7. Cruises & Yachts.
+
+Cruises and Yachts may remain separate implementation and validation fixtures within the same domain.
+
+Do not add Football/FIFA, Basketball, Baseball, Badminton, Motorsport or any additional domain without founder authorization.
+
+Maintain Cricket as the visible category label while preserving backward-compatible routes and saved selections.
+
+Preserve initial Cricket venues:
+
+- Wankhede Stadium.
+- Eden Gardens.
+- Narendra Modi Stadium.
+
+This phase focuses on integrating the existing seven-domain platform, not introducing additional domains or unnecessary international expansion.
+
+## 6. Authorized Provider Research and Feasibility
+
+Review provider integration opportunities within India for all seven domains.
+
+Investigate:
+
+- Official APIs.
+- Official partner and affiliate programs.
+- Authorized inventory feeds.
+- Supported booking links and deep links.
+- Sandbox environments.
+- Seat-level availability capabilities.
+- Pricing and availability update policies.
+- API licensing and usage restrictions.
+- Rate limits.
+- Authentication requirements.
+- Commercial eligibility and approval processes.
+
+Use current official provider documentation.
+
+Do not assume that a provider offers public booking APIs simply because it operates a booking website.
+
+Classify each integration as:
+
+- Authorized production access.
+- Authorized sandbox access.
+- Authorized referral or deep-link access.
+- Approval pending.
+- Unavailable or unsupported.
+
+Do not scrape protected inventory, bypass authentication, circumvent API restrictions, reverse-engineer private booking APIs or violate provider terms.
+
+Do not create paid accounts, accept commercial agreements, purchase services or request production credentials without explicit founder approval.
+
+Do not block locally achievable development while waiting for external provider authorization.
+
+## 7. Unified Provider Integration Architecture
+
+Build a reusable provider-adapter system rather than implementing entirely separate booking systems for every domain.
+
+Use the existing backend architecture wherever possible.
+
+Provide standardized interfaces for:
+
+- Provider identification and capabilities.
+- Event and journey discovery.
+- External venue and vehicle identifiers.
+- Session and schedule identifiers.
+- Seat or accommodation mapping.
+- Availability retrieval.
+- Price and fare retrieval.
+- Offer freshness.
+- Booking destination resolution.
+- Referral attribution.
+- Optional authorized confirmation handling.
+
+Ensure adapters support different provider capabilities without falsely implying universal seat-level availability.
+
+Keep provider-specific implementation details isolated.
+
+Use clear API contracts, typed responses, validated schemas and versioned interfaces.
+
+Avoid introducing unnecessary microservices.
+
+Maintain scalable architecture appropriate for a solo-developed project.
+
+## 8. Domain-Specific Booking Integration
+
+### Cricket
+
+- Match, venue and schedule identification.
+- Stadium section and seat mapping.
+- Ticket category and price discovery.
+- Authorized match-ticket booking redirects.
+- Clear distinction between exact-seat and section-level availability.
+
+### Movies
+
+- Cinema, film, auditorium and showtime mapping.
+- Seat category and availability.
+- Ticket pricing.
+- Authorized cinema-booking handoff.
+- Correct screen and auditorium layout revision.
+
+### Entertainment
+
+- Event, venue and session identification.
+- Reserved seating, standing zones and applicable session passes.
+- Ticket categories and price ranges.
+- Authorized event-booking redirects.
+
+### Railways
+
+- Train, date, route and coach mapping.
+- Berth and seat-class preferences.
+- Authorized availability information.
+- Appropriate railway booking handoff.
+
+Do not guarantee a specific railway berth or seat when the provider controls final allocation.
+
+### Buses
+
+- Operator, departure and vehicle-layout mapping.
+- Seater and sleeper availability.
+- Seat prices and applicable amenities.
+- Authorized booking-provider handoff.
+
+### Airlines
+
+- Flight, date, route and aircraft-configuration mapping.
+- Cabin class and applicable seat availability.
+- Fare and seat-selection distinctions.
+- Authorized airline or travel-provider handoff.
+
+Do not guarantee an aircraft configuration or exact seat assignment when the provider can change it.
+
+### Cruises & Yachts
+
+- Sailing date, vessel and itinerary mapping.
+- Cabin and deck categories.
+- Seating, package and charter options where applicable.
+- Authorized booking or enquiry destinations.
+
+Clearly identify whether confirmed exact-position booking is supported.
+
+## 9. Real Availability and Price Synchronization
+
+Implement reliable handling of authorized inventory and price information.
+
+Support:
+
+- Available, unavailable and unknown states.
+- Live, cached, simulated and unavailable data labels.
+- Provider-specific freshness timestamps.
+- Offer expiry.
+- Cache invalidation.
+- Rate-limit handling.
+- Retry policies with bounded exponential backoff.
+- Timeout handling.
+- Partial provider failures.
+- Graceful degradation.
+- Price and inventory refresh.
+
+Keep immutable geometry and layout data separate from time-sensitive offer data.
+
+Bind offers to the correct event, travel date, layout revision, provider and selectable seat or accommodation.
+
+Prevent stale inventory from appearing as confirmed availability.
+
+Do not invent prices or stock status.
+
+Clearly disclose currencies, taxes, fees and price inclusions when reliably available.
+
+Do not present an estimated amount as a confirmed final payable price.
+
+The provider remains the final authority on price and availability.
+
+## 10. Accurate Seat and Layout Mapping
+
+Connect provider inventory to the existing interactive 3D environments.
+
+Use stable internal identifiers and provider-specific mapping records.
+
+Validate:
+
+- Venue identity.
+- Vehicle identity and configuration.
+- Layout revision.
+- Event or journey date.
+- Section and row.
+- Seat or accommodation identifier.
+- Applicable provider capabilities.
+- Mapping provenance.
+- Mapping confidence.
+- Rights-cleared source information.
+
+Distinguish:
+
+- Verified exact-seat mapping.
+- Section-level mapping.
+- Representative layout.
+- Unmapped or unknown positions.
+
+Do not associate an exact provider seat with a representative 3D location without reliable evidence.
+
+If exact mapping is unavailable, provide an accurate disclosed fallback instead of inventing correspondence.
+
+Preserve all previously validated eye anchors, geometry and immersive environments.
+
+## 11. Secure Booking Handoff
+
+Implement secure, reliable booking redirects.
+
+Requirements:
+
+- Validate provider identities.
+- Resolve authorized destinations server-side.
+- Validate destination protocols and allowed domains.
+- Prevent open-redirect vulnerabilities.
+- Preserve selected event, journey and seat identifiers where supported.
+- Preserve applicable authorized referral parameters.
+- Support unavailable and expired offers.
+- Handle provider errors gracefully.
+- Prevent duplicate handoff records.
+- Use appropriate idempotency keys.
+- Preserve guest and authenticated-user flows.
+- Restore selected seats and comparisons when users return.
+- Clearly explain when a destination cannot preserve an exact seat selection.
+
+Do not accept arbitrary untrusted redirect URLs from browsers or user input.
+
+Do not send personal data or authentication tokens in referral URLs unless explicitly required, authorized and safely handled.
+
+## 12. Affiliate and Referral Tracking
+
+Implement a privacy-conscious referral tracking foundation.
+
+Support:
+
+- Unique referral identifiers.
+- Provider attribution.
+- Event and seat-selection references where appropriate.
+- Handoff timestamps.
+- Duplicate prevention.
+- Referral status.
+- Error and retry behavior.
+- Authorized conversion-confirmation interfaces.
+
+Where provider callbacks are supported:
+
+- Validate authenticity.
+- Verify webhook signatures.
+- Handle replay attacks.
+- Deduplicate events.
+- Handle out-of-order delivery.
+- Prevent unauthorized state changes.
+
+Distinguish clicks, handoffs, confirmed conversions and unavailable confirmation.
+
+Never report a booking redirect as a confirmed purchase.
+
+Do not claim affiliate revenue without verified provider evidence.
+
+## 13. Simulated and Sandbox Integrations
+
+If real provider authorization is unavailable, implement complete local integration coverage through clearly labelled simulated adapters and legally authorized sandbox environments.
+
+Simulate:
+
+- Successful inventory retrieval.
+- Availability changes.
+- Price changes.
+- Expired offers.
+- Provider outages.
+- Invalid seat mappings.
+- Timeout and rate-limit responses.
+- Successful and unsuccessful booking handoffs.
+- Duplicate requests.
+- Unauthorized destinations.
+- Optional confirmation callbacks.
+
+Never display simulated inventory or prices as real live data.
+
+Keep production credentials separate from simulation and test credentials.
+
+Build adapters so that future authorized provider access can be connected without rebuilding the entire application.
+
+Do not fabricate successful production integration.
+
+## 14. API Security and Data Privacy
+
+Implement Phase 8 integration security from the beginning.
+
+Preserve existing authentication, authorization and backend security.
+
+Apply:
+
+- Least-privilege provider credentials.
+- Server-side secret management.
+- Secure environment variables.
+- Input validation.
+- Typed API contracts.
+- Access controls.
+- Rate limiting.
+- Secure redirect validation.
+- SSRF prevention.
+- CSRF protection where applicable.
+- Replay prevention.
+- Webhook authentication.
+- Appropriate caching boundaries.
+- Structured audit logging without sensitive secrets.
+- Data minimization.
+- Secure error handling.
+- Dependency vulnerability checks.
+
+Prevent secrets, tokens, private credentials and unnecessary personal data from entering GitHub, screenshots or logs.
+
+Do not modify real reservations, initiate actual purchases or conduct live transaction tests without explicit founder approval.
+
+Comprehensive production cybersecurity qualification remains assigned to Phase 10, but required Phase 8 security must be implemented now.
+
+## 15. Preserve Existing AI and Recommendations
+
+Preserve:
+
+- Natural-language seat recommendations.
+- Preference-based rankings.
+- Visibility and obstruction scores.
+- Comfort-related data provenance.
+- Group and family seating.
+- Budget preferences.
+- Accessibility preferences.
+- Explainable recommendations.
+
+Allow the existing recommendation system to consume authorized availability and price data safely.
+
+Ensure recommendations do not present unavailable or unknown offers as confirmed bookable inventory.
+
+Do not expand Phase 8 into the complete Phase 9 AI/ML system.
+
+Preserve Phase 9 as the dedicated advanced recommendation phase.
+
+## 16. Preserve Photorealistic and Immersive Quality
+
+Maximum photorealistic quality remains a permanent non-negotiable requirement.
+
+Preserve:
+
+- Existing 3D geometry and materials.
+- Realistic lighting, shadows and reflections.
+- Accurate seat-level eye positions.
+- Cinematic transitions.
+- Matched-lens comparisons.
+- Natural first-person camera controls.
+- Interactive 360-degree viewing.
+- Mobile orientation controls.
+- WebXR and VR functionality.
+- Digital 4D-style ambience.
+- Accessibility and reduced-motion alternatives.
+- Native-resolution rendering.
+
+Cricket-level first-person immersion remains the minimum standard for all seven domains.
+
+Do not rebuild existing immersive environments unnecessarily.
+
+Never substitute static illustrations for interactive 3D environments.
+
+## 17. Maximum FPS — Permanent Non-Negotiable Requirement
+
+Preserve the validated Phase 7 rendering baseline.
+
+Latest native-resolution, two-seat fullscreen results on the tested 144 Hz configuration:
+
+| Fixture | FPS | p95 | p99 |
+|---|---:|---:|---:|
+| Cricket | 141.33 | 7.3 ms | 13.9 ms |
+| Movies | 144.00 | 7.2 ms | 7.6 ms |
+| Entertainment | 143.33 | 7.3 ms | 7.6 ms |
+| Railways | 143.98 | 7.3 ms | 7.6 ms |
+| Buses | 144.00 | 7.2 ms | 7.4 ms |
+| Airlines | 143.67 | 7.2 ms | 7.8 ms |
+| Cruises | 144.00 | 7.2 ms | 7.4 ms |
+| Yachts | 144.00 | 7.2 ms | 7.4 ms |
+
+Mandatory requirements:
+
+- Maximum achievable sustainable FPS.
+- Target 240 FPS or higher on capable desktop hardware.
+- Never impose an artificial 60 FPS cap.
+- Preserve native-resolution visual quality.
+- Do not silently reduce rendering resolution, textures, materials, geometry or lighting.
+- Prevent API activity from blocking the rendering thread.
+- Prevent inventory updates from recreating canvases or geometry buffers.
+- Preserve zero unnecessary idle submissions.
+- Avoid unnecessary React rerenders.
+- Use efficient asynchronous provider requests.
+- Preserve comparison and VR performance.
+- Follow supported headset runtime refresh rates and XR frame scheduling.
+- Prevent memory leaks and unnecessary resource allocations.
+- Preserve existing JavaScript bundle budgets.
+- Measure API latency separately from rendering performance.
+
+Preserve previously approved benchmark methodologies:
+
+- Phase 4 timing and QI321ch geometry references in their historical context.
+- Exact per-step Bus geometry comparisons.
+- Phase 6 matched-heading Cricket comparisons.
+- Accepted Phase 6 and Phase 7 native performance baselines.
+
+Preserve original failed and successful trial records.
+
+Do not weaken FPS, p95, p99, native-resolution or idle-rendering gates.
+
+Use actual comparable benchmark conditions and avoid competing workloads.
+
+Restore Windows display settings after testing.
+
+Do not claim physical 240 Hz qualification from software frame-submission measurements.
+
+## 18. D-Drive-Only Storage — Highest Permanent Priority
+
+Absolute inclusive local project storage maximum: 48 GB.
+
+Normal operating target: 43 GB.
+
+Mandatory reserve: 5 GB.
+
+Last verified inclusive usage: 24.012 GB.
+
+All project-related data must remain on D:, including:
+
+- Source code and Git history.
+- Dependencies.
+- Provider SDKs.
+- Database files and test databases.
+- 3D assets and textures.
+- AI models and datasets.
+- API test collections.
+- Package caches.
+- Browser binaries and profiles.
+- Production builds.
+- Temporary files.
+- Logs and screenshots.
+- Verification artifacts and backups.
+
+Mandatory controls:
+
+- Measure inclusive storage before development.
+- Account for historical project-related caches.
+- Calculate projected peak usage.
+- Verify storage after meaningful milestones.
+- Reuse existing dependencies and builds.
+- Avoid unnecessary provider SDKs and duplicate artifacts.
+- Remove only confirmed disposable project-generated files when necessary.
+- Never delete unrelated user files.
+- Never exceed 48 GB.
+- Never sacrifice quality, FPS, functionality or scope to satisfy storage limits.
+- Never intentionally write project-related files to C:.
+- Report unavoidable C-drive writes and obtain founder approval.
+
+Do not purchase hardware, provider access or cloud resources without explicit authorization.
+
+If actual D-drive access is unavailable, disclose the limitation instead of claiming compliance.
+
+## 19. Preserve Approved UI/UX Themes
+
+Maintain both approved themes:
+
+Electric Ocean:
+
+- Ocean Blue and Tangerine light discovery, search and booking experience.
+
+Cinematic Dark:
+
+- Premium first-person 3D previews, comparisons and immersive experiences.
+
+Integrate availability, pricing and booking controls consistently.
+
+Clearly display:
+
+- Provider identity.
+- Availability status.
+- Price freshness.
+- Whether data is simulated or live.
+- Booking destination.
+- Exact-seat or section-level mapping limitations.
+- Relevant error and fallback states.
+
+Preserve responsive layouts, desktop/mobile/landscape compatibility, accessibility, keyboard navigation and reduced-motion support.
+
+Do not unnecessarily redesign validated interfaces.
+
+## 20. Preserve Existing Technology and Architecture
+
+Maintain:
+
+- Next.js App Router.
+- Strict TypeScript.
+- React.
+- Existing backend and PostgreSQL architecture.
+- Existing Three.js, WebGL and WebGPU-oriented rendering architecture.
+- Existing asset pipeline.
+- Authentication and user profiles.
+- Search and filtering.
+- Favorites and saved selections.
+- Existing security infrastructure.
+- Playwright and accessibility checks.
+- Existing regression, component and contract tests.
+- Validated package lockfile.
+
+Use provider dependencies only when justified by official documentation and actual requirements.
+
+Do not replace working architecture unnecessarily.
+
+## 21. Preserve Outstanding External Qualification
+
+Phase 5 external acceptance remains 0/8 unless genuine new evidence becomes available.
+
+Pending requirements include:
+
+- Independent realism approval.
+- Rights-cleared physical venue measurements.
+- Sustained physical 240 Hz presentation traces.
+
+Phase 7 external dependencies include:
+
+- Physical headset qualification.
+- Actual mobile sensor qualification.
+- Native XR presentation and reprojection testing.
+
+Phase 8 external dependencies may include:
+
+- Authorized production provider credentials.
+- Signed commercial or affiliate agreements.
+- Approved inventory access.
+- Rights-cleared seat mapping data.
+- Real provider confirmation support.
+
+Complete every locally achievable Phase 8 requirement without repeatedly requesting unavailable external evidence.
+
+Clearly distinguish simulated integration, authorized sandbox integration, authorized live integration and official external acceptance.
+
+Do not fabricate results or weaken acceptance requirements.
+
+## 22. Accelerated Phase 8 Execution Strategy
+
+Use the improved execution methodology from Phases 6 and 7.
+
+- Establish one consolidated acceptance checklist.
+- Reuse existing validated backend and frontend components.
+- Build one reusable provider-adapter architecture.
+- Avoid duplicating integration logic seven times.
+- Batch related improvements.
+- Use focused tests during implementation.
+- Consolidate expensive production builds and comprehensive regression tests.
+- Reuse applicable verified evidence.
+- Avoid unnecessary repeated benchmarks.
+- Avoid repeated audits of unchanged systems.
+- Profile actual performance bottlenecks.
+- Avoid unnecessary dependency installations.
+- Run independent checks concurrently where safe.
+- Avoid competing workloads during performance testing.
+- Time-box unproductive investigations.
+- Keep reporting concise.
+- Make reasonable technical decisions autonomously.
+- Continue independent work when external access is unavailable.
+
+Do not compromise security, photorealism, FPS, functionality, storage or validation for faster completion.
+
+## 23. Proposed Phase 8 Execution Milestones
+
+Use the original official Phase 8 specification as the authoritative requirements source.
+
+Organize development around these implementation milestones.
+
+### Milestone 8.1 — Provider Research and Architecture
+
+- Verify Phase 7 handover.
+- Audit existing provider APIs and simulated handoffs.
+- Review official provider documentation.
+- Establish provider capability and authorization register.
+- Define Phase 8 acceptance criteria.
+
+### Milestone 8.2 — Unified Provider Adapter System
+
+- Create reusable provider interfaces.
+- Implement standardized data contracts.
+- Support simulated and authorized sandbox adapters.
+- Build reliable error and retry handling.
+
+### Milestone 8.3 — Availability, Pricing and Seat Mapping
+
+- Implement inventory and offer handling.
+- Implement freshness and expiry rules.
+- Bind provider data to verified layout revisions.
+- Support all eight representative fixtures.
+
+### Milestone 8.4 — Secure Booking Handoff
+
+- Implement validated provider redirects.
+- Preserve selected-seat and comparison state.
+- Handle expired offers and unavailable destinations.
+- Verify return and retry behavior.
+
+### Milestone 8.5 — Referral and Confirmation Infrastructure
+
+- Implement referral attribution.
+- Add duplicate prevention and secure confirmation handling where authorized.
+- Clearly distinguish redirects from confirmed purchases.
+
+### Milestone 8.6 — Seven-Domain Integration Validation
+
+- Validate all approved domains.
+- Verify simulated and authorized sandbox journeys.
+- Preserve existing immersive performance and accessibility.
+- Validate provider error scenarios.
+
+### Milestone 8.7 — Final Qualification and Publication
+
+- Complete regression, API, security and production validation.
+- Verify rendering performance.
+- Verify storage compliance.
+- Update technical and founder documentation.
+- Publish validated Phase 8 work to GitHub main.
+
+These milestones are execution groupings, not additional major phases.
+
+Adjust internal ordering only when existing architecture or technical dependencies justify it.
+
+## 24. Phase 8 Acceptance Gates
+
+Before declaring local Phase 8 completion, verify:
+
+- Provider architecture and capability register.
+- Authorized-access boundaries.
+- All seven domains and eight representative fixtures.
+- Provider adapter contracts.
+- Availability and price freshness.
+- Accurate seat and layout mapping.
+- Simulated versus live-data disclosure.
+- Validated booking redirects.
+- Expired and unavailable offer handling.
+- Guest and authenticated handoffs.
+- Idempotency and duplicate prevention.
+- Referral attribution.
+- Authorized callback authentication where applicable.
+- Provider timeout, outage and rate-limit handling.
+- No credential leakage.
+- Access controls and security requirements.
+- Accessibility and responsive layouts.
+- Existing AI recommendations.
+- Existing 3D, 360-degree and VR functionality.
+- Native-resolution rendering performance.
+- Existing FPS and frame-time gates.
+- Complete regression suite.
+- TypeScript, ESLint and formatting.
+- Production build.
+- Applicable database integration tests.
+- D-drive-only storage compliance.
+- Final technical and founder documentation.
+
+Preserve external provider qualification separately when unavailable.
+
+Do not invent completion percentages or claim unauthorized production integrations.
+
+## 25. Permanent GitHub Publication Policy
+
+Repository: https://github.com/SuchitRaute/Pick_My_View
+
+Branch: main
+
+- Commit and push every validated development milestone.
+- Preserve existing Git history.
+- Preserve necessary recovery branches.
+- Review staged content for secrets and unintended files.
+- Never force-push or rewrite history.
+- Never discard uncommitted founder work.
+- Verify local and remote commit hashes after publication.
+- Confirm final working-tree status.
+- Respect mandatory execution-environment approval controls.
+- Preserve validated work locally and report the exact blocker if publication is prevented.
+
+Do not publish failed experiments as completed functionality.
+
+## 26. Preserve Remaining Active Phases
+
+Phase 9:
+
+- Advanced AI/ML.
+- Personalized and intelligent seat recommendations.
+- Natural-language discovery and explainable ranking.
+- Recommendation model evaluation.
+
+Phase 10:
+
+- Cybersecurity.
+- Comprehensive performance optimization.
+- Quality assurance and production readiness.
+
+Phase 11:
+
+- Production deployment.
+- India launch.
+
+Phase 12 remains deferred indefinitely.
+
+Do not introduce global expansion or enterprise commercialization without explicit founder authorization.
+
+## 27. Final Phase 8 Founder Report
+
+At completion, provide:
+
+- Acceptance-based Phase 8 completion percentage.
+- Completed milestone list.
+- Results across all eight fixtures.
+- Provider adapter architecture.
+- Provider capability and authorization status.
+- Availability and price integration results.
+- Exact-seat and section-level mapping status.
+- Secure booking handoff results.
+- Referral and confirmation functionality.
+- Simulated, sandbox and live integration distinctions.
+- Regression and security test results.
+- FPS, p95 and p99 comparisons against Phase 7.
+- Final storage usage and D-drive compliance.
+- Production build identity.
+- Final published GitHub commit.
+- Local and remote synchronization.
+- Outstanding provider authorization and external qualification requirements.
+- Phase 9 readiness.
+
+Do not claim live integration or commercial acceptance without genuine supporting evidence.
+
+## FINAL EXECUTION DIRECTIVE
+
+Begin Phase 8 immediately from the verified Phase 7 handover.
+
+Build a secure, reusable and provider-authorized booking integration platform across the existing seven approved domains.
+
+Maintain the updated 11-phase roadmap ending at India launch.
+
+Preserve maximum photorealism, maximum achievable FPS, native-resolution rendering, first-person immersion, 360-degree viewing, VR/WebXR, both approved UI themes, existing AI functionality and the permanent 48 GB D-drive-only storage policy.
+
+Use the accelerated execution strategy.
+
+Do not restart completed work, introduce unnecessary features, violate provider authorization boundaries or compromise any previous requirement.
+
+Complete all locally achievable Phase 8 development, document unavailable external provider access and publish every validated milestone to GitHub main.
+
+Do not begin Phase 9 without explicit founder authorization.

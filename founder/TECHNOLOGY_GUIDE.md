@@ -125,3 +125,5 @@ The eye anchor gives the modeled location of a passenger’s eyes. Field of view
 WebXR lets a headset supply the two views and decide when each frame is due. Each eye sees the same seat from a slightly different position. [Phase 7](PHASE_07_EXPLAINED.md)
 
 **Calibration** means taking a starting reading. If you put a phone down, turn it and come back to the page, PickMyView uses its new direction as the starting point. The first reading should leave the seat view still. A **reference space** serves a similar role for the headset. It describes where the wearer is relative to the start of the session. [Try the controls](PHASE_07_EXPLAINED.md#trying-the-controls)
+
+A provider adapter translates a provider's answers into the same information for every seat review. For example, it should tell us if an airline fare includes a seat fee. [Booking integrations](PHASE_08_EXPLAINED.md)

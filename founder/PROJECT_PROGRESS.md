@@ -127,3 +127,5 @@ The founder authorized Phase 6 from published Phase 5 main at `7184918`. The act
 29 December · The founder authorized [Phase 7](PHASE_07_EXPLAINED.md) after the six local Phase 6 decisions. The compatibility and storage review passed. The active roadmap ends at Phase 11, India launch. Phase 12 stays deferred.
 
 31 December · Phase 7 passed all seven local milestones on the eight fixtures across seven domains. The team verified all eight seated views, two phone and headset recovery paths, 16 simulated stereo seat trials and 90 passing regression checks. The [Phase 7 explanation](PHASE_07_EXPLAINED.md) separates these results from real headset, phone and venue checks. Phase 8 is awaiting approval. India launch in Phase 11 remains the endpoint. Global expansion in Phase 12 is deferred.
+
+31 December · [Phase 8](PHASE_08_EXPLAINED.md) is authorized. The provider review passed locally. Commercial access still requires permission. The roadmap ends with Phase 11 India launch. Phase 12 remains deferred.
