@@ -106,3 +106,5 @@ The [Phase 7 walkthrough](PHASE_07_EXPLAINED.md#trying-the-controls) explains ho
 The [Phase 8 founder report](PHASE_08_EXPLAINED.md#local-results-and-remaining-decisions) covers all eight journeys, ₹0 spend, the Cricket comparison and the permissions still needed before live bookings.
 
 The [demo handoff walkthrough](PHASE_08_EXPLAINED.md#what-happens-when-a-visitor-continues) explains what happens when the estimate expires, the network is interrupted or the provider cannot promise an exact seat.
+
+[Phase 9](PHASE_09_EXPLAINED.md) explains how to compare a learned recommendation with the original order.

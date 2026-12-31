@@ -1,6 +1,6 @@
 # Session handover
 
-**Latest · 31 December 2026.** [Phase 8 local acceptance](design/PHASE_08.md#local-acceptance-on-31-december-2026) passed 7/7 milestones. External grants remain open. Phase 9 awaits explicit founder authorization.
+**Latest · 31 December 2026.** [Phase 8 local acceptance](design/PHASE_08.md#local-acceptance-on-31-december-2026) passed 7/7 milestones. External grants remain open. [Phase 9 is authorized](design/PHASE_09.md).
 
 ## Checkpoint history
 
@@ -166,3 +166,5 @@ The founder authorized Phase 6 from published Phase 5 main at `7184918`. The act
 31 December 2026 · Phase 8 implementation followed the provider register on main at `3e35a6b`. [Shared booking decisions](design/PHASE_08.md#local-adapters-and-booking-decisions) distinguish two local desk adapters, scoped publication referrals and the isolated test callback. Use [OpenAPI](../apps/api/src/platform/openapi.json) for platform contracts. The single production candidate is `R-1IL6i810fK2DVub7Xuo`. No production credentials, partner transaction or deployment was used.
 
 31 December 2026 · Under the [founder closure instruction](prompts/2026-12-31-phase-8-closure.md), verified local and GitHub main at `4066e83`, build `R-1IL6i810fK2DVub7Xuo`, 305 inputs and 34 original evidence files. The [Phase 8 decision](design/PHASE_08.md#local-acceptance-on-31-december-2026) retains 95/95 regressions, 23/23 PostgreSQL tests, eight immersive journeys, both Cricket failures against the archive and the passing same-session comparison. The replacement storage audit counted 24.509 GB including historical caches. Controllable writes stayed on D. API and commercial integration expenditure was ₹0. All seven domains use simulated desks and local demo links only. Carry forward Phase 5 and 7 device and realism gates and Phase 8 partner approval. Resume from the main commit containing this record. Phase 9 requires separate authorization. Phase 11 ends with India launch. Phase 12 is deferred.
+
+31 December 2026 · The founder authorized Phase 9 from verified `97742e2`. The [baseline and acceptance checklist](design/PHASE_09.md) records the handover, ₹0 budget and inclusive storage preflight. The active roadmap ends with India launch in Phase 11. Phase 12 is deferred. Phase 10 needs approval.

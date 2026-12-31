@@ -122,3 +122,5 @@ Phase 6 started with a check of the previous build and measurements. To compare 
 31 December · We tested what happens when a price is still current but the seat information has expired. The visitor needs a new check before continuing. We also tested repeated requests and a simulator message arriving too early. Ask users to explain the difference between viewing, continuing and buying in their own words. [Booking lesson](PHASE_08_EXPLAINED.md)
 
 31 December 2026 · A fast response can still leave a visitor unsure whether a seat is theirs. In the [Phase 8 interview exercise](PHASE_08_EXPLAINED.md#what-still-needs-approval), ask them to explain the receipt after a reload. Listen for who they think took payment and who controls the seat. A signed test message proves that the simulator sent it. A sale needs separate evidence from an authorized provider.
+
+31 December · Before showing a [family recommendation](PHASE_09_EXPLAINED.md), ask who the budget covers. Misreading a group total as a per-person limit can double what the family expects to pay.

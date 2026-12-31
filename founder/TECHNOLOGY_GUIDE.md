@@ -139,3 +139,5 @@ An idempotency key lets a server recognize a retry. A signature lets the server 
 FPS counts how many frames the browser submits per second. The p95 and p99 numbers show the time that 95% and 99% of frame intervals stayed within. A larger number means longer waits. A high average can hide a pause that someone feels while turning.
 
 A saved recording lets us compare with an earlier day. A paired test runs both versions close together on the same machine. Cricket passed the paired test and missed its earlier timing twice. Keep both results when explaining [what changed](../docs/design/PHASE_08.md#native-comparisons). Only a physical trace can show what actually reached a display.
+
+A baseline is the result we already get. For [Phase 9](PHASE_09_EXPLAINED.md) we will compare the new order with the original one on the same eligible seats.

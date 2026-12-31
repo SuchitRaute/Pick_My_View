@@ -157,3 +157,7 @@ Keep synthetic catalogue references in a bounded, process-local desk for rapid e
 Retain the established native comparator with Phase 7 reports pinned by build, receipt, harness, fixture and file digest. Independent control measurements must match the original camera and workload. Keep original failures. Update the Jest glob and minimatch overrides to remove the dependency audit findings without changing the application renderer.
 
 The [31 December Phase 8 decision](../design/PHASE_08.md#access-and-cost-decision) retains the isolated simulator. None of the seven domains has a grant to leave the demo environment. Keep link permission, test access, live inventory and conversion confirmation independent so that granting one right cannot enable another.
+
+## 31 December 2026 · Keep recommendation eligibility deterministic
+
+Apply hard requirements before ranking and ground explanations in the current simulation. Evaluate a small local preference model against the existing order. A hosted model would add spending and data transfer without supplying any missing seat facts. [Selection protocol](../design/PHASE_09.md#baseline-and-selection-protocol)

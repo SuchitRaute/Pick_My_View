@@ -1,0 +1,1033 @@
+# PICKMYVIEW — PHASE 9 MASTER DEVELOPMENT PROMPT
+
+## AI/ML AND INTELLIGENT RECOMMENDATION SYSTEM — ZERO API COST
+
+The founder hereby authorizes Phase 9 development following the successful completion and publication of Phase 8's local implementation milestone.
+
+Repository: https://github.com/SuchitRaute/Pick_My_View
+
+Target branch: main
+
+Continue the existing project. Do not restart completed phases, replace validated architecture unnecessarily or discard existing functionality.
+
+## 1. Verify the Phase 8 Handover
+
+Latest published commit:
+
+`97742e232ffe351dc606fb2f9c85a12ab8a957ba`
+
+Accepted production build:
+
+`R-1IL6i810fK2DVub7Xuo`
+
+Latest verified achievements:
+
+- All seven Phase 8 local milestones passed.
+- All eight representative fixtures across seven approved domains passed.
+- 95/95 regression tests passed.
+- 23/23 PostgreSQL integration tests passed.
+- Both TypeScript checks, ESLint, formatting and production build passed.
+- Full npm audit reported zero findings.
+- All eight immersive browser journeys passed.
+- All 16 simulated stereo seat trials passed.
+- All 32 matched performance cases passed.
+- All 2,304 camera and drawing replay steps matched.
+- All 48 stationary rendering windows recorded zero unnecessary submissions.
+- Shared provider adapter architecture completed.
+- Availability, pricing, mapping and secure simulated booking handoffs validated.
+- Referral, signature validation, duplicate prevention and receipt recovery validated.
+- Local offer API median response time: 8 ms.
+- Local offer API p95 response time: 13 ms.
+- API expenditure: ₹0.
+- Commercial integration expenditure: ₹0.
+- Inclusive pre-publication storage: 24.509 GB.
+- Remaining capacity below 43 GB working target: 18.491 GB.
+- Remaining capacity below 48 GB absolute ceiling: 23.491 GB.
+- D-drive compliance verified.
+- Local and remote main synchronized.
+- Working tree clean.
+
+Current external booking access:
+
+- Simulated integrations: operational across all seven domains.
+- Authorized sandbox access: 0/7.
+- Authorized live access: 0/7.
+- External referral grants: zero.
+- Commercial exact-seat mapping: not independently verified.
+
+Before development:
+
+- Inspect actual Git status and commit identities.
+- Read AGENTS.md.
+- Read docs/PROJECT_CONTEXT.md.
+- Read docs/roadmap/DEVELOPMENT_ROADMAP.md.
+- Read existing AI_ARCHITECTURE.md and RECOMMENDATION_SYSTEM.md.
+- Read original Phase 9 requirements and Phase 5–8 acceptance records.
+- Audit the existing recommendation engine and AI-related functionality.
+- Verify the Phase 8 handover.
+- Measure current inclusive storage.
+- Establish one consolidated Phase 9 acceptance checklist.
+
+Reuse existing validated work and evidence wherever applicable.
+
+## 2. Permanent Updated Roadmap — 11 Active Phases
+
+Maintain the founder-approved roadmap:
+
+1. Research, Planning and System Architecture.
+2. Premium UI/UX and Frontend Development.
+3. Backend, Database and Authentication.
+4. Advanced Discovery, Search and Filtering.
+5. Advanced 3D Venue and Vehicle Modelling.
+6. Realistic First-Person Seat Experience.
+7. Immersive 360°, 4D-Style Experience and Virtual Reality.
+8. Authorized Booking Integrations.
+9. AI/ML and Intelligent Recommendation System.
+10. Cybersecurity, Performance and Quality Assurance.
+11. Production Deployment and India Launch.
+
+Phase 11 is the final active phase.
+
+Phase 12 — Global Expansion and Enterprise Scaling — remains officially deferred.
+
+Do not introduce international expansion, enterprise commercialization or additional domains without explicit founder approval.
+
+Preserve this decision in AGENTS.md, PROJECT_CONTEXT.md, DEVELOPMENT_ROADMAP.md and founder progress records.
+
+## 3. Phase 9 Primary Objective
+
+Develop a genuinely intelligent AI/ML recommendation engine that helps users select the best seats based on their individual preferences, constraints and available information.
+
+The system should understand requests such as:
+
+- Find me a cricket seat under ₹3,000 with excellent pitch visibility.
+- Recommend a cinema seat that has a comfortable viewing angle.
+- Find adjacent seats for my family.
+- Recommend a comfortable railway berth near a window.
+- Find the best window seat on this flight.
+- Show me a cruise cabin with a good ocean view.
+
+The AI must understand user intent, retrieve relevant facts, identify eligible positions, rank alternatives and explain its recommendations.
+
+Do not implement a generic chatbot that produces unsupported seat recommendations.
+
+## 4. Mandatory ₹0 AI and API Cost Policy
+
+Preserve the founder's zero-cost development requirement.
+
+Current API budget: ₹0.
+
+Current AI model and inference-service expenditure budget: ₹0.
+
+Mandatory rules:
+
+- Do not purchase OpenAI, Claude, Gemini or other commercial API credits.
+- Do not activate paid AI APIs.
+- Do not purchase paid model subscriptions.
+- Do not activate billable inference endpoints.
+- Do not activate pay-as-you-go services.
+- Do not activate trials that automatically become paid subscriptions.
+- Do not enter payment-card information.
+- Do not purchase datasets or pretrained models.
+- Do not purchase GPU hardware.
+- Do not activate billable cloud training or inference.
+- Do not purchase commercial provider API access.
+
+Prefer:
+
+- Free and open-source machine-learning libraries.
+- Lightweight locally trained models.
+- Appropriately licensed public datasets.
+- Synthetic development datasets with clear provenance.
+- Local model inference.
+- Free, appropriately licensed pretrained models only when necessary and justified.
+
+Verify that software, model weights and datasets permit the intended use.
+
+Free access does not automatically mean commercial-use permission.
+
+Do not rely on the founder's ChatGPT subscription as authorization for application API usage.
+
+Any future expenditure requires explicit founder approval.
+
+Preserve the Phase 8 ₹0 booking API policy.
+
+## 5. Permanent Seven-Domain Scope Freeze
+
+Maintain exactly:
+
+1. Cricket.
+2. Movies.
+3. Entertainment.
+4. Railways.
+5. Buses.
+6. Airlines.
+7. Cruises & Yachts.
+
+Cruises and Yachts may remain separate validation fixtures within one approved domain.
+
+Do not add Football/FIFA, Basketball, Baseball, Badminton, Motorsport or additional domains.
+
+Maintain Cricket as the visible category label while preserving backward-compatible routes and saved selections.
+
+Preserve Wankhede Stadium, Eden Gardens and Narendra Modi Stadium.
+
+Build a unified AI/ML recommendation system supporting all seven approved domains.
+
+## 6. AI/ML System Architecture
+
+Audit the existing recommendation architecture before implementing changes.
+
+Build a shared intelligence pipeline containing:
+
+1. User query understanding.
+2. Intent classification.
+3. Preference and constraint extraction.
+4. Relevant catalogue and seat-data retrieval.
+5. Candidate eligibility filtering.
+6. Feature engineering.
+7. ML-based ranking where justified.
+8. Recommendation explanation.
+9. Fact and constraint validation.
+10. Feedback and evaluation.
+
+Maintain a modular architecture that allows the NLP, ranking and personalization components to evolve independently.
+
+Prefer lightweight and efficient solutions.
+
+Do not introduce unnecessary microservices, massive model dependencies or complex infrastructure.
+
+Integrate with the existing application architecture.
+
+## 7. Genuine Machine-Learning Recommendation Engine
+
+Develop a meaningful ML recommendation component rather than merely renaming existing rule-based logic as AI.
+
+Evaluate suitable approaches, including:
+
+- Content-based recommendation.
+- Supervised ranking or classification.
+- Learning-to-rank methods where supported by data.
+- Hybrid rule-based and ML ranking.
+- Preference-based personalization.
+- Constraint-aware recommendation.
+
+Begin with the existing deterministic recommender as the measurable baseline.
+
+Select the simplest model that demonstrably improves relevant recommendation quality.
+
+Evaluate lightweight models such as logistic regression, tree-based approaches or other appropriate ranking algorithms.
+
+Use scikit-learn or another justified free, open-source library where beneficial.
+
+Do not assume deep learning or a large language model is automatically superior.
+
+Do not deploy an inferior trained model merely to claim ML functionality.
+
+Retain deterministic filtering and fallback behavior for reliability.
+
+Clearly distinguish rule-based decisions, learned rankings and model-generated interpretations.
+
+## 8. Natural-Language AI Assistant
+
+Improve the existing assistant so users can describe seating preferences naturally.
+
+Support:
+
+- English queries.
+- Hindi queries.
+- Common Hinglish expressions where practical.
+- Budget extraction.
+- Group size.
+- Seating-category preferences.
+- Window, aisle and section preferences.
+- Viewing-angle preferences.
+- Comfort requirements.
+- Accessibility requirements.
+- Multiple simultaneous constraints.
+- Follow-up clarification.
+- Preference changes during a session.
+
+Use lightweight NLP, structured intent extraction and appropriate local inference methods.
+
+Evaluate whether a licensed compact local language model is genuinely necessary.
+
+Do not download large LLMs merely to advertise generative AI.
+
+If a local model is used:
+
+- Validate license and provenance.
+- Verify model size and projected storage.
+- Verify CPU, GPU and memory requirements.
+- Prevent interference with the rendering system.
+- Use structured outputs.
+- Validate extracted preferences server-side.
+- Provide a reliable non-model fallback.
+
+Never generate fictional availability, prices, seat identifiers or venue measurements.
+
+## 9. Domain-Specific Recommendation Intelligence
+
+### Cricket
+
+Consider:
+
+- Pitch and boundary visibility.
+- Viewing angle and distance.
+- Obstructions.
+- Section.
+- Budget.
+- Group seating.
+- Shade information where independently supported.
+
+### Movies
+
+Consider:
+
+- Screen coverage.
+- Horizontal and vertical viewing angles.
+- Screen distance.
+- Auditorium elevation.
+- Comfort and seat category.
+- Budget and adjacent-seat preferences.
+
+### Entertainment
+
+Consider:
+
+- Stage distance and viewing angle.
+- Stage coverage.
+- Railings, speakers and modeled obstructions.
+- Reserved seats, standing zones and passes.
+- Budget and group preferences.
+
+### Railways
+
+Consider:
+
+- Coach class.
+- Berth preference.
+- Window proximity.
+- Accessibility and comfort preferences.
+- Family or group requirements.
+
+Do not guarantee specific berth allocation.
+
+### Buses
+
+Consider:
+
+- Window or aisle preference.
+- Seater or sleeper configuration.
+- Front, middle and rear position preferences.
+- Available comfort information.
+- Budget and adjacent-seat preferences.
+
+### Airlines
+
+Consider:
+
+- Cabin class.
+- Window, middle and aisle seats.
+- Available legroom information.
+- Cabin surroundings.
+- Group seating.
+- Budget.
+- Accessibility preferences.
+
+Do not guarantee exact aircraft configuration or seat assignment.
+
+### Cruises & Yachts
+
+Consider:
+
+- Cabin category.
+- Deck position.
+- Window and balcony visibility.
+- Ocean-view preferences.
+- Group size.
+- Charter and package preferences.
+- Available comfort information and budget.
+
+Use only verified or clearly identified modeled features.
+
+Do not invent physical measurements or comfort guarantees.
+
+## 10. Feature Engineering and Visibility Intelligence
+
+Reuse existing seat geometry, visibility and comparison functionality.
+
+Develop a consistent feature representation containing applicable values for:
+
+- Target distance.
+- Horizontal viewing angle.
+- Vertical viewing angle.
+- Field-of-view coverage.
+- Modeled obstruction percentage.
+- Seat orientation.
+- Screen and stage coverage.
+- Seat category.
+- Window proximity.
+- Price.
+- Availability state.
+- Group adjacency.
+- Applicable accessibility attributes.
+- Available comfort information.
+
+Distinguish:
+
+- Independently measured data.
+- Geometry-derived estimates.
+- Provider-authorized information.
+- Simulated data.
+- Missing or unknown values.
+
+Do not treat unknown information as a favorable feature.
+
+Normalize features appropriately across domains.
+
+Maintain reproducible feature-extraction and scoring logic.
+
+## 11. Hard Constraints and Intelligent Ranking
+
+Hard constraints must take priority over ML predictions.
+
+Examples:
+
+- Maximum budget.
+- Requested group size.
+- Required accessibility attributes.
+- Required seat class.
+- Genuine availability when live data exists.
+
+Do not recommend a seat that violates a user's mandatory requirements merely because its predicted ranking is high.
+
+Use soft preferences for ranking eligible candidates.
+
+Handle conflicting constraints transparently.
+
+If no candidate meets the requirements:
+
+- Explain the conflict.
+- Offer suitable alternatives.
+- Identify which constraint would need to change.
+- Never silently relax mandatory constraints.
+
+Preserve deterministic tie-breaking and reproducible recommendations.
+
+## 12. Personalization and Learning
+
+Implement privacy-conscious personalization using existing user preferences and appropriate interaction data.
+
+Support:
+
+- Guest-session preferences.
+- Authenticated-user preferences.
+- Saved seat attributes.
+- Previous comparison choices.
+- Explicit preference feedback.
+- Personalized ranking.
+
+Provide a reliable cold-start experience for new users.
+
+Do not require personal history to use PickMyView.
+
+Allow users to review, reset or clear relevant personalization settings.
+
+Do not infer sensitive personal characteristics unnecessarily.
+
+Do not fabricate real-user interaction history.
+
+Prepare the architecture for future retraining using genuine consented feedback.
+
+Do not continuously retrain production models from unvalidated user inputs.
+
+## 13. Datasets and Model Training
+
+Build a reproducible training and evaluation pipeline.
+
+Requirements:
+
+- Document dataset sources, licenses and provenance.
+- Use existing validated catalogue and geometry features.
+- Use appropriate public datasets only when their relevance and license are verified.
+- Generate synthetic preference scenarios where real training data is unavailable.
+- Clearly label synthetic data.
+- Clean and preprocess data.
+- Handle missing values.
+- Prevent data leakage.
+- Separate training, validation and test data.
+- Use reproducible random seeds.
+- Record feature versions and training configuration.
+- Validate trained artifacts before integration.
+
+Where appropriate, separate fixtures, venues or user preference groups between training and evaluation to assess generalization.
+
+Avoid evaluating a model solely on the same synthetic rules used to generate its training labels.
+
+Do not claim real-world recommendation accuracy based exclusively on synthetic datasets.
+
+Preserve existing storage and API cost limits.
+
+## 14. Explainable Recommendations
+
+Every important recommendation must include understandable reasons based on actual available features.
+
+Examples:
+
+- Better screen coverage.
+- Lower modeled obstruction.
+- Within your budget.
+- Adjacent seats available in the simulated layout.
+- Closer to the desired window.
+- Matches your requested seating category.
+
+Display relevant trade-offs.
+
+Use actual validated features to generate explanations.
+
+Do not let a language model invent reasons, measurements or availability.
+
+Provide recommendations that users can inspect, compare and understand.
+
+Clearly label simulated inventory and modeled visibility.
+
+## 15. AI/ML Evaluation and Acceptance
+
+Establish measurable evaluation criteria before final model selection.
+
+Evaluate where appropriate:
+
+- Precision@K.
+- Recall@K.
+- NDCG@K.
+- Ranking quality.
+- Recommendation coverage.
+- Hard-constraint compliance.
+- Intent-extraction accuracy.
+- Budget extraction accuracy.
+- Missing-data handling.
+- Explanation factuality.
+- Response latency.
+- Cold-start performance.
+- Results across all seven domains.
+
+Compare trained models against the deterministic baseline.
+
+Use held-out test scenarios.
+
+Require no known mandatory-constraint violations in the accepted test suite.
+
+Test adversarial, ambiguous, contradictory and out-of-domain requests.
+
+Maintain baseline fallback when model confidence or data quality is insufficient.
+
+Document actual results, limitations and evaluation methodology.
+
+Do not invent accuracy percentages.
+
+Do not claim that offline simulated metrics establish real-world customer satisfaction.
+
+## 16. AI Security and Reliability
+
+Protect the AI assistant and recommendation system against:
+
+- Prompt injection.
+- Malicious user inputs.
+- Invalid model responses.
+- Hallucinated seat information.
+- Unauthorized data retrieval.
+- Sensitive-information exposure.
+- Excessive requests.
+- Resource exhaustion.
+- Invalid preference combinations.
+- Model tampering.
+
+Validate model output server-side.
+
+Treat retrieved catalogue descriptions and provider information as data rather than executable instructions.
+
+Never allow the AI assistant to autonomously reserve seats, make payments, purchase tickets or change external reservations.
+
+Maintain appropriate rate limits, request timeouts and deterministic fallback responses.
+
+Do not expose private prompts, API keys or credentials.
+
+## 17. AI Performance and Rendering Isolation
+
+AI functionality must not interfere with the existing 3D or VR rendering.
+
+- Run model inference outside the rendering thread.
+- Use efficient asynchronous processing.
+- Keep AI-related packages out of the critical discovery bundle where possible.
+- Avoid unnecessary model loading.
+- Cache appropriate recommendation results safely.
+- Limit concurrent inference tasks.
+- Prevent excessive CPU and GPU contention.
+- Avoid unnecessary memory allocations.
+- Do not reload canvases when recommendations refresh.
+- Do not recreate geometry buffers.
+- Preserve existing comparison and immersive state.
+
+Measure AI inference latency separately from provider API latency and rendering performance.
+
+Test rendering while realistic recommendation requests are being processed.
+
+Measure memory usage and resource consumption.
+
+Do not sacrifice photorealism or FPS to support a heavy AI model.
+
+If a model cannot run within the project's performance and storage requirements, choose a more efficient model or preserve the validated fallback.
+
+## 18. Maximum Photorealistic and Immersive Quality
+
+Preserve all previous visual achievements:
+
+- Photorealistic interactive 3D geometry.
+- High-quality materials and textures.
+- Realistic lighting, shadows and reflections.
+- Accurate first-person eye positions.
+- Cinematic collision-safe transitions.
+- Matched-lens seat comparisons.
+- Full interactive 360-degree viewing.
+- Mobile orientation controls.
+- WebXR and VR functionality.
+- Digital 4D-style ambience.
+- Reduced-motion alternatives.
+- Native-resolution rendering.
+
+Cricket-level immersive quality remains the minimum standard across all seven domains.
+
+Never replace genuine 3D environments with generic illustrations or static images.
+
+Do not unnecessarily reopen completed renderer development.
+
+## 19. Maximum FPS — Permanent Non-Negotiable Requirement
+
+Preserve the accepted Phase 8 performance baseline.
+
+Latest matched native-resolution, two-seat fullscreen results on the tested 144 Hz configuration:
+
+| Fixture | FPS | p95 | p99 |
+|---|---:|---:|---:|
+| Cricket | 130.93 | 13.9 ms | 14.1 ms |
+| Movies | 144.00 | 7.2 ms | 7.4 ms |
+| Entertainment | 143.33 | 7.1 ms | 7.4 ms |
+| Railways | 142.98 | 7.1 ms | 7.4 ms |
+| Buses | 143.33 | 7.1 ms | 7.5 ms |
+| Airlines | 144.00 | 7.2 ms | 7.5 ms |
+| Cruises | 144.00 | 7.2 ms | 7.7 ms |
+| Yachts | 142.66 | 7.1 ms | 7.4 ms |
+
+Cricket's Phase 8 paired comparison passed against the same-session Phase 7 control.
+
+Preserve the earlier archived Phase 7 result of 141.33 FPS and 7.3 ms p95, the failed comparisons and unexplained historical pacing difference.
+
+Do not normalize away or conceal meaningful performance regressions.
+
+Mandatory rules:
+
+- Maximum achievable sustainable FPS.
+- Target 240 FPS or higher on capable desktop hardware.
+- Never introduce an artificial 60 FPS cap.
+- Preserve native-resolution rendering.
+- Never silently reduce geometry, textures, materials, lighting or resolution.
+- Preserve previous shader, geometry and framebuffer optimizations.
+- Preserve efficient canvas retention.
+- Preserve zero unnecessary idle submissions outside XR.
+- Follow native headset runtime refresh rates and XR frame scheduling.
+- Preserve existing performance and JavaScript bundle budgets.
+- Measure FPS, p95, p99, frame consistency and memory usage.
+- Investigate confirmed performance regressions.
+
+Preserve all founder-approved benchmark methodologies, including historical Phase 4 timing references, QI321ch geometry references, exact Bus replay comparisons and matched-heading Cricket comparisons.
+
+Do not weaken performance thresholds.
+
+Restore original Windows display settings after benchmarking.
+
+Never claim physical 240 Hz qualification based solely on software frame submissions.
+
+## 20. D-Drive-Only Storage — Highest Permanent Priority
+
+Absolute inclusive project storage maximum: 48 GB.
+
+Normal operating target: 43 GB.
+
+Mandatory reserve: 5 GB.
+
+Last verified inclusive storage: 24.509 GB.
+
+All project-related data must remain on D:, including:
+
+- Source code.
+- Dependencies.
+- Git history.
+- AI/ML datasets.
+- Python environments.
+- Model weights.
+- Tokenizers.
+- Training checkpoints.
+- Model caches.
+- Package caches.
+- 3D assets.
+- Databases.
+- Browser binaries and profiles.
+- Production builds.
+- Logs.
+- Screenshots.
+- Temporary files.
+- Training outputs.
+- Verification artifacts and backups.
+
+Before downloading or training any model:
+
+- Measure current inclusive storage.
+- Calculate projected peak usage.
+- Include extracted files, temporary copies and training checkpoints.
+- Verify the 5 GB reserve remains protected.
+- Configure all project-related model, Python and package caches on D:.
+
+Avoid unnecessary heavyweight models, duplicate environments and repeated checkpoints.
+
+Use lightweight models and validated compression or quantization only when evaluation demonstrates acceptable recommendation quality.
+
+Never sacrifice photorealism, FPS, functionality or project scope.
+
+Never exceed 48 GB.
+
+Never intentionally write project-related files to C:.
+
+Report unavoidable C-drive writes and obtain founder approval.
+
+Include historical project-related caches in storage accounting.
+
+Remove only confirmed disposable project-generated artifacts.
+
+Never delete unrelated user files.
+
+If actual D-drive access is unavailable, report that limitation rather than claiming compliance.
+
+## 21. Preserve Both Approved Themes
+
+Maintain Electric Ocean:
+
+- Ocean Blue and Tangerine.
+- Light discovery, search and booking experience.
+
+Maintain Cinematic Dark:
+
+- Immersive first-person viewing.
+- Seat comparisons.
+- 360-degree and VR interfaces.
+
+Enhance the existing AI assistant and recommendation presentation while preserving both themes.
+
+Provide readable recommendation explanations, confidence indicators where meaningful, comparison actions and clear data-provenance labels.
+
+Preserve responsiveness, mobile and landscape support, keyboard navigation, accessibility and reduced motion.
+
+Do not unnecessarily redesign validated interfaces.
+
+## 22. Preserve Existing Provider Integrations
+
+Maintain the founder-approved Phase 8 provider targets:
+
+- Cricket: BookMyShow, District and authorized franchise partners.
+- Movies: BookMyShow, PVR INOX and District.
+- Entertainment: District, BookMyShow and Eventbrite.
+- Railways: IRCTC and IRCTC-authorized partners.
+- Buses: redBus and SeatSeller.
+- Airlines: Skyscanner, MakeMyTrip, IndiGo and Air India.
+- Cruises & Yachts: Cordelia Cruises, Mumbai Sailing Club and authorized Indian operators.
+
+These remain targets, not confirmed commercial partnerships.
+
+Preserve:
+
+- ₹0 API budget.
+- Provider authorization register.
+- Simulated provider adapters.
+- Price and stock expiry.
+- Seat mapping limitations.
+- Secure redirects.
+- Referral infrastructure.
+- Signature validation.
+- Duplicate prevention.
+- Receipt recovery.
+
+Do not claim live inventory, verified exact-seat mapping or commercial integration authorization when unavailable.
+
+## 23. Preserve the Aggregator Business Model
+
+PickMyView remains a seat discovery, visualization, recommendation and comparison aggregator.
+
+- Existing authorized providers handle reservations and inventory.
+- Providers handle payments, ticket issuance, refunds and cancellations.
+- PickMyView helps users make informed seating decisions.
+- No unauthorized direct ticket selling.
+- No first-party payment-processing system.
+- No false claims of confirmed bookings or commissions.
+
+Maintain India-first development.
+
+Preserve the approximately 60-second discovery, seat preview, comparison and recommendation journey where applicable.
+
+Phase 12 remains deferred.
+
+## 24. Preserve Existing Technology Stack
+
+Maintain the validated architecture:
+
+- Next.js App Router.
+- React.
+- Strict TypeScript.
+- PostgreSQL.
+- Existing backend APIs.
+- Three.js.
+- Existing WebGL and WebGPU-oriented rendering architecture.
+- WebXR.
+- Playwright.
+- Accessibility checks.
+- Automated regression and integration tests.
+- Validated package lockfile.
+
+Add a lightweight Python/ML component only where technically justified.
+
+Prefer a minimal training and inference architecture that integrates cleanly with the existing backend.
+
+Do not install TensorFlow, PyTorch, vector databases or large LLM runtimes without demonstrating a concrete requirement and checking storage and runtime impact.
+
+Avoid unnecessary dependencies and architectural complexity.
+
+## 25. Outstanding External Qualification
+
+Preserve all external requirements.
+
+Phase 5:
+
+- Official fixture acceptance remains 0/8.
+- Independent realism approval.
+- Rights-cleared physical venue measurements.
+- Sustained physical 240 Hz presentation traces.
+
+Phase 7:
+
+- Physical headset testing.
+- Actual mobile sensor qualification.
+- Native XR presentation and reprojection validation.
+
+Phase 8:
+
+- Written provider authorization.
+- Live inventory access.
+- Commercial agreements.
+- Verified exact-seat mapping.
+- Genuine confirmation and affiliate support.
+
+Phase 9 may retain external dependencies relating to:
+
+- Real consented user-feedback data.
+- Independent recommendation quality validation.
+- Real-world performance and recommendation evaluation.
+
+Complete all locally achievable requirements without repeatedly requesting unavailable external evidence.
+
+Never fabricate qualification results.
+
+## 26. Proposed Phase 9 Milestones
+
+### 9.1 — AI/ML Architecture and Baseline Audit
+
+- Verify Phase 8 handover.
+- Audit current recommendations.
+- Establish evaluation metrics.
+- Define zero-cost and storage controls.
+- Establish the deterministic baseline.
+
+### 9.2 — Dataset and Feature Engineering
+
+- Prepare reproducible datasets.
+- Extract relevant seat features across all seven domains.
+- Handle missing data and provenance.
+- Establish leakage-resistant evaluation splits.
+
+### 9.3 — Machine-Learning Recommendation Engine
+
+- Train suitable lightweight models.
+- Compare models against the baseline.
+- Implement constraint-aware ranking.
+- Preserve reliable fallback behavior.
+
+### 9.4 — Natural-Language Assistant
+
+- Improve intent and preference extraction.
+- Support English, Hindi and practical Hinglish.
+- Integrate structured recommendation requests.
+- Validate output accuracy.
+
+### 9.5 — Personalization and Explainability
+
+- Implement preference-based personalization.
+- Integrate consented feedback infrastructure.
+- Generate factual explanations.
+- Improve comparison and recommendation presentation.
+
+### 9.6 — Seven-Domain AI Integration
+
+- Validate all eight representative fixtures.
+- Integrate AI with existing booking adapters.
+- Preserve availability and price provenance.
+- Validate user journeys and rendering isolation.
+
+### 9.7 — Model Evaluation, Performance and Security
+
+- Evaluate recommendation quality.
+- Test hard constraints and adversarial inputs.
+- Validate inference latency and memory.
+- Verify rendering FPS and visual fidelity.
+- Confirm ₹0 expenditure.
+
+### 9.8 — Final Validation and Publication
+
+- Complete consolidated regression and integration checks.
+- Verify inclusive storage.
+- Document model architecture and evaluation evidence.
+- Publish the validated Phase 9 milestone.
+
+These milestones are proposed execution groupings, not additional major project phases.
+
+Use the original Phase 9 requirements as the authoritative acceptance source.
+
+Reuse existing implementation instead of duplicating completed features.
+
+## 27. Accelerated Execution Strategy
+
+Maintain the faster execution methodology established in previous phases.
+
+- Establish one consolidated acceptance checklist.
+- Reuse existing validated functionality.
+- Implement one shared recommendation pipeline.
+- Avoid developing separate AI systems for each domain.
+- Evaluate lightweight models before complex models.
+- Use focused tests during implementation.
+- Consolidate expensive validation at meaningful milestones.
+- Reuse applicable verified evidence.
+- Avoid repeating successful unchanged benchmarks.
+- Avoid unnecessary dependency installations.
+- Avoid repeated training runs without a clear experimental purpose.
+- Run independent work concurrently where safe.
+- Do not run competing AI or training workloads during isolated rendering benchmarks.
+- Separately test realistic concurrent AI and rendering workloads.
+- Keep progress reports concise.
+- Time-box unproductive investigations.
+- Make reasonable implementation decisions autonomously.
+
+Never compromise recommendation quality, security, photorealism, FPS, storage or validation for faster development.
+
+## 28. Final Phase 9 Acceptance Gates
+
+Before declaring local Phase 9 completion, verify:
+
+- Genuine ML implementation and evaluation.
+- Reproducible training pipeline.
+- Documented datasets and licenses.
+- Held-out evaluation results.
+- Baseline comparison.
+- All seven domains and eight representative fixtures.
+- Natural-language intent extraction.
+- Hard-constraint compliance.
+- Personalized ranking.
+- Factual explanations.
+- Cold-start fallback.
+- Missing-data handling.
+- AI security and prompt-injection resistance.
+- AI inference latency.
+- Concurrent AI and rendering performance.
+- Existing provider functionality.
+- Native-resolution visual quality.
+- Existing 360-degree and VR functionality.
+- All performance gates.
+- Complete regression suite.
+- TypeScript, ESLint and formatting.
+- Production build.
+- Applicable database integration and security checks.
+- ₹0 API and AI-service expenditure.
+- Inclusive D-drive storage compliance.
+- Complete technical and founder documentation.
+
+Do not fabricate model accuracy or acceptance results.
+
+## 29. Permanent GitHub Publication Policy
+
+Repository: https://github.com/SuchitRaute/Pick_My_View
+
+Branch: main
+
+- Commit and push every validated milestone.
+- Preserve Git history.
+- Preserve necessary recovery branches.
+- Review staged content for secrets and unintended files.
+- Never force-push.
+- Never discard uncommitted founder work.
+- Verify local and remote commit hashes after publication.
+- Confirm final working-tree status.
+- Respect mandatory environment approval controls.
+- Preserve validated work locally if publication is blocked.
+
+Do not commit sensitive training data, private user information or unnecessary large model artifacts.
+
+Publish reproducible model configuration, licenses, feature definitions and training instructions as appropriate.
+
+## 30. Final Phase 9 Founder Report
+
+At completion, provide:
+
+- Acceptance-based Phase 9 completion percentage.
+- Completed milestones.
+- AI/ML architecture.
+- Model selection justification.
+- Dataset provenance and size.
+- Feature engineering details.
+- Training and evaluation results.
+- Baseline versus trained model comparison.
+- Hard-constraint compliance.
+- English, Hindi and Hinglish assistant results.
+- Results across all eight fixtures.
+- Recommendation explainability.
+- Inference latency and resource usage.
+- Total AI and API expenditure, confirming ₹0.
+- FPS, p95 and p99 comparisons against Phase 8.
+- Photorealistic and immersive quality status.
+- Final regression and integration test counts.
+- Final inclusive storage usage.
+- D-drive compliance.
+- Production build identity.
+- Published GitHub commit.
+- Local and remote synchronization.
+- Outstanding external qualification.
+- Phase 10 readiness.
+
+Do not claim unsupported real-world recommendation accuracy or user adoption.
+
+## FINAL EXECUTION DIRECTIVE
+
+Begin Phase 9 immediately from the verified Phase 8 handover.
+
+Build a genuine, efficient, explainable and intelligent AI/ML recommendation system across all seven approved domains.
+
+Use a strict ₹0 API and AI-service budget.
+
+Prioritize lightweight local inference, measurable model evaluation, recommendation accuracy and hard-constraint reliability.
+
+Preserve maximum photorealism, maximum achievable FPS, native-resolution rendering, all existing first-person, 360-degree and VR functionality, both approved themes and the permanent 48 GB D-drive-only storage policy.
+
+Maintain the updated 11-phase roadmap ending with production deployment and India launch.
+
+Phase 12 global expansion remains deferred.
+
+Complete all locally achievable Phase 9 requirements efficiently without compromising any previous requirement.
+
+Commit and push every validated milestone to GitHub main.
+
+Do not begin Phase 10 without explicit founder authorization.

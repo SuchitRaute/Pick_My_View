@@ -65,3 +65,5 @@ The [Phase 3 backend ledger](../design/PHASE_03.md) owns the database, identity,
 31 December 2026 · The [Phase 8 master instruction](../prompts/2026-12-31-phase-8-master.txt) authorizes booking integrations. The [checklist](../design/PHASE_08.md) separates local simulation from partner acceptance. Phase 11 ends with India launch. Phase 12 remains deferred.
 
 31 December 2026 · [Phase 8 passed 7/7 local milestones](../design/PHASE_08.md#local-acceptance-on-31-december-2026). The partner gate in row 8 remains open for all seven domains. Phase 9 requires explicit founder authorization. The eleven active phases end with production deployment and India launch. Phase 12 remains deferred.
+
+31 December 2026 · The [Phase 9 instruction](../prompts/2026-12-31-phase-9-master.txt) authorizes [local recommendations](../design/PHASE_09.md) with a ₹0 budget. Phase 10 requires separate approval. Phase 11 ends with India launch and Phase 12 remains deferred.
