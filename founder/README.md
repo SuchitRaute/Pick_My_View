@@ -110,3 +110,5 @@ The [demo handoff walkthrough](PHASE_08_EXPLAINED.md#what-happens-when-a-visitor
 [Phase 9](PHASE_09_EXPLAINED.md) explains how to compare a learned recommendation with the original order.
 
 [Try the assistant](PHASE_09_EXPLAINED.md#what-changed) with a group budget in English, Hindi or Hinglish. Review how each option meets your requirements.
+
+[Phase 9 validation](PHASE_09_EXPLAINED.md#local-validation) explains the ranking results, response times, performance comparisons and what still needs real-world testing.

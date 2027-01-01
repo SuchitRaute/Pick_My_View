@@ -1,0 +1,17 @@
+{
+  "build": "K13VTw_w-PmiIpoT3EMgJ",
+  "comparator": "f32c1083f1c7c2d525be57b2ef7d9e67fb4f0163eeaee89e83f335534d87b3da",
+  "source": {
+    "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/buses/report.json",
+    "sha256": "52550138e8a0a473190eebe7ba07a9cfd4434e3dbaf24766bbe642c954dbd491"
+  },
+  "reference": "a1501fea5ba8a6942c482d42f74ec74db3952c9f30e3f79c4f3ef055abcb95cf",
+  "rejected": [
+    "reference-digest",
+    "dpr",
+    "stationary",
+    "camera",
+    "interruption",
+    "p99"
+  ]
+}

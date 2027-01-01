@@ -1,0 +1,180 @@
+{
+  "commit": "810d595b345835e215444b31853b6b624c938b8c",
+  "build": "K13VTw_w-PmiIpoT3EMgJ",
+  "originalInputCount": 321,
+  "originalManifestSHA256": "16e73acdfbf39b80298c8d9e318934d6424ebcce833955cedf0c55641178c1d3",
+  "lockSHA256": "2618e1b349197cde88001cd6d1ea3c4e0f16dbacf101f66463cdeec8beff68d9",
+  "finalInputCount": 324,
+  "afterBuildEvaluationChange": [
+    "scripts/train-ranking.ts"
+  ],
+  "afterBuildTestAdditions": [
+    "tests/api/recommendations.ts",
+    "tests/recommendation-performance.mjs",
+    "tests/recommendations.test.ts"
+  ],
+  "previousBuild": "Jj8EPWemzVWjl7GCLFJ9r",
+  "originalFailure": "Overlapping Cricket endpoint. HTTP 400 and no recommendation in the first focused journey.",
+  "browser": "160.0.8195.19",
+  "samePhase8ImmersiveRecords": [
+    "cricket",
+    "movies",
+    "airlines",
+    "cruises",
+    "yachts",
+    "buses",
+    "railways",
+    "entertainment"
+  ],
+  "simulatedStereoPositions": 16,
+  "samePhase8RecoveryRecords": [
+    "movies",
+    "cricket"
+  ],
+  "cachedPreferenceApplyNextFrame": {
+    "cricket": {
+      "samples": 20,
+      "medianMs": 16.5,
+      "p95Ms": 17.099999997764826,
+      "heapDeltaBytes": 0
+    },
+    "movies": {
+      "samples": 20,
+      "medianMs": 16.600000001490116,
+      "p95Ms": 18.199999999254942,
+      "heapDeltaBytes": 0
+    },
+    "airlines": {
+      "samples": 20,
+      "medianMs": 16.699999999254942,
+      "p95Ms": 23,
+      "heapDeltaBytes": 0
+    },
+    "cruises": {
+      "samples": 20,
+      "medianMs": 16.5,
+      "p95Ms": 19.300000000745058,
+      "heapDeltaBytes": 0
+    },
+    "yachts": {
+      "samples": 20,
+      "medianMs": 16.600000001490116,
+      "p95Ms": 24.900000002235174,
+      "heapDeltaBytes": 0
+    },
+    "buses": {
+      "samples": 20,
+      "medianMs": 16.400000002235174,
+      "p95Ms": 17.800000000745058,
+      "heapDeltaBytes": 0
+    },
+    "railways": {
+      "samples": 20,
+      "medianMs": 16.600000001490116,
+      "p95Ms": 17.399999998509884,
+      "heapDeltaBytes": 0
+    },
+    "entertainment": {
+      "samples": 20,
+      "medianMs": 16.699999999254942,
+      "p95Ms": 17.099999997764826,
+      "heapDeltaBytes": 0
+    }
+  },
+  "regressions": 103,
+  "controllerTests": 1,
+  "databaseTests": 23,
+  "languageExamples": {
+    "English": 8,
+    "Hindi": 8,
+    "Hinglish": 8
+  },
+  "amountChecks": 11,
+  "constraintScenarios": 56,
+  "verifiedGroups": 90,
+  "knownConstraintViolations": 0,
+  "unsupportedTestedReasons": 0,
+  "costINR": {
+    "api": 0,
+    "model": 0,
+    "commercial": 0
+  },
+  "evidence": [
+    {
+      "path": "logs/phase9-preflight.json",
+      "sha256": "e64aa0f47ee67b661914f81cc99319eaff42c183b79a22d592240be08c06d595"
+    },
+    {
+      "path": "logs/phase9-build.log",
+      "sha256": "34eac3f6264d70257bdc122fe387bc5f052cc84a0eef915d40703a6c46fb9780"
+    },
+    {
+      "path": "logs/phase9-first-build.log",
+      "sha256": "b93e0e62f4fae5fbc6147ce59bff31bb5f4184ca88688ef2aede6bd1d0363180"
+    },
+    {
+      "path": "logs/phase9-focused-browser.log",
+      "sha256": "c1cebedb216398aca9134c6011cf26e9d0e80badeb2799fc368274eadc3e6fae"
+    },
+    {
+      "path": "logs/phase9-db.log",
+      "sha256": "210b8b922d68eec1f5c2f311765513c8a75ab7b2e0f9c21200726feb3b7f266a"
+    },
+    {
+      "path": "logs/phase9-session.log",
+      "sha256": "87e0b28ec62befb469840f3f46942087e92ed6cf928535213fb00a7b7d8ff50c"
+    },
+    {
+      "path": "logs/phase9-recovery.log",
+      "sha256": "5af2632026c985f10d29adaa39f6363b8961e0243e2c9f4e87a0107642e6490c"
+    },
+    {
+      "path": "logs/phase9-test.log",
+      "sha256": "98fc6091dba5b06bf572bd4216b40abc4ce48bc6db5fa76e8d940297a51d8fcf"
+    },
+    {
+      "path": "logs/phase9-controller.log",
+      "sha256": "9286c19f04d3195e68152edc0f8ac304a4e482e75975a408968857506c0a5d00"
+    },
+    {
+      "path": "logs/phase9-reproduction.log",
+      "sha256": "63c5e509b6da756859fe95cc4af793ec8a604a5624b7b4f880e2b8a8c2672f13"
+    },
+    {
+      "path": "logs/phase9-typecheck.log",
+      "sha256": "54a9d32eaaa8c9bce566d209637ea0f2fd0b0fc6e3e490c58bb34096f0839a9e"
+    },
+    {
+      "path": "logs/phase9-format.log",
+      "sha256": "6e8efe1080ae128497257a98eddbbe2e1907455f67749514cffaae586402ec6a"
+    },
+    {
+      "path": "logs/phase9-format-2.log",
+      "sha256": "2655a3224c9821f5e5ab30da522d1df9af0f6a4329c50a698f03cc8dee5cce70"
+    },
+    {
+      "path": "logs/phase9-lint.log",
+      "sha256": "b69f59e4c79ee59c5204baa5c2418596c91e66a114e5339642a29da27dcd13cf"
+    },
+    {
+      "path": "logs/phase9-smoke.log",
+      "sha256": "f4bc46d3a04fc8a18ec3e94b85b2394276d2ee73c35a1ef8a45d48793a836a72"
+    },
+    {
+      "path": "temp/phase9-session/report.json",
+      "sha256": "b654f2981b15e3fae82e2b4d735c1047963f05ae5821f0edc4d5c6b80deb37fe"
+    },
+    {
+      "path": "temp/phase9-recovery/recovery.json",
+      "sha256": "5dea53188ec2d2bff76a9edce30caf806ae464e446cabdad39475a2b8c491e5d"
+    },
+    {
+      "path": "builds/phase9-final/phase9-sources.json",
+      "sha256": "c5fe817b3ae9053965c5b18ee7e96b65b1069146a7be8fa1b1136aaff5c7bab2"
+    }
+  ],
+  "ranking": {
+    "path": "docs/design/evidence/phase-09/ranking.json",
+    "sha256": "7e84e3e9bc98d7f4a650d627cd6064dae2668827382c4e594c28c148965011b4"
+  }
+}

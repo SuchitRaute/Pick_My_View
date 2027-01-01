@@ -1,0 +1,2826 @@
+{
+  "build": "K13VTw_w-PmiIpoT3EMgJ",
+  "reference": "R-1IL6i810fK2DVub7Xuo",
+  "referenceReceiptSHA256": "5802dd77087e97b067021044fd240eb2b5b4bfd69298b9d0586d2e033bb30ae2",
+  "displayHz": 144,
+  "metrics": [
+    "avgFps",
+    "p95",
+    "p99",
+    "cpuSubmitMs",
+    "gpuMs"
+  ],
+  "fixtures": {
+    "cricket": {
+      "acceptedPhase8": {
+        "path": "temp/phase8-native-R-1IL6i810fK2DVub7Xuo/reversed-cricket/report.json",
+        "sha256": "aa70d340fe4dba631a96fa44ffc7e2f8b5f3105e562aa64e6e019f855cfad8ca",
+        "build": "R-1IL6i810fK2DVub7Xuo",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.997862,
+          7.1,
+          7.4,
+          0.873611,
+          1.323836
+        ],
+        "1-fullscreen": [
+          143.98343,
+          7.2,
+          7.5,
+          1.201643,
+          2.223013
+        ],
+        "2-rotation": [
+          143.339236,
+          7.1,
+          7.6,
+          2.081206,
+          2.490627
+        ],
+        "2-fullscreen": [
+          130.931253,
+          13.9,
+          14.1,
+          3.459162,
+          3.765191
+        ],
+        "extendedElapsedMs": 30006.199999999255,
+        "extendedSubmissions": 4242,
+        "lastTrialHeapDeltaBytes": 3737828,
+        "idleCallbackHz": [
+          147.19,
+          148.72,
+          147.26,
+          147.06,
+          146.02,
+          142.16
+        ]
+      },
+      "initial": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/cricket/report.json",
+        "sha256": "5a48c24eb9ff645c6374a76a327ce7972e4b5576398cb74397c90cf75e2cf6eb",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.344026,
+          7.3,
+          7.9,
+          1.666977,
+          2.44988
+        ],
+        "1-fullscreen": [
+          138.953995,
+          7.7,
+          13.9,
+          1.408413,
+          2.450979
+        ],
+        "2-rotation": [
+          120.223703,
+          13.9,
+          20.6,
+          3.590278,
+          2.942356
+        ],
+        "2-fullscreen": [
+          100.571352,
+          14.6,
+          20.9,
+          4.37649,
+          4.131241
+        ],
+        "extendedElapsedMs": 30006,
+        "extendedSubmissions": 3850,
+        "lastTrialHeapDeltaBytes": 8724424,
+        "idleCallbackHz": [
+          147.12,
+          147.45,
+          147.26,
+          149.12,
+          147.78,
+          147.45
+        ]
+      },
+      "initialVerdict": {
+        "code": 1,
+        "investigate": [
+          {
+            "name": "cricket",
+            "eyes": 1,
+            "stage": "fullscreen",
+            "fps": 143.98343021313553,
+            "current": 138.95399450880598,
+            "p95": 7.199999999999818,
+            "tail": 7.700000000000728,
+            "p99": 7.5,
+            "candidateP99": 13.899999999999636
+          },
+          {
+            "name": "cricket",
+            "eyes": 2,
+            "stage": "rotation",
+            "fps": 143.33923619232183,
+            "current": 120.22370315796522,
+            "p95": 7.100000000000364,
+            "tail": 13.900000000000091,
+            "p99": 7.600000000000364,
+            "candidateP99": 20.600000000000364
+          },
+          {
+            "name": "cricket",
+            "eyes": 2,
+            "stage": "fullscreen",
+            "fps": 130.9312527207581,
+            "current": 100.57135220020716,
+            "p95": 13.899999999999636,
+            "tail": 14.599999999998545,
+            "p99": 14.100000000000364,
+            "candidateP99": 20.900000000000546
+          }
+        ]
+      },
+      "reverse": {
+        "candidate": {
+          "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/cricket-repeat/report.json",
+          "sha256": "13216b358ee50d3b14b64ea4a1e82fb5f2fe31a3b06a194426646df14ba318f4",
+          "build": "K13VTw_w-PmiIpoT3EMgJ",
+          "idleSubmissions": 0,
+          "replaySteps": 288,
+          "1-rotation": [
+            144.007484,
+            7.2,
+            7.5,
+            1.036806,
+            2.364855
+          ],
+          "1-fullscreen": [
+            143.330766,
+            7.2,
+            7.6,
+            1.241492,
+            3.436469
+          ],
+          "2-rotation": [
+            143.010249,
+            7.1,
+            7.5,
+            2.322145,
+            3.411178
+          ],
+          "2-fullscreen": [
+            112.793313,
+            14,
+            14.2,
+            3.966469,
+            4.894285
+          ],
+          "extendedElapsedMs": 30007.10000000149,
+          "extendedSubmissions": 4232,
+          "lastTrialHeapDeltaBytes": 9571876,
+          "idleCallbackHz": [
+            149.32,
+            147.12,
+            139.64,
+            143.95,
+            134.47,
+            145.12
+          ]
+        },
+        "vsArchive": {
+          "code": 0,
+          "investigate": []
+        },
+        "control": {
+          "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/cricket-control/report.json",
+          "sha256": "5db6e801663764c634c4da950f67bff76586187f190f6b44bb5ed7672f4f4d10",
+          "build": "R-1IL6i810fK2DVub7Xuo",
+          "idleSubmissions": 0,
+          "replaySteps": 288,
+          "1-rotation": [
+            144.002673,
+            7.2,
+            7.3,
+            1.104167,
+            2.336087
+          ],
+          "1-fullscreen": [
+            142.991092,
+            7.2,
+            7.7,
+            1.426942,
+            4.032173
+          ],
+          "2-rotation": [
+            144.015004,
+            7.2,
+            7.4,
+            2.156481,
+            2.397536
+          ],
+          "2-fullscreen": [
+            110.169775,
+            14,
+            20.9,
+            4.216667,
+            4.534576
+          ],
+          "extendedElapsedMs": 30004.39999999851,
+          "extendedSubmissions": 4026,
+          "lastTrialHeapDeltaBytes": 226828,
+          "idleCallbackHz": [
+            140.46,
+            139.77,
+            139.08,
+            146.21,
+            146.08,
+            142.1
+          ]
+        },
+        "vsControl": {
+          "code": 0,
+          "investigate": []
+        }
+      },
+      "matchedPass": true,
+      "acceptedRun": "reverse",
+      "acceptedPhase9": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/cricket-repeat/report.json",
+        "sha256": "13216b358ee50d3b14b64ea4a1e82fb5f2fe31a3b06a194426646df14ba318f4",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          144.007484,
+          7.2,
+          7.5,
+          1.036806,
+          2.364855
+        ],
+        "1-fullscreen": [
+          143.330766,
+          7.2,
+          7.6,
+          1.241492,
+          3.436469
+        ],
+        "2-rotation": [
+          143.010249,
+          7.1,
+          7.5,
+          2.322145,
+          3.411178
+        ],
+        "2-fullscreen": [
+          112.793313,
+          14,
+          14.2,
+          3.966469,
+          4.894285
+        ],
+        "extendedElapsedMs": 30007.10000000149,
+        "extendedSubmissions": 4232,
+        "lastTrialHeapDeltaBytes": 9571876,
+        "idleCallbackHz": [
+          149.32,
+          147.12,
+          139.64,
+          143.95,
+          134.47,
+          145.12
+        ]
+      }
+    },
+    "movies": {
+      "acceptedPhase8": {
+        "path": "temp/phase8-native-R-1IL6i810fK2DVub7Xuo/movies/report.json",
+        "sha256": "23d1df764c31fdc9e9b08688f227faedc868d38e5a74c61bdf7a49c9b0aad70c",
+        "build": "R-1IL6i810fK2DVub7Xuo",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          144.002673,
+          7.1,
+          7.4,
+          0.224769,
+          1.745283
+        ],
+        "1-fullscreen": [
+          144,
+          7.1,
+          7.4,
+          0.19515,
+          1.69324
+        ],
+        "2-rotation": [
+          144.000536,
+          7.1,
+          7.5,
+          0.449652,
+          2.676201
+        ],
+        "2-fullscreen": [
+          144,
+          7.2,
+          7.4,
+          0.352194,
+          1.765738
+        ],
+        "extendedElapsedMs": 30002.89999999851,
+        "extendedSubmissions": 4318,
+        "lastTrialHeapDeltaBytes": -3414516,
+        "idleCallbackHz": [
+          148.11,
+          148.45,
+          150.84,
+          149.32,
+          148.85,
+          150.84
+        ]
+      },
+      "initial": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/movies/report.json",
+        "sha256": "8da16f130a05098392db33c60bd64abf0184805ee4d12bcbcb2f990bdbfd2716",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.00989,
+          7.3,
+          7.6,
+          0.236131,
+          2.889903
+        ],
+        "1-fullscreen": [
+          143.67336,
+          7.2,
+          7.6,
+          0.217483,
+          3.695974
+        ],
+        "2-rotation": [
+          132.981389,
+          13.9,
+          14.1,
+          0.537468,
+          4.811133
+        ],
+        "2-fullscreen": [
+          144,
+          7.2,
+          7.5,
+          0.437376,
+          3.197485
+        ],
+        "extendedElapsedMs": 30005.5,
+        "extendedSubmissions": 4298,
+        "lastTrialHeapDeltaBytes": 200332,
+        "idleCallbackHz": [
+          149.32,
+          150.0,
+          148.25,
+          148.78,
+          150.38,
+          140.6
+        ]
+      },
+      "initialVerdict": {
+        "code": 1,
+        "investigate": [
+          {
+            "name": "movies",
+            "eyes": 2,
+            "stage": "rotation",
+            "fps": 144.00053581594722,
+            "current": 132.98138928798153,
+            "p95": 7.100000000000364,
+            "tail": 13.899999999999636,
+            "p99": 7.5,
+            "candidateP99": 14.099999999999909
+          }
+        ]
+      },
+      "firstPair": {
+        "candidate": {
+          "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/movies-repeat/report.json",
+          "sha256": "fd3d775acfe81597f8ddfafc0c4a4c34854d03dc5691744884122c3e9d34c7d1",
+          "build": "K13VTw_w-PmiIpoT3EMgJ",
+          "idleSubmissions": 0,
+          "replaySteps": 288,
+          "1-rotation": [
+            143.9952,
+            7.2,
+            7.6,
+            0.237644,
+            3.434614
+          ],
+          "1-fullscreen": [
+            142.641888,
+            7.2,
+            7.8,
+            0.216473,
+            3.110179
+          ],
+          "2-rotation": [
+            134.977114,
+            13.8,
+            14,
+            0.430521,
+            3.72383
+          ],
+          "2-fullscreen": [
+            143.98607,
+            7.2,
+            7.3,
+            0.445708,
+            3.135607
+          ],
+          "extendedElapsedMs": 30001.29999999702,
+          "extendedSubmissions": 4306,
+          "lastTrialHeapDeltaBytes": -164344,
+          "idleCallbackHz": [
+            150.18,
+            148.98,
+            143.24,
+            137.41,
+            143.24,
+            144.47
+          ]
+        },
+        "vsArchive": {
+          "code": 1,
+          "investigate": [
+            {
+              "name": "movies",
+              "eyes": 2,
+              "stage": "rotation",
+              "fps": 144.00053581594722,
+              "current": 134.97711402893324,
+              "p95": 7.100000000000364,
+              "tail": 13.799999999999727,
+              "p99": 7.5,
+              "candidateP99": 14
+            }
+          ]
+        },
+        "control": {
+          "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/movies-control/report.json",
+          "sha256": "991f7389060ecf50735d24cd482a53124910d5c57c8f2ff7014404370fe0bdbd",
+          "build": "R-1IL6i810fK2DVub7Xuo",
+          "idleSubmissions": 0,
+          "replaySteps": 288,
+          "1-rotation": [
+            143.338111,
+            7.2,
+            7.5,
+            0.232019,
+            4.086398
+          ],
+          "1-fullscreen": [
+            143.993051,
+            7.2,
+            7.4,
+            0.224537,
+            3.53118
+          ],
+          "2-rotation": [
+            143.993051,
+            7.2,
+            7.4,
+            0.487915,
+            2.846159
+          ],
+          "2-fullscreen": [
+            142.338078,
+            7.3,
+            7.8,
+            0.430861,
+            2.897189
+          ],
+          "extendedElapsedMs": 30002.89999999851,
+          "extendedSubmissions": 4226,
+          "lastTrialHeapDeltaBytes": -3399620,
+          "idleCallbackHz": [
+            144.99,
+            136.05,
+            151.25,
+            135.81,
+            146.43,
+            150.71
+          ]
+        },
+        "vsControl": {
+          "code": 1,
+          "investigate": [
+            {
+              "name": "movies",
+              "eyes": 2,
+              "stage": "rotation",
+              "fps": 143.99305091540822,
+              "current": 134.97711402893324,
+              "p95": 7.199999999999818,
+              "tail": 13.799999999999727,
+              "p99": 7.400000000000091,
+              "candidateP99": 14
+            }
+          ]
+        }
+      },
+      "reverse": {
+        "candidate": {
+          "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/movies-reverse-candidate/report.json",
+          "sha256": "32bf0ea1c9bc93096bf37fe47728cfbf130d7ddb2b54774fc57d741e7d7fca11",
+          "build": "K13VTw_w-PmiIpoT3EMgJ",
+          "idleSubmissions": 0,
+          "replaySteps": 288,
+          "1-rotation": [
+            144.009601,
+            7.2,
+            7.7,
+            0.222864,
+            3.290181
+          ],
+          "1-fullscreen": [
+            144.002673,
+            7.2,
+            7.8,
+            0.194676,
+            2.781377
+          ],
+          "2-rotation": [
+            128.9957,
+            13.9,
+            14.1,
+            0.354545,
+            4.189915
+          ],
+          "2-fullscreen": [
+            142,
+            7.6,
+            8.8,
+            0.354634,
+            3.09308
+          ],
+          "extendedElapsedMs": 30012.19999998808,
+          "extendedSubmissions": 3935,
+          "lastTrialHeapDeltaBytes": -153192,
+          "idleCallbackHz": [
+            145.89,
+            150.91,
+            145.7,
+            142.86,
+            149.52,
+            141.47
+          ]
+        },
+        "vsArchive": {
+          "code": 1,
+          "investigate": [
+            {
+              "name": "movies",
+              "eyes": 2,
+              "stage": "rotation",
+              "fps": 144.00053581594722,
+              "current": 128.99570014332855,
+              "p95": 7.100000000000364,
+              "tail": 13.900000000000091,
+              "p99": 7.5,
+              "candidateP99": 14.100000000000364
+            }
+          ]
+        },
+        "control": {
+          "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/movies-reverse-control/report.json",
+          "sha256": "54e0d4cfbc8425f8fd92ca39f4cd06eedb4f334c512ee5886509e4ba1bd4a847",
+          "build": "R-1IL6i810fK2DVub7Xuo",
+          "idleSubmissions": 0,
+          "replaySteps": 288,
+          "1-rotation": [
+            140.328656,
+            7.5,
+            14.1,
+            0.349052,
+            4.370271
+          ],
+          "1-fullscreen": [
+            141.995267,
+            7.7,
+            8.8,
+            0.23814,
+            3.149105
+          ],
+          "2-rotation": [
+            142.694827,
+            8,
+            9.9,
+            0.5058,
+            2.995106
+          ],
+          "2-fullscreen": [
+            138.642376,
+            7.8,
+            13.9,
+            0.67338,
+            4.086548
+          ],
+          "extendedElapsedMs": 30009.09999999404,
+          "extendedSubmissions": 4245,
+          "lastTrialHeapDeltaBytes": 189860,
+          "idleCallbackHz": [
+            150.84,
+            147.26,
+            151.11,
+            142.79,
+            143.92,
+            142.98
+          ]
+        },
+        "vsControl": {
+          "code": 1,
+          "investigate": [
+            {
+              "name": "movies",
+              "eyes": 2,
+              "stage": "rotation",
+              "fps": 142.6948268948001,
+              "current": 128.99570014332855,
+              "p95": 8,
+              "tail": 13.900000000000091,
+              "p99": 9.900000000000091,
+              "candidateP99": 14.100000000000364
+            }
+          ]
+        }
+      },
+      "matchedPass": true,
+      "powered": {
+        "candidate": {
+          "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/movies-ac/report.json",
+          "sha256": "dd090a21c79191ade9e4c31dff9fdd6bb387be242064283fa40ab2273656441f",
+          "build": "K13VTw_w-PmiIpoT3EMgJ",
+          "idleSubmissions": 0,
+          "replaySteps": 288,
+          "1-rotation": [
+            144.0,
+            7.3,
+            7.7,
+            0.166513,
+            1.809772
+          ],
+          "1-fullscreen": [
+            144.012296,
+            7.2,
+            7.5,
+            0.140278,
+            1.634951
+          ],
+          "2-rotation": [
+            144.002673,
+            7.2,
+            7.6,
+            0.386343,
+            2.144369
+          ],
+          "2-fullscreen": [
+            143.9952,
+            7.2,
+            7.7,
+            0.316241,
+            1.785652
+          ],
+          "extendedElapsedMs": 30004.20000000298,
+          "extendedSubmissions": 4313,
+          "lastTrialHeapDeltaBytes": -48780,
+          "idleCallbackHz": [
+            148.92,
+            150.58,
+            150.0,
+            149.25,
+            149.98,
+            150.84
+          ]
+        },
+        "vsArchive": {
+          "code": 0,
+          "investigate": []
+        }
+      },
+      "acceptedRun": "powered",
+      "acceptedPhase9": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/movies-ac/report.json",
+        "sha256": "dd090a21c79191ade9e4c31dff9fdd6bb387be242064283fa40ab2273656441f",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          144.0,
+          7.3,
+          7.7,
+          0.166513,
+          1.809772
+        ],
+        "1-fullscreen": [
+          144.012296,
+          7.2,
+          7.5,
+          0.140278,
+          1.634951
+        ],
+        "2-rotation": [
+          144.002673,
+          7.2,
+          7.6,
+          0.386343,
+          2.144369
+        ],
+        "2-fullscreen": [
+          143.9952,
+          7.2,
+          7.7,
+          0.316241,
+          1.785652
+        ],
+        "extendedElapsedMs": 30004.20000000298,
+        "extendedSubmissions": 4313,
+        "lastTrialHeapDeltaBytes": -48780,
+        "idleCallbackHz": [
+          148.92,
+          150.58,
+          150.0,
+          149.25,
+          149.98,
+          150.84
+        ]
+      }
+    },
+    "airlines": {
+      "acceptedPhase8": {
+        "path": "temp/phase8-native-R-1IL6i810fK2DVub7Xuo/airlines/report.json",
+        "sha256": "b9ce3c40ed47c055e08db6869f8e9eafee9112a015908243b99c59286fe24989",
+        "build": "R-1IL6i810fK2DVub7Xuo",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          144.009601,
+          7.2,
+          7.5,
+          0.23287,
+          0.660268
+        ],
+        "1-fullscreen": [
+          143.9952,
+          7.3,
+          7.6,
+          0.252887,
+          1.198786
+        ],
+        "2-rotation": [
+          144.005358,
+          7.1,
+          7.7,
+          0.52963,
+          2.246903
+        ],
+        "2-fullscreen": [
+          143.997862,
+          7.2,
+          7.5,
+          0.368519,
+          1.549864
+        ],
+        "extendedElapsedMs": 30005.800000000745,
+        "extendedSubmissions": 3901,
+        "lastTrialHeapDeltaBytes": -474628,
+        "idleCallbackHz": [
+          149.32,
+          150.98,
+          150.18,
+          149.86,
+          149.52,
+          148.38
+        ]
+      },
+      "initial": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/airlines/report.json",
+        "sha256": "5ab4ef6c262c06312a791dc759c10763cbfb795a0ecd2ff6056abc04fcc605ca",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          144.026734,
+          7.2,
+          7.5,
+          0.259722,
+          1.249222
+        ],
+        "1-fullscreen": [
+          143.65896,
+          7.2,
+          7.4,
+          0.303248,
+          3.682885
+        ],
+        "2-rotation": [
+          143.348815,
+          7.2,
+          7.5,
+          0.613921,
+          3.793856
+        ],
+        "2-fullscreen": [
+          141.993251,
+          7.2,
+          13.8,
+          0.605399,
+          3.212837
+        ],
+        "extendedElapsedMs": 30001.40000000596,
+        "extendedSubmissions": 4298,
+        "lastTrialHeapDeltaBytes": 90328,
+        "idleCallbackHz": [
+          148.11,
+          149.78,
+          143.88,
+          148.25,
+          150.44,
+          150.78
+        ]
+      },
+      "initialVerdict": {
+        "code": 1,
+        "investigate": [
+          {
+            "name": "airlines",
+            "eyes": 2,
+            "stage": "fullscreen",
+            "fps": 143.99786174868865,
+            "current": 141.99325114429854,
+            "p95": 7.199999999999818,
+            "tail": 7.199999999999818,
+            "p99": 7.5,
+            "candidateP99": 13.800000000000182
+          }
+        ]
+      },
+      "interruptedControl": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/airlines-control/report.json",
+        "sha256": "f6444d827773f0cd6f063f802287d33e03a86da6aa261a16d200484bc8bda237",
+        "samples": 4,
+        "usedForAcceptance": false
+      },
+      "reverse": {
+        "candidate": {
+          "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/airlines-repeat/report.json",
+          "sha256": "b297114145bdb260bd6fcd8bbc50003c3872fa150a93b0f4603cf348312c5796",
+          "build": "K13VTw_w-PmiIpoT3EMgJ",
+          "idleSubmissions": 0,
+          "replaySteps": 288,
+          "1-rotation": [
+            143.981249,
+            7.4,
+            7.6,
+            0.275174,
+            1.299265
+          ],
+          "1-fullscreen": [
+            143.9952,
+            7.1,
+            7.3,
+            0.270602,
+            3.597762
+          ],
+          "2-rotation": [
+            143.678161,
+            7.3,
+            7.6,
+            0.542523,
+            2.84276
+          ],
+          "2-fullscreen": [
+            143.65709,
+            7.2,
+            7.4,
+            0.445833,
+            2.742098
+          ],
+          "extendedElapsedMs": 30004.89999999851,
+          "extendedSubmissions": 4305,
+          "lastTrialHeapDeltaBytes": -348968,
+          "idleCallbackHz": [
+            147.12,
+            145.39,
+            141.97,
+            145.45,
+            142.67,
+            149.39
+          ]
+        },
+        "vsArchive": {
+          "code": 0,
+          "investigate": []
+        }
+      },
+      "matchedPass": true,
+      "acceptedRun": "reverse",
+      "acceptedPhase9": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/airlines-repeat/report.json",
+        "sha256": "b297114145bdb260bd6fcd8bbc50003c3872fa150a93b0f4603cf348312c5796",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.981249,
+          7.4,
+          7.6,
+          0.275174,
+          1.299265
+        ],
+        "1-fullscreen": [
+          143.9952,
+          7.1,
+          7.3,
+          0.270602,
+          3.597762
+        ],
+        "2-rotation": [
+          143.678161,
+          7.3,
+          7.6,
+          0.542523,
+          2.84276
+        ],
+        "2-fullscreen": [
+          143.65709,
+          7.2,
+          7.4,
+          0.445833,
+          2.742098
+        ],
+        "extendedElapsedMs": 30004.89999999851,
+        "extendedSubmissions": 4305,
+        "lastTrialHeapDeltaBytes": -348968,
+        "idleCallbackHz": [
+          147.12,
+          145.39,
+          141.97,
+          145.45,
+          142.67,
+          149.39
+        ]
+      }
+    },
+    "cruises": {
+      "acceptedPhase8": {
+        "path": "temp/phase8-native-R-1IL6i810fK2DVub7Xuo/cruises/report.json",
+        "sha256": "0e3a02cc45675530ab86521b45dbaef146d5f7a4002fba7700c1c4117fba9faf",
+        "build": "R-1IL6i810fK2DVub7Xuo",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.990401,
+          7.2,
+          7.6,
+          0.349769,
+          0.987305
+        ],
+        "1-fullscreen": [
+          143.9952,
+          7.2,
+          7.8,
+          0.342725,
+          1.208011
+        ],
+        "2-rotation": [
+          143.995714,
+          7.2,
+          7.6,
+          0.775406,
+          1.620522
+        ],
+        "2-fullscreen": [
+          144.0048,
+          7.2,
+          7.7,
+          0.602079,
+          1.51753
+        ],
+        "extendedElapsedMs": 30006.300000000745,
+        "extendedSubmissions": 4313,
+        "lastTrialHeapDeltaBytes": -6561536,
+        "idleCallbackHz": [
+          150.04,
+          149.73,
+          146.15,
+          148.85,
+          148.85,
+          147.58
+        ]
+      },
+      "initial": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/cruises/report.json",
+        "sha256": "c5619a1b547fa787b21a6d9a5b2ae27e30646a26611cb4c36da14b2793439e9a",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.997862,
+          7.2,
+          7.6,
+          0.357176,
+          1.944905
+        ],
+        "1-fullscreen": [
+          144.019828,
+          7.1,
+          7.3,
+          0.379814,
+          3.753586
+        ],
+        "2-rotation": [
+          142.670988,
+          7.2,
+          7.6,
+          0.709513,
+          2.876699
+        ],
+        "2-fullscreen": [
+          142.670552,
+          7.3,
+          7.6,
+          0.739813,
+          2.798715
+        ],
+        "extendedElapsedMs": 30002.89999999851,
+        "extendedSubmissions": 4309,
+        "lastTrialHeapDeltaBytes": -12275632,
+        "idleCallbackHz": [
+          149.52,
+          144.93,
+          142.79,
+          143.95,
+          150.51,
+          149.46
+        ]
+      },
+      "initialVerdict": {
+        "code": 0,
+        "investigate": []
+      },
+      "matchedPass": true,
+      "acceptedRun": "initial",
+      "acceptedPhase9": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/cruises/report.json",
+        "sha256": "c5619a1b547fa787b21a6d9a5b2ae27e30646a26611cb4c36da14b2793439e9a",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.997862,
+          7.2,
+          7.6,
+          0.357176,
+          1.944905
+        ],
+        "1-fullscreen": [
+          144.019828,
+          7.1,
+          7.3,
+          0.379814,
+          3.753586
+        ],
+        "2-rotation": [
+          142.670988,
+          7.2,
+          7.6,
+          0.709513,
+          2.876699
+        ],
+        "2-fullscreen": [
+          142.670552,
+          7.3,
+          7.6,
+          0.739813,
+          2.798715
+        ],
+        "extendedElapsedMs": 30002.89999999851,
+        "extendedSubmissions": 4309,
+        "lastTrialHeapDeltaBytes": -12275632,
+        "idleCallbackHz": [
+          149.52,
+          144.93,
+          142.79,
+          143.95,
+          150.51,
+          149.46
+        ]
+      }
+    },
+    "yachts": {
+      "acceptedPhase8": {
+        "path": "temp/phase8-native-R-1IL6i810fK2DVub7Xuo/yachts/report.json",
+        "sha256": "4ace908105bade6acd06985fa1b190dda5462998383624eedc7dfaf6b500d6a9",
+        "build": "R-1IL6i810fK2DVub7Xuo",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.339236,
+          7.1,
+          7.5,
+          0.357674,
+          1.325569
+        ],
+        "1-fullscreen": [
+          143.333333,
+          7.1,
+          7.3,
+          0.356177,
+          1.08549
+        ],
+        "2-rotation": [
+          143.359571,
+          7.1,
+          7.4,
+          0.630324,
+          1.60434
+        ],
+        "2-fullscreen": [
+          142.661911,
+          7.1,
+          7.4,
+          0.613986,
+          1.381381
+        ],
+        "extendedElapsedMs": 30001.900000002235,
+        "extendedSubmissions": 4315,
+        "lastTrialHeapDeltaBytes": -6736960,
+        "idleCallbackHz": [
+          147.78,
+          150.51,
+          149.78,
+          150.64,
+          151.25,
+          151.58
+        ]
+      },
+      "initial": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/yachts/report.json",
+        "sha256": "1eef6eab756970541ec5ce632fd5223979b2c77067901e2a0ce437aa5fa8f3eb",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.997862,
+          7.2,
+          7.4,
+          0.37907,
+          1.826495
+        ],
+        "1-fullscreen": [
+          143.997862,
+          7.1,
+          7.3,
+          0.369213,
+          3.446579
+        ],
+        "2-rotation": [
+          144.009601,
+          7.2,
+          7.4,
+          0.711547,
+          2.761103
+        ],
+        "2-fullscreen": [
+          142.302284,
+          7.3,
+          13.3,
+          0.633568,
+          2.916817
+        ],
+        "extendedElapsedMs": 30001.20000000298,
+        "extendedSubmissions": 4310,
+        "lastTrialHeapDeltaBytes": -12704056,
+        "idleCallbackHz": [
+          149.05,
+          134.59,
+          146.54,
+          135.44,
+          143.18,
+          148.11
+        ]
+      },
+      "initialVerdict": {
+        "code": 1,
+        "error": "yachts incompatible idle callback cadence"
+      },
+      "reverse": {
+        "candidate": {
+          "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/yachts-repeat/report.json",
+          "sha256": "d57309ec3df61337d664eccf0c14555eb4a40278c6b649889a827c4df7ff26f3",
+          "build": "K13VTw_w-PmiIpoT3EMgJ",
+          "idleSubmissions": 0,
+          "replaySteps": 288,
+          "1-rotation": [
+            143.014301,
+            7.4,
+            9.8,
+            0.692593,
+            1.816091
+          ],
+          "1-fullscreen": [
+            143.997862,
+            7.3,
+            7.5,
+            0.5875,
+            2.572341
+          ],
+          "2-rotation": [
+            133.663035,
+            13.8,
+            14.4,
+            1.329925,
+            2.883379
+          ],
+          "2-fullscreen": [
+            140.316801,
+            7.6,
+            13.8,
+            1.085647,
+            2.709583
+          ],
+          "extendedElapsedMs": 30004.20000000298,
+          "extendedSubmissions": 4160,
+          "lastTrialHeapDeltaBytes": 1046668,
+          "idleCallbackHz": [
+            148.72,
+            150.44,
+            149.86,
+            147.98,
+            138.02,
+            144.27
+          ]
+        },
+        "vsArchive": {
+          "code": 1,
+          "investigate": [
+            {
+              "name": "yachts",
+              "eyes": 1,
+              "stage": "rotation",
+              "fps": 143.33923619232183,
+              "current": 143.014301430143,
+              "p95": 7.100000000000364,
+              "tail": 7.399999999999636,
+              "p99": 7.5,
+              "candidateP99": 9.799999999999727
+            },
+            {
+              "name": "yachts",
+              "eyes": 2,
+              "stage": "rotation",
+              "fps": 143.3595712610953,
+              "current": 133.66303548753592,
+              "p95": 7.100000000000136,
+              "tail": 13.800000000000182,
+              "p99": 7.399999999999636,
+              "candidateP99": 14.400000000000091
+            },
+            {
+              "name": "yachts",
+              "eyes": 2,
+              "stage": "fullscreen",
+              "fps": 142.66191126962434,
+              "current": 140.31680117879506,
+              "p95": 7.100000000000364,
+              "tail": 7.599999999998545,
+              "p99": 7.399999999999636,
+              "candidateP99": 13.800000000000182
+            }
+          ]
+        },
+        "control": {
+          "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/yachts-control/report.json",
+          "sha256": "51abbac9133ee360dfa34d6711ea08981b3d58c54ec1061dea0d95a2eb18420d",
+          "build": "R-1IL6i810fK2DVub7Xuo",
+          "idleSubmissions": 0,
+          "replaySteps": 288,
+          "1-rotation": [
+            144.012296,
+            7.5,
+            9.4,
+            0.350117,
+            1.673534
+          ],
+          "1-fullscreen": [
+            143.997862,
+            7.5,
+            8.5,
+            0.386343,
+            3.469835
+          ],
+          "2-rotation": [
+            143.534281,
+            7.4,
+            8.7,
+            0.739211,
+            2.289166
+          ],
+          "2-fullscreen": [
+            141.656341,
+            7.6,
+            13.9,
+            0.77935,
+            2.838854
+          ],
+          "extendedElapsedMs": 30005,
+          "extendedSubmissions": 4260,
+          "lastTrialHeapDeltaBytes": -15425808,
+          "idleCallbackHz": [
+            150.38,
+            147.52,
+            148.11,
+            146.08,
+            149.32,
+            147.52
+          ]
+        },
+        "vsControl": {
+          "code": 1,
+          "investigate": [
+            {
+              "name": "yachts",
+              "eyes": 2,
+              "stage": "rotation",
+              "fps": 143.5342813271914,
+              "current": 133.66303548753592,
+              "p95": 7.400000000000546,
+              "tail": 13.800000000000182,
+              "p99": 8.700000000000728,
+              "candidateP99": 14.400000000000091
+            }
+          ]
+        }
+      },
+      "matchedPass": true,
+      "powered": {
+        "candidate": {
+          "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/yachts-ac/report.json",
+          "sha256": "a719a96074e2b7d4218bf2c52c7f2149a303f7584a13843552fdc5fb2eed1670",
+          "build": "K13VTw_w-PmiIpoT3EMgJ",
+          "idleSubmissions": 0,
+          "replaySteps": 288,
+          "1-rotation": [
+            144.002673,
+            7.2,
+            7.6,
+            0.456613,
+            1.164866
+          ],
+          "1-fullscreen": [
+            143.338111,
+            7.2,
+            8.2,
+            0.442691,
+            1.344228
+          ],
+          "2-rotation": [
+            143.329658,
+            7.2,
+            7.8,
+            0.838837,
+            1.606913
+          ],
+          "2-fullscreen": [
+            143.9952,
+            7.2,
+            7.6,
+            0.809722,
+            1.430844
+          ],
+          "extendedElapsedMs": 30002.5,
+          "extendedSubmissions": 4314,
+          "lastTrialHeapDeltaBytes": -16596548,
+          "idleCallbackHz": [
+            146.86,
+            147.78,
+            150.91,
+            148.45,
+            148.98,
+            147.45
+          ]
+        },
+        "vsArchive": {
+          "code": 0,
+          "investigate": []
+        }
+      },
+      "acceptedRun": "powered",
+      "acceptedPhase9": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/yachts-ac/report.json",
+        "sha256": "a719a96074e2b7d4218bf2c52c7f2149a303f7584a13843552fdc5fb2eed1670",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          144.002673,
+          7.2,
+          7.6,
+          0.456613,
+          1.164866
+        ],
+        "1-fullscreen": [
+          143.338111,
+          7.2,
+          8.2,
+          0.442691,
+          1.344228
+        ],
+        "2-rotation": [
+          143.329658,
+          7.2,
+          7.8,
+          0.838837,
+          1.606913
+        ],
+        "2-fullscreen": [
+          143.9952,
+          7.2,
+          7.6,
+          0.809722,
+          1.430844
+        ],
+        "extendedElapsedMs": 30002.5,
+        "extendedSubmissions": 4314,
+        "lastTrialHeapDeltaBytes": -16596548,
+        "idleCallbackHz": [
+          146.86,
+          147.78,
+          150.91,
+          148.45,
+          148.98,
+          147.45
+        ]
+      }
+    },
+    "buses": {
+      "acceptedPhase8": {
+        "path": "temp/phase8-native-R-1IL6i810fK2DVub7Xuo/buses/report.json",
+        "sha256": "a1501fea5ba8a6942c482d42f74ec74db3952c9f30e3f79c4f3ef055abcb95cf",
+        "build": "R-1IL6i810fK2DVub7Xuo",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          144.000536,
+          7.1,
+          7.4,
+          0.306265,
+          1.619116
+        ],
+        "1-fullscreen": [
+          144,
+          7.1,
+          7.4,
+          0.27321,
+          0.970138
+        ],
+        "2-rotation": [
+          143.98824,
+          7.1,
+          7.4,
+          0.52662,
+          1.952158
+        ],
+        "2-fullscreen": [
+          143.333333,
+          7.1,
+          7.5,
+          0.582326,
+          1.408057
+        ],
+        "extendedElapsedMs": 30002.89999999851,
+        "extendedSubmissions": 4316,
+        "lastTrialHeapDeltaBytes": -7125456,
+        "idleCallbackHz": [
+          149.59,
+          151.38,
+          150.84,
+          150.31,
+          150.71,
+          146.99
+        ]
+      },
+      "initial": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/buses/report.json",
+        "sha256": "52550138e8a0a473190eebe7ba07a9cfd4434e3dbaf24766bbe642c954dbd491",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.97862,
+          7.3,
+          7.5,
+          0.316241,
+          1.978447
+        ],
+        "1-fullscreen": [
+          144.010181,
+          7.2,
+          7.5,
+          0.349188,
+          3.077775
+        ],
+        "2-rotation": [
+          143.993051,
+          7.2,
+          7.5,
+          0.630716,
+          2.971084
+        ],
+        "2-fullscreen": [
+          142.651923,
+          7.2,
+          7.9,
+          0.627103,
+          3.294673
+        ],
+        "extendedElapsedMs": 30004.19999999553,
+        "extendedSubmissions": 4309,
+        "lastTrialHeapDeltaBytes": -11272304,
+        "idleCallbackHz": [
+          149.59,
+          148.85,
+          139.08,
+          144.27,
+          149.19,
+          141.91
+        ]
+      },
+      "initialVerdict": {
+        "code": 0,
+        "investigate": []
+      },
+      "matchedPass": true,
+      "acceptedRun": "initial",
+      "acceptedPhase9": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/buses/report.json",
+        "sha256": "52550138e8a0a473190eebe7ba07a9cfd4434e3dbaf24766bbe642c954dbd491",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.97862,
+          7.3,
+          7.5,
+          0.316241,
+          1.978447
+        ],
+        "1-fullscreen": [
+          144.010181,
+          7.2,
+          7.5,
+          0.349188,
+          3.077775
+        ],
+        "2-rotation": [
+          143.993051,
+          7.2,
+          7.5,
+          0.630716,
+          2.971084
+        ],
+        "2-fullscreen": [
+          142.651923,
+          7.2,
+          7.9,
+          0.627103,
+          3.294673
+        ],
+        "extendedElapsedMs": 30004.19999999553,
+        "extendedSubmissions": 4309,
+        "lastTrialHeapDeltaBytes": -11272304,
+        "idleCallbackHz": [
+          149.59,
+          148.85,
+          139.08,
+          144.27,
+          149.19,
+          141.91
+        ]
+      }
+    },
+    "railways": {
+      "acceptedPhase8": {
+        "path": "temp/phase8-native-R-1IL6i810fK2DVub7Xuo/railways/report.json",
+        "sha256": "2f755197658b3c94e4057f0802b1e4d830cca70c79a77d5e16b229c09227d7ae",
+        "build": "R-1IL6i810fK2DVub7Xuo",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          142.986304,
+          7.1,
+          7.4,
+          0.306279,
+          1.185833
+        ],
+        "1-fullscreen": [
+          143.323778,
+          7.1,
+          7.6,
+          0.313753,
+          1.142931
+        ],
+        "2-rotation": [
+          143.997862,
+          7.1,
+          7.3,
+          0.516435,
+          2.202656
+        ],
+        "2-fullscreen": [
+          142.981225,
+          7.1,
+          7.4,
+          0.563636,
+          1.596155
+        ],
+        "extendedElapsedMs": 30000.89999999851,
+        "extendedSubmissions": 4302,
+        "lastTrialHeapDeltaBytes": -3083896,
+        "idleCallbackHz": [
+          147.72,
+          149.98,
+          151.18,
+          147.72,
+          150.64,
+          147.58
+        ]
+      },
+      "initial": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/railways/report.json",
+        "sha256": "5fe1be3753633ae162e432a80b74be11f9f3e141de827e4bbdb8455ffd4cabd4",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.697367,
+          7.3,
+          7.5,
+          0.351044,
+          2.281446
+        ],
+        "1-fullscreen": [
+          118.496821,
+          7.2,
+          15.6,
+          0.348956,
+          3.509546
+        ],
+        "2-rotation": [
+          112.99435,
+          14.3,
+          16.8,
+          0.738049,
+          5.22013
+        ],
+        "2-fullscreen": [
+          143.319001,
+          7.4,
+          7.9,
+          0.66186,
+          2.095937
+        ],
+        "extendedElapsedMs": 30004.80000000447,
+        "extendedSubmissions": 4278,
+        "lastTrialHeapDeltaBytes": -2965048,
+        "idleCallbackHz": [
+          144.08,
+          145.19,
+          149.78,
+          82.77,
+          122.28,
+          120.7
+        ]
+      },
+      "initialVerdict": {
+        "code": 1,
+        "error": "railways incompatible idle callback cadence"
+      },
+      "reverse": {
+        "candidate": {
+          "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/railways-repeat/report.json",
+          "sha256": "dd0e05700db7a0844b38a1665498b6baa440bbb4a374f15a982cbad75c167657",
+          "build": "K13VTw_w-PmiIpoT3EMgJ",
+          "idleSubmissions": 0,
+          "replaySteps": 288,
+          "1-rotation": [
+            144.002673,
+            7.4,
+            8.2,
+            0.359028,
+            2.095246
+          ],
+          "1-fullscreen": [
+            143.334447,
+            7.3,
+            7.7,
+            0.439767,
+            2.992004
+          ],
+          "2-rotation": [
+            142.995233,
+            7.3,
+            8.4,
+            0.657007,
+            2.957474
+          ],
+          "2-fullscreen": [
+            137.666667,
+            7.6,
+            13.9,
+            0.950361,
+            2.359252
+          ],
+          "extendedElapsedMs": 30004.09999999404,
+          "extendedSubmissions": 4146,
+          "lastTrialHeapDeltaBytes": 3195988,
+          "idleCallbackHz": [
+            138.08,
+            150.38,
+            144.21,
+            138.58,
+            151.25,
+            146.02
+          ]
+        },
+        "vsArchive": {
+          "code": 1,
+          "investigate": [
+            {
+              "name": "railways",
+              "eyes": 2,
+              "stage": "fullscreen",
+              "fps": 142.9812253624641,
+              "current": 137.6666666666667,
+              "p95": 7.100000000000364,
+              "tail": 7.600000000000364,
+              "p99": 7.400000000000546,
+              "candidateP99": 13.900000000000546
+            }
+          ]
+        },
+        "control": {
+          "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/railways-control/report.json",
+          "sha256": "0bf052499662e1b4c9345ce395af9c282ce477060955f329849c1eacd8e70ef5",
+          "build": "R-1IL6i810fK2DVub7Xuo",
+          "idleSubmissions": 0,
+          "replaySteps": 288,
+          "1-rotation": [
+            144.0048,
+            7.3,
+            8,
+            0.364203,
+            2.524699
+          ],
+          "1-fullscreen": [
+            143.997862,
+            7.2,
+            7.8,
+            0.460185,
+            3.41503
+          ],
+          "2-rotation": [
+            140.332119,
+            7.5,
+            13.9,
+            0.969359,
+            3.244695
+          ],
+          "2-fullscreen": [
+            143.66856,
+            7.4,
+            7.9,
+            0.867285,
+            2.240339
+          ],
+          "extendedElapsedMs": 30000.60000000894,
+          "extendedSubmissions": 4219,
+          "lastTrialHeapDeltaBytes": -1283612,
+          "idleCallbackHz": [
+            150.18,
+            138.52,
+            141.27,
+            142.67,
+            148.45,
+            148.18
+          ]
+        },
+        "vsControl": {
+          "code": 1,
+          "investigate": [
+            {
+              "name": "railways",
+              "eyes": 2,
+              "stage": "fullscreen",
+              "fps": 143.66855997327096,
+              "current": 137.6666666666667,
+              "p95": 7.399999999999636,
+              "tail": 7.600000000000364,
+              "p99": 7.900000000000546,
+              "candidateP99": 13.900000000000546
+            }
+          ]
+        }
+      },
+      "matchedPass": true,
+      "powered": {
+        "candidate": {
+          "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/railways-ac/report.json",
+          "sha256": "3e0033fdcd226df8932dfab39fade1d7c4c659b1e4c7504a84b4007bb1f1740a",
+          "build": "K13VTw_w-PmiIpoT3EMgJ",
+          "idleSubmissions": 0,
+          "replaySteps": 288,
+          "1-rotation": [
+            144.0048,
+            7.2,
+            7.6,
+            0.311574,
+            1.707498
+          ],
+          "1-fullscreen": [
+            143.652301,
+            7.2,
+            9.5,
+            0.252546,
+            1.091211
+          ],
+          "2-rotation": [
+            143.9952,
+            7.2,
+            7.7,
+            0.558933,
+            1.579554
+          ],
+          "2-fullscreen": [
+            143.9952,
+            7.2,
+            7.6,
+            0.479908,
+            1.857669
+          ],
+          "extendedElapsedMs": 30000,
+          "extendedSubmissions": 4305,
+          "lastTrialHeapDeltaBytes": -3512948,
+          "idleCallbackHz": [
+            151.18,
+            148.25,
+            147.58,
+            151.38,
+            151.38,
+            149.98
+          ]
+        },
+        "vsArchive": {
+          "code": 0,
+          "investigate": []
+        }
+      },
+      "acceptedRun": "powered",
+      "acceptedPhase9": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/railways-ac/report.json",
+        "sha256": "3e0033fdcd226df8932dfab39fade1d7c4c659b1e4c7504a84b4007bb1f1740a",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          144.0048,
+          7.2,
+          7.6,
+          0.311574,
+          1.707498
+        ],
+        "1-fullscreen": [
+          143.652301,
+          7.2,
+          9.5,
+          0.252546,
+          1.091211
+        ],
+        "2-rotation": [
+          143.9952,
+          7.2,
+          7.7,
+          0.558933,
+          1.579554
+        ],
+        "2-fullscreen": [
+          143.9952,
+          7.2,
+          7.6,
+          0.479908,
+          1.857669
+        ],
+        "extendedElapsedMs": 30000,
+        "extendedSubmissions": 4305,
+        "lastTrialHeapDeltaBytes": -3512948,
+        "idleCallbackHz": [
+          151.18,
+          148.25,
+          147.58,
+          151.38,
+          151.38,
+          149.98
+        ]
+      }
+    },
+    "entertainment": {
+      "acceptedPhase8": {
+        "path": "temp/phase8-native-R-1IL6i810fK2DVub7Xuo/entertainment/report.json",
+        "sha256": "f30f0e102d13eefacb5642656a9888a4c9f58ba2ae016731a0cedbdedb488658",
+        "build": "R-1IL6i810fK2DVub7Xuo",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.334447,
+          7.1,
+          7.4,
+          0.254524,
+          1.687901
+        ],
+        "1-fullscreen": [
+          143.661878,
+          7.1,
+          7.2,
+          0.22662,
+          0.91136
+        ],
+        "2-rotation": [
+          143.333333,
+          7.1,
+          7.6,
+          0.485383,
+          1.536797
+        ],
+        "2-fullscreen": [
+          143.325966,
+          7.1,
+          7.4,
+          0.440559,
+          1.346417
+        ],
+        "extendedElapsedMs": 30002.89999999851,
+        "extendedSubmissions": 4310,
+        "lastTrialHeapDeltaBytes": -5584568,
+        "idleCallbackHz": [
+          147.19,
+          150.04,
+          151.31,
+          150.71,
+          149.39,
+          150.71
+        ]
+      },
+      "initial": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/entertainment/report.json",
+        "sha256": "ec39e15dd5afd7417954815b1068524f10938290c60e1e8be5f95fb6cfe35988",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.98824,
+          7.2,
+          7.6,
+          0.228704,
+          2.242764
+        ],
+        "1-fullscreen": [
+          143.656029,
+          7.2,
+          7.6,
+          0.256512,
+          3.206676
+        ],
+        "2-rotation": [
+          144.012296,
+          7.2,
+          7.4,
+          0.463889,
+          2.762883
+        ],
+        "2-fullscreen": [
+          143.995714,
+          7.2,
+          7.5,
+          0.542389,
+          2.670503
+        ],
+        "extendedElapsedMs": 30001.59999999404,
+        "extendedSubmissions": 4305,
+        "lastTrialHeapDeltaBytes": -6926924,
+        "idleCallbackHz": [
+          149.93,
+          149.8,
+          144.73,
+          147.78,
+          151.65,
+          146.15
+        ]
+      },
+      "initialVerdict": {
+        "code": 0,
+        "investigate": []
+      },
+      "matchedPass": true,
+      "acceptedRun": "initial",
+      "acceptedPhase9": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/entertainment/report.json",
+        "sha256": "ec39e15dd5afd7417954815b1068524f10938290c60e1e8be5f95fb6cfe35988",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.98824,
+          7.2,
+          7.6,
+          0.228704,
+          2.242764
+        ],
+        "1-fullscreen": [
+          143.656029,
+          7.2,
+          7.6,
+          0.256512,
+          3.206676
+        ],
+        "2-rotation": [
+          144.012296,
+          7.2,
+          7.4,
+          0.463889,
+          2.762883
+        ],
+        "2-fullscreen": [
+          143.995714,
+          7.2,
+          7.5,
+          0.542389,
+          2.670503
+        ],
+        "extendedElapsedMs": 30001.59999999404,
+        "extendedSubmissions": 4305,
+        "lastTrialHeapDeltaBytes": -6926924,
+        "idleCallbackHz": [
+          149.93,
+          149.8,
+          144.73,
+          147.78,
+          151.65,
+          146.15
+        ]
+      }
+    }
+  },
+  "harness": "ae2d14cb66f72e9824d1db2c939fb84f437a41413e63aababb9fd9bce8d8d58a",
+  "comparatorSHA256": "f32c1083f1c7c2d525be57b2ef7d9e67fb4f0163eeaee89e83f335534d87b3da",
+  "concurrent": {
+    "acceptedPhase8": {
+      "path": "temp/phase8-native-R-1IL6i810fK2DVub7Xuo/reversed-cricket/report.json",
+      "sha256": "aa70d340fe4dba631a96fa44ffc7e2f8b5f3105e562aa64e6e019f855cfad8ca",
+      "build": "R-1IL6i810fK2DVub7Xuo",
+      "idleSubmissions": 0,
+      "replaySteps": 288,
+      "1-rotation": [
+        143.997862,
+        7.1,
+        7.4,
+        0.873611,
+        1.323836
+      ],
+      "1-fullscreen": [
+        143.98343,
+        7.2,
+        7.5,
+        1.201643,
+        2.223013
+      ],
+      "2-rotation": [
+        143.339236,
+        7.1,
+        7.6,
+        2.081206,
+        2.490627
+      ],
+      "2-fullscreen": [
+        130.931253,
+        13.9,
+        14.1,
+        3.459162,
+        3.765191
+      ],
+      "extendedElapsedMs": 30006.199999999255,
+      "extendedSubmissions": 4242,
+      "lastTrialHeapDeltaBytes": 3737828,
+      "idleCallbackHz": [
+        147.19,
+        148.72,
+        147.26,
+        147.06,
+        146.02,
+        142.16
+      ]
+    },
+    "initial": {
+      "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/concurrent/report.json",
+      "sha256": "25644462620406f730f6480f7a7756439388fbbc653176b3e5a52db01f17710d",
+      "build": "K13VTw_w-PmiIpoT3EMgJ",
+      "idleSubmissions": 0,
+      "replaySteps": 288,
+      "1-rotation": [
+        143.993051,
+        7.3,
+        8.7,
+        1.08,
+        3.12796
+      ],
+      "1-fullscreen": [
+        129.564984,
+        13.9,
+        14.1,
+        2.039558,
+        4.618537
+      ],
+      "2-rotation": [
+        135.645318,
+        9.1,
+        14.2,
+        2.688943,
+        3.019047
+      ],
+      "2-fullscreen": [
+        97.100382,
+        14.2,
+        20.9,
+        4.46701,
+        5.197251
+      ],
+      "extendedElapsedMs": 30004.60000000894,
+      "extendedSubmissions": 3802,
+      "lastTrialHeapDeltaBytes": -32430172,
+      "idleCallbackHz": [
+        148.38,
+        113.53,
+        145.32,
+        141.28,
+        147.98,
+        145.63
+      ]
+    },
+    "initialVerdict": {
+      "code": 1,
+      "error": "cricket incompatible idle callback cadence"
+    },
+    "reverse": {
+      "candidate": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/concurrent/report.json",
+        "sha256": "25644462620406f730f6480f7a7756439388fbbc653176b3e5a52db01f17710d",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.993051,
+          7.3,
+          8.7,
+          1.08,
+          3.12796
+        ],
+        "1-fullscreen": [
+          129.564984,
+          13.9,
+          14.1,
+          2.039558,
+          4.618537
+        ],
+        "2-rotation": [
+          135.645318,
+          9.1,
+          14.2,
+          2.688943,
+          3.019047
+        ],
+        "2-fullscreen": [
+          97.100382,
+          14.2,
+          20.9,
+          4.46701,
+          5.197251
+        ],
+        "extendedElapsedMs": 30004.60000000894,
+        "extendedSubmissions": 3802,
+        "lastTrialHeapDeltaBytes": -32430172,
+        "idleCallbackHz": [
+          148.38,
+          113.53,
+          145.32,
+          141.28,
+          147.98,
+          145.63
+        ]
+      },
+      "vsArchive": {
+        "code": 1,
+        "error": "cricket incompatible idle callback cadence"
+      },
+      "control": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/concurrent-control/report.json",
+        "sha256": "6862849efe91fe35856a36be9dbbe6bbcb91102fbad1c61edf5915fc7b634586",
+        "build": "R-1IL6i810fK2DVub7Xuo",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.682962,
+          7.2,
+          7.7,
+          1.534107,
+          3.508518
+        ],
+        "1-fullscreen": [
+          132.94488,
+          13.8,
+          14,
+          2.302513,
+          3.839739
+        ],
+        "2-rotation": [
+          135.947098,
+          10,
+          13.9,
+          2.242643,
+          3.482789
+        ],
+        "2-fullscreen": [
+          98.488708,
+          14.5,
+          20.9,
+          4.355224,
+          4.981249
+        ],
+        "extendedElapsedMs": 30002,
+        "extendedSubmissions": 3836,
+        "lastTrialHeapDeltaBytes": -535328,
+        "idleCallbackHz": [
+          141.41,
+          143.82,
+          136.99,
+          147.85,
+          141.84,
+          148.11
+        ]
+      },
+      "vsControl": {
+        "code": 1,
+        "error": "cricket incompatible idle callback cadence"
+      }
+    },
+    "matchedPass": true,
+    "followup": {
+      "candidate": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/concurrent-repeat/report.json",
+        "sha256": "9dcbadd4999313bad07158360879e044c4e32fc4b7d92052f8d7ef65e4a1ba76",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.66376,
+          7.2,
+          8.1,
+          1.35406,
+          2.337395
+        ],
+        "1-fullscreen": [
+          133.610153,
+          13.9,
+          14.1,
+          1.86925,
+          3.971946
+        ],
+        "2-rotation": [
+          121.224298,
+          13.9,
+          14.1,
+          3.139665,
+          4.384153
+        ],
+        "2-fullscreen": [
+          99.119312,
+          14.1,
+          20.8,
+          4.352261,
+          5.031631
+        ],
+        "extendedElapsedMs": 30004,
+        "extendedSubmissions": 2193,
+        "lastTrialHeapDeltaBytes": -18696832,
+        "idleCallbackHz": [
+          145.7,
+          147.39,
+          138.39,
+          142.67,
+          144.34,
+          145.06
+        ]
+      },
+      "vsArchive": {
+        "code": 1,
+        "investigate": [
+          {
+            "name": "cricket",
+            "eyes": 1,
+            "stage": "fullscreen",
+            "fps": 143.98343021313553,
+            "current": 133.61015303218025,
+            "p95": 7.199999999999818,
+            "tail": 13.899999999999636,
+            "p99": 7.5,
+            "candidateP99": 14.100000000000364
+          },
+          {
+            "name": "cricket",
+            "eyes": 2,
+            "stage": "rotation",
+            "fps": 143.33923619232183,
+            "current": 121.22429843948831,
+            "p95": 7.100000000000364,
+            "tail": 13.900000000000546,
+            "p99": 7.600000000000364,
+            "candidateP99": 14.099999999999454
+          },
+          {
+            "name": "cricket",
+            "eyes": 2,
+            "stage": "fullscreen",
+            "fps": 130.9312527207581,
+            "current": 99.11931152261997,
+            "p95": 13.899999999999636,
+            "tail": 14.100000000000364,
+            "p99": 14.100000000000364,
+            "candidateP99": 20.80000000000109
+          }
+        ]
+      }
+    },
+    "powered": {
+      "candidate": {
+        "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/concurrent-ac/report.json",
+        "sha256": "769006f0d82eb9b76041b13dd0e5f221a2fa2bf2b9e20d844b73463fa3be13bd",
+        "build": "K13VTw_w-PmiIpoT3EMgJ",
+        "idleSubmissions": 0,
+        "replaySteps": 288,
+        "1-rotation": [
+          143.993051,
+          7.1,
+          7.6,
+          1.281481,
+          1.514459
+        ],
+        "1-fullscreen": [
+          143.995714,
+          7.2,
+          7.6,
+          1.446868,
+          2.411265
+        ],
+        "2-rotation": [
+          143.000334,
+          7.2,
+          8.7,
+          2.643839,
+          2.55614
+        ],
+        "2-fullscreen": [
+          113.590806,
+          14.1,
+          14.3,
+          3.703226,
+          4.273181
+        ],
+        "extendedElapsedMs": 30004.40000000596,
+        "extendedSubmissions": 4071,
+        "lastTrialHeapDeltaBytes": 3365448,
+        "idleCallbackHz": [
+          146.99,
+          149.12,
+          145.32,
+          144.21,
+          146.8,
+          148.92
+        ]
+      },
+      "vsArchive": {
+        "code": 0,
+        "investigate": []
+      }
+    },
+    "acceptedRun": "powered",
+    "acceptedPhase9": {
+      "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/concurrent-ac/report.json",
+      "sha256": "769006f0d82eb9b76041b13dd0e5f221a2fa2bf2b9e20d844b73463fa3be13bd",
+      "build": "K13VTw_w-PmiIpoT3EMgJ",
+      "idleSubmissions": 0,
+      "replaySteps": 288,
+      "1-rotation": [
+        143.993051,
+        7.1,
+        7.6,
+        1.281481,
+        1.514459
+      ],
+      "1-fullscreen": [
+        143.995714,
+        7.2,
+        7.6,
+        1.446868,
+        2.411265
+      ],
+      "2-rotation": [
+        143.000334,
+        7.2,
+        8.7,
+        2.643839,
+        2.55614
+      ],
+      "2-fullscreen": [
+        113.590806,
+        14.1,
+        14.3,
+        3.703226,
+        4.273181
+      ],
+      "extendedElapsedMs": 30004.40000000596,
+      "extendedSubmissions": 4071,
+      "lastTrialHeapDeltaBytes": 3365448,
+      "idleCallbackHz": [
+        146.99,
+        149.12,
+        145.32,
+        144.21,
+        146.8,
+        148.92
+      ]
+    }
+  },
+  "logs": [
+    {
+      "path": "logs/phase9-native.log",
+      "sha256": "b5161038202868558d8b77fe3496fce010f7ea43846bcd3c1929639748f17226"
+    },
+    {
+      "path": "logs/phase9-native-continued.log",
+      "sha256": "f1eb357d4c8964923d4b1915751a82b4bfad0c4d3d663e28d83444574a3f7798"
+    },
+    {
+      "path": "logs/phase9-january.log",
+      "sha256": "ae20882b03dafe2345422183f1f609f73058b19ff9dd4c815d337c9e42afc764"
+    },
+    {
+      "path": "temp/phase9-inference/inference.json",
+      "sha256": "285ed210cc68c4f0a1727af3689a82f4c07a3e12daff3ef514123cae47788f85"
+    },
+    {
+      "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/concurrent/inference.json",
+      "sha256": "dd33235f58ef92b79a2f483b74091c5a208bddd36c8eff3775b4283e767014b6"
+    },
+    {
+      "path": "logs/phase9-load-repeat.log",
+      "sha256": "5d2332e9452ee0f58e6ee6193b2380404c627fdc433b15d4773d7d44bd1282b0"
+    },
+    {
+      "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/concurrent-repeat/inference.json",
+      "sha256": "869b2a157dff2a95e1ffcd3544f123fbf569c442cabbedb36cb382df0bd77f0d"
+    },
+    {
+      "path": "logs/phase9-powered.log",
+      "sha256": "0cd9c6f9f0af83a93d66112a4067076dc8cefe28b6cb893166d41b76a1544202"
+    },
+    {
+      "path": "temp/phase9-native-K13VTw_w-PmiIpoT3EMgJ/concurrent-ac/inference.json",
+      "sha256": "5d184c5b85e1386b1e2907e77409828ec609111fa14f64c5e6e48ed404fa6faf"
+    }
+  ],
+  "inference": {
+    "local": {
+      "build": "K13VTw_w-PmiIpoT3EMgJ",
+      "mode": "in-process validation, retrieval, ranking and local offer checks",
+      "moduleLoadMs": 484.8177,
+      "rssBefore": 47665152,
+      "peakSampleRSS": 101871616,
+      "rssAfter": 98750464,
+      "heapBefore": 5403424,
+      "heapAfter": 18585416,
+      "byFixture": {
+        "Cricket": {
+          "firstMs": 29.41949999999997,
+          "count": 20,
+          "medianMs": 2.993,
+          "p95Ms": 9.169,
+          "p99Ms": 37.401,
+          "maxMs": 37.401
+        },
+        "Movies": {
+          "firstMs": 2.730099999999993,
+          "count": 20,
+          "medianMs": 0.474,
+          "p95Ms": 1.281,
+          "p99Ms": 1.464,
+          "maxMs": 1.464
+        },
+        "Airlines": {
+          "firstMs": 1.630800000000022,
+          "count": 20,
+          "medianMs": 0.471,
+          "p95Ms": 1.424,
+          "p99Ms": 5.086,
+          "maxMs": 5.086
+        },
+        "Cruises": {
+          "firstMs": 1.3399999999999181,
+          "count": 20,
+          "medianMs": 0.303,
+          "p95Ms": 0.69,
+          "p99Ms": 0.785,
+          "maxMs": 0.785
+        },
+        "Yachts": {
+          "firstMs": 0.7181999999999107,
+          "count": 20,
+          "medianMs": 0.244,
+          "p95Ms": 0.672,
+          "p99Ms": 0.809,
+          "maxMs": 0.809
+        },
+        "Buses": {
+          "firstMs": 0.9888999999999442,
+          "count": 20,
+          "medianMs": 0.73,
+          "p95Ms": 1.747,
+          "p99Ms": 5.38,
+          "maxMs": 5.38
+        },
+        "Railways": {
+          "firstMs": 0.7083000000000084,
+          "count": 20,
+          "medianMs": 0.538,
+          "p95Ms": 1.161,
+          "p99Ms": 1.342,
+          "maxMs": 1.342
+        },
+        "Entertainment": {
+          "firstMs": 0.989400000000046,
+          "count": 20,
+          "medianMs": 0.446,
+          "p95Ms": 0.825,
+          "p99Ms": 5.85,
+          "maxMs": 5.85
+        }
+      },
+      "count": 160,
+      "medianMs": 0.494,
+      "p95Ms": 4.278,
+      "p99Ms": 9.169,
+      "maxMs": 37.401
+    },
+    "concurrent": {
+      "build": "K13VTw_w-PmiIpoT3EMgJ",
+      "mode": "HTTP while rendering cricket",
+      "byFixture": {
+        "Cricket": {
+          "firstMs": 333.7024999999994,
+          "count": 15,
+          "medianMs": 32.705,
+          "p95Ms": 333.702,
+          "p99Ms": 333.702,
+          "maxMs": 333.702
+        },
+        "Movies": {
+          "firstMs": 20.34649999999965,
+          "count": 15,
+          "medianMs": 12.385,
+          "p95Ms": 20.346,
+          "p99Ms": 20.346,
+          "maxMs": 20.346
+        },
+        "Airlines": {
+          "firstMs": 18.968700000001263,
+          "count": 15,
+          "medianMs": 11.477,
+          "p95Ms": 21.08,
+          "p99Ms": 21.08,
+          "maxMs": 21.08
+        },
+        "Cruises": {
+          "firstMs": 13.836899999998423,
+          "count": 15,
+          "medianMs": 9.763,
+          "p95Ms": 14.242,
+          "p99Ms": 14.242,
+          "maxMs": 14.242
+        },
+        "Yachts": {
+          "firstMs": 9.262300000002142,
+          "count": 15,
+          "medianMs": 8.957,
+          "p95Ms": 19.231,
+          "p99Ms": 19.231,
+          "maxMs": 19.231
+        },
+        "Buses": {
+          "firstMs": 14.067699999999604,
+          "count": 15,
+          "medianMs": 12.109,
+          "p95Ms": 22.438,
+          "p99Ms": 22.438,
+          "maxMs": 22.438
+        },
+        "Railways": {
+          "firstMs": 12.37420000000202,
+          "count": 14,
+          "medianMs": 10.767,
+          "p95Ms": 18.345,
+          "p99Ms": 18.345,
+          "maxMs": 18.345
+        },
+        "Entertainment": {
+          "firstMs": 14.73240000000078,
+          "count": 14,
+          "medianMs": 10.576,
+          "p95Ms": 15.959,
+          "p99Ms": 15.959,
+          "maxMs": 15.959
+        }
+      },
+      "count": 118,
+      "medianMs": 11.45,
+      "p95Ms": 40.671,
+      "p99Ms": 66.944,
+      "maxMs": 333.702
+    },
+    "concurrentRepeat": {
+      "build": "K13VTw_w-PmiIpoT3EMgJ",
+      "mode": "HTTP while rendering cricket",
+      "byFixture": {
+        "Cricket": {
+          "firstMs": 203.55149999999958,
+          "count": 18,
+          "medianMs": 24.238,
+          "p95Ms": 203.551,
+          "p99Ms": 203.551,
+          "maxMs": 203.551
+        },
+        "Movies": {
+          "firstMs": 12.533699999999953,
+          "count": 17,
+          "medianMs": 9.184,
+          "p95Ms": 20.221,
+          "p99Ms": 20.221,
+          "maxMs": 20.221
+        },
+        "Airlines": {
+          "firstMs": 14.766399999999521,
+          "count": 17,
+          "medianMs": 6.251,
+          "p95Ms": 33.675,
+          "p99Ms": 33.675,
+          "maxMs": 33.675
+        },
+        "Cruises": {
+          "firstMs": 9.559799999999996,
+          "count": 17,
+          "medianMs": 7.42,
+          "p95Ms": 15.421,
+          "p99Ms": 15.421,
+          "maxMs": 15.421
+        },
+        "Yachts": {
+          "firstMs": 6.647899999999936,
+          "count": 17,
+          "medianMs": 6.778,
+          "p95Ms": 12.839,
+          "p99Ms": 12.839,
+          "maxMs": 12.839
+        },
+        "Buses": {
+          "firstMs": 14.878700000001118,
+          "count": 17,
+          "medianMs": 7.531,
+          "p95Ms": 24.242,
+          "p99Ms": 24.242,
+          "maxMs": 24.242
+        },
+        "Railways": {
+          "firstMs": 22.564300000000003,
+          "count": 17,
+          "medianMs": 6.992,
+          "p95Ms": 22.564,
+          "p99Ms": 22.564,
+          "maxMs": 22.564
+        },
+        "Entertainment": {
+          "firstMs": 16.32589999999982,
+          "count": 17,
+          "medianMs": 8.315,
+          "p95Ms": 16.817,
+          "p99Ms": 16.817,
+          "maxMs": 16.817
+        }
+      },
+      "count": 137,
+      "medianMs": 8.368,
+      "p95Ms": 32.98,
+      "p99Ms": 59.01,
+      "maxMs": 203.551
+    },
+    "concurrentPowered": {
+      "build": "K13VTw_w-PmiIpoT3EMgJ",
+      "mode": "HTTP while rendering cricket",
+      "byFixture": {
+        "Cricket": {
+          "firstMs": 161.79940000000033,
+          "count": 14,
+          "medianMs": 34.028,
+          "p95Ms": 161.799,
+          "p99Ms": 161.799,
+          "maxMs": 161.799
+        },
+        "Movies": {
+          "firstMs": 17.109699999999975,
+          "count": 14,
+          "medianMs": 9.821,
+          "p95Ms": 17.11,
+          "p99Ms": 17.11,
+          "maxMs": 17.11
+        },
+        "Airlines": {
+          "firstMs": 12.91610000000037,
+          "count": 14,
+          "medianMs": 11.097,
+          "p95Ms": 16.096,
+          "p99Ms": 16.096,
+          "maxMs": 16.096
+        },
+        "Cruises": {
+          "firstMs": 13.223699999999553,
+          "count": 14,
+          "medianMs": 8.293,
+          "p95Ms": 15.416,
+          "p99Ms": 15.416,
+          "maxMs": 15.416
+        },
+        "Yachts": {
+          "firstMs": 9.456199999999626,
+          "count": 14,
+          "medianMs": 9.456,
+          "p95Ms": 15.086,
+          "p99Ms": 15.086,
+          "maxMs": 15.086
+        },
+        "Buses": {
+          "firstMs": 6.863000000000284,
+          "count": 14,
+          "medianMs": 9.745,
+          "p95Ms": 20.202,
+          "p99Ms": 20.202,
+          "maxMs": 20.202
+        },
+        "Railways": {
+          "firstMs": 38.07520000000113,
+          "count": 13,
+          "medianMs": 9.225,
+          "p95Ms": 38.075,
+          "p99Ms": 38.075,
+          "maxMs": 38.075
+        },
+        "Entertainment": {
+          "firstMs": 20.917699999999968,
+          "count": 13,
+          "medianMs": 9.184,
+          "p95Ms": 20.918,
+          "p99Ms": 20.918,
+          "maxMs": 20.918
+        }
+      },
+      "count": 110,
+      "medianMs": 10.043,
+      "p95Ms": 38.075,
+      "p99Ms": 42.413,
+      "maxMs": 161.799
+    }
+  },
+  "powerContext": {
+    "january": "Battery until the second concurrent trial. That trial began on battery and ended on mains.",
+    "powered": "Mains and energy saver off checked before and after every fixture, including the concurrent trial. Display restored to 60 Hz."
+  },
+  "comparisonCount": 26,
+  "diagnostic": {
+    "path": "docs/design/evidence/phase-09/diagnostic.json",
+    "sha256": "954f2ceeeae8210164ca8566e13b9c79e00e3fc8361f5ccf9005df40e9773471"
+  }
+}

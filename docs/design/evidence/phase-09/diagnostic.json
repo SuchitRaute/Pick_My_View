@@ -1,0 +1,545 @@
+{
+  "source": {
+    "path": "temp/phase9-interleave.json",
+    "sha256": "1a038e9f25aef9334a448e7b03325fce6e3dbb5b7ae86d4b21a4071c8b726f2d"
+  },
+  "harness": {
+    "path": "temp/phase9-interleave.mjs",
+    "sha256": "264fff326c85701f46aecdb1357488950157375a3052304e799197e1cf339646"
+  },
+  "log": {
+    "path": "logs/phase9-interleave.log",
+    "sha256": "689da5ad257fdd619270d4593a3f2eca7ae30307c7ce7bcb07f96e8f117dfeb9"
+  },
+  "browser": "160.0.8195.19",
+  "builds": [
+    "R-1IL6i810fK2DVub7Xuo",
+    "K13VTw_w-PmiIpoT3EMgJ"
+  ],
+  "metrics": [
+    "avgFps",
+    "p95",
+    "p99",
+    "cpuSubmitMs",
+    "gpuMs"
+  ],
+  "description": "Diagnostic only. Two-seat rotation for Movies and Yachts, two-seat fullscreen for Railways, three seconds each after warmup in one browser at 144 Hz. Four samples per build in counterbalanced order. No recommendation requests.",
+  "byFixture": {
+    "movies": {
+      "rows": [
+        {
+          "phase": 8,
+          "metrics": [
+            126.929904,
+            13.9,
+            20.9,
+            0.506316,
+            3.83131
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 10,
+          "triangles": 64536,
+          "css": "e814ef8c26933f7d30e10d70a5f2e4c020fcc992d6fefa8c3a6c1459d5a0d3a6",
+          "layout": "70e55b322543e5e5d9f617d7c167c421e3f9d0132d4c461811431e5d9b469b13",
+          "idleHz": 151.38
+        },
+        {
+          "phase": 9,
+          "metrics": [
+            138.652233,
+            7.9,
+            14,
+            0.733413,
+            4.830691
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 10,
+          "triangles": 64536,
+          "css": "e814ef8c26933f7d30e10d70a5f2e4c020fcc992d6fefa8c3a6c1459d5a0d3a6",
+          "layout": "70e55b322543e5e5d9f617d7c167c421e3f9d0132d4c461811431e5d9b469b13",
+          "idleHz": 151.65
+        },
+        {
+          "phase": 9,
+          "metrics": [
+            142.35706,
+            7.3,
+            9.9,
+            0.410047,
+            2.358011
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 10,
+          "triangles": 64536,
+          "css": "e814ef8c26933f7d30e10d70a5f2e4c020fcc992d6fefa8c3a6c1459d5a0d3a6",
+          "layout": "70e55b322543e5e5d9f617d7c167c421e3f9d0132d4c461811431e5d9b469b13",
+          "idleHz": 143.24
+        },
+        {
+          "phase": 8,
+          "metrics": [
+            110.921787,
+            14.1,
+            20.9,
+            0.50991,
+            6.36864
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 10,
+          "triangles": 64536,
+          "css": "e814ef8c26933f7d30e10d70a5f2e4c020fcc992d6fefa8c3a6c1459d5a0d3a6",
+          "layout": "70e55b322543e5e5d9f617d7c167c421e3f9d0132d4c461811431e5d9b469b13",
+          "idleHz": 148.78
+        },
+        {
+          "phase": 9,
+          "metrics": [
+            144.009601,
+            7.2,
+            7.9,
+            0.506005,
+            2.616307
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 10,
+          "triangles": 64536,
+          "css": "e814ef8c26933f7d30e10d70a5f2e4c020fcc992d6fefa8c3a6c1459d5a0d3a6",
+          "layout": "70e55b322543e5e5d9f617d7c167c421e3f9d0132d4c461811431e5d9b469b13",
+          "idleHz": 143.88
+        },
+        {
+          "phase": 8,
+          "metrics": [
+            134.995155,
+            13.7,
+            14.1,
+            0.499259,
+            3.613287
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 10,
+          "triangles": 64536,
+          "css": "e814ef8c26933f7d30e10d70a5f2e4c020fcc992d6fefa8c3a6c1459d5a0d3a6",
+          "layout": "70e55b322543e5e5d9f617d7c167c421e3f9d0132d4c461811431e5d9b469b13",
+          "idleHz": 150.11
+        },
+        {
+          "phase": 8,
+          "metrics": [
+            139.633003,
+            7.5,
+            14,
+            0.479426,
+            3.322866
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 10,
+          "triangles": 64536,
+          "css": "e814ef8c26933f7d30e10d70a5f2e4c020fcc992d6fefa8c3a6c1459d5a0d3a6",
+          "layout": "70e55b322543e5e5d9f617d7c167c421e3f9d0132d4c461811431e5d9b469b13",
+          "idleHz": 146.21
+        },
+        {
+          "phase": 9,
+          "metrics": [
+            142.990779,
+            7.3,
+            7.7,
+            0.564802,
+            2.83831
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 10,
+          "triangles": 64536,
+          "css": "e814ef8c26933f7d30e10d70a5f2e4c020fcc992d6fefa8c3a6c1459d5a0d3a6",
+          "layout": "70e55b322543e5e5d9f617d7c167c421e3f9d0132d4c461811431e5d9b469b13",
+          "idleHz": 147.78
+        }
+      ],
+      "medians": {
+        "8": [
+          130.9625,
+          13.8,
+          17.5,
+          0.5028,
+          3.7223
+        ],
+        "9": [
+          142.6739,
+          7.3,
+          8.9,
+          0.5354,
+          2.7273
+        ]
+      }
+    },
+    "railways": {
+      "rows": [
+        {
+          "phase": 9,
+          "metrics": [
+            122.563793,
+            13.9,
+            27.9,
+            0.76267,
+            4.058743
+          ],
+          "pixels": [
+            1347,
+            527
+          ],
+          "calls": 18,
+          "triangles": 35924,
+          "css": "163f7e8eb3d7da0dbc21c88415b3cf5f332ac3b6b4b50a73002161312f77efc9",
+          "layout": "e8685c6d40868627b7b37070b7793602712fceb0c6844ddc09f2c02ca493f05e",
+          "idleHz": 147.78
+        },
+        {
+          "phase": 8,
+          "metrics": [
+            136.327185,
+            8,
+            13.9,
+            0.960391,
+            4.638667
+          ],
+          "pixels": [
+            1347,
+            527
+          ],
+          "calls": 18,
+          "triangles": 35924,
+          "css": "163f7e8eb3d7da0dbc21c88415b3cf5f332ac3b6b4b50a73002161312f77efc9",
+          "layout": "e8685c6d40868627b7b37070b7793602712fceb0c6844ddc09f2c02ca493f05e",
+          "idleHz": 139.89
+        },
+        {
+          "phase": 8,
+          "metrics": [
+            120.885377,
+            14,
+            20.9,
+            0.982873,
+            5.046675
+          ],
+          "pixels": [
+            1347,
+            527
+          ],
+          "calls": 18,
+          "triangles": 35924,
+          "css": "163f7e8eb3d7da0dbc21c88415b3cf5f332ac3b6b4b50a73002161312f77efc9",
+          "layout": "e8685c6d40868627b7b37070b7793602712fceb0c6844ddc09f2c02ca493f05e",
+          "idleHz": 149.59
+        },
+        {
+          "phase": 9,
+          "metrics": [
+            125.180398,
+            13.7,
+            14,
+            0.97725,
+            3.386506
+          ],
+          "pixels": [
+            1347,
+            527
+          ],
+          "calls": 18,
+          "triangles": 35924,
+          "css": "163f7e8eb3d7da0dbc21c88415b3cf5f332ac3b6b4b50a73002161312f77efc9",
+          "layout": "e8685c6d40868627b7b37070b7793602712fceb0c6844ddc09f2c02ca493f05e",
+          "idleHz": 150.51
+        },
+        {
+          "phase": 8,
+          "metrics": [
+            143.997862,
+            7.1,
+            7.5,
+            0.916435,
+            2.122129
+          ],
+          "pixels": [
+            1347,
+            527
+          ],
+          "calls": 18,
+          "triangles": 35924,
+          "css": "163f7e8eb3d7da0dbc21c88415b3cf5f332ac3b6b4b50a73002161312f77efc9",
+          "layout": "e8685c6d40868627b7b37070b7793602712fceb0c6844ddc09f2c02ca493f05e",
+          "idleHz": 148.18
+        },
+        {
+          "phase": 9,
+          "metrics": [
+            130.592017,
+            13.5,
+            34.9,
+            0.708696,
+            3.053516
+          ],
+          "pixels": [
+            1347,
+            527
+          ],
+          "calls": 18,
+          "triangles": 35924,
+          "css": "163f7e8eb3d7da0dbc21c88415b3cf5f332ac3b6b4b50a73002161312f77efc9",
+          "layout": "e8685c6d40868627b7b37070b7793602712fceb0c6844ddc09f2c02ca493f05e",
+          "idleHz": 148.18
+        },
+        {
+          "phase": 9,
+          "metrics": [
+            114.938688,
+            14,
+            14.1,
+            0.997681,
+            6.071287
+          ],
+          "pixels": [
+            1347,
+            527
+          ],
+          "calls": 18,
+          "triangles": 35924,
+          "css": "163f7e8eb3d7da0dbc21c88415b3cf5f332ac3b6b4b50a73002161312f77efc9",
+          "layout": "e8685c6d40868627b7b37070b7793602712fceb0c6844ddc09f2c02ca493f05e",
+          "idleHz": 148.31
+        },
+        {
+          "phase": 8,
+          "metrics": [
+            135.619328,
+            13.8,
+            14,
+            0.962808,
+            4.973822
+          ],
+          "pixels": [
+            1347,
+            527
+          ],
+          "calls": 18,
+          "triangles": 35924,
+          "css": "163f7e8eb3d7da0dbc21c88415b3cf5f332ac3b6b4b50a73002161312f77efc9",
+          "layout": "e8685c6d40868627b7b37070b7793602712fceb0c6844ddc09f2c02ca493f05e",
+          "idleHz": 138.95
+        }
+      ],
+      "medians": {
+        "8": [
+          135.9733,
+          10.9,
+          13.95,
+          0.9616,
+          4.8062
+        ],
+        "9": [
+          123.8721,
+          13.8,
+          21.0,
+          0.87,
+          3.7226
+        ]
+      }
+    },
+    "yachts": {
+      "rows": [
+        {
+          "phase": 9,
+          "metrics": [
+            119.608433,
+            9.1,
+            48.8,
+            0.869638,
+            2.777828
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 16,
+          "triangles": 69472,
+          "css": "cf924bb45800ed6c0948d43e5ca2437ac89855c8793d77f043e8bd5d6bedc6d9",
+          "layout": "4fa61d7124553ee362ea40111accb5a575e2e63ec973235cc5494ee18dcbc565",
+          "idleHz": 144.08
+        },
+        {
+          "phase": 8,
+          "metrics": [
+            144.002673,
+            7.3,
+            8.4,
+            0.865972,
+            2.47108
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 16,
+          "triangles": 69472,
+          "css": "cf924bb45800ed6c0948d43e5ca2437ac89855c8793d77f043e8bd5d6bedc6d9",
+          "layout": "4fa61d7124553ee362ea40111accb5a575e2e63ec973235cc5494ee18dcbc565",
+          "idleHz": 148.25
+        },
+        {
+          "phase": 8,
+          "metrics": [
+            135.988506,
+            7.5,
+            14,
+            0.844853,
+            3.905879
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 16,
+          "triangles": 69472,
+          "css": "cf924bb45800ed6c0948d43e5ca2437ac89855c8793d77f043e8bd5d6bedc6d9",
+          "layout": "4fa61d7124553ee362ea40111accb5a575e2e63ec973235cc5494ee18dcbc565",
+          "idleHz": 148.92
+        },
+        {
+          "phase": 9,
+          "metrics": [
+            139.662011,
+            7.2,
+            8.1,
+            1.14619,
+            2.395911
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 16,
+          "triangles": 69472,
+          "css": "cf924bb45800ed6c0948d43e5ca2437ac89855c8793d77f043e8bd5d6bedc6d9",
+          "layout": "4fa61d7124553ee362ea40111accb5a575e2e63ec973235cc5494ee18dcbc565",
+          "idleHz": 146.34
+        },
+        {
+          "phase": 8,
+          "metrics": [
+            141.34866,
+            7.5,
+            14,
+            0.987736,
+            4.242839
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 16,
+          "triangles": 69472,
+          "css": "cf924bb45800ed6c0948d43e5ca2437ac89855c8793d77f043e8bd5d6bedc6d9",
+          "layout": "4fa61d7124553ee362ea40111accb5a575e2e63ec973235cc5494ee18dcbc565",
+          "idleHz": 135.85
+        },
+        {
+          "phase": 9,
+          "metrics": [
+            143.005112,
+            7.3,
+            8.2,
+            0.606993,
+            1.81498
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 16,
+          "triangles": 69472,
+          "css": "cf924bb45800ed6c0948d43e5ca2437ac89855c8793d77f043e8bd5d6bedc6d9",
+          "layout": "4fa61d7124553ee362ea40111accb5a575e2e63ec973235cc5494ee18dcbc565",
+          "idleHz": 149.25
+        },
+        {
+          "phase": 9,
+          "metrics": [
+            142.347568,
+            7.3,
+            13.4,
+            1.261916,
+            4.329052
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 16,
+          "triangles": 69472,
+          "css": "cf924bb45800ed6c0948d43e5ca2437ac89855c8793d77f043e8bd5d6bedc6d9",
+          "layout": "4fa61d7124553ee362ea40111accb5a575e2e63ec973235cc5494ee18dcbc565",
+          "idleHz": 145.12
+        },
+        {
+          "phase": 8,
+          "metrics": [
+            143.65896,
+            7.4,
+            8.2,
+            1.092343,
+            2.395299
+          ],
+          "pixels": [
+            1238,
+            527
+          ],
+          "calls": 16,
+          "triangles": 69472,
+          "css": "cf924bb45800ed6c0948d43e5ca2437ac89855c8793d77f043e8bd5d6bedc6d9",
+          "layout": "4fa61d7124553ee362ea40111accb5a575e2e63ec973235cc5494ee18dcbc565",
+          "idleHz": 144.6
+        }
+      ],
+      "medians": {
+        "8": [
+          142.5038,
+          7.45,
+          11.2,
+          0.9269,
+          3.1885
+        ],
+        "9": [
+          141.0048,
+          7.3,
+          10.8,
+          1.0079,
+          2.5869
+        ]
+      }
+    }
+  }
+}

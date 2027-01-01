@@ -171,4 +171,4 @@ The founder authorized Phase 6 from published Phase 5 main at `7184918`. The act
 
 The [Phase 7 evidence and device protocol](design/PHASE_07.md) cover 360° viewing, optional digital ambience, phone motion and seated WebXR. The seven-domain scope and Phase 11 India launch endpoint remain in force.
 
-[Phase 8 local acceptance](design/PHASE_08.md#local-acceptance-on-31-december-2026) · [Provider authorization register](design/PHASE_08.md#india-capability-and-authorization-register) · [Founder report](../founder/PHASE_08_EXPLAINED.md#local-results-and-remaining-decisions). All seven domains use local simulations. Partner approval and Phase 9 authorization remain open.
+[Phase 8 local acceptance](design/PHASE_08.md#local-acceptance-on-31-december-2026) · [Provider authorization register](design/PHASE_08.md#india-capability-and-authorization-register) · [Founder report](../founder/PHASE_08_EXPLAINED.md#local-results-and-remaining-decisions). All seven domains use local simulations. Written partner approval remains open. The founder authorized [Phase 9 recommendations](design/PHASE_09.md) on 31 December 2026. Phase 10 requires a separate decision.

@@ -147,3 +147,9 @@ A baseline is the result we already get. For [Phase 9](PHASE_09_EXPLAINED.md) we
 Pairwise learning compares two eligible options at a time. A feature is something we can check, such as the distance from a screen or whether a seat is beside a window. The model learns how much weight each feature gets.
 
 Precision asks how many suggestions are useful. Recall asks how many useful choices appeared. nDCG@5 rewards putting the most useful choices near the top of the first five. The app shows up to three. [Practice scores and limits](PHASE_09_EXPLAINED.md#how-we-tested-the-learning)
+
+## Reading the Phase 9 results
+
+A ranking score compares the order of options. It says nothing about whether a provider can sell a seat. The [assistant](PHASE_09_EXPLAINED.md#what-changed) still checks the layout, group, price and simulated stock before it shows a choice.
+
+A median describes the middle result. If frame time at p99 is 14 ms, around 99 in 100 intervals lasted at most 14 ms. A high average frame rate can hide occasional long gaps. We measure the time between frame submissions separately from the time needed to answer a recommendation request.

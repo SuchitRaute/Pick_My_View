@@ -1,0 +1,52 @@
+{
+  "build": "K13VTw_w-PmiIpoT3EMgJ",
+  "unit": "allocated bytes",
+  "preflight": {
+    "path": "logs/phase9-preflight.json",
+    "sha256": "e64aa0f47ee67b661914f81cc99319eaff42c183b79a22d592240be08c06d595",
+    "groups": {
+      "workspace": 1953713048,
+      "dedicatedStorage": 22553188424,
+      "historicalCaches": 2310144
+    },
+    "allocated": 24509211616,
+    "projected": 27509211616
+  },
+  "final": {
+    "path": "logs/phase9-final-storage.json",
+    "sha256": "31bb27d48094a329d3e1853b6cfd9124d09cf0ded1b9f844e80a0790888c9b2b",
+    "allocated": 25959547552,
+    "groups": {
+      "workspace": 1954389016,
+      "dedicatedStorage": 24002848392,
+      "historicalCaches": 2310144
+    },
+    "categories": {
+      "source_docs_other": 74988008,
+      "git": 73026808,
+      "evidence_logs_backups": 803646352,
+      "builds_and_temporary": 15050097280,
+      "assets_and_downloads": 596099960,
+      "dependencies_tools_caches": 9361689144
+    },
+    "belowOperatingTarget": 17040452448,
+    "belowCeiling": 22040452448,
+    "volumeFree": 174751211520
+  },
+  "reserve": 5000000000,
+  "resume": {
+    "path": "logs/phase9-resume-preflight.json",
+    "sha256": "95b1ac4608b7e7f2c0b9d467a0cc2e3cd211ee9b291baadaf8e5a4ed12f2a660",
+    "groups": {
+      "workspace": 1954290208,
+      "dedicatedStorage": 24002292648,
+      "historicalCaches": 2310144
+    },
+    "allocated": 25958893000,
+    "projected": 26458893000
+  },
+  "highestSample": 25959547552,
+  "change": 1450335936,
+  "cleanup": 0,
+  "scope": "Prepublication snapshot. Inclusive of the historical cache inventory and retained builds. Excludes subsequent documentation and Git metadata."
+}

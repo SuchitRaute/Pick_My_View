@@ -165,3 +165,7 @@ Apply hard requirements before ranking and ground explanations in the current si
 ## 31 December 2026 · Isolate local scoring and protect group choices
 
 Use the existing Nest service and a separate read-only [recommendation route](API_ARCHITECTURE.md#phase-9-recommendation-contract). A browser run reproduced a collision with the Cricket request when they shared a path. The server reconstructs the same layout as the page, validates hard constraints and uses eight locally fitted coefficients. The raw model's group regression and negative general savings coefficient motivated the [safeguards](../ai/RECOMMENDATION_SYSTEM.md#scoring). No third-party model, persistent interaction store, new infrastructure or payment authority is necessary.
+
+## 1 January 2027 · Keep inference outside the rendering workload
+
+Keep scoring in the existing local API. Measure HTTP requests separately and together with the 3D workload. In the [alternating browser experiment](../design/PHASE_09.md#timing-investigation) the assistant was closed and no recommendations ran. Movies changed direction between test designs and Railways still had long frame times. The evidence does not justify a change to sampling, cameras or geometry. Retain each official comparison and its power conditions.

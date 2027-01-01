@@ -37,4 +37,4 @@ The founder authorized [Phase 6 first-person development](docs/design/PHASE_06.m
 
 [Phase 7 immersive viewing](docs/design/PHASE_07.md) covers the 360° controls, optional digital ambience, phone motion, seated WebXR and remaining physical qualification. [Founder walkthrough](founder/PHASE_07_EXPLAINED.md)
 
-[Phase 8 local acceptance](docs/design/PHASE_08.md#local-acceptance-on-31-december-2026) covers simulated booking handoffs across all seven domains. The [founder report](founder/PHASE_08_EXPLAINED.md#local-results-and-remaining-decisions) explains the evidence and outstanding provider permissions. Phase 9 awaits founder authorization.
+[Phase 8 local acceptance](docs/design/PHASE_08.md#local-acceptance-on-31-december-2026) covers simulated booking handoffs across all seven domains. The [founder report](founder/PHASE_08_EXPLAINED.md#local-results-and-remaining-decisions) explains the evidence and outstanding provider permissions. The [Phase 9 acceptance record](docs/design/PHASE_09.md) and [founder report](founder/PHASE_09_EXPLAINED.md) cover the local recommendation engine. Phase 10 requires separate approval.

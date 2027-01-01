@@ -1,6 +1,6 @@
 # Project progress
 
-**31 December 2026 · [Phase 8 passed all seven local milestones](PHASE_08_EXPLAINED.md#local-results-and-remaining-decisions).** The eight examples are simulations. Phase 9 requires founder authorization. The active roadmap ends with the Phase 11 India launch. Phase 12 remains deferred.
+**1 January 2027 · [Phase 9 passed all eight local milestones](PHASE_09_EXPLAINED.md#local-validation).** The seven domains still use simulations. Phase 10 requires separate founder authorization. The active roadmap ends with deployment and India launch in Phase 11. Phase 12 remains deferred.
 
 ## Earlier checkpoints from 14 December 2026
 
@@ -143,3 +143,5 @@ The founder authorized Phase 6 from published Phase 5 main at `7184918`. The act
 31 December · The founder authorized [Phase 9](PHASE_09_EXPLAINED.md) with ₹0 for AI and APIs. We verified the existing assistant and handover. Phase 10 needs separate approval. Phase 11 ends with India launch and Phase 12 remains deferred.
 
 31 December 2026 · Phase 9 milestones 9.2–9.5 passed locally. Build `K13VTw_w-PmiIpoT3EMgJ` uses the validated catalogue and a lightweight ranking model with group and price safeguards. [Practice results](PHASE_09_EXPLAINED.md#how-we-tested-the-learning) distinguish the original ordering, learned scores and customer evidence still needed.
+
+1 January 2027 · The [local results](PHASE_09_EXPLAINED.md#local-validation) cover 16 practice tasks, 24 language examples and eight journeys. All 32 rendering cases and four under recommendation load passed in the accepted runs. Keep the slower Cricket and battery results for device review. Costs stayed at ₹0. The inclusive prepublication sample was **25.960 GB**, leaving **17.040 GB** below 43 GB and **22.040 GB** below 48 GB. The 5 GB reserve is intact. The next decision belongs to the founder.
