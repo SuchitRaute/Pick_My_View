@@ -173,3 +173,7 @@ Keep scoring in the existing local API. Measure HTTP requests separately and tog
 ## 1 January 2027 · Anchor qualification to the archived production build
 
 The working .next directory belongs to an earlier generation. Use the verified Phase 9 production directory and per-fixture accepted report hashes for [Phase 10](../design/PHASE_10.md). Keep trial failures and separate paired observations to avoid assigning machine variation to a code change.
+
+## 1 January 2027 · Keep origin and referrer protections together
+
+The new page privacy policy caused the original HTML login form to send an opaque Origin. We reproduced this on all three local engines. An explicit same-site Fetch request retained the origin without a Referer. Keep both checks, opt in to the existing provider location through the [login contract](API_ARCHITECTURE.md#phase-10-browser-login) and keep the original 303 for existing clients. Use a separate restricted principal in integration tests because migration authority hid required service grants. Test deployments still require independent review.

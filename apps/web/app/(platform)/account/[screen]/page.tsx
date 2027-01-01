@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 export const dynamic = "force-dynamic";
-import AccountForm from "../../../../features/platform/AccountForm";
+import AccountForm, {
+  ProviderLogin,
+} from "../../../../features/platform/AccountForm";
 export async function generateMetadata({
   params,
 }: {
@@ -36,9 +38,7 @@ export default async function Account({
         <p>
           Your identity provider handles sign-in, registration and recovery.
         </p>
-        <form method="post" action="/v1/account/login">
-          <button type="submit">Continue to sign in</button>
-        </form>
+        <ProviderLogin />
       </main>
     );
   }

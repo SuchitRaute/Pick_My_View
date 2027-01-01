@@ -114,3 +114,5 @@ The [demo handoff walkthrough](PHASE_08_EXPLAINED.md#what-happens-when-a-visitor
 [Phase 9 validation](PHASE_09_EXPLAINED.md#local-validation) explains the ranking results, response times, performance comparisons and what still needs real-world testing.
 
 1 January 2027 · [Phase 10](PHASE_10_EXPLAINED.md) is authorized. The active roadmap ends with deployment and India launch in Phase 11, pending separate approval. Phase 12 remains deferred indefinitely.
+
+[Access and price checks](PHASE_10_EXPLAINED.md#checking-access-and-recommendations) explain the restricted account and the new synthetic test.

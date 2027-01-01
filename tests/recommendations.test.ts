@@ -37,6 +37,76 @@ const cases = fixtures.map(({ name, path }) => {
   };
   return { name, inventory, input };
 });
+
+// Fresh boundary tasks. Fixed before the first run, never used to fit weights.
+// Derive the best feasible price from catalogue rows independently of ranking.
+test("value choices at unseen budget boundaries across every fixture", async () => {
+  let tasks = 0,
+    offered = 0,
+    learned = 0,
+    lowest = 0,
+    baselineLowest = 0,
+    groups = 0;
+  for (const { inventory, input, name } of cases) {
+    const party = input.preferences.party;
+    const prices = inventory.places
+      .filter(
+        (p) =>
+          p.eligible &&
+          (p.capacity !== undefined ? p.capacity >= party : party === 1),
+      )
+      .map(
+        (p) =>
+          p.price *
+          (p.capacity !== undefined && !inventory.groupPrice ? party : 1),
+      )
+      .sort((a, b) => a - b);
+    assert(prices.length, name);
+    const floor = prices[0];
+    const budgets = [
+      Math.max(0, floor - 0.01),
+      floor,
+      floor + 0.01,
+      prices[Math.floor(prices.length * 0.37)] + 0.37,
+      prices.at(-1)! + 0.73,
+    ];
+    for (const budget of budgets) {
+      const preferences = {
+        ...input.preferences,
+        budget,
+        priority: "value" as const,
+        unit: "group" as const,
+      };
+      const request = { ...input, preferences };
+      const result = await recommendLocal(schema.parse(request));
+      const baseline = await recommendLocal(request, Date.now, null);
+      assert(result && baseline);
+      tasks++;
+      if (budget < floor) {
+        assert.equal(result.groups.length, 0);
+        continue;
+      }
+      assert(result.groups.length && baseline.groups.length, name);
+      offered++;
+      if (result.method === "learned") learned++;
+      if (result.groups[0].total === floor) lowest++;
+      if (baseline.groups[0].total === floor) baselineLowest++;
+      for (const group of verified(result, inventory, preferences).results) {
+        groups++;
+        assert(group.total >= floor && group.total <= budget);
+        assert(group.members.every((p) => p.eligible));
+      }
+    }
+  }
+  console.log("value challenge", {
+    tasks,
+    offered,
+    groups,
+    learned,
+    lowest,
+    baselineLowest,
+  });
+});
 const language: [Domain, string, Partial<Preferences>][] = [
   [
     "Cricket",

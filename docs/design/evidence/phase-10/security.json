@@ -1,0 +1,97 @@
+{
+  "build": "PjMjoQQGXPxViyvb4g695",
+  "inputs": 332,
+  "manifest": {
+    "path": "builds/phase10-final/phase10-sources.json",
+    "sha256": "d56230eeb58ab98a9c4095ef43b6fd7e3c2ea2b22860a2ad1a7f0ec379a15ad6"
+  },
+  "lockSHA256": "2618e1b349197cde88001cd6d1ea3c4e0f16dbacf101f66463cdeec8beff68d9",
+  "page": "apps/web/app/(platform)/account/[screen]/page.tsx",
+  "compiledPageSHA256": "7792f96405c75dacda0a6efe3ce48466b6c06ef3b7a6d0bc1e403f439e19e9db",
+  "formattedPageSHA256": "1bed2a0d643af1cf6ff63c98b3c853e80c4b8ca6bcd6679f55baacf761a392f7",
+  "phase9Verified": {
+    "archiveInputs": 321,
+    "validationRefs": 19,
+    "nativeRefs": 56
+  },
+  "regressions": 105,
+  "controller": 1,
+  "postgres": 24,
+  "registryIntegrity": 752,
+  "bundled": [
+    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core",
+    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime",
+    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/wasi-threads",
+    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime",
+    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@tybys/wasm-util",
+    "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/tslib"
+  ],
+  "advisories": 0,
+  "modelSHA256": "fd0ef77183389453c44a4a1d08701c28cfb5aed76093ce1af1269c9731f9d880",
+  "evidence": [
+    {
+      "path": "logs/phase10/audit.json",
+      "sha256": "6d4712cfa18e2fbc7ccd2236aee694cdd993971c267fa4b5fc6aff1adb6c20c8"
+    },
+    {
+      "path": "logs/phase10/install.log",
+      "sha256": "eb3b422ff100f2a84c1c509b50b3591546fb581b3d3bb8a0aeb274759ed185de"
+    },
+    {
+      "path": "logs/phase10/build.log",
+      "sha256": "9d6d80a0ed79ec9a251e0a2c98dd90d71a9fef2630d2505af935e54c183818cc"
+    },
+    {
+      "path": "logs/phase10/build2.log",
+      "sha256": "0c2800a68fec69f768d36929a818a3ddf4d94fa2165ff8565f87a6b57f76ba60"
+    },
+    {
+      "path": "logs/phase10/db.log",
+      "sha256": "d5f340f6e33ff459d326dd61aeabf7a71957931a91fc8c247416237997c82c4b"
+    },
+    {
+      "path": "logs/phase10/db-role.log",
+      "sha256": "a5936b94cce1642b3682b2dbd32a9005e67b92fca55055ea48c45fe60682471c"
+    },
+    {
+      "path": "logs/phase10/db-production.log",
+      "sha256": "55fc32b7da20b5fed1c1714a3d394352aa0514083f16ce75a7c20981a83948b2"
+    },
+    {
+      "path": "logs/phase10/db-final.log",
+      "sha256": "4a0d3b06bbc6e791a3ac4bb7637b94f48b9ceee8e6e675a111ba6756d4de84c7"
+    },
+    {
+      "path": "logs/phase10/test-final.log",
+      "sha256": "f80b75ad2f1df33351809fc54d771d2d5b1c7b8d02cea4327e03b801ec890a45"
+    },
+    {
+      "path": "logs/phase10/controller-final.log",
+      "sha256": "6e242be802d46f32da88a67f06ae2c6a501a746217d2910c67d3d1c76c80970c"
+    },
+    {
+      "path": "logs/phase10/typecheck-final.log",
+      "sha256": "8d0d85804619c32665cb845543fa8099b8e5b3d3bcef86b29b0190717b11ecbb"
+    },
+    {
+      "path": "logs/phase10/lint-release.log",
+      "sha256": "b69f59e4c79ee59c5204baa5c2418596c91e66a114e5339642a29da27dcd13cf"
+    },
+    {
+      "path": "logs/phase10/format-final.log",
+      "sha256": "d5736100a9ecb98b99af36ed7d00029843afcb67a1925e5388f47870e07e3a33"
+    },
+    {
+      "path": "logs/phase10/format-release.log",
+      "sha256": "2655a3224c9821f5e5ab30da522d1df9af0f6a4329c50a698f03cc8dee5cce70"
+    },
+    {
+      "path": "logs/phase10/training.log",
+      "sha256": "63c5e509b6da756859fe95cc4af793ec8a604a5624b7b4f880e2b8a8c2672f13"
+    },
+    {
+      "path": "logs/phase10/after-engines.json",
+      "sha256": "392bf024e85ee70b71a4d8441bba7a771b8277d79196f13b339e7134eb202e67"
+    }
+  ]
+}

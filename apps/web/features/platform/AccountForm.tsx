@@ -314,3 +314,60 @@ export default function AccountForm({ entry }: { entry: Entry }) {
     </main>
   );
 }
+
+// A native POST under no-referrer sends an opaque Origin. A same-site
+// Fetch request in cors mode retains the exact Origin without a Referer.
+export function ProviderLogin() {
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const active = useRef<AbortController | null>(null);
+  useEffect(
+    () => () => {
+      active.current?.abort();
+    },
+    [],
+  );
+  async function start() {
+    if (active.current) return;
+    const controller = new AbortController();
+    active.current = controller;
+    setFailed(false);
+    setBusy(true);
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const response = await fetch("/v1/account/login", {
+        method: "POST",
+        mode: "cors",
+        credentials: "same-origin",
+        redirect: "error",
+        headers: { "X-PMV-Login": "navigate" },
+        signal: controller.signal,
+      });
+      const destination = response.headers.get("location");
+      if (response.status !== 204 || !destination) throw Error();
+      const url = new URL(destination);
+      if (url.protocol !== "https:" || url.username || url.password)
+        throw Error();
+      window.location.assign(url.href);
+    } catch {
+      setFailed(true);
+      setBusy(false);
+      active.current = null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        void start();
+      }}
+    >
+      <button type="submit" disabled={busy}>
+        Continue to sign in
+      </button>
+      {failed && <p role="alert">Sign-in could not start. Please try again.</p>}
+    </form>
+  );
+}

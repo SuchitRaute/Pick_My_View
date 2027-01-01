@@ -73,6 +73,9 @@ beforeAll(async () => {
   server = spawn(process.execPath, ["apps/api/dist/apps/api/src/main.js"], {
     env: {
       ...process.env,
+      DATABASE_URL: process.env.PMV_RUNTIME_URL,
+      PGUSER: "pmv_runtime",
+      PGPASSWORD: "",
       PMV_SIMULATION_CALLBACK_SECRET: callbackSecret,
       PMV_SIMULATION_PROVIDER: providerId,
       PICKMYVIEW_MODE: "platform",
@@ -212,6 +215,24 @@ test("oversized JSON returns the public size-limit error before account lookup",
     code: "TOO_LARGE",
     requestId: expect.any(String),
   });
+});
+
+test("parser errors use a server-generated correlation ID and private response", async () => {
+  const response = await fetch(base + "/account/profile", {
+    method: "PUT",
+    body: "{unreadable",
+    headers: { "Content-Type": "application/json", "X-Request-Id": "ignored" },
+  });
+  expect(response.status).toBe(400);
+  expect(response.headers.get("cache-control")).toContain("no-store");
+  expect(response.headers.get("x-powered-by")).toBeNull();
+  const result = await response.json();
+  expect(result).toEqual({
+    code: "INVALID_REQUEST",
+    detail: "Check the request fields.",
+    requestId: response.headers.get("x-request-id"),
+  });
+  expect(result.requestId).toMatch(/^[a-f0-9-]{36}$/);
 });
 
 test("private reads require an unexpired opaque member session", async () => {
@@ -469,6 +490,53 @@ test("publication serializes competing reviewers and binds rights, history, audi
       )
     ).n,
   ).toBe(1);
+  // AT-N03: keep the previous eligible pointer visible throughout failed staging
+  // and separately during a transaction that never commits its new pointer.
+  const readers = async () => {
+    const results = await Promise.all(
+      Array.from({ length: 8 }, async () => {
+        const response = await request("/sessions/" + sessionId + "/layout");
+        expect(response.status).toBe(200);
+        return response.json();
+      }),
+    );
+    for (const row of results)
+      expect(row).toEqual({
+        sessionId,
+        venueId: venue,
+        layoutRevision: layoutId,
+        sceneId: scene,
+        sceneHash: manifestHash,
+        publicationVersion: 1,
+      });
+  };
+  const pendingHash = randomBytes(32).toString("hex");
+  const staged = await one(
+    "INSERT INTO scene(layout_id,manifest_hash,submitter_id) VALUES ($1,$2,$3) RETURNING id",
+    [layoutId, pendingHash, first.id],
+  );
+  const denied = await request(
+    "/admin/venues/" + venue + "/scenes/" + staged.id + "/publish",
+    "POST",
+    reviewer,
+    { ...payload, manifestHash: pendingHash, expectedVersion: 1 },
+  );
+  expect(denied.status).toBe(403);
+  await readers();
+  await db.query("BEGIN");
+  try {
+    await db.query(
+      "INSERT INTO publication_history(session_id,venue_id,layout_id,scene_id,version,state) VALUES ($1,$2,$3,$4,2,'withdrawn')",
+      [sessionId, venue, layoutId, scene],
+    );
+    await db.query("UPDATE publication SET version=2 WHERE session_id=$1", [
+      sessionId,
+    ]);
+    await readers();
+  } finally {
+    await db.query("ROLLBACK");
+  }
+  await readers();
   await one(
     "INSERT INTO provider(id,label) VALUES ($1,'Fixture simulator') RETURNING id",
     [providerId],

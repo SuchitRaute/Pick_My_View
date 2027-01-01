@@ -74,7 +74,16 @@ try {
   const page = await context.newPage();
   for (const screen of ["register", "forgot"]) {
     await page.goto(origin + "/account/" + screen);
+    const login = page.waitForResponse(
+      (r) => r.url() === origin + "/v1/account/login",
+    );
     await page.getByRole("button", { name: "Continue to sign in" }).click();
+    const response = await login;
+    const headers = await response.request().allHeaders();
+    assert.equal(headers.origin, origin);
+    assert.equal(headers.referer, undefined);
+    assert.equal(response.status(), 204);
+    assert.equal(response.headers()["referrer-policy"], "no-referrer");
     await page.waitForURL(origin + "/profile");
     const locale = page.getByRole("combobox", { name: "Language" });
     await locale.waitFor();

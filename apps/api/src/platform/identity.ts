@@ -133,6 +133,8 @@ export class AccountController {
       code_challenge_method: "S256",
       code_challenge: await oidc.calculatePKCECodeChallenge(verifier),
     });
+    if (url.protocol !== "https:" || url.username || url.password)
+      throw new Error("HTTPS identity endpoint required");
     await this.identity.db.login_attempt.create({
       data: {
         state_hash: digest(state),
@@ -143,7 +145,12 @@ export class AccountController {
       },
     });
     res.cookie(loginCookie, browser, { ...cookieOptions, maxAge: 10 * 60000 });
-    res.set("Cache-Control", "no-store").redirect(303, url.href);
+    res.set("Cache-Control", "no-store");
+    if (req.get("X-PMV-Login") === "navigate") {
+      res.location(url.href).status(204).end();
+      return;
+    }
+    res.redirect(303, url.href);
   }
 
   @Get("callback")

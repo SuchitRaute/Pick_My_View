@@ -16,6 +16,12 @@
         "description": "Starts identity-provider login with a browser-bound challenge.",
         "parameters": [
           {
+            "name": "X-PMV-Login",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string", "enum": ["navigate"] }
+          },
+          {
             "in": "header",
             "name": "Origin",
             "required": true,
@@ -26,6 +32,12 @@
         ],
         "security": [],
         "responses": {
+          "204": {
+            "description": "Browser navigation requested. The validated HTTPS provider URL is in Location.",
+            "headers": {
+              "Location": { "schema": { "type": "string", "format": "uri" } }
+            }
+          },
           "303": {
             "description": "Redirect",
             "headers": {

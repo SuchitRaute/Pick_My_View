@@ -3,8 +3,6 @@ import { BookingController } from "../booking/controller";
 import contract from "./openapi.json";
 import { DiscoveryController } from "./discovery";
 import { Database } from "./database";
-import { APP_FILTER } from "@nestjs/core";
-import { PlatformErrors } from "./errors";
 import { AdminController } from "./admin";
 import { FavoritesController } from "./favorites";
 import { InventoryController, ReferralsController } from "./inventory";
@@ -32,7 +30,6 @@ class ContractController {
     { provide: "BookingIdentity", useExisting: Identity },
     Database,
     Identity,
-    { provide: APP_FILTER, useClass: PlatformErrors },
   ],
 })
 export class PlatformModule {}

@@ -130,3 +130,5 @@ Phase 6 started with a check of the previous build and measurements. To compare 
 1 January 2027 · The two-seat Movies view showed why we test windowed movement separately from fullscreen. Fullscreen passed while windowed rotation missed the limit. Switching between versions inside a single browser reversed the gap. Keep the original results and compare like conditions before changing graphics. [Phase 9 founder report](PHASE_09_EXPLAINED.md#local-validation)
 
 1 January 2027 · [Phase 10](PHASE_10_EXPLAINED.md) started with an older generated website in the main folder. Checking the saved build number prevented a comparison against the wrong website.
+
+1 January 2027 · A successful account test used an older website. Checking the exact candidate uncovered a login problem. [Phase 10 lesson](PHASE_10_EXPLAINED.md#checking-access-and-recommendations)

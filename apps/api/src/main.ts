@@ -2,8 +2,9 @@ import "reflect-metadata";
 import { RecommendationController } from "./intelligence/controller";
 import { eligibleRecommendations } from "../../../packages/booking/offers";
 import { BookingController } from "./booking/controller";
-import { randomUUID } from "node:crypto";
-import type { Request, Response, NextFunction } from "express";
+import type { Request } from "express";
+import { admission } from "./admission";
+import { PlatformErrors } from "./platform/errors";
 import {
   BadRequestException,
   Body,
@@ -191,6 +192,13 @@ class CricketModule {}
 async function bootstrap() {
   const app = await NestFactory.create(CricketModule, { bodyParser: false });
   app.enableShutdownHooks();
+  app.getHttpAdapter().getInstance().disable("x-powered-by");
+  app.useGlobalFilters(new PlatformErrors());
+  app.use(admission());
+  const server = app.getHttpServer();
+  server.headersTimeout = 10000;
+  server.requestTimeout = 15000;
+  server.keepAliveTimeout = 5000;
   const { json } = await import("express");
   app.use(
     json({
@@ -202,27 +210,6 @@ async function bootstrap() {
       },
     }),
   );
-  // Bound traffic to the single loopback API process.
-  let windowStart = Date.now(),
-    requests = 0;
-  app.use((_req: Request, res: Response, next: NextFunction) => {
-    res.setHeader("X-Content-Type-Options", "nosniff");
-    if (Date.now() - windowStart >= 60000) {
-      windowStart = Date.now();
-      requests = 0;
-    }
-    if (++requests > 600) {
-      res.setHeader("Retry-After", "60");
-      res.setHeader("Cache-Control", "private, no-store");
-      res.status(429).json({
-        code: "RATE_LIMITED",
-        detail: "Try again later.",
-        requestId: randomUUID(),
-      });
-      return;
-    }
-    next();
-  });
   const port = Number(process.env.PICKMYVIEW_API_PORT ?? "4101");
   if (!Number.isInteger(port) || port < 1 || port > 65535)
     throw new Error("Invalid PICKMYVIEW_API_PORT");

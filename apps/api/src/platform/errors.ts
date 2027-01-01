@@ -9,12 +9,15 @@ import type { Response } from "express";
 
 function responseStatus(error: unknown) {
   if (error instanceof HttpException) return error.getStatus();
-  if (
-    error instanceof Error &&
-    "type" in error &&
-    error.type === "entity.too.large"
-  )
-    return 413;
+  if (error instanceof Error && "type" in error) {
+    if (error.type === "entity.too.large") return 413;
+    if (error.type === "entity.parse.failed") return 400;
+    if (
+      error.type === "encoding.unsupported" ||
+      error.type === "charset.unsupported"
+    )
+      return 415;
+  }
   return 503;
 }
 
@@ -26,6 +29,7 @@ const detail: Record<number, [string, string]> = {
   409: ["CONFLICT", "Refresh the item and confirm the current version."],
   410: ["WITHDRAWN", "The item is no longer eligible."],
   413: ["TOO_LARGE", "The request is too large."],
+  415: ["UNSUPPORTED_MEDIA", "Use uncompressed JSON."],
   429: ["RATE_LIMITED", "Try again later."],
   504: ["PROVIDER_TIMEOUT", "Refresh the offer to try again."],
   503: ["UNAVAILABLE", "The service is temporarily unavailable."],
@@ -39,6 +43,10 @@ export class PlatformErrors implements ExceptionFilter {
     response
       .set("Cache-Control", "private, no-store")
       .status(status)
-      .json({ code, detail: message, requestId: randomUUID() });
+      .json({
+        code,
+        detail: message,
+        requestId: response.get("X-Request-Id") ?? randomUUID(),
+      });
   }
 }

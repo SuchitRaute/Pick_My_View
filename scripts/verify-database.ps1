@@ -3,6 +3,7 @@ param(
   [string]$PostgresBin = 'D:/DevStorage/PickMyView/downloads/postgres18/pgsql/bin',
   [ValidateRange(1024,65535)][int]$Port = 15439,
   [switch]$RefreshSchema,
+  [switch]$Scale,
   [string]$OpenSSL = 'D:/Git/usr/bin/openssl.exe'
 )
 $ErrorActionPreference = 'Stop'
@@ -101,6 +102,20 @@ try {
   $env:NODE_EXTRA_CA_CERTS = $env:PMV_FIXTURE_TLS_CERT
   & "$repo/node_modules/.bin/tsx.cmd" --tsconfig "$repo/apps/web/tsconfig.json" "$repo/scripts/seed-discovery.ts"
   Check-Exit 'Seed discovery sessions'
+  # Keep migration and fixture administration out of the HTTP service.
+  $env:PMV_RUNTIME_PASSWORD = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+  try {
+    & "$bin/psql.exe" -X -v ON_ERROR_STOP=1 -f "$repo/tests/database/runtime.sql"
+    Check-Exit 'Grant fixture service privileges'
+    $env:PMV_RUNTIME_URL = "postgresql://pmv_runtime:$($env:PMV_RUNTIME_PASSWORD)@127.0.0.1:$Port/pmv_restored"
+  } finally {
+    Remove-Item Env:PMV_RUNTIME_PASSWORD
+  }
+  if ($Scale) {
+    & node "$repo/tests/api/scale.mjs" $runDir
+    Check-Exit 'Bounded synthetic discovery and booking workload'
+    return
+  }
   & "$repo/node_modules/.bin/jest.cmd" --runInBand --runTestsByPath tests/api/platform.spec.cjs
   Check-Exit 'Database-backed API integration'
   & "$repo/node_modules/.bin/prisma.cmd" migrate deploy --config "$repo/prisma.config.ts"
@@ -134,6 +149,7 @@ try {
   Write-Output "Verified migrations and restored constraints in $runDir"
 } finally {
   $fixtureKey = Join-Path $runDir 'issuer.key'
+  Remove-Item Env:PMV_RUNTIME_URL -ErrorAction SilentlyContinue
   if (Test-Path -LiteralPath $fixtureKey) { Remove-Item -LiteralPath $fixtureKey }
   try {
     if ($started) {
