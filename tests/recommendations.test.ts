@@ -98,6 +98,13 @@ test("value choices at unseen budget boundaries across every fixture", async () 
       }
     }
   }
+  assert.equal(tasks, 40);
+  assert.equal(offered, 32);
+  assert.equal(
+    lowest,
+    offered,
+    "best value remains first at each feasible budget",
+  );
   console.log("value challenge", {
     tasks,
     offered,

@@ -116,3 +116,5 @@ The [demo handoff walkthrough](PHASE_08_EXPLAINED.md#what-happens-when-a-visitor
 1 January 2027 · [Phase 10](PHASE_10_EXPLAINED.md) is authorized. The active roadmap ends with deployment and India launch in Phase 11, pending separate approval. Phase 12 remains deferred indefinitely.
 
 [Access and price checks](PHASE_10_EXPLAINED.md#checking-access-and-recommendations) explain the restricted account and the new synthetic test.
+
+1 January 2027 · [Cricket timing and browser checks](PHASE_10_EXPLAINED.md#why-cricket-needed-another-comparison) explain the difference between a browser measurement and physical display evidence.

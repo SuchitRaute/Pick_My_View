@@ -1,0 +1,302 @@
+{
+  "build": "PjMjoQQGXPxViyvb4g695",
+  "matrix": 12,
+  "axeMatrix": 6,
+  "firstTab": {
+    "chromium": "tab",
+    "firefox": "tab",
+    "webkit": "explicit"
+  },
+  "simulatedStereoSeats": 16,
+  "recovery": [
+    "movies",
+    "cricket"
+  ],
+  "visualPairs": 8,
+  "nativeAndDpr2": 8,
+  "canvasReused": 8,
+  "networkMedianAndMaxMs": [
+    {
+      "mbps": 10,
+      "cold": true,
+      "listMs": [
+        211.6,
+        294.7
+      ],
+      "detailMs": [
+        1382.72,
+        1409.67
+      ]
+    },
+    {
+      "mbps": 10,
+      "cold": false,
+      "listMs": [
+        222.3,
+        242.5
+      ],
+      "detailMs": [
+        942.38,
+        2158.98
+      ]
+    },
+    {
+      "mbps": 2,
+      "cold": true,
+      "listMs": [
+        298.2,
+        548.7
+      ],
+      "detailMs": [
+        3668.47,
+        4097.91
+      ]
+    },
+    {
+      "mbps": 2,
+      "cold": false,
+      "listMs": [
+        391.8,
+        449.1
+      ],
+      "detailMs": [
+        945.31,
+        1501.91
+      ]
+    }
+  ],
+  "soak": {
+    "memory": [
+      {
+        "heap": 11703104,
+        "gpu": 19316239
+      },
+      {
+        "heap": 12309448,
+        "gpu": 19316239
+      },
+      {
+        "heap": 12562468,
+        "gpu": 19316239
+      },
+      {
+        "heap": 12661552,
+        "gpu": 19316239
+      },
+      {
+        "heap": 12691616,
+        "gpu": 19316239
+      },
+      {
+        "heap": 12725096,
+        "gpu": 19316239
+      }
+    ],
+    "buffers": 0,
+    "retained": true,
+    "idle": 0
+  },
+  "shellBytes": 167149,
+  "coldFallbackMs": 1408.41,
+  "inference": {
+    "mode": "in-process validation, retrieval, ranking and local offer checks",
+    "moduleLoadMs": 293.2487,
+    "rssBefore": 47796224,
+    "peakSampleRSS": 115052544,
+    "rssAfter": 115073024,
+    "heapBefore": 5403728,
+    "heapAfter": 38276272,
+    "count": 160,
+    "medianMs": 0.301,
+    "p95Ms": 2.559,
+    "p99Ms": 6.584,
+    "maxMs": 9.09
+  },
+  "cameraJourneys": 8,
+  "evidence": [
+    {
+      "path": "temp/phase10/stability-final.json",
+      "sha256": "37eb9ae1a039a8eaad3399134b045ec49488303c0db1ff58cc7b3d8ae51e12f0"
+    },
+    {
+      "path": "temp/phase10/browsers-final.json",
+      "sha256": "993a8b32491c7f617c1e17914cbf3d6edc5bb8abae8184aa9d546397fa40d532"
+    },
+    {
+      "path": "temp/phase10/session-final/report.json",
+      "sha256": "7ca44cbb8887318f6474b4aa061454cd3bac1317536667df33dc9e6081ffc847"
+    },
+    {
+      "path": "temp/phase10/recovery-final/recovery.json",
+      "sha256": "9355cb24e099e73264673f5db00b04d17d1fb76ed2a543ef53b22eb40c2ebb10"
+    },
+    {
+      "path": "temp/phase10/cold-fallback.json",
+      "sha256": "e9c4d34a046e6548f7624db74d00898e96fc592b45f54ec92ea05a1cdb66c99e"
+    },
+    {
+      "path": "temp/phase10/isolated-inference/inference.json",
+      "sha256": "127a8304d446a4ba0340d2c815c3be9e0fd1c443fa2a2f225aff5763a9a28959"
+    },
+    {
+      "path": "temp/phase10/visual-final/comparison.json",
+      "sha256": "7bb8f983cce19b5cc0d15add0971ed1321bba3247354996b0b9ad5b4d6bcd3a3"
+    },
+    {
+      "path": "temp/phase10/visual-final/cricket-memory-0.json",
+      "sha256": "1130095885b94d663cc68ff51475ccd4898e4278c841731a1e2b9e77d9148cd0"
+    },
+    {
+      "path": "temp/phase10/visual-final/cricket-memory-1.json",
+      "sha256": "cdf23d0eeab031ed81ee7fbbf8e84a827468cd830f4630037d311ffb2034cb93"
+    },
+    {
+      "path": "temp/phase10/visual-final/high-dpi.json",
+      "sha256": "0e9f0ab9404cc9159af8001a25afb907305dfdb9a25d5cff81bbf25de8692693"
+    },
+    {
+      "path": "temp/phase10/visual-final/switches-0.json",
+      "sha256": "1e42233bc9c187449821bf5b98a83d1e3016908be04a69320337edfcb35dceb0"
+    },
+    {
+      "path": "temp/phase10/visual-final/switches-1.json",
+      "sha256": "6bcc7df66022d55298826a3383c68fd2f42dc0661bc3bb38432993d1f531ceb8"
+    },
+    {
+      "path": "logs/phase10/smoke-final.log",
+      "sha256": "42edabab82c41ee5d8d1836bd08ae5e554360b05700d7823ea4a5f2c62a9a371"
+    },
+    {
+      "path": "logs/phase10/visual-final.log",
+      "sha256": "b9712822c8b17eaec53f95e5a71555d81e2d1954d04964fcf8b81207dc5680d8"
+    },
+    {
+      "path": "logs/phase10/recovery-final.log",
+      "sha256": "5af2632026c985f10d29adaa39f6363b8961e0243e2c9f4e87a0107642e6490c"
+    },
+    {
+      "path": "logs/phase10/session-final.log",
+      "sha256": "87e0b28ec62befb469840f3f46942087e92ed6cf928535213fb00a7b7d8ff50c"
+    },
+    {
+      "path": "logs/phase10/stability-final.log",
+      "sha256": "9beb62e80b19774f11bb5353e43d0e7f3ee49aac6b697cf5b2c8223fe3a3cde5"
+    },
+    {
+      "path": "logs/phase10/browsers-final.log",
+      "sha256": "29f6c7d0a0644cc10f25f5d93401ca6bf7c4d8eec86af8ce762c3dd277ab9885"
+    },
+    {
+      "path": "logs/phase10/cold-fallback.log",
+      "sha256": "1ecc9c6576f5ced277efb6df69f3edae3461a6bd3ca69f8cb628ddda83480b18"
+    },
+    {
+      "path": "logs/phase10/isolated-inference.log",
+      "sha256": "28afaf078689fa9676fdc43c552b2ff9f598fb7fc40486eaecdd102de41d9bda"
+    },
+    {
+      "path": "logs/phase10/camera-release.log",
+      "sha256": "822f5e7b59202528965c967fe0ed9039129d8da00f44c9eef0e7bf2422fb1d26"
+    },
+    {
+      "path": "temp/phase10/camera-release/airlines-frames.json",
+      "sha256": "a0c39f42001325f049b73554d55adfe32a10f49db877f4d2f609087a612fd4ed"
+    },
+    {
+      "path": "temp/phase10/camera-release/airlines-projection.json",
+      "sha256": "31348c5179b47fd1fec2e33b2b1e0aa84df7a9cd0cc723b18e4916d8c1fffd8b"
+    },
+    {
+      "path": "temp/phase10/camera-release/buses-frames.json",
+      "sha256": "15b49cf3aae0114b38bf9e1eec0afa55baafc1247a6e7fe490914f1e4c70870e"
+    },
+    {
+      "path": "temp/phase10/camera-release/buses-projection.json",
+      "sha256": "8cd52e2b1ca03a326374c49d6d7fb0d667fec7fd0fcb85e70dc9b8bca0f46cb1"
+    },
+    {
+      "path": "temp/phase10/camera-release/cricket-frames.json",
+      "sha256": "8295e20acbe653757b58cccbe02df7f9c7f3492c2d67f9ce11dc917e9cb6c668"
+    },
+    {
+      "path": "temp/phase10/camera-release/cricket-projection.json",
+      "sha256": "78583cb921242f68546fa90895f66d12c18f23526c6d9322cf11e3828b1ac2c8"
+    },
+    {
+      "path": "temp/phase10/camera-release/cruises-frames.json",
+      "sha256": "cd3d10a8e3160cb3732f6e7611e5492042a6743c4663d7a9cb57e33db4c1b52a"
+    },
+    {
+      "path": "temp/phase10/camera-release/cruises-projection.json",
+      "sha256": "7c6ed55416369fb92753c71adab7252fc28d2c908506d8763f5c11429d7ef43c"
+    },
+    {
+      "path": "temp/phase10/camera-release/entertainment-frames.json",
+      "sha256": "e6bd5e739d87f6d66e09c686fef865e339297eac66d24135a4774cba75a1e7ae"
+    },
+    {
+      "path": "temp/phase10/camera-release/entertainment-projection.json",
+      "sha256": "bff81bbd0cf0015cec25170653360601d45aac9c9007878794f04db6672dbfa4"
+    },
+    {
+      "path": "temp/phase10/camera-release/first-ac.json",
+      "sha256": "934210b5908aebe090d02a63134e327dd3bcf0e7cdcdce875a8ac21c59cc6e35"
+    },
+    {
+      "path": "temp/phase10/camera-release/movies-frames.json",
+      "sha256": "3c1bf8b3451a79f96840e92e92aa620c58a3a2fde14f99de40b602c6ab8945dd"
+    },
+    {
+      "path": "temp/phase10/camera-release/movies-projection.json",
+      "sha256": "e2bf7869b6fc9d33ba7f5824964242ef45711c4a2684fb5397f358afaae46c1b"
+    },
+    {
+      "path": "temp/phase10/camera-release/railways-frames.json",
+      "sha256": "91a811635e14975f1f03b4a3ad7fc69b023d7468854259d7b6a51d885c630ed4"
+    },
+    {
+      "path": "temp/phase10/camera-release/railways-projection.json",
+      "sha256": "ad818a3254633ed2a2083b57c5cfd05d5117a05ead433fbb7c8810a2833e81c3"
+    },
+    {
+      "path": "temp/phase10/camera-release/yachts-frames.json",
+      "sha256": "4e6b4be95b4d3651d6fd4700307f024cb9d102d3af1c6f6ef0da240e18781bc2"
+    },
+    {
+      "path": "temp/phase10/camera-release/yachts-projection.json",
+      "sha256": "339df0f5d5bfde8d84fc29cd50ade47b8668358522ca0d77f7703b7e3545795f"
+    },
+    {
+      "path": "temp/phase10/camera-release/airlines.webm",
+      "sha256": "462bd260ca1769aaa4cfe2c48529fe8da96bd00ba74ae44721b955b00288f141"
+    },
+    {
+      "path": "temp/phase10/camera-release/buses.webm",
+      "sha256": "5a2a3d6c526ac8c9aae17fa1adedd2814a73717a03b11bb346db60f3c08772a2"
+    },
+    {
+      "path": "temp/phase10/camera-release/cricket.webm",
+      "sha256": "dd2f93a3a707ca720d6ebc44dd3f685f470bd5036be9ca2457284f68adaff262"
+    },
+    {
+      "path": "temp/phase10/camera-release/cruises.webm",
+      "sha256": "bc89387d8831a601259765a4d6cd802d44246d3dc420805acde8ac8ca1296a51"
+    },
+    {
+      "path": "temp/phase10/camera-release/entertainment.webm",
+      "sha256": "b2b552948520fc871f5ab5a530f9d31b85b17d7c3a527a81cea10060adc3afb9"
+    },
+    {
+      "path": "temp/phase10/camera-release/movies.webm",
+      "sha256": "9957eed99971f24deec1e551d5793674bdba0467e9a7fe5c8811ba2d79315ace"
+    },
+    {
+      "path": "temp/phase10/camera-release/railways.webm",
+      "sha256": "6bf92dac0f7b31402bcdbf9da8d89e9c32f209591f59e0a0be6820fdb8f422f2"
+    },
+    {
+      "path": "temp/phase10/camera-release/yachts.webm",
+      "sha256": "8f5137f306d05d250c835cdf3c8a6d314b2cb190f546076c52ebef7475d83538"
+    }
+  ]
+}

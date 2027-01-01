@@ -132,3 +132,5 @@ Phase 6 started with a check of the previous build and measurements. To compare 
 1 January 2027 · [Phase 10](PHASE_10_EXPLAINED.md) started with an older generated website in the main folder. Checking the saved build number prevented a comparison against the wrong website.
 
 1 January 2027 · A successful account test used an older website. Checking the exact candidate uncovered a login problem. [Phase 10 lesson](PHASE_10_EXPLAINED.md#checking-access-and-recommendations)
+
+1 January 2027 · [Cricket timing](PHASE_10_EXPLAINED.md#why-cricket-needed-another-comparison) taught us to switch the order of two builds, keep the failed run and check the same seat and image before explaining a speed difference.

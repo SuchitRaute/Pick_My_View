@@ -7,9 +7,9 @@ The [founder instruction](../prompts/2027-01-01-phase-10-master.txt) arrived as 
 | 10.1 | Verified handover, inclusive capacity, architecture, risk and qualification inventory | Passed |
 | 10.2 | F01–02, F15, N03–06. Sessions, account isolation, roles, data integrity and request controls | Passed locally |
 | 10.3 | F11–14, N05–07. Supply chain, simulation, signed events and constrained recommendations | Passed locally |
-| 10.4 | F07–10, F17–21, IMM-07, N01. Profile Cricket, preserve matched native comparisons, idle and visual gates | Open |
+| 10.4 | F07–10, F17–21, IMM-07, N01. Profile Cricket, preserve matched native comparisons, idle and visual gates | Passed locally, retain timing exceptions |
 | 10.5 | N02, N08, N11–12. Load, recovery, query plans, cold loading, memory and concurrent inference | Open |
-| 10.6 | F03–14, F22, N09–10. Eight journeys, both themes, accessible alternatives and browser matrix | Open |
+| 10.6 | F03–14, F22, N09–10. Eight journeys, both themes, accessible alternatives and browser matrix | Passed locally, physical and spoken checks open |
 | 10.7 | Rehearse migration, restore, rollback and release safeguards. Triage residual risks | Open |
 | 10.8 | Regression, controller, database, types, style, production build, storage, founder report and verified main | Open |
 
@@ -59,3 +59,68 @@ Training without writing weights reproduced the checked-in report and model dige
 The founder supplied the [consolidated continuation](../prompts/2027-01-01-phase-10-resume.txt) as a Codex attachment on 1 January 2027. GitHub, tracking and local main matched b265706. The index contained 28 files, with two further edits and five untracked files. The [security receipt](evidence/phase-10/security.json) records SHA-256 identities from the local archive, including rejected attempts. We checked 321 Phase 9 files, 19 validation and 56 native references, all 332 Phase 10 files and the common lockfile. The only application difference was Prettier wrapping the account page import after compilation. The executable login component is unchanged. Keep the archived candidate. The original recovered integration exercised sign-in in Chromium. The browser layout matrix alone cannot establish authentication across engines.
 
 The original scale attempt completed 100 guest journeys and 18,000 searches without a reported request failure. Its combined database p95 of 78.901 ms exceeded 50 ms. Retain the plan, raw samples and summary under the D storage root in temp/phase3-db-ab141774ac9d45e4b6f426254cbd8e18. Gate 10.5 remains open. The inclusive preflight counted 28,443,517,952 bytes with 3 GB growth allowed. A native job from the prior session was still active during the audit. Keep the first trials and rerun the affected workloads in isolation.
+
+## Cricket investigation
+
+The test laptop reported 1920 × 1200 at 144 Hz on mains with saver off. Chromium 160.0.8195.19 used WebGL2 via Intel Graphics D3D11, Core 5 210H, DPR 1 and a 1366 × 850 browser viewport. The native buffer matches the CSS canvas. Cricket measured 770 × 519 windowed and 1311 × 593 in the fullscreen layout. Browser fullscreen includes controls. The harness checks every camera target against the drawing buffer. The table reports two-seat fullscreen browser submissions/s and p95 and p99 frame intervals in ms. Physical scanout, thermal throttling and 240 Hz remain unmeasured.
+
+| Reference | Rate | p95 | p99 |
+| --- | ---: | ---: | ---: |
+| [Phase 5](PHASE_05_ACCEPTANCE.md) | 142.66 | 7.2 | 8.4 |
+| [Phase 6](PHASE_06.md) | 137.98 | 7.6 | 14.0 |
+| [Phase 7 archive](PHASE_07.md) | 141.33 | 7.3 | 13.9 |
+| [Phase 8 paired](PHASE_08.md) | 130.93 | 13.9 | 14.1 |
+| Phase 8 control in [Phase 9](evidence/phase-09/native.json) | 110.17 | 14.0 | 20.9 |
+| Phase 9 accepted | 112.79 | 14.0 | 14.2 |
+| Phase 9 fresh before original | 143.66 | 7.2 | 7.6 |
+| Phase 10 original, preflight overlapped | 142.32 | 7.2 | 7.8 |
+| Phase 10 isolated recheck | 142.33 | 7.3 | 13.7 |
+| Phase 9 fresh after recheck | 143.33 | 7.2 | 7.7 |
+| Phase 9 fresh before reverse | 143.67 | 7.2 | 8.2 |
+| Phase 10 reverse | 144.00 | 7.2 | 7.5 |
+
+The first interrupted job passed eight archived comparisons. A storage scan started during the final part of Cricket and overlapped Movies and Airlines. Exclude those three original timings from isolated qualification. On the replacement run all three passed the archived limits. Cricket missed the fresh control p99 limit at two seats in fullscreen. Its individual p99s were 8.0, 13.7 and 13.9 ms against 7.5, 13.9 and 7.7. At this refresh a single skipped interval approaches 13.9 ms. Both builds show this pattern. Phase 9 itself moved from 112.79 to over 143 on the same historical build. No code-level cause for the historical change was established.
+
+The [separate five-second profile](../../tests/cricket-profile.mjs) used instrumentation only after collecting the gate samples. Both warmed scenes used about 34.3 draw calls and 187,740 triangles per submitted frame. The control and candidate spent 3.262 and 3.327 seconds in script respectively. Both recorded zero layout and style recalculation time. GC accounted for 9/3,072 and 6/3,095 CPU samples. Object projection, draw dispatch, program switches, updates and buffer transfers continued during rotation. The candidate issued 10,618 buffer sub-updates and 3,784 buffer data calls, against 10,636 and 3,790. Both recorded 27 shader compile calls before measurement, with no observed compile, link, new buffer or instrumented texture uploads during the active sample. The profile itself changes timing. The 14 ms p99 in both profiles cannot replace a gate verdict.
+
+On the isolated recheck, moving from one to two seats fullscreen raised mean submission time from 0.93 to 2.58 ms and sampled GPU time from 2.19 to 3.77 ms. Two seats windowed used 1.55 and 2.65 ms respectively. The probe measures submission from the first draw through callback return. Scheduling, event dispatch, camera work before the first draw and physical presentation cannot be attributed individually. CPU and GPU can overlap. No evidence justified changing scene fidelity, camera logic or the rendering clock.
+
+The predeclared reverse block ran the candidate with concurrent inference, the Phase 9 isolated control, the isolated candidate and finally the Phase 9 loaded control. The isolated candidate passed both the archive and fresh control limits. Keep the preceding failure. The reversal indicates variable tail timing. It does not establish a sustained improvement over previous phases.
+
+The original concurrent run served 101 validated requests, measuring 8.147 / 28.393 / 67.615 ms median / p95 / p99. Fullscreen measured 140.98 / 7.3 / 13.9. Its idle callback rate in one window was 148.6 against 134.5 in the isolated Phase 9 archive, outside the 10% tolerance. The fresh isolated control also failed comparison on p99, 13.9 against 7.6. The same raw candidate passed against the concurrent Phase 9 archive. The reverse candidate served 102/102 at 8.004 / 26.950 / 44.138 ms with a maximum of 84.618 ms. It passed the original isolated archive and fresh isolated control at 143.32 / 7.3 / 7.7. Phase 9 under load served 110/110 at 10.043 / 38.075 / 42.413 ms and rendered at 113.59 / 14.1 / 14.3. Keep these local loopback and browser timings separate from device presentation and infrastructure capacity.
+
+## Native comparison decisions
+
+The [native receipt](evidence/phase-10/native.json) records all 22 replayed decisions. The reversed loaded candidate also passed against Phase 9 under the same requests, both archived and freshly measured at 142.66 / 7.2 / 7.7. Use the reverse trial for Cricket, isolated rechecks for Movies and Airlines and the original unaffected five fixtures. Keep the 20% rate and max of 25% or 2 ms tail allowances unchanged, along with the idle cadence compatibility check. All 32 isolated cases and four concurrent cases passed on those comparisons. The isolated set matched 2,304 camera and ordered draw steps, six stationary windows per fixture with zero submissions and eight extended trials lasting 30,001–30,006 ms. Final-trial JS heap changes ranged from −14.32 to +0.61 MB including garbage collection. Display settings remained unchanged.
+
+| Two-seat fullscreen | Phase 9 rate | Phase 10 rate | p95 ms | p99 ms | CPU submit ms | GPU ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cricket | 112.79 | 144.00 | 7.2 | 7.5 | 2.225 | 3.617 |
+| Movies | 144.00 | 144.00 | 7.1 | 7.4 | 0.291 | 1.817 |
+| Entertainment | 144.00 | 143.99 | 7.1 | 7.4 | 0.335 | 1.439 |
+| Railways | 144.00 | 144.00 | 7.1 | 7.6 | 0.476 | 1.596 |
+| Buses | 142.65 | 143.68 | 7.2 | 7.5 | 0.359 | 1.474 |
+| Airlines | 143.66 | 144.00 | 7.1 | 7.6 | 0.411 | 1.595 |
+| Cruises | 142.67 | 144.00 | 7.1 | 7.5 | 0.477 | 1.524 |
+| Yachts | 144.00 | 144.00 | 7.1 | 7.4 | 0.512 | 1.526 |
+
+To reproduce a verdict, resolve receipt paths against `D:/DevStorage/PickMyView` and run `node tests/render-regression.mjs <acceptedPhase9-report> <candidate-report> <fixture>` from the repository. Keep the isolated Cricket anchor for concurrent runs. For a paired verdict append `--phase9-control <control-report>`. For loaded comparisons check the digest of the Phase 9 concurrent archive or fresh loaded control before passing it as the control. [The runner](../../scripts/verify-native.py) requires mains, saver off and 144 Hz. Keep every trial directory. Its exit status flags any failed or incompatible comparison for individual review.
+
+## Functional and resource checks
+
+The [journey receipt](evidence/phase-10/journeys.json) identifies inputs to these checks. The corrected production folder retained 56 smoke outputs newer than its build ID, including simulated receipts. The later database change affects only platform discovery. Demo mode does not import that module. The web code, browser versions, installed dependency lock and compiled recommendation modules were unchanged, so the smoke, visual, network, inference and immersive evidence still applies. Platform mode was separately recompiled and exercised against the archived web build.
+
+Production web build `PjMjoQQGXPxViyvb4g695` passed eight camera recordings with both arrivals, reduced motion and the Railway near-plane checks. The immersive sessions covered eight full turns, motion, ambience, fullscreen and 16 simulated stereo seats. Separate Movies and Cricket checks exercised permission cancellation, suspension, touch fallback, recenter, exit and graphics recovery. All eight reviewed image pairs, seat switches and DPR 2 preferences passed. Twenty Cricket swaps and five fullscreen cycles retained the canvas, added zero geometry buffers and ended at zero idle draws. The reported GPU resource estimate held at 19,316,239 bytes. Sampled JS heap grew from 11,703,104 to 12,725,096 bytes. These bounded observations do not establish indefinite leak freedom.
+
+The browser matrix passed 12 combinations of Chromium, Firefox and WebKit at 1280 × 800, 390 × 844, 844 × 390 and 640 × 480. All six automated axe audits within the matrix returned zero violations. The first desktop Tab visibly focused the skip link in Chromium and Firefox. WebKit tabbed to search first. The test explicitly focused and activated its skip link. Preserve this keyboard difference. The smoke suite covered responsive layouts including 768 px, both themes, keyboard, seat comparison, recommendations, simulated handoff, retries, receipts, reload and recovery. Physical touch, actual 200% browser zoom with assistive technology, spoken screen-reader review and full WCAG conformance remain unqualified.
+
+The [account test](../../tests/api/account-browser.mjs) now runs registration and recovery initiation, provider return, saved settings and logout in all three engines. All three observed exact Origin, absent Referer, 204 and no-referrer on both starts. The TLS ingress and issuer are disposable. Use the separate [release review](PHASE_10_READINESS.md) for external issuer, permissions, incident handling, privacy, commercial and deployment gates.
+
+| Profile, five cold and five warm visits | Cold list median / max | Warm list median / max | Cold selected detail median / max | Warm selected detail median / max |
+| --- | ---: | ---: | ---: | ---: |
+| 10 Mbps, 80 ms | 212 / 295 | 222 / 243 | 1,383 / 1,410 | 942 / 2,159 |
+| 2 Mbps, 180 ms | 298 / 549 | 392 / 449 | 3,668 / 4,098 | 945 / 1,502 |
+
+Times are ms. At 2 Mbps the three-second budget applies to the list. Detail requires explicit selection. The initial studio JS measured 167,149 bytes against 225,280 allowed. The network runs recorded no early surface fetches or prefetches. Two blocked texture loads produced a visible fallback in 1,408 ms. The local observer correlated a generated request ID with revision, API and asset timings and rejected sensitive fields. No external analytics service was used.
+
+After one cold call per fixture, 160 in-process recommendation evaluations measured 0.301 / 2.559 / 6.584 ms median / p95 / p99 with 115.05 MB sampled process RSS at peak. Phase 9 measured 0.494 / 4.278 / 9.169 ms and 101.87 MB. Different process samples cannot establish a memory trend. The reproduced model, 24 language examples, 11 budget cases and 56 scenario checks remain synthetic.

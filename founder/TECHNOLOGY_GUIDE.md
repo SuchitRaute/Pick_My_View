@@ -157,3 +157,5 @@ A median describes the middle result. If frame time at p99 is 14 ms, around 99 i
 [Phase 10](PHASE_10_EXPLAINED.md) checks a file fingerprint, or digest, before comparing builds. A match establishes which file we tested. It cannot show how that build will perform on another device.
 
 A browser can tell the server which site sent a form while keeping the full page address private. The [Phase 10 sign-in example](PHASE_10_EXPLAINED.md#checking-access-and-recommendations) checks both properties.
+
+1 January 2027 · A percentile describes the slow end of a group of measurements. In the [Cricket comparison](PHASE_10_EXPLAINED.md#why-cricket-needed-another-comparison), 99% of intervals were at or below the p99 value. This catches some pauses that an average can hide.

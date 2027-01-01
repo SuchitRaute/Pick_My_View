@@ -149,3 +149,5 @@ The founder authorized Phase 6 from published Phase 5 main at `7184918`. The act
 1 January 2027 · [Phase 10](PHASE_10_EXPLAINED.md) is authorized. The active roadmap ends with deployment and India launch in Phase 11, pending separate approval. Phase 12 remains deferred indefinitely.
 
 1 January 2027 · [Phase 10 access and recommendation checks](PHASE_10_EXPLAINED.md#checking-access-and-recommendations) passed on build `PjMjoQQGXPxViyvb4g695`. Retain the rejected build and the database permission correction in the evidence history.
+
+1 January 2027 · [Phase 10 camera and browser results](PHASE_10_EXPLAINED.md#why-cricket-needed-another-comparison) cover eight examples and the slower Cricket tail. The database and final release checks remain separate.

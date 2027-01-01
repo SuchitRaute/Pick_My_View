@@ -114,7 +114,10 @@ async function switchSeat(page, name, { host, canvas, cricket }) {
 
 const baseline = process.argv[2];
 assert.ok(baseline, "Pass the retained baseline production checkout");
-const builds = [resolve(baseline), process.cwd()];
+const builds = [
+  resolve(baseline),
+  resolve(process.env.PMV_RENDER_BUILD || process.cwd()),
+];
 assert.notEqual(builds[0], builds[1]);
 const root = process.env.PMV_VISUAL_OUTPUT || "test-results/render-visual";
 await mkdir(root, { recursive: true });
