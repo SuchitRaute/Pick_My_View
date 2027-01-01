@@ -185,3 +185,7 @@ The original scale plan used the trigram index and still planned the publication
 ## 1 January 2027 · Restrict grants used for locking
 
 The [runtime fixture](../../tests/database/runtime.sql) needs a column grant to lock rows during access checks, publication and referral validation. A grant alone would also permit direct changes, including reassignment of an account's venue role. An invoker trigger rejects UPDATE statements by the runtime principal on the five tables used only for locking. Test the permitted reads and denied writes inside the fixture and rerun the real concurrent transactions. Keep this role confined to disposable databases. Production identity, inheritance, schema and grants still need separate approval.
+
+## 1 January 2027 · Isolated release staging
+
+The [free infrastructure screen](../design/PHASE_11_OPERATIONS.md) found no verified end-to-end fit for commercial permission, persistent services, cold-start limits and recovery at ₹0. Retain the Node services and PostgreSQL on D with same-origin TLS for rehearsals. Gate public rollout separately. Keep app-level limits behind shared admission, private readiness and release-specific asset delivery. Do not rewrite the renderer or inference for a hosting plan.

@@ -48,3 +48,7 @@ Each row states the attainable local test and the external evidence still absent
 ### Delivery order
 
 11.2 screen free hosting and define environments. 11.3 isolate ingress, privacy and CSP controls. 11.4 preserve fixture provenance and check visuals. 11.5 verify model and provider restrictions. 11.6 stage a locked candidate and migration. 11.7 isolate native timing and workload checks. 11.8 rehearse outage and recovery. 11.9 review India information and guest mode. 11.10 reconcile the exact candidate, storage, expenditure, founder guide and live Git receipt. Test shared changes together before accepting dependent milestones. Never promote a Git push to a public release automatically.
+
+## Infrastructure decision
+
+11.2 passes for the local architecture in the [runbook](PHASE_11_OPERATIONS.md). Commercial hosting and public deployment remain held. Recheck plan and legal terms at any later decision.
