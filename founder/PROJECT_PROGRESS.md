@@ -153,3 +153,7 @@ The founder authorized Phase 6 from published Phase 5 main at `7184918`. The act
 1 January 2027 · [Phase 10 camera and browser results](PHASE_10_EXPLAINED.md#why-cricket-needed-another-comparison) cover eight examples and the slower Cricket tail. The database and final release checks remain separate.
 
 1 January 2027 · [Phase 10 local acceptance](PHASE_10_EXPLAINED.md#founder-decision) covers 8/8 milestones after verification on main. The final search trial met the limit. Total storage measured 28.809 GB, leaving 14.191 GB to the operating target and 19.191 GB to the ceiling. The 5 GB reserve is intact. All project-controlled writes stayed on D. Spending was ₹0. Public demonstration, Phase 11 and commercial launch require separate approval.
+
+## 1 January 2027 · Final phase opened
+
+[Phase 11](../docs/design/PHASE_11.md) begins with a checked Phase 10 checkpoint and a list of evidence still needed. GitHub publication is authorized. A public site and real booking links each need a separate decision.
