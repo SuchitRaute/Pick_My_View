@@ -112,3 +112,5 @@ The [demo handoff walkthrough](PHASE_08_EXPLAINED.md#what-happens-when-a-visitor
 [Try the assistant](PHASE_09_EXPLAINED.md#what-changed) with a group budget in English, Hindi or Hinglish. Review how each option meets your requirements.
 
 [Phase 9 validation](PHASE_09_EXPLAINED.md#local-validation) explains the ranking results, response times, performance comparisons and what still needs real-world testing.
+
+1 January 2027 · [Phase 10](PHASE_10_EXPLAINED.md) is authorized. The active roadmap ends with deployment and India launch in Phase 11, pending separate approval. Phase 12 remains deferred indefinitely.

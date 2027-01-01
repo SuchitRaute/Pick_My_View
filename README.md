@@ -38,3 +38,5 @@ The founder authorized [Phase 6 first-person development](docs/design/PHASE_06.m
 [Phase 7 immersive viewing](docs/design/PHASE_07.md) covers the 360° controls, optional digital ambience, phone motion, seated WebXR and remaining physical qualification. [Founder walkthrough](founder/PHASE_07_EXPLAINED.md)
 
 [Phase 8 local acceptance](docs/design/PHASE_08.md#local-acceptance-on-31-december-2026) covers simulated booking handoffs across all seven domains. The [founder report](founder/PHASE_08_EXPLAINED.md#local-results-and-remaining-decisions) explains the evidence and outstanding provider permissions. The [Phase 9 acceptance record](docs/design/PHASE_09.md) and [founder report](founder/PHASE_09_EXPLAINED.md) cover the local recommendation engine. Phase 10 requires separate approval.
+
+1 January 2027 · The founder authorized [Phase 10](docs/design/PHASE_10.md) from published `359692a`. Follow the [master instruction](docs/prompts/2027-01-01-phase-10-master.txt), seven-domain freeze, ₹0 service budget and inclusive D-drive controls. Phase 11 deployment and India launch requires separate approval. Phase 12 remains deferred indefinitely.

@@ -128,3 +128,5 @@ Phase 6 started with a check of the previous build and measurements. To compare 
 31 December · A higher average score hid a weaker cinema pair. Inspect each task and preserve the original result. A second lesson came from the evening browser test. Two different kinds of request used the same address, and the older one rejected the new message. Giving the shared assistant its own address preserved the original Cricket flow. [What changed](PHASE_09_EXPLAINED.md#what-changed)
 
 1 January 2027 · The two-seat Movies view showed why we test windowed movement separately from fullscreen. Fullscreen passed while windowed rotation missed the limit. Switching between versions inside a single browser reversed the gap. Keep the original results and compare like conditions before changing graphics. [Phase 9 founder report](PHASE_09_EXPLAINED.md#local-validation)
+
+1 January 2027 · [Phase 10](PHASE_10_EXPLAINED.md) started with an older generated website in the main folder. Checking the saved build number prevented a comparison against the wrong website.

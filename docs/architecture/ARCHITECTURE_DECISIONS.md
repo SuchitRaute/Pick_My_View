@@ -169,3 +169,7 @@ Use the existing Nest service and a separate read-only [recommendation route](AP
 ## 1 January 2027 · Keep inference outside the rendering workload
 
 Keep scoring in the existing local API. Measure HTTP requests separately and together with the 3D workload. In the [alternating browser experiment](../design/PHASE_09.md#timing-investigation) the assistant was closed and no recommendations ran. Movies changed direction between test designs and Railways still had long frame times. The evidence does not justify a change to sampling, cameras or geometry. Retain each official comparison and its power conditions.
+
+## 1 January 2027 · Anchor qualification to the archived production build
+
+The working .next directory belongs to an earlier generation. Use the verified Phase 9 production directory and per-fixture accepted report hashes for [Phase 10](../design/PHASE_10.md). Keep trial failures and separate paired observations to avoid assigning machine variation to a code change.

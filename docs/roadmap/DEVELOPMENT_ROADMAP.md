@@ -69,3 +69,5 @@ The [Phase 3 backend ledger](../design/PHASE_03.md) owns the database, identity,
 31 December 2026 · The [Phase 9 instruction](../prompts/2026-12-31-phase-9-master.txt) authorizes [local recommendations](../design/PHASE_09.md) with a ₹0 budget. Phase 10 requires separate approval. Phase 11 ends with India launch and Phase 12 remains deferred.
 
 1 January 2027 · [Phase 9 passed 8/8 local milestones](../design/PHASE_09.md#storage-and-handover) across seven domains. Model evidence uses synthetic practice choices. Real-world evaluation, device qualification and provider permission remain separate. Phase 10 requires separate founder authorization. The active roadmap ends with deployment and India launch in Phase 11. Phase 12 remains deferred.
+
+1 January 2027 · The founder authorized [Phase 10](../design/PHASE_10.md) from published `359692a`. Follow the [master instruction](../prompts/2027-01-01-phase-10-master.txt), seven-domain freeze, ₹0 service budget and inclusive D-drive controls. Phase 11 deployment and India launch requires separate approval. Phase 12 remains deferred indefinitely.

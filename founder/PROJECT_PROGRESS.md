@@ -145,3 +145,5 @@ The founder authorized Phase 6 from published Phase 5 main at `7184918`. The act
 31 December 2026 · Phase 9 milestones 9.2–9.5 passed locally. Build `K13VTw_w-PmiIpoT3EMgJ` uses the validated catalogue and a lightweight ranking model with group and price safeguards. [Practice results](PHASE_09_EXPLAINED.md#how-we-tested-the-learning) distinguish the original ordering, learned scores and customer evidence still needed.
 
 1 January 2027 · The [local results](PHASE_09_EXPLAINED.md#local-validation) cover 16 practice tasks, 24 language examples and eight journeys. All 32 rendering cases and four under recommendation load passed in the accepted runs. Keep the slower Cricket and battery results for device review. Costs stayed at ₹0. The inclusive prepublication sample was **25.960 GB**, leaving **17.040 GB** below 43 GB and **22.040 GB** below 48 GB. The 5 GB reserve is intact. The next decision belongs to the founder.
+
+1 January 2027 · [Phase 10](PHASE_10_EXPLAINED.md) is authorized. The active roadmap ends with deployment and India launch in Phase 11, pending separate approval. Phase 12 remains deferred indefinitely.

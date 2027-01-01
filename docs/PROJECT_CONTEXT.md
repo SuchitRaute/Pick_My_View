@@ -1,6 +1,8 @@
 # Session handover
 
-**Latest · 1 January 2027.** [Phase 9 local acceptance](design/PHASE_09.md#storage-and-handover) passed 8/8 milestones. External qualifications remain open. Phase 10 needs founder authorization.
+**Latest · 1 January 2027.** The founder authorized [Phase 10](design/PHASE_10.md) from published `359692a`. Follow the [master instruction](prompts/2027-01-01-phase-10-master.txt), seven-domain freeze, ₹0 service budget and inclusive D-drive controls. Phase 11 deployment and India launch requires separate approval. Phase 12 remains deferred indefinitely.
+
+**Previous · 1 January 2027.** [Phase 9 local acceptance](design/PHASE_09.md#storage-and-handover) passed 8/8 milestones. External qualifications remain open. Phase 10 needs founder authorization.
 
 ## Checkpoint history
 
