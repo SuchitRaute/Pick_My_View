@@ -129,13 +129,10 @@ export class DiscoveryController {
     }
     const conditions: Prisma.Sql[] = [
       Prisma.sql`s.listed_at<=${asOf}::timestamptz AND s.withdrawn_at IS NULL AND s.expires_at>statement_timestamp() AND g.withdrawn_at IS NULL AND g.expires_at>statement_timestamp()`,
-      Prisma.sql`((s.version IS NULL AND NOT EXISTS (SELECT 1 FROM publication p WHERE p.session_id=s.session_id)) OR EXISTS(SELECT 1 FROM eligible_publication ep WHERE ep.session_id=s.session_id AND ep.version=s.version))`,
-      Prisma.sql`(s.link_id IS NULL OR EXISTS(SELECT 1 FROM booking_link b WHERE b.id=s.link_id AND b.session_id=s.session_id AND b.version=s.version AND b.withdrawn_at IS NULL AND b.expires_at>statement_timestamp() AND b.source='demo' AND b.permitted_path='/booking-demo' AND b.permitted_origin=${process.env.PICKMYVIEW_SITE_ORIGIN ?? ""}
- AND EXISTS(SELECT 1 FROM unit u
- JOIN LATERAL (SELECT demo,observed_at,expires_at FROM price WHERE link_id=b.id AND unit_id=u.id ORDER BY observed_at DESC,id DESC LIMIT 1) p ON true
- JOIN LATERAL (SELECT state,demo,observed_at,expires_at FROM availability WHERE link_id=b.id AND unit_id=u.id ORDER BY observed_at DESC,id DESC LIMIT 1) a ON true
- WHERE u.layout_id=b.layout_id AND p.demo AND a.demo AND a.state='available'
- AND greatest(p.observed_at,a.observed_at)<=statement_timestamp() AND least(p.expires_at,a.expires_at)>statement_timestamp())))`,
+      Prisma.sql`CASE WHEN s.version IS NULL THEN
+        s.link_id IS NULL AND NOT EXISTS (SELECT 1 FROM publication p WHERE p.session_id=s.session_id)
+        ELSE public.discovery_release_available(s.session_id,s.version,s.link_id,${process.env.PICKMYVIEW_SITE_ORIGIN ?? ""}::text)
+        END`,
     ];
     if (f.period === "upcoming")
       conditions.push(Prisma.sql`ss.starts_at>=${asOf}::timestamptz`);

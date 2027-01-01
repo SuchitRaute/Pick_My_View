@@ -8,10 +8,10 @@ The [founder instruction](../prompts/2027-01-01-phase-10-master.txt) arrived as 
 | 10.2 | F01–02, F15, N03–06. Sessions, account isolation, roles, data integrity and request controls | Passed locally |
 | 10.3 | F11–14, N05–07. Supply chain, simulation, signed events and constrained recommendations | Passed locally |
 | 10.4 | F07–10, F17–21, IMM-07, N01. Profile Cricket, preserve matched native comparisons, idle and visual gates | Passed locally, retain timing exceptions |
-| 10.5 | N02, N08, N11–12. Load, recovery, query plans, cold loading, memory and concurrent inference | Open |
+| 10.5 | N02, N08, N11–12. Load, recovery, query plans, cold loading, memory and concurrent inference | Passed on the bounded local topology |
 | 10.6 | F03–14, F22, N09–10. Eight journeys, both themes, accessible alternatives and browser matrix | Passed locally, physical and spoken checks open |
-| 10.7 | Rehearse migration, restore, rollback and release safeguards. Triage residual risks | Open |
-| 10.8 | Regression, controller, database, types, style, production build, storage, founder report and verified main | Open |
+| 10.7 | Rehearse migration, restore, rollback and release safeguards. Triage residual risks | Passed for local rehearsal and planning. Release held |
+| 10.8 | Regression, controller, database, types, style, production build, storage, founder report and verified main | Local checks passed. Verify the containing commit on main at handover |
 
 ## Handover and scope
 
@@ -124,3 +124,44 @@ The [account test](../../tests/api/account-browser.mjs) now runs registration an
 Times are ms. At 2 Mbps the three-second budget applies to the list. Detail requires explicit selection. The initial studio JS measured 167,149 bytes against 225,280 allowed. The network runs recorded no early surface fetches or prefetches. Two blocked texture loads produced a visible fallback in 1,408 ms. The local observer correlated a generated request ID with revision, API and asset timings and rejected sensitive fields. No external analytics service was used.
 
 After one cold call per fixture, 160 in-process recommendation evaluations measured 0.301 / 2.559 / 6.584 ms median / p95 / p99 with 115.05 MB sampled process RSS at peak. Phase 9 measured 0.494 / 4.278 / 9.169 ms and 101.87 MB. Different process samples cannot establish a memory trend. The reproduced model, 24 language examples, 11 budget cases and 56 scenario checks remain synthetic.
+
+## Database load and recovery
+
+The [scale receipt](evidence/phase-10/scale.json) retains both plans, summaries and raw timing digests. Both runs used an isolated restored cluster, 10,000 synthetic sessions, 100,000 units, three loopback workers and 100 guest sessions. Each guest exercised catalogue, recommendations, offers, a simulated handoff and an idempotent retry. Groups ramped to 25 parallel journeys. The 100 readers used round-robin scheduling for 18,000 searches over 900.005 seconds, 19.9999 requests/s with zero errors. At most two timed searches were in flight. A complete journey after the load verified recovery. This demonstrates the specified arrival rate across sessions. It does not demonstrate 100 simultaneous outstanding queries.
+
+Each reader alternated a repeated key with distinct values. Both paths executed SQL because there is no shared result cache. The distinct keys force new application searches. Database pages can remain warm. The original database p95 of 78.901 ms failed the 50 ms limit. The [migration and query change](../database/DATABASE_DESIGN.md#phase-10-discovery-eligibility) kept the trigram index. The sample plan changed from 18.409 ms planning and 24.348 ms execution to 12.485 and 9.960 ms respectively. The original run overlapped other application checks, so the improvement cannot be assigned entirely to the SQL change. The release run separated the native and database workloads. All percentiles below were recomputed from raw samples in ms.
+
+| Operation | Count | Median | p95 | p99 |
+| --- | ---: | ---: | ---: | ---: |
+| Guest start | 101 | 29.442 | 194.089 | 252.252 |
+| Catalogue | 101 | 30.534 | 85.510 | 118.261 |
+| Recommendations in guest journeys | 101 | 37.952 | 97.374 | 119.709 |
+| Simulated offer | 101 | 37.310 | 75.715 | 117.868 |
+| Handoff | 101 | 27.132 | 60.800 | 69.581 |
+| Retry | 101 | 14.843 | 35.975 | 42.235 |
+| Repeated discovery HTTP | 9,000 | 11.898 | 14.687 | 18.987 |
+| Distinct discovery HTTP | 9,000 | 12.142 | 15.105 | 20.009 |
+| Repeated database calls | 9,000 | 7.500 | 9.700 | 13.295 |
+| Distinct database calls | 9,000 | 7.732 | 10.153 | 14.059 |
+| All timed database calls | 18,000 | 7.613 | 9.959 | 13.673 |
+
+First repeated and distinct HTTP calls took 56.439 and 38.173 ms. The slowest measured database call took 50.119 ms. The requirement is p95. Worker peak RSS samples were 168.05, 168.13 and 167.86 MB. Final cumulative process CPU readings were 23.62, 23.26 and 22.17 seconds. Across 180 connection samples, up to 15 connections were open and one active at a sample. Three idle connections remained before service shutdown. Short peaks can fall between samples. The harness stops at 100 outstanding tasks or beyond its error budget. Per-worker admission and recovery remain independently tested. Shared abuse prevention, broad queries, high linked-inventory proportions and production saturation remain staging gates.
+
+The migration keeps publication eligibility and the most recent offer observations in one snapshot. Tests require an independent listing grant, current scene rights, the correct destination, fresh price and stock. Registration, discovery, publication, simulated callbacks, rollback, restore, tombstone replay and populated upgrade use the restricted HTTP service role and separate administrative roles. The fixture pairs five grants used for row locking with explicit denials of actual updates. Its scope and the staging, privacy and incident gates are in the [release checklist](PHASE_10_READINESS.md).
+
+## Final validation and handover
+
+The [validation receipt](evidence/phase-10/validation.json) links the security, native, journey and scale receipts. The [founder report](../../founder/PHASE_10_EXPLAINED.md) summarizes the decisions. Main checkpoints are b265706 for intake, 4c4be90 for security and f2e9327 for rendering and browser verification. Use the commit containing this handover for the completed database and release checks. Verify local HEAD, origin/main and live GitHub main before resuming.
+
+- **Build identity.** Use `D:/DevStorage/PickMyView/builds/phase10-final` for the production web output. Its 332-input archive and installed dependency lock were verified. The delivery set has 337 inputs. Apply the eight changed hashes and five additions in the receipt. The source digest is SHA-256 of the sorted path-to-SHA-256 JSON object encoded as UTF-8 without whitespace, using local file bytes. It covers the archived inputs plus the added application, test and script files. The only compiled API JavaScript difference is `platform/discovery.js`. Compile the current API, apply all nine migrations and use the reviewed runtime permissions. The archived API alone predates this change. The web page import formatting has no runtime effect. The browser, scene and ranking artifacts did not change.
+- **Final code checks.** 107/107 regressions, 1/1 separate controller check, 24/24 PostgreSQL integrations, both TypeScript checks, ESLint and Prettier passed. The first controller invocation used the web tsconfig and failed to transform decorators. Use `node_modules/.bin/tsx.cmd --tsconfig apps/api/tsconfig.json --test tests/api/recommendations.ts`. The two added contract tests reject a shared-contract import from an app and a breaking discovery response and allow a compatible optional field. They run in the local suite. Hosted CI enforcement remains a release configuration decision.
+- **Recovery.** The final integration repeated issuer, profile and discovery journeys against the verified web build with the revised runtime role. The offer, withdrawal and expiry tests, failed release staging, transaction rollback, restore, erasure replay and populated upgrade passed. Run PowerShell with `scripts/storage-env.ps1` dot-sourced, set `PMV_TEST_WEB_BUILD` to the retained web directory and run `scripts/verify-database.ps1`. Use `-Scale` separately. The load fixture requires unused local ports and produces a new restricted directory on D. Keep the original and final results.
+- **Exposure.** The local checks found no outstanding critical or high issue preventing the isolated simulation. They provide no public security certification. Keep real uploads and external partner calls disabled. The CSP inline allowances, ingress-wide limits, real issuer, external permissions and operational privacy controls need resolution before release. Retain all external qualification decisions above. Phase 11 remains unauthorized and Phase 12 is deferred.
+
+### Local closure on 1 January 2027
+
+The eight milestones reach **8/8 local acceptance (100%)** on verification of the containing commit on GitHub main. The original security and quality checkpoints remain in history. The release review holds public exposure and commercial launch. No deployment or Phase 11 work was performed. API, AI, purchased data and commercial expenditure totaled ₹0.
+
+The final inclusive prepublication audit counted **28,809,130,904 bytes**. The workspace used 1,955,748,600 bytes and dedicated D storage used 26,851,068,064 bytes. The historical C inventory contributed 2,314,240 bytes across the three configured entries including one absent directory. The increase from the resume preflight was 365,612,952 bytes. This was the highest observed sample, below the 31.444 GB projection. No historical cleanup was needed. Headroom was **14.191 GB** to the 43 GB operating target and **19.191 GB** to the 48 GB ceiling. The mandatory 5 GB reserve remains intact. The D volume reported 176.214 GB free.
+
+All controllable project writes used the D workspace or dedicated storage. The child environment verified TEMP, TMP, browser binaries, profiles and package and Python caches. The founder attachment was read from C. Historical caches stayed in place. Samples cannot prove an instantaneous peak or exclude independent operating system writes. The audit precedes the final documentation and Git objects. Secret checks covered staged changes, tracked credential patterns and production browser JavaScript. Only digest records and summaries were added to Git. Keep raw timings, footage and the restricted database fixtures on D.

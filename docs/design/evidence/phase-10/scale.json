@@ -1,0 +1,331 @@
+{
+  "original": {
+    "counts": {
+      "sessions": 10000,
+      "units": 100000
+    },
+    "seconds": 900.0158898,
+    "rps": 19.99964689956744,
+    "failed": 0,
+    "pools": [
+      {
+        "state": "idle",
+        "count": "3"
+      }
+    ],
+    "latency": {
+      "guest": {
+        "n": 101,
+        "p50": 31.4,
+        "p95": 201.46,
+        "p99": 243.448,
+        "max": 262.508
+      },
+      "catalogue": {
+        "n": 101,
+        "p50": 7.94,
+        "p95": 105.361,
+        "p99": 115.758,
+        "max": 116.763
+      },
+      "recommend": {
+        "n": 101,
+        "p50": 15.488,
+        "p95": 70.054,
+        "p99": 96.21,
+        "max": 97.769
+      },
+      "offer": {
+        "n": 101,
+        "p50": 17.703,
+        "p95": 110.371,
+        "p99": 126.927,
+        "max": 129.597
+      },
+      "handoff": {
+        "n": 101,
+        "p50": 14.955,
+        "p95": 76.292,
+        "p99": 116.981,
+        "max": 120.324
+      },
+      "retry": {
+        "n": 101,
+        "p50": 14.157,
+        "p95": 46.818,
+        "p99": 64.621,
+        "max": 70.046
+      },
+      "repeat": {
+        "n": 9000,
+        "p50": 43.203,
+        "p95": 86.998,
+        "p99": 198.318,
+        "max": 1969.193
+      },
+      "distinct": {
+        "n": 9000,
+        "p50": 43.456,
+        "p95": 87.296,
+        "p99": 197.575,
+        "max": 2141.899
+      }
+    },
+    "database": {
+      "n": 18000,
+      "p50": 39.904,
+      "p95": 78.901,
+      "p99": 161.298,
+      "max": 1460.74
+    },
+    "resources": [
+      {
+        "first": {
+          "rss": 131907584,
+          "heapUsed": 37570712,
+          "cpuMs": 1187,
+          "i": 0
+        },
+        "peakRSS": 171659264,
+        "last": {
+          "rss": 101076992,
+          "heapUsed": 45664696,
+          "cpuMs": 19217,
+          "i": 0
+        }
+      },
+      {
+        "first": {
+          "rss": 120201216,
+          "heapUsed": 39947608,
+          "cpuMs": 1546,
+          "i": 1
+        },
+        "peakRSS": 198000640,
+        "last": {
+          "rss": 103321600,
+          "heapUsed": 49105640,
+          "cpuMs": 18889,
+          "i": 1
+        }
+      },
+      {
+        "first": {
+          "rss": 119689216,
+          "heapUsed": 39872440,
+          "cpuMs": 1624,
+          "i": 2
+        },
+        "peakRSS": 170688512,
+        "last": {
+          "rss": 101261312,
+          "heapUsed": 49891128,
+          "cpuMs": 19296,
+          "i": 2
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "path": "logs/phase10/scale.log",
+        "sha256": "49931ed398f9691a2dfff48912a10226317307b9b9a9f980bb0cf123f5651433"
+      },
+      {
+        "path": "temp/phase3-db-ab141774ac9d45e4b6f426254cbd8e18/summary.json",
+        "sha256": "0790ca56f20a65aafa06fef13e99d1dba9a40766faa00ca20b0bb89c7ec2f0a6"
+      },
+      {
+        "path": "temp/phase3-db-ab141774ac9d45e4b6f426254cbd8e18/scale.json",
+        "sha256": "72cdc512f59b6e480c0b2fd93cab9bf35ac83494a70f12c2cce0b543b043e647"
+      },
+      {
+        "path": "temp/phase3-db-ab141774ac9d45e4b6f426254cbd8e18/plan.json",
+        "sha256": "b487230b158883fe741a6c544f0aa2ed66cd2e1a70785d715a3d5439a9b0e216"
+      }
+    ],
+    "planMs": {
+      "Planning": 18.409,
+      "Execution": 24.348
+    },
+    "index": true
+  },
+  "release": {
+    "counts": {
+      "sessions": 10000,
+      "units": 100000
+    },
+    "seconds": 900.0049922,
+    "rps": 19.99988906283758,
+    "failed": 0,
+    "pools": [
+      {
+        "state": "idle",
+        "count": "3"
+      }
+    ],
+    "peakInFlight": 2,
+    "poolPeak": 15,
+    "activePeak": 1,
+    "firstRequestMs": {
+      "guest": 251.109,
+      "catalogue": 6.253,
+      "recommend": 11.331,
+      "offer": 7.224,
+      "handoff": 4.426,
+      "retry": 4.367,
+      "repeat": 56.439,
+      "distinct": 38.173
+    },
+    "latency": {
+      "guest": {
+        "n": 101,
+        "p50": 29.442,
+        "p95": 194.089,
+        "p99": 252.252,
+        "max": 343.649
+      },
+      "catalogue": {
+        "n": 101,
+        "p50": 30.534,
+        "p95": 85.51,
+        "p99": 118.261,
+        "max": 119.054
+      },
+      "recommend": {
+        "n": 101,
+        "p50": 37.952,
+        "p95": 97.374,
+        "p99": 119.709,
+        "max": 126.922
+      },
+      "offer": {
+        "n": 101,
+        "p50": 37.31,
+        "p95": 75.715,
+        "p99": 117.868,
+        "max": 121.508
+      },
+      "handoff": {
+        "n": 101,
+        "p50": 27.132,
+        "p95": 60.8,
+        "p99": 69.581,
+        "max": 115.49
+      },
+      "retry": {
+        "n": 101,
+        "p50": 14.843,
+        "p95": 35.975,
+        "p99": 42.235,
+        "max": 50.824
+      },
+      "repeat": {
+        "n": 9000,
+        "p50": 11.898,
+        "p95": 14.687,
+        "p99": 18.987,
+        "max": 59.519
+      },
+      "distinct": {
+        "n": 9000,
+        "p50": 12.142,
+        "p95": 15.105,
+        "p99": 20.009,
+        "max": 42.874
+      }
+    },
+    "database": {
+      "n": 18000,
+      "p50": 7.613,
+      "p95": 9.959,
+      "p99": 13.673,
+      "max": 50.119
+    },
+    "databaseByKind": {
+      "repeat": {
+        "n": 9000,
+        "p50": 7.5,
+        "p95": 9.7,
+        "p99": 13.295,
+        "max": 50.119
+      },
+      "distinct": {
+        "n": 9000,
+        "p50": 7.732,
+        "p95": 10.153,
+        "p99": 14.059,
+        "max": 29.975
+      }
+    },
+    "resources": [
+      {
+        "first": {
+          "rss": 129609728,
+          "heapUsed": 37595432,
+          "cpuMs": 1014,
+          "i": 0
+        },
+        "peakRSS": 168054784,
+        "last": {
+          "rss": 122486784,
+          "heapUsed": 46124152,
+          "cpuMs": 23624,
+          "i": 0
+        }
+      },
+      {
+        "first": {
+          "rss": 116936704,
+          "heapUsed": 39922200,
+          "cpuMs": 1515,
+          "i": 1
+        },
+        "peakRSS": 168128512,
+        "last": {
+          "rss": 122011648,
+          "heapUsed": 50848944,
+          "cpuMs": 23264,
+          "i": 1
+        }
+      },
+      {
+        "first": {
+          "rss": 128831488,
+          "heapUsed": 37620680,
+          "cpuMs": 1359,
+          "i": 2
+        },
+        "peakRSS": 167858176,
+        "last": {
+          "rss": 121036800,
+          "heapUsed": 50363608,
+          "cpuMs": 22171,
+          "i": 2
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "path": "logs/phase10/scale-release.log",
+        "sha256": "8dc458ea1f32ddda65694bbaed3e5b5e73cd860dbb25a4be816d9e18ec1db70c"
+      },
+      {
+        "path": "temp/phase3-db-9fa3f176dcba4c5d91e26a94845044c8/summary.json",
+        "sha256": "e80a8bd74a5ab24c94190f9b4c0dcd670f35c0086578ed13890ebba81b6bee56"
+      },
+      {
+        "path": "temp/phase3-db-9fa3f176dcba4c5d91e26a94845044c8/scale.json",
+        "sha256": "66ab1d5ac78c886687c03e23946aab9e55409b5c93942f46183525956060d270"
+      },
+      {
+        "path": "temp/phase3-db-9fa3f176dcba4c5d91e26a94845044c8/plan.json",
+        "sha256": "58d3b927ac87bf09f96c01bf8c9abee555790016df126b8379ac31ebb6525aad"
+      }
+    ],
+    "planMs": {
+      "Planning": 12.485,
+      "Execution": 9.96
+    },
+    "index": true
+  }
+}

@@ -175,9 +175,7 @@ try {
     child.stdout.resume();
     child.stderr.resume();
     child.on("message", (v) =>
-      v.queryMs !== undefined
-        ? queries.push(v.queryMs)
-        : samples.push({ ...v, i }),
+      v.queryMs !== undefined ? queries.push(v) : samples.push({ ...v, i }),
     );
     for (let attempt = 0; attempt < 100; attempt++) {
       assert.equal(child.exitCode, null);
@@ -205,7 +203,9 @@ try {
   const duration = 900000,
     start = performance.now();
   const tasks = new Set();
+  const poolSamples = [];
   let failed = 0;
+  let peakInFlight = 0;
   for (let i = 0; i < 18000; i++) {
     await wait(Math.max(0, start + i * 50 - performance.now()));
     assert(tasks.size < 100, "Saturation stop");
@@ -226,6 +226,20 @@ try {
       })
       .finally(() => tasks.delete(work));
     tasks.add(work);
+    peakInFlight = Math.max(peakInFlight, tasks.size);
+    if (i % 100 === 0) {
+      const {
+        rows: [sample],
+      } = await db.query(
+        "SELECT count(*)::int connections, count(*) FILTER (WHERE state='active')::int active FROM pg_stat_activity WHERE usename='pmv_runtime'",
+      );
+      poolSamples.push(sample);
+    }
+    if (i === 100) {
+      assert(queries.some((q) => q.kind === "repeat"));
+      assert(queries.some((q) => q.kind === "distinct"));
+      assert(!queries.some((q) => q.kind === "unknown"));
+    }
     if (failed > 180) throw Error("Error budget exceeded");
   }
   await Promise.all(tasks);
@@ -240,7 +254,7 @@ try {
   ).rows;
   await writeFile(
     join(out, "scale.json"),
-    JSON.stringify({ rows, queries, samples }),
+    JSON.stringify({ rows, queries, samples, poolSamples }),
   );
   const summary = {
     counts,
@@ -248,13 +262,33 @@ try {
     rps: 18000 / seconds,
     failed,
     pools,
+    peakInFlight,
+    poolPeak: Math.max(...poolSamples.map((r) => r.connections)),
+    activePeak: Math.max(...poolSamples.map((r) => r.active)),
+    firstRequestMs: Object.fromEntries(
+      [...new Set(rows.map((r) => r.kind))].map((kind) => [
+        kind,
+        +rows.find((r) => r.kind === kind).ms.toFixed(3),
+      ]),
+    ),
     latency: Object.fromEntries(
       [...new Set(rows.map((r) => r.kind))].map((k) => [
         k,
         stats(rows.filter((r) => r.kind === k).map((r) => r.ms)),
       ]),
     ),
-    database: stats(queries),
+    database: stats(queries.map((v) => v.queryMs)),
+    databaseByKind: Object.fromEntries(
+      ["repeat", "distinct"].map((kind) => {
+        const observed = queries.filter((v) => v.kind === kind);
+        assert.equal(
+          observed.length,
+          9000,
+          "Unclassified database observations for " + kind,
+        );
+        return [kind, stats(observed.map((v) => v.queryMs))];
+      }),
+    ),
     resources: workers.map((_, i) => {
       const r = samples.filter((v) => v.i === i);
       return {
@@ -268,8 +302,10 @@ try {
   await writeFile(join(out, "summary.json"), JSON.stringify(summary, null, 2));
   assert(
     queries.length === 18000 &&
+      summary.poolPeak <= 15 &&
       failed < 180 &&
       summary.database.p95 <= 50 &&
+      summary.databaseByKind.distinct.p95 <= 50 &&
       summary.latency.repeat.p95 <= 300 &&
       summary.latency.distinct.p95 <= 300,
   );

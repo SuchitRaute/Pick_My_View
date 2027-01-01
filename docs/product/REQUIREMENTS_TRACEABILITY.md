@@ -122,3 +122,7 @@ The [Phase 7 checklist](../design/PHASE_07.md) extends F07, F09, F10, F17–F19,
 1 January 2027 · The [integration receipt](../design/evidence/phase-09/validation.json) covers F11–F14 and IMM-07 for simulations. [Native comparisons](../design/PHASE_09.md#native-comparisons) and [resource measurements](../design/PHASE_09.md#inference-and-shared-workload) record the performance evidence and limits. No requirement, threshold, scope or hardware acceptance criterion changed.
 
 The [Phase 10 checklist](../design/PHASE_10.md) collects the existing N01–12 and journey gates. Keep the original thresholds and separate local, device and launch decisions.
+
+## Phase 10 local qualification
+
+The [security review](../design/PHASE_10.md#request-data-and-recommendation-decisions) covers F01–02, F11–15 and N03–07. [Browser and journey evidence](../design/PHASE_10.md#functional-and-resource-checks) covers F03–14, F17–22, IMM-07, N08–12. [Native comparisons](../design/PHASE_10.md#native-comparison-decisions) cover the local N01 workload. [Database evidence](../design/PHASE_10.md#database-load-and-recovery) records the failed and corrected N02 load. The [contract tests](../../tests/discovery-contract.test.ts) supply local N07 positive and negative cases. Machine measurements do not qualify physical devices, spoken accessibility, hosted CI, retention across external processors, production traffic, month-long availability or commercial rights. No requirement or acceptance threshold changed.

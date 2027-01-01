@@ -548,6 +548,20 @@ test("publication serializes competing reviewers and binds rights, history, audi
     )
   ).id;
   const keys = [linkId, providerId, sessionId, layoutId, unitId];
+  // Keep the listing grant separate so withdrawal must propagate through the scene.
+  await db.query(
+    `WITH listing AS (INSERT INTO asset_grant(venue_id,expires_at)
+       VALUES ($2,now()+interval '1 hour') RETURNING id)
+     INSERT INTO discovery_snapshot(session_id,venue_id,grant_id,fixture_key,href,terms,tags,destination,expires_at,version,link_id)
+     SELECT $1,$2,id,'linked-demo','/cricket/fixture','linkedfixture',ARRAY['demo'],'',now()+interval '1 hour',1,$3 FROM listing`,
+    [sessionId, venue, linkId],
+  );
+  const listed = async (total) => {
+    const response = await request("/sessions?q=linkedfixture&period=archive");
+    expect(response.status).toBe(200);
+    expect((await response.json()).total).toBe(total);
+  };
+  await listed(0);
   const priceId = (
     await one(
       "INSERT INTO price(link_id,provider_id,session_id,version,layout_id,unit_id,amount_minor,currency,exponent,source,demo,observed_at,expires_at) VALUES ($1,$2,$3,1,$4,$5,25000,'INR',2,'fixture',true,now(),now()+interval '10 minutes') RETURNING id",
@@ -560,6 +574,19 @@ test("publication serializes competing reviewers and binds rights, history, audi
       keys,
     )
   ).id;
+  await listed(1);
+  const release = (site, version, link) =>
+    one("SELECT discovery_release_available($1, $2, $3, $4) AS eligible", [
+      sessionId,
+      version,
+      link,
+      site,
+    ]);
+  expect((await release(origin, 1, null)).eligible).toBe(true);
+  expect((await release(origin, 2, null)).eligible).toBe(false);
+  expect((await release("https://example.invalid", 1, linkId)).eligible).toBe(
+    false,
+  );
   const offer = await request(
     "/sessions/" +
       sessionId +
@@ -660,14 +687,17 @@ test("publication serializes competing reviewers and binds rights, history, audi
     stockObservation: { status: "demo" },
   });
   expect((await refer()).status).toBe(410);
+  await listed(0);
   await db.query(
     "UPDATE price SET expires_at=now()+interval '10 minutes' WHERE id=$1",
     [priceId],
   );
   expect((await refer()).status).toBe(201);
+  await listed(1);
   await db.query("UPDATE asset_grant SET withdrawn_at=now() WHERE id=$1", [
     grant,
   ]);
+  await listed(0);
   expect((await refer()).status).toBe(410);
   expect(
     (

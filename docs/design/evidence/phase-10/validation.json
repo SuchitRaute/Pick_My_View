@@ -1,0 +1,94 @@
+{
+  "build": "PjMjoQQGXPxViyvb4g695",
+  "manifest": {
+    "path": "builds/phase10-final/phase10-sources.json",
+    "sha256": "d56230eeb58ab98a9c4095ef43b6fd7e3c2ea2b22860a2ad1a7f0ec379a15ad6"
+  },
+  "inputs": 337,
+  "sourceSHA256": "89e6368d4ddb5e264e0203b6dc0c9ddfa49f53b8e2ce41195471dcbdf552876d",
+  "changedFromManifest": {
+    "apps/api/src/platform/discovery.ts": "7dc8764f3fa41fee9a954d302dbdd1026e896c6561d92a26df590e6fbf1451e1",
+    "apps/web/app/(platform)/account/[screen]/page.tsx": "1bed2a0d643af1cf6ff63c98b3c853e80c4b8ca6bcd6679f55baacf761a392f7",
+    "tests/api/account-browser.mjs": "f9d8794efeb66d6cacdc5ee663ff5ac5d00c92391a54b60fb5e2e12ee08d9ee5",
+    "tests/api/measure.cjs": "97c74487998aab269e953324f58acc7283c2d1950dfa95b7f088dcaaf3d421ee",
+    "tests/api/platform.spec.cjs": "142bb65a080eed511ca09cc430302b3b410cc0a7884c59b8f5b362b83183e3a0",
+    "tests/api/scale.mjs": "9fcf093e1623aa5974a60192921526e2d230d22ddb48f35635b6bb1ebdf6933a",
+    "tests/database/runtime.sql": "a7c2f95d7f466015d544aa6bc4e6b5ac85b05e983a8f9510f645fa2a401bfad4",
+    "tests/recommendations.test.ts": "d2e8a96785788d75e8b22a97a731189b92561eba4940db7f58ccb53e7bba3345"
+  },
+  "additional": {
+    "apps/api/prisma/migrations/202701010001_discovery_release/migration.sql": "60b8c06de7fd38d9eee4089969cd047c33cf76a9d00dabaa14f9be25f9cb33d8",
+    "scripts/verify-native.py": "76e75b1b587baa73509bc56e6624258dcb70730c1f856d03701dae8ae4801f7e",
+    "tests/cricket-profile.mjs": "293586439e12cfe5ff1ea0230dd9789ae82a6607f7e0575b3b9ff3cf5640570c",
+    "tests/discovery-contract.test.ts": "35b5b9eb2b402de7eec0ee9976be82dddbb2069754de01ad0d7afadbbb984f64",
+    "tests/observe-load.mjs": "e4f57a848046b81a470b3664ccce6a12fc49ecfb26ef1a44740e43969bc41bda"
+  },
+  "compiledAPIDelta": {
+    "apps/api/dist/apps/api/src/platform/discovery.js": "559eccf1ef58736b850a337770b9afb5db1f986af33866c6ae4ef753e935a1a1"
+  },
+  "lockSHA256": "2618e1b349197cde88001cd6d1ea3c4e0f16dbacf101f66463cdeec8beff68d9",
+  "installedLockSHA256": "8698b19fb5d79707a4a0b43181202920af5ffea7906e6a3d117681a9628b4d9c",
+  "regressions": 107,
+  "apiController": 1,
+  "postgres": 24,
+  "typeChecks": 2,
+  "migrations": 9,
+  "browserLogin": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "evidence": [
+    {
+      "path": "logs/phase10/validation.status",
+      "sha256": "ed9fcc280e7a2c940ea84bc369f35b904b6aa239e6b6f74048e17733a0fcde2d"
+    },
+    {
+      "path": "logs/phase10/postgres-release.log",
+      "sha256": "9f4050a964270b8c193c3267a75a81702808bfcf68b0b57847fad40ac51d78c2"
+    },
+    {
+      "path": "logs/phase10/postgres-locks.log",
+      "sha256": "ca89a0b8192b14bd8aa8f5d630b661aec7eced3fdda65ed7a5ed2fce4e55a5d9"
+    },
+    {
+      "path": "logs/phase10/tests-release.log",
+      "sha256": "6618d3406d23236207a2537fac0d9cd68087c1d3b3496521ff85f320d856f4b4"
+    },
+    {
+      "path": "logs/phase10/controller-release.log",
+      "sha256": "f9b21457ca6edce74bc992a24d3c59cfe698720d285f917dd1fff79ff745861b"
+    },
+    {
+      "path": "logs/phase10/controller-api-config.log",
+      "sha256": "60d70fe5466bf00dcf769a86f28d6e401561e526849e5ba94a121094326c4e47"
+    },
+    {
+      "path": "logs/phase10/type-release.log",
+      "sha256": "d6d512583558ace0690574c61d2a2d57125b92282234dca83f7b10453cf812ed"
+    },
+    {
+      "path": "logs/phase10/lint-integrated.log",
+      "sha256": "b69f59e4c79ee59c5204baa5c2418596c91e66a114e5339642a29da27dcd13cf"
+    },
+    {
+      "path": "logs/phase10/format-integrated.log",
+      "sha256": "2655a3224c9821f5e5ab30da522d1df9af0f6a4329c50a698f03cc8dee5cce70"
+    }
+  ],
+  "securityReceiptSHA256": "2fc0c48b7f021d20c7ce40bfd01c9d050a3ebefddf5782118662763ec9c794db",
+  "nativeReceiptSHA256": "37f88cf5bfbabcade2f70c553089c4c0c05f590aafe1fc5a6380590c6c94ab83",
+  "journeysReceiptSHA256": "30785a32003e60e1756ef8933ab0388b5166b87101e0b8f4d72614a525267f2f",
+  "scaleReceiptSHA256": "71aba7b84bc49b8394069283d9df3e57558d861ff9109ae1b7778eb503dccc35",
+  "storage": {
+    "path": "logs/phase10/storage-publication.json",
+    "sha256": "54adcdb71cdbe607021af918f4b1b79fb85885ef6f1c7faacc6dfe15b995faa4",
+    "preflightBytes": 28443517952,
+    "projectedBytes": 31443517952,
+    "prepublicationBytes": 28809130904,
+    "headroomToTargetBytes": 14190869096,
+    "headroomToLimitBytes": 19190869096,
+    "volumeFreeBytes": 176214048768
+  },
+  "costINR": 0
+}

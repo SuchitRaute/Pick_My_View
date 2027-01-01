@@ -25,3 +25,5 @@ Use [OWASP ASVS](https://asvs.owasp.org/), [API risks](https://owasp.org/API-Sec
 | Dependencies and release | High, package or deploy access | Build compromise or secret disclosure | Lock integrity, minimal installation, staged review and immutable releases. Require reviewed provenance, credentials and operational sign-off. |
 
 Track validation and residual decisions in the [Phase 10 register](../design/PHASE_10.md).
+
+The [release checklist](../design/PHASE_10_READINESS.md) assigns controls for HTTPS ingress, CSP, database grants, telemetry, privacy, provider withdrawal and incident response. The [local database role](../../tests/database/runtime.sql) now denies UPDATE statements on every table where a grant exists only for locking. The integration supply chain, external issuer, enforcement across replicas and real partner credentials still require review before exposure.

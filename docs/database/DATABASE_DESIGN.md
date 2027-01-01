@@ -39,3 +39,9 @@ Migration seven adds a grant-bound discovery snapshot, a GIN trigram index and a
 The [additive migration](../../apps/api/prisma/migrations/202612310001_simulated_confirmation/migration.sql) stores simulator events apart from conversions. A compound foreign key requires the same provider and referral. The primary key rejects a repeated event for the provider and a second unique constraint rejects a second event for the same referral. Occurrence and receipt times are distinct. Records contain no user identity or payment fields. A simulator event cannot change the referral decision or write a sale. Keep this table out of commercial reporting.
 
 The inventory, layout, link and rights checks on published referrals continue to use PostgreSQL. The ephemeral fixture desk stores only the opaque principal, simulated choice, price and receipt for its short-lived recovery window. No catalogue seat becomes a published unit by inference.
+
+## Phase 10 discovery eligibility
+
+The [ninth migration](../../apps/api/prisma/migrations/202701010001_discovery_release/migration.sql) separates released listings from unversioned editorial listings. Both must pass listing and grant expiry and withdrawal checks. An unversioned listing requires no publication pointer and no booking link. A versioned listing must match the eligible publication. If it has a link, the exact session, revision, approved demo destination, expiry and latest price and available stock for the same unit must all pass.
+
+The function runs with the caller's privileges. Grant execute separately to the application role, as in the [disposable role fixture](../../tests/database/runtime.sql). The old API remains compatible during rollout. See [release and recovery](../design/PHASE_10_READINESS.md#database-capacity-and-recovery).

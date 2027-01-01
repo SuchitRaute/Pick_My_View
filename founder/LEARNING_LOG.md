@@ -134,3 +134,5 @@ Phase 6 started with a check of the previous build and measurements. To compare 
 1 January 2027 · A successful account test used an older website. Checking the exact candidate uncovered a login problem. [Phase 10 lesson](PHASE_10_EXPLAINED.md#checking-access-and-recommendations)
 
 1 January 2027 · [Cricket timing](PHASE_10_EXPLAINED.md#why-cricket-needed-another-comparison) taught us to switch the order of two builds, keep the failed run and check the same seat and image before explaining a speed difference.
+
+1 January 2027 · [The first load test](PHASE_10_EXPLAINED.md#a-search-that-took-too-long) returned every answer but still missed its time limit. We checked both correctness and timing again after changing how the database handles a listing without a published seating plan.

@@ -159,3 +159,5 @@ A median describes the middle result. If frame time at p99 is 14 ms, around 99 i
 A browser can tell the server which site sent a form while keeping the full page address private. The [Phase 10 sign-in example](PHASE_10_EXPLAINED.md#checking-access-and-recommendations) checks both properties.
 
 1 January 2027 · A percentile describes the slow end of a group of measurements. In the [Cricket comparison](PHASE_10_EXPLAINED.md#why-cricket-needed-another-comparison), 99% of intervals were at or below the p99 value. This catches some pauses that an average can hide.
+
+1 January 2027 · A database query plan lists how the database intends to find a result. The [movie search example](PHASE_10_EXPLAINED.md#a-search-that-took-too-long) shows why it can take time to prepare steps even when the result does not need them.

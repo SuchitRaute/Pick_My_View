@@ -174,3 +174,5 @@ The [Phase 7 evidence and device protocol](design/PHASE_07.md) cover 360° viewi
 [Phase 8 local acceptance](design/PHASE_08.md#local-acceptance-on-31-december-2026) · [Provider authorization register](design/PHASE_08.md#india-capability-and-authorization-register) · [Founder report](../founder/PHASE_08_EXPLAINED.md#local-results-and-remaining-decisions). All seven domains use local simulations. Written partner approval remains open. The founder authorized [Phase 9 recommendations](design/PHASE_09.md) on 31 December 2026. Phase 10 requires a separate decision.
 
 1 January 2027 · The founder authorized [Phase 10](design/PHASE_10.md) from published `359692a`. Follow the [master instruction](prompts/2027-01-01-phase-10-master.txt), seven-domain freeze, ₹0 service budget and inclusive D-drive controls. Phase 11 deployment and India launch requires separate approval. Phase 12 remains deferred indefinitely.
+
+1 January 2027 · [Phase 10 local qualification](design/PHASE_10.md#final-validation-and-handover) · [Launch blockers](design/PHASE_10_READINESS.md) · [Founder report](../founder/PHASE_10_EXPLAINED.md#founder-decision). Phase 11 remains a separate decision.

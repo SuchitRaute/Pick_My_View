@@ -20,3 +20,8 @@ The founder holds provisional project roles until a venue reviewer, counsel or t
 | Historical brief differs from recovered scope | Founder supplies exact original text. Compare clause by clause with the baseline and record differences before historical sign-off. |
 | Licensed derivatives remain reachable | Asset owner tests warm-cache denial, source-to-derivative closure, restore and purge receipts on withdrawal. |
 | Concurrent publication exposes stale selection or price | Backend owner tests both race orders, expired independent observations and replay after grant withdrawal. |
+| Service grants outlive a locking need | Database owner reviews all effective privileges and update denials. Do not promote disposable fixture credentials. |
+| Local traffic figures overstate launch capacity | Operations owner exercises distributed admission control, broad searches, linked inventory, burst recovery and pool headroom before public traffic. |
+| A high average hides periodic slow frames | Preserve all [paired comparisons](../design/PHASE_10.md#cricket-investigation), qualify physical presentation separately and investigate repeatable changes at identical settings. |
+
+The [Phase 10 review](../design/PHASE_10_READINESS.md) keeps both a public demo and India launch on hold.
