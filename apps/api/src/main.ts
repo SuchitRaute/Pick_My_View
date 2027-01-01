@@ -3,6 +3,7 @@ import { RecommendationController } from "./intelligence/controller";
 import { eligibleRecommendations } from "../../../packages/booking/offers";
 import { BookingController } from "./booking/controller";
 import type { Request } from "express";
+import { relayGuard, checkHosting } from "./relay";
 import { admission } from "./admission";
 import { PlatformErrors } from "./platform/errors";
 import {
@@ -174,11 +175,32 @@ const bookingProvider = Object.hasOwn(
 )
   ? providers[process.env.BOOKING_PROVIDER ?? "mock"]
   : providers.disabled;
+@Controller("health")
+class Liveness {
+  @Get("live") live() {
+    return { ok: true };
+  }
+}
+
+@Controller("health")
+class DemoReadiness {
+  @Get("ready") ready() {
+    if (!revision || !seats.length) throw new Error("Fixture unavailable");
+    return { ok: true };
+  }
+}
+
 @Module({
   controllers:
     process.env.PICKMYVIEW_MODE === "platform"
-      ? [CricketController, RecommendationController]
-      : [CricketController, BookingController, RecommendationController],
+      ? [Liveness, CricketController, RecommendationController]
+      : [
+          Liveness,
+          DemoReadiness,
+          CricketController,
+          BookingController,
+          RecommendationController,
+        ],
   imports:
     process.env.PICKMYVIEW_MODE === "platform"
       ? [
@@ -190,10 +212,14 @@ const bookingProvider = Object.hasOwn(
 })
 class CricketModule {}
 async function bootstrap() {
+  const hosted = process.env.PICKMYVIEW_HOSTED === "demo";
+  if (hosted) checkHosting(process.env);
   const app = await NestFactory.create(CricketModule, { bodyParser: false });
   app.enableShutdownHooks();
   app.getHttpAdapter().getInstance().disable("x-powered-by");
   app.useGlobalFilters(new PlatformErrors());
+  if (hosted || process.env.PICKMYVIEW_RELAY_KEY)
+    app.use(relayGuard(process.env));
   app.use(admission());
   const server = app.getHttpServer();
   server.headersTimeout = 10000;
@@ -210,9 +236,11 @@ async function bootstrap() {
       },
     }),
   );
-  const port = Number(process.env.PICKMYVIEW_API_PORT ?? "4101");
+  const port = Number(
+    hosted ? process.env.PORT : (process.env.PICKMYVIEW_API_PORT ?? "4101"),
+  );
   if (!Number.isInteger(port) || port < 1 || port > 65535)
     throw new Error("Invalid PICKMYVIEW_API_PORT");
-  await app.listen(port, "127.0.0.1");
+  await app.listen(port, hosted ? "0.0.0.0" : "127.0.0.1");
 }
 void bootstrap();

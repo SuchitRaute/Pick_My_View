@@ -19,15 +19,6 @@ export default {
             value:
               "camera=(), microphone=(), geolocation=(), accelerometer=(self), gyroscope=(self), xr-spatial-tracking=(self)",
           },
-          ...(process.env.NODE_ENV === "production"
-            ? [
-                {
-                  key: "Content-Security-Policy",
-                  value:
-                    "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'",
-                },
-              ]
-            : []),
         ],
       },
     ];

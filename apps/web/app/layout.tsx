@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./style.css";
 import { body, headings, metrics } from "./fonts";
+// A nonce must be issued with the HTML on each request.
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "PickMyView · Experience before you book",
   description:

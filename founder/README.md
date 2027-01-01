@@ -120,3 +120,5 @@ The [demo handoff walkthrough](PHASE_08_EXPLAINED.md#what-happens-when-a-visitor
 1 January 2027 · [Cricket timing and browser checks](PHASE_10_EXPLAINED.md#why-cricket-needed-another-comparison) explain the difference between a browser measurement and physical display evidence.
 
 1 January 2027 · [Phase 10 founder report](PHASE_10_EXPLAINED.md#founder-decision) covers the eight local decisions, remaining approval gates and the ₹0 service budget.
+
+1 January 2027 · [Phase 11](PHASE_11_EXPLAINED.md) explains test accounts, privacy, deployment decisions and release checks.

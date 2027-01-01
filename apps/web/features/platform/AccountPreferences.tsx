@@ -26,6 +26,7 @@ export function AccountPreferences() {
   const [signedOut, setSignedOut] = useState(false);
   const [status, setStatus] = useState("Loading account preferences…");
   const [busy, setBusy] = useState(false);
+  const [confirming, setConfirming] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -56,28 +57,36 @@ export function AccountPreferences() {
     return () => controller.abort();
   }, []);
 
-  async function submit(logout: boolean) {
+  async function submit(action: "save" | "logout" | "erase") {
+    if (busy || (action === "erase" && !confirming)) return;
+    const ending = action !== "save";
     setBusy(true);
     try {
       const response = await fetch(
-        "/v1/account/" + (logout ? "session" : "profile"),
+        "/v1/account/" + (action === "logout" ? "session" : "profile"),
         {
-          method: logout ? "DELETE" : "PUT",
+          method: ending ? "DELETE" : "PUT",
           headers: {
             "Content-Type": "application/json",
             "X-CSRF-Token": requestProof(),
           },
-          body: logout ? undefined : JSON.stringify(profile),
+          body: ending ? undefined : JSON.stringify(profile),
         },
       );
-      if (response.status === 401 || (logout && response.ok)) {
+      if (response.status === 401 || (ending && response.status === 204)) {
         setProfile(null);
         clearSessionPreferences();
         setSignedOut(true);
-        setStatus("Signed out.");
+        setStatus(
+          response.status === 401
+            ? "Session ended. Sign in to check your account."
+            : action === "erase"
+              ? "PickMyView account deleted."
+              : "Signed out.",
+        );
         return;
       }
-      if (!response.ok) throw new Error();
+      if (ending || !response.ok) throw new Error();
       setStatus("Preferences saved.");
     } catch {
       setStatus("Your request could not be confirmed. Please retry.");
@@ -94,7 +103,7 @@ export function AccountPreferences() {
         <form
           onSubmit={(event) => {
             event.preventDefault();
-            void submit(false);
+            void submit("save");
           }}
         >
           <fieldset disabled={busy}>
@@ -122,8 +131,33 @@ export function AccountPreferences() {
               Reduce motion
             </label>
             <button type="submit">Save preferences</button>
-            <button type="button" onClick={() => void submit(true)}>
+            <button type="button" onClick={() => void submit("logout")}>
               Sign out
+            </button>
+          </fieldset>
+          <fieldset disabled={busy}>
+            <legend>Account deletion</legend>
+            <p id="erase-effect">
+              Permanently remove your PickMyView profile and saved items and end
+              all account sessions. Your sign-in provider account stays
+              separate. A deletion record helps prevent restoration from
+              backups.
+            </p>
+            <label>
+              <input
+                type="checkbox"
+                checked={confirming}
+                aria-describedby="erase-effect"
+                onChange={(event) => setConfirming(event.target.checked)}
+              />{" "}
+              I understand this cannot be undone
+            </label>
+            <button
+              type="button"
+              disabled={!confirming}
+              onClick={() => void submit("erase")}
+            >
+              Delete my account
             </button>
           </fieldset>
         </form>

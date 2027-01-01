@@ -1,6 +1,6 @@
 import { discoveryJourney } from "./discovery-browser.mjs";
-import https from "node:https";
-import http from "node:http";
+import { ingress as gateway } from "../../scripts/ingress.mjs";
+import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
@@ -31,37 +31,34 @@ const web = spawn(
   ],
   {
     cwd: webRoot,
-    env: { ...process.env, PICKMYVIEW_MODE: "platform" },
+    env: {
+      ...Object.fromEntries(
+        Object.entries(process.env).filter(
+          ([key]) =>
+            !/^(PG|OIDC_|DATABASE_URL|PMV_RUNTIME|PMV_FIXTURE|NODE_EXTRA_CA_CERTS)/.test(
+              key,
+            ),
+        ),
+      ),
+      PICKMYVIEW_MODE: "platform",
+      PICKMYVIEW_SITE_ORIGIN: origin,
+      PICKMYVIEW_API_ORIGIN: "http://127.0.0.1:" + apiPort,
+      PICKMYVIEW_RELAY_KEY: randomBytes(32).toString("hex"),
+    },
     windowsHide: true,
     stdio: "ignore",
   },
 );
-const ingress = https.createServer(
-  {
-    key: readFileSync(process.env.PMV_FIXTURE_TLS_KEY),
-    cert: readFileSync(process.env.PMV_FIXTURE_TLS_CERT),
-  },
-  (req, res) => {
-    const upstream = http.request(
-      {
-        hostname: "127.0.0.1",
-        port: req.url.startsWith("/v1/") ? apiPort : webPort,
-        path: req.url,
-        method: req.method,
-        headers: req.headers,
-      },
-      (reply) => {
-        res.writeHead(reply.statusCode, reply.headers);
-        reply.pipe(res);
-      },
-    );
-    upstream.on("error", () => {
-      res.writeHead(503);
-      res.end();
-    });
-    req.pipe(upstream);
-  },
-);
+const events = [];
+const ingress = gateway({
+  key: readFileSync(process.env.PMV_FIXTURE_TLS_KEY),
+  cert: readFileSync(process.env.PMV_FIXTURE_TLS_CERT),
+  origin,
+  apiPort,
+  webPort,
+  viaWeb: true,
+  observe: (event) => events.push(event),
+});
 let browser;
 try {
   ingress.listen(15443, "127.0.0.1");
@@ -76,6 +73,7 @@ try {
     await delay(150);
   }
   assert.ok(ready, "Profile web server ready");
+  const nonces = new Set();
   for (const engine of [chromium, firefox, webkit]) {
     browser = await engine.launch(
       engine === chromium ? { channel: "chromium" } : {},
@@ -83,7 +81,44 @@ try {
     const context = await browser.newContext({ ignoreHTTPSErrors: true });
     const page = await context.newPage();
     for (const screen of ["register", "forgot"]) {
-      await page.goto(origin + "/account/" + screen);
+      const entry = await page.goto(origin + "/account/" + screen);
+      const policy = entry.headers()["content-security-policy"];
+      const nonce =
+        /script-src 'self' 'nonce-([\w+/]{24})' 'strict-dynamic'/.exec(
+          policy,
+        )?.[1];
+      assert.ok(nonce && !nonces.has(nonce));
+      nonces.add(nonce);
+      assert.match(entry.headers()["cache-control"], /no-store/);
+      assert.equal(
+        await page.evaluate(
+          (n) => [...document.scripts].every((s) => s.nonce === n || !!s.src),
+          nonce,
+        ),
+        true,
+      );
+      // Use parser-inserted markup, not DevTools execution. Apply the actual
+      // response policy unchanged to a controlled positive and negative pair.
+      const probe = await context.newPage();
+      await probe.route(origin + "/policy-fixture", (route) =>
+        route.fulfill({
+          contentType: "text/html",
+          headers: { "content-security-policy": policy },
+          body:
+            '<!doctype html><script nonce="' +
+            nonce +
+            '">window.allowed=true</script><script>window.untrustedScriptRan=true</script>',
+        }),
+      );
+      await probe.goto(origin + "/policy-fixture");
+      assert.deepEqual(
+        await probe.evaluate(() => [
+          !!window.allowed,
+          !!window.untrustedScriptRan,
+        ]),
+        [true, false],
+      );
+      await probe.close();
       const login = page.waitForResponse(
         (r) => r.url() === origin + "/v1/account/login",
       );
@@ -95,6 +130,12 @@ try {
       assert.equal(response.status(), 204);
       assert.equal(response.headers()["referrer-policy"], "no-referrer");
       await page.waitForURL(origin + "/profile");
+      const session = (await context.cookies(origin)).find(
+        (c) => c.name === "__Host-pmv-session",
+      );
+      assert.ok(
+        session?.httpOnly && session.secure && session.sameSite === "Lax",
+      );
       const locale = page.getByRole("combobox", { name: "Language" });
       await locale.waitFor();
       if (screen === "register") {
@@ -110,7 +151,17 @@ try {
             .isChecked(),
         );
       }
-      await page.getByRole("button", { name: "Sign out" }).click();
+      if (screen === "forgot") {
+        const erase = page.getByRole("button", { name: "Delete my account" });
+        assert.ok(await erase.isDisabled());
+        await page.getByRole("checkbox", { name: /cannot be undone/ }).check();
+        await erase.click();
+        await page
+          .getByText("PickMyView account deleted.", { exact: true })
+          .waitFor();
+      } else {
+        await page.getByRole("button", { name: "Sign out" }).click();
+      }
       await page
         .getByRole("link", { name: "Sign in", exact: true })
         .last()
@@ -122,7 +173,7 @@ try {
     }
     console.log(
       engine.name(),
-      "register, recovery, exact Origin and absent Referer passed",
+      "register, recovery, deletion, exact Origin and absent Referer passed",
     );
     if (engine === chromium) await discoveryJourney(page, origin, "chromium");
     await browser.close();
@@ -130,6 +181,10 @@ try {
   browser = await chromium.launch({ channel: "msedge" });
   const edge = await browser.newContext({ ignoreHTTPSErrors: true });
   await discoveryJourney(await edge.newPage(), origin, "msedge");
+  assert.equal(nonces.size, 6);
+  assert.ok(events.some((e) => e.kind === "login" && e.status === 204));
+  for (const event of events)
+    assert.deepEqual(Object.keys(event), ["id", "kind", "status", "ms"]);
 } finally {
   await browser?.close();
   ingress.closeAllConnections();

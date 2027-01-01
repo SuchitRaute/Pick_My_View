@@ -14,7 +14,7 @@ const callbackSecret = randomBytes(32).toString("hex"),
 const origin = "https://localhost:15443";
 const port = process.env.PICKMYVIEW_TEST_API_PORT ?? "15441";
 const base = "http://127.0.0.1:" + port + "/v1";
-let issuerProcess;
+let issuerProcess, authOrigin;
 const db = new Client({ connectionString: process.env.DATABASE_URL });
 let server, first, second, reviewer, outsider, venue, foreignVenue;
 const digest = (value) => createHash("sha256").update(value).digest();
@@ -70,7 +70,9 @@ beforeAll(async () => {
     windowsHide: true,
   });
   const [{ issuer }] = await once(issuerProcess, "message");
+  authOrigin = issuer;
   server = spawn(process.execPath, ["apps/api/dist/apps/api/src/main.js"], {
+    cwd: process.env.PMV_TEST_WEB_BUILD || process.cwd(),
     env: {
       ...process.env,
       DATABASE_URL: process.env.PMV_RUNTIME_URL,
@@ -771,15 +773,55 @@ test("logout and erasure revoke session access", async () => {
   expect((await request("/account/session", "DELETE", user)).status).toBe(204);
   expect((await request("/account/profile", "GET", user)).status).toBe(401);
   const erased = await member();
+  const other = { ...erased, token: randomBytes(32).toString("base64url") };
+  await db.query(
+    "INSERT INTO browser_session(token_hash,account_id,csrf_hash,mfa,expires_at) VALUES ($1,$2,$3,false,now()+interval '1 hour')",
+    [digest(other.token), erased.id, digest(other.csrf)],
+  );
+  expect(
+    (
+      await request("/account/profile", "DELETE", erased, undefined, {
+        "X-CSRF-Token": "",
+      })
+    ).status,
+  ).toBe(403);
+  expect(
+    (
+      await request("/account/profile", "DELETE", erased, undefined, {
+        Origin: "https://invalid.example",
+      })
+    ).status,
+  ).toBe(403);
+  expect((await request("/account/profile", "GET", other)).status).toBe(200);
   expect((await request("/account/profile", "DELETE", erased)).status).toBe(
     204,
   );
   expect((await request("/account/profile", "GET", erased)).status).toBe(401);
+  expect((await request("/account/profile", "GET", other)).status).toBe(401);
+  expect(
+    await one("SELECT 1 FROM profile WHERE account_id=$1", [erased.id]),
+  ).toBeUndefined();
   expect(
     await one("SELECT account_id FROM erasure_tombstone WHERE account_id=$1", [
       erased.id,
     ]),
   ).toBeDefined();
+});
+
+test("private probes report catalogue access and fail closed during a grant outage", async () => {
+  const health = (name) => fetch(new URL("/health/" + name, base));
+  expect(await (await health("live")).json()).toEqual({ ok: true });
+  expect(await (await health("ready")).json()).toEqual({ ok: true });
+  await db.query("REVOKE SELECT ON discovery_snapshot FROM pmv_runtime");
+  try {
+    const failure = await health("ready");
+    expect(failure.status).toBe(503);
+    expect((await failure.json()).code).toBe("UNAVAILABLE");
+    expect((await health("live")).status).toBe(200);
+  } finally {
+    await db.query("GRANT SELECT ON discovery_snapshot TO pmv_runtime");
+  }
+  expect((await health("ready")).status).toBe(200);
 });
 
 test("served OpenAPI matches the reviewed contract and declares its path parameters", async () => {
@@ -804,7 +846,7 @@ test("served OpenAPI matches the reviewed contract and declares its path paramet
 
 test("registration and recovery entry pages return to the persistent local-provider profile", async () => {
   const child = spawn(process.execPath, ["tests/api/account-browser.mjs"], {
-    env: process.env,
+    env: { ...process.env, PICKMYVIEW_AUTH_ORIGIN: authOrigin },
     stdio: "inherit",
     windowsHide: true,
   });

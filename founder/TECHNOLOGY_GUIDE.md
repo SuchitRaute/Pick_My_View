@@ -161,3 +161,5 @@ A browser can tell the server which site sent a form while keeping the full page
 1 January 2027 · A percentile describes the slow end of a group of measurements. In the [Cricket comparison](PHASE_10_EXPLAINED.md#why-cricket-needed-another-comparison), 99% of intervals were at or below the p99 value. This catches some pauses that an average can hide.
 
 1 January 2027 · A database query plan lists how the database intends to find a result. The [movie search example](PHASE_10_EXPLAINED.md#a-search-that-took-too-long) shows why it can take time to prepare steps even when the result does not need them.
+
+1 January 2027 · [Phase 11](PHASE_11_EXPLAINED.md) uses two health checks. Liveness checks that the program answers. Readiness also checks that its restricted database account can reach the catalogue.

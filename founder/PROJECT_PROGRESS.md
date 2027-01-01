@@ -157,3 +157,5 @@ The founder authorized Phase 6 from published Phase 5 main at `7184918`. The act
 ## 1 January 2027 · Final phase opened
 
 [Phase 11](../docs/design/PHASE_11.md) begins with a checked Phase 10 checkpoint and a list of evidence still needed. GitHub publication is authorized. A public site and real booking links each need a separate decision.
+
+1 January 2027 · [Phase 11 security](PHASE_11_EXPLAINED.md) passed 111 regression tests, one controller check and 25 database integrations on the corrected candidate. The founder authorized a public demonstration only after the security, privacy, hosting and asset reviews pass.

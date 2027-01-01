@@ -1,0 +1,48 @@
+.reader {
+  margin-inline: auto;
+  max-width: 46rem;
+  overflow-wrap: anywhere;
+  color: var(--obsidian);
+}
+.reader a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  font-weight: 600;
+}
+.reader .kicker {
+  margin: 2.5rem 0 0.6rem;
+  border-left: 0.3rem solid var(--tangerine);
+  padding-left: 0.7rem;
+  font-weight: 700;
+  color: var(--slate);
+}
+.reader h1 {
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  line-height: 1.1;
+  margin-block: 0.6rem 1rem;
+  text-wrap: balance;
+}
+.reader .intro {
+  font-size: 1.2rem;
+  margin-block: 0 2rem;
+}
+.reader h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.4rem;
+}
+.reader section,
+.reader nav {
+  padding-block: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.reader section p {
+  color: var(--slate);
+  margin: 0;
+  line-height: 1.7;
+}
+.reader nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}

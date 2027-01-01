@@ -136,3 +136,5 @@ Phase 6 started with a check of the previous build and measurements. To compare 
 1 January 2027 · [Cricket timing](PHASE_10_EXPLAINED.md#why-cricket-needed-another-comparison) taught us to switch the order of two builds, keep the failed run and check the same seat and image before explaining a speed difference.
 
 1 January 2027 · [The first load test](PHASE_10_EXPLAINED.md#a-search-that-took-too-long) returned every answer but still missed its time limit. We checked both correctness and timing again after changing how the database handles a listing without a published seating plan.
+
+1 January 2027 · [Phase 11](PHASE_11_EXPLAINED.md) exposed an incorrect success response. The server had already started sending a page before learning that a category did not exist. Checking the category first restored the correct 404 response.

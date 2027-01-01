@@ -109,6 +109,8 @@ export function PlatformFooter() {
           <a href="/discover">Explore</a>
           <a href="/profile">Profile</a>
           <a href="/help">Help &amp; support</a>
+          <a href="/help/privacy">Privacy</a>
+          <a href="/help/terms">Demo terms</a>
           <a href="/help#credits">Photo credits</a>
         </nav>
       </div>

@@ -189,3 +189,7 @@ The [runtime fixture](../../tests/database/runtime.sql) needs a column grant to 
 ## 1 January 2027 · Isolated release staging
 
 The [free infrastructure screen](../design/PHASE_11_OPERATIONS.md) found no verified end-to-end fit for commercial permission, persistent services, cold-start limits and recovery at ₹0. Retain the Node services and PostgreSQL on D with same-origin TLS for rehearsals. Gate public rollout separately. Keep app-level limits behind shared admission, private readiness and release-specific asset delivery. Do not rewrite the renderer or inference for a hosting plan.
+
+## 1 January 2027 · Isolate split hosting behind a same-origin relay
+
+Keep OIDC callbacks, browser cookies and mutations on the canonical web origin. [Next](../../apps/web/api-relay.ts) forwards bounded requests to a configured API, filters headers, refuses automatic redirects and never returns the relay credential. A dedicated [API guard](../../apps/api/src/relay.ts) requires that credential when hosted. Loopback stays the default. The [staging gateway](../../scripts/ingress.mjs) aggregates request budgets before worker selection. It does not establish distributed public rate limiting. Require provider edge limits and direct-access tests before exposure. Issue a fresh nonce with dynamically rendered HTML. Handle missing domain paths before streaming so HTTP clients receive the expected status. [Local security evidence](../design/PHASE_11.md#recovery-and-security-milestone--1-january-2027)

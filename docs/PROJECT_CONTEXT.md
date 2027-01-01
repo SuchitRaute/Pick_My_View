@@ -184,3 +184,5 @@ The founder authorized Phase 6 from published Phase 5 main at `7184918`. The act
 ## 1 January 2027 · Phase 11 recovery
 
 The [audit and release register](design/PHASE_11.md) reconciles bdc5826 with the delivered Phase 10 API, retained build, input sets and report digests. Preserve that distinction in comparisons. Follow the [founder instruction](prompts/2027-01-01-phase-11-master.txt). Plan only local staging pending hosting, security, rights and release decisions.
+
+1 January 2027 · The [founder amendment](prompts/2027-01-01-phase-11-consolidated.txt) authorizes a gated non-commercial deployment at ₹0. No external sign-offs were available. [Recovery and security](design/PHASE_11.md#recovery-and-security-milestone--1-january-2027) preserves 7molF1NgG8sNwpn8GCfJL and the corrected 1pkEJyKy-U9zkB9m-0IRU. Verify phase11-rc2, D storage and matching power conditions. Keep the old smoke and CSP test failures. No paid resources, commercial activation or Phase 12.

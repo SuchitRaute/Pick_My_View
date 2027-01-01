@@ -4,7 +4,7 @@ export default function Help() {
   return (
     <main id="content" className="wrap subpage">
       <Intro title="Help & support">
-        Answers for exploring PickMyView as a guest or demo member.
+        Explore the India preview with sample data. No tickets are sold here.
       </Intro>
       <div className="help-list">
         {[
@@ -22,7 +22,7 @@ export default function Help() {
           ],
           [
             "Where are my details saved?",
-            "The account screens use supplied sample details. Only preferences, saved experience IDs and demo membership are kept in this tab. Signing out clears that demo data.",
+            "A demo profile uses sample details and tab storage. In an account test, your profile is saved on the test server. See Privacy for deletion steps and browser storage controls.",
           ],
         ].map(([q, answer]) => (
           <details key={q}>
@@ -31,6 +31,24 @@ export default function Help() {
           </details>
         ))}
       </div>
+      <nav className="credits" aria-label="India preview information">
+        <h2>Using the preview</h2>
+        <ul>
+          <li>
+            <a href="/help/privacy">Privacy, cookies and account deletion</a>
+          </li>
+          <li>
+            <a href="/help/terms">
+              Demo terms, recommendations and booking limits
+            </a>
+          </li>
+          <li>
+            <a href="/help/access">
+              Accessibility, support and security reporting
+            </a>
+          </li>
+        </ul>
+      </nav>
       <section id="credits" className="credits">
         <h2>Photo credits</h2>
         <p>
