@@ -163,3 +163,7 @@ A browser can tell the server which site sent a form while keeping the full page
 1 January 2027 · A database query plan lists how the database intends to find a result. The [movie search example](PHASE_10_EXPLAINED.md#a-search-that-took-too-long) shows why it can take time to prepare steps even when the result does not need them.
 
 1 January 2027 · [Phase 11](PHASE_11_EXPLAINED.md) uses two health checks. Liveness checks that the program answers. Readiness also checks that its restricted database account can reach the catalogue.
+
+1 January 2027 · The [release guide](PHASE_11_EXPLAINED.md#manage-a-future-deployment) explains a relay. It receives requests on the website and forwards approved ones to the API. This keeps service credentials on the server. The private rehearsal used the same browser address for sign-in and account changes.
+
+2 January 2027 · A frame time is the gap between two frames. A 12.3 ms p99 means roughly 99 in 100 measured gaps were at most 12.3 ms. A high average FPS can hide distracting pauses. A paired test compares two versions under similar conditions. A fingerprint checks that the files are the same. It cannot grant permission to publish an image. [Phase 11 examples](PHASE_11_EXPLAINED.md#checking-the-january-recovery)

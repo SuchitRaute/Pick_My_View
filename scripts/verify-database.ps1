@@ -4,6 +4,8 @@ param(
   [ValidateRange(1024,65535)][int]$Port = 15439,
   [switch]$RefreshSchema,
   [switch]$Scale,
+  [switch]$DemoPermissions,
+  [switch]$DemoProbe,
   [string]$OpenSSL = 'D:/Git/usr/bin/openssl.exe'
 )
 $ErrorActionPreference = 'Stop'
@@ -56,6 +58,23 @@ try {
   Check-Exit 'Apply migrations'
   & "$repo/node_modules/.bin/prisma.cmd" migrate deploy --config "$repo/prisma.config.ts"
   Check-Exit 'Reapply migrations'
+  if ($DemoPermissions -or $DemoProbe) {
+    & "$bin/psql.exe" -X -v ON_ERROR_STOP=1 -f "$repo/tests/database/demo-runtime.sql"
+    Check-Exit 'Restricted demonstration grants'
+    Write-Output 'Verified demonstration roles, lock-only writes and account erasure'
+    if ($DemoProbe) {
+      & "$repo/node_modules/.bin/tsx.cmd" --tsconfig "$repo/apps/web/tsconfig.json" "$repo/scripts/seed-discovery.ts"
+      Check-Exit 'Seed local discovery samples'
+      $env:PMV_FIXTURE_TLS_CERT = Join-Path $runDir 'issuer.crt'
+      $env:PMV_FIXTURE_TLS_KEY = Join-Path $runDir 'issuer.key'
+      & $OpenSSL req -quiet -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost' -keyout $env:PMV_FIXTURE_TLS_KEY -out $env:PMV_FIXTURE_TLS_CERT
+      Check-Exit 'Generate temporary gateway certificate'
+      $env:NODE_EXTRA_CA_CERTS = $env:PMV_FIXTURE_TLS_CERT
+      & node "$repo/tests/loopback-probe.mjs"
+      Check-Exit 'Filtered full-stack loopback probe'
+    }
+    return
+  }
   if ($RefreshSchema) {
     & "$repo/node_modules/.bin/prisma.cmd" db pull --config "$repo/prisma.config.ts"
     Check-Exit 'Introspect migrated schema'

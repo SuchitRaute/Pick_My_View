@@ -159,3 +159,7 @@ The founder authorized Phase 6 from published Phase 5 main at `7184918`. The act
 [Phase 11](../docs/design/PHASE_11.md) begins with a checked Phase 10 checkpoint and a list of evidence still needed. GitHub publication is authorized. A public site and real booking links each need a separate decision.
 
 1 January 2027 · [Phase 11 security](PHASE_11_EXPLAINED.md) passed 111 regression tests, one controller check and 25 database integrations on the corrected candidate. The founder authorized a public demonstration only after the security, privacy, hosting and asset reviews pass.
+
+1 January 2027 · [Phase 11 results](../docs/design/PHASE_11.md#local-milestone-decisions) reached 8/10 local milestones. All eight views matched. The laptop was on battery at 60 Hz. We still need the same test on mains at 144 Hz and a verified external release. No public URL exists for this candidate. Post-test storage measured 31.647 GB including historical caches. The 5 GB reserve remains available. Incremental spend was ₹0.
+
+2 January 2027 · [Phase 11 recovery](PHASE_11_EXPLAINED.md#checking-the-january-recovery) reproduced 27 comparisons. Five isolated fixtures passed against fresh controls. Movies, Airlines, Yachts and concurrent Cricket are open. The design JPEG is outside the website. Suchit Raute approved the operator and support details. Local acceptance stays at 80%. The site has no verified deployment.

@@ -73,3 +73,9 @@ The [Phase 3 backend ledger](../design/PHASE_03.md) owns the database, identity,
 1 January 2027 · The founder authorized [Phase 10](../design/PHASE_10.md) from published `359692a`. Follow the [master instruction](../prompts/2027-01-01-phase-10-master.txt), seven-domain freeze, ₹0 service budget and inclusive D-drive controls. Phase 11 deployment and India launch requires separate approval. Phase 12 remains deferred indefinitely.
 
 1 January 2027 · [Phase 10 local qualification](../design/PHASE_10.md#final-validation-and-handover) covers eight milestones. See the [release checklist](../design/PHASE_10_READINESS.md) before considering either a public demonstration or Phase 11. Deployment and India launch require a new founder decision. The seven-domain freeze remains active and Phase 12 is deferred indefinitely.
+
+## 1 January 2027 · Phase 11 release review
+
+[Milestone decisions](../design/PHASE_11.md#local-milestone-decisions) · [Operating guide](../design/PHASE_11_OPERATIONS.md) · [Founder guide](../../founder/PHASE_11_EXPLAINED.md). Phases 1–10 retain their local and external distinctions. The founder authorized a conditional public demonstration at ₹0. Release holds remain. Commercial launch has no authorization. The active roadmap ends here. Phase 12 remains deferred indefinitely.
+
+2 January 2027 · Phase 11 remains at eight of ten local milestones. The [recovered 144 Hz evidence](../design/PHASE_11.md#recovered-144-hz-decisions) keeps 11.7 open. The [demonstration packet](../design/PHASE_11_REVIEW.md) separates approved operator details from the remaining hosted validation and public decisions for 11.10. India launch remains unqualified and Phase 12 deferred.

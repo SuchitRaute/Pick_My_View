@@ -122,3 +122,7 @@ The [demo handoff walkthrough](PHASE_08_EXPLAINED.md#what-happens-when-a-visitor
 1 January 2027 · [Phase 10 founder report](PHASE_10_EXPLAINED.md#founder-decision) covers the eight local decisions, remaining approval gates and the ₹0 service budget.
 
 1 January 2027 · [Phase 11](PHASE_11_EXPLAINED.md) explains test accounts, privacy, deployment decisions and release checks.
+
+[Run the project locally](PHASE_11_EXPLAINED.md#run-the-project-on-the-development-machine) · [Manage a future deployment](PHASE_11_EXPLAINED.md#manage-a-future-deployment) · [Portfolio and interview notes](PHASE_11_EXPLAINED.md#maintenance-and-interview-lessons)
+
+2 January 2027 · [Check a release and understand the timing results](PHASE_11_EXPLAINED.md#checking-the-january-recovery) · [Review the India notice and accessible journeys](../docs/design/PHASE_11_REVIEW.md).

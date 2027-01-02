@@ -10,8 +10,6 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path("D:/DevStorage/PickMyView")
-REFERENCE = ROOT / "builds/phase9-final"
-ARCHIVE = Path("docs/design/evidence/phase-09/native.json")
 
 
 def sha(path):
@@ -82,7 +80,8 @@ def trial(name, root, folder, concurrent=False):
 def compare(name, anchor, candidate, control=None):
     cmd = ["node", "tests/render-regression.mjs", str(anchor), str(ROOT / candidate["path"]), name]
     if control:
-        cmd.extend(["--phase9-control", str(ROOT / control["path"])])
+        option = "--phase10-control" if read(anchor)["build"] == "PjMjoQQGXPxViyvb4g695" else "--phase9-control"
+        cmd.extend([option, str(ROOT / control["path"])])
     result = subprocess.run(cmd, text=True, capture_output=True)
     if not result.stdout:
         (ROOT / candidate["path"]).with_suffix(".comparison.log").write_text(result.stderr, encoding="utf-8")
@@ -93,11 +92,15 @@ def compare(name, anchor, candidate, control=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate", type=Path)
+    parser.add_argument("--phase11", action="store_true", help="Use the signed-off Phase 10 reference")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--recheck", nargs="+", help="Predeclared disrupted fixtures, candidate first")
     mode.add_argument("--reverse-load", action="store_true",
                       help="Reverse the loaded and isolated Cricket pairs after a disputed trial")
     args = parser.parse_args()
+    phase = 10 if args.phase11 else 9
+    REFERENCE = ROOT / f"builds/phase{phase}-final"
+    ARCHIVE = Path(f"docs/design/evidence/phase-{phase:02d}/native.json")
     candidate = args.candidate.resolve()
     if not candidate.is_relative_to(ROOT / "builds"):
         raise ValueError("Use an isolated D-drive production build")
@@ -108,19 +111,25 @@ def main():
     if build(REFERENCE) != archive["build"] or build(candidate) == archive["build"]:
         raise RuntimeError("Unexpected control or candidate")
     suffix = "-reverse-load" if args.reverse_load else "-recheck" if args.recheck else ""
-    output = ROOT / "temp" / ("phase10-native-" + build(candidate) + suffix)
-    output.mkdir()
+    output = ROOT / "temp" / (f"phase{phase+1}-native-" + build(candidate) + suffix)
     anchors = {}
     for name, fixture in archive["fixtures"].items():
-        saved = fixture["acceptedPhase9"]
+        saved = fixture if args.phase11 else fixture["acceptedPhase9"]
         path = ROOT / saved["path"]
-        if not fixture["matchedPass"] or sha(path) != saved["sha256"]:
-            raise RuntimeError("Phase 9 report mismatch")
+        accepted = (archive["comparisonsReproduced"] == 22 and fixture["idle"] == 0
+                    and fixture["replay"] == 288) if args.phase11 else fixture["matchedPass"]
+        if not accepted or sha(path) != saved["sha256"] or read(path)["build"] != build(REFERENCE):
+            raise RuntimeError("Reference report mismatch")
         anchors[name] = path
-    concurrent = archive["concurrent"]
-    loaded = ROOT / concurrent["acceptedPhase9"]["path"]
-    if not concurrent["matchedPass"] or sha(loaded) != concurrent["acceptedPhase9"]["sha256"]:
-        raise RuntimeError("Phase 9 concurrent report mismatch")
+    if args.phase11:
+        saved = archive["series"]["reverse"]["trials"]["concurrent"]
+    else:
+        if not archive["concurrent"]["matchedPass"]:
+            raise RuntimeError("Missing concurrent acceptance")
+        saved = archive["concurrent"]["acceptedPhase9"]
+    loaded = ROOT / saved["path"]
+    if sha(loaded) != saved["sha256"] or read(loaded)["build"] != build(REFERENCE):
+        raise RuntimeError("Concurrent report mismatch")
     order = ["cricket", *[key for key in anchors if key != "cricket"], "concurrent"]
     if args.recheck:
         if len(set(args.recheck)) != len(args.recheck) or not set(args.recheck) <= set(order):
@@ -130,6 +139,9 @@ def main():
         order = ["concurrent", "cricket"]
     receipt = {"build": build(candidate), "reference": build(REFERENCE), "order": order,
                "archiveSHA256": sha(ARCHIVE), "initial": conditions(), "trials": {}}
+    if not stable(receipt["initial"]):
+        raise RuntimeError("Acceptance requires AC, 144 Hz and saver off before allocating a run")
+    output.mkdir()
     records = receipt["trials"]
 
     def save():

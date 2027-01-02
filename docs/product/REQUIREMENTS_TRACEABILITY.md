@@ -126,3 +126,9 @@ The [Phase 10 checklist](../design/PHASE_10.md) collects the existing N01–12 a
 ## Phase 10 local qualification
 
 The [security review](../design/PHASE_10.md#request-data-and-recommendation-decisions) covers F01–02, F11–15 and N03–07. [Browser and journey evidence](../design/PHASE_10.md#functional-and-resource-checks) covers F03–14, F17–22, IMM-07, N08–12. [Native comparisons](../design/PHASE_10.md#native-comparison-decisions) cover the local N01 workload. [Database evidence](../design/PHASE_10.md#database-load-and-recovery) records the failed and corrected N02 load. The [contract tests](../../tests/discovery-contract.test.ts) supply local N07 positive and negative cases. Machine measurements do not qualify physical devices, spoken accessibility, hosted CI, retention across external processors, production traffic, month-long availability or commercial rights. No requirement or acceptance threshold changed.
+
+## Phase 11 release evidence
+
+[Security and recovery](../design/PHASE_11.md#recovery-and-security-milestone--1-january-2027) covers local F01–02, N03 and N05–07. [Candidate checks](../design/PHASE_11.md#local-milestone-decisions) cover F03–14, F17–22, IMM-07, N08–12 and the boundaries of N01 and N02. [Hosted CI](../../.github/workflows/validate.yml) adds N07 checks. N04 still requires a full calendar month on an eligible public service. [External obligations](../design/PHASE_11.md#outstanding-qualification-register) remain. No threshold or functional requirement changed.
+
+2 January 2027 · N01 and IMM-07 retain [native comparison decisions](../design/PHASE_11.md#recovered-144-hz-decisions). F01–02, N03 and N05–07 add [role denials](../../tests/database/demo-runtime.sql), [asset checks](../../scripts/release_assets.py) and a [bounded probe](../../scripts/probe-hosted.mjs). N08–12 and external release checks use the [independent review packet](../design/PHASE_11_REVIEW.md). No change to thresholds or provider rights.

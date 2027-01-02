@@ -1,0 +1,417 @@
+{
+  "build": "1pkEJyKy-U9zkB9m-0IRU",
+  "reference": "PjMjoQQGXPxViyvb4g695",
+  "archiveSHA256": "37f88cf5bfbabcade2f70c553089c4c0c05f590aafe1fc5a6380590c6c94ab83",
+  "harness": "ae2d14cb66f72e9824d1db2c939fb84f437a41413e63aababb9fd9bce8d8d58a",
+  "series": {
+    "original": {
+      "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/native.json",
+      "sha256": "0f9d46db07fd69097bd0ae3ada886cbbad65139418f01ab403f21b3e4f87c7f9",
+      "trials": {
+        "control-cricket": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/control-cricket/report.json",
+          "sha256": "fa3924def9fda911d4efd620990d2cec58f3d18b7aa278f1c6890e3681dd2f49",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -18920024,
+          "extendedMs": 30003.8,
+          "fullscreen": [
+            139.3204,
+            7.8,
+            13.9
+          ]
+        },
+        "cricket": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/cricket/report.json",
+          "sha256": "d21d4162d7e3a0062899cdc389a53be7420f03dc25c63e6dc3822709beb77bd1",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -5432724,
+          "extendedMs": 30006.7,
+          "fullscreen": [
+            142.6567,
+            8.8,
+            11.7
+          ],
+          "archive": "miss",
+          "paired": "pass"
+        },
+        "movies": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/movies/report.json",
+          "sha256": "37e72bc630abcc79f9913903a67b61ade0fad5975badff0d2ee6e6313023dc91",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -321476,
+          "extendedMs": 30003.2,
+          "fullscreen": [
+            142.6662,
+            9.6,
+            12.4
+          ],
+          "archive": "cadence",
+          "paired": "cadence"
+        },
+        "control-movies": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/control-movies/report.json",
+          "sha256": "7ae773aa3118793d903e83ced3b17d77e01c562bb930203677a9c114aee689db",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -29048,
+          "extendedMs": 30001.7,
+          "fullscreen": [
+            142.6567,
+            8,
+            12
+          ]
+        },
+        "airlines": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/airlines/report.json",
+          "sha256": "95417792f4dfcefd02365d17e1f8011c31fc607cf9bad3852880d4bc43ee09ed",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -566832,
+          "extendedMs": 30005.9,
+          "fullscreen": [
+            143.3344,
+            10.2,
+            11.8
+          ],
+          "archive": "miss",
+          "paired": "cadence"
+        },
+        "control-airlines": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/control-airlines/report.json",
+          "sha256": "8c47f387e710df18b3b8d8fd45d97629691b2178f7f7befed4768b071db227ad",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -772996,
+          "extendedMs": 30001.7,
+          "fullscreen": [
+            141.3156,
+            10.5,
+            14.2
+          ]
+        },
+        "cruises": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/cruises/report.json",
+          "sha256": "98479c5e77dc1154c6624934821bfffc7e332c0fd8712cd81b958e839772f0b2",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -11983188,
+          "extendedMs": 30000.2,
+          "fullscreen": [
+            142.3274,
+            9.5,
+            12.8
+          ],
+          "archive": "cadence",
+          "paired": "cadence"
+        },
+        "control-cruises": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/control-cruises/report.json",
+          "sha256": "c6646537099a51a16c5dcb632c3ba5bcabec1f61ad9badd51b7b59713551335b",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -13280184,
+          "extendedMs": 30004.5,
+          "fullscreen": [
+            143.3344,
+            7.3,
+            11
+          ]
+        },
+        "yachts": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/yachts/report.json",
+          "sha256": "9d3e0d48c31e8bf664aa223726d3cccb14dcf49e28498c29400d84927e71702b",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -5492084,
+          "extendedMs": 30003.8,
+          "fullscreen": [
+            141.9885,
+            8.5,
+            12.7
+          ],
+          "archive": "miss",
+          "paired": "miss"
+        },
+        "control-yachts": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/control-yachts/report.json",
+          "sha256": "a15ce5c7540c2a4d6cc59040a5c6444a704c4aba4790cc46d0134570ff3d5290",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -12443044,
+          "extendedMs": 30002.8,
+          "fullscreen": [
+            142.3261,
+            7.2,
+            10.9
+          ]
+        },
+        "buses": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/buses/report.json",
+          "sha256": "c224cca07c9d568222b726287e9eb251846ad4491aa4475f136ab86aafadd2b1",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -129712,
+          "extendedMs": 30002.2,
+          "fullscreen": [
+            139.6545,
+            11.5,
+            13.8
+          ],
+          "archive": "miss",
+          "paired": "pass"
+        },
+        "control-buses": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/control-buses/report.json",
+          "sha256": "d38047c3d981eb1aabe79dc598b1a5b915027af832cbc147fde063c371b94870",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -3427892,
+          "extendedMs": 30004,
+          "fullscreen": [
+            140.9862,
+            10.9,
+            13.6
+          ]
+        },
+        "railways": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/railways/report.json",
+          "sha256": "cb1ec95abd3c7d9264a536fabc9b32b953b8288e6f11de40ac2f60b26c0fd9c2",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -603136,
+          "extendedMs": 30005.7,
+          "fullscreen": [
+            142.6662,
+            9.7,
+            11.5
+          ],
+          "archive": "miss",
+          "paired": "pass"
+        },
+        "control-railways": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/control-railways/report.json",
+          "sha256": "3dd73733056e7f89211fbfc0b6e500a77b2093e8114006815fde8af602ccf423",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -504948,
+          "extendedMs": 30003,
+          "fullscreen": [
+            143.0433,
+            8,
+            11.7
+          ]
+        },
+        "entertainment": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/entertainment/report.json",
+          "sha256": "437163d1972e83b5dd9d22358b0d44fa500159824f1fe8626ebfa9500b8eb6b3",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -8259704,
+          "extendedMs": 30005,
+          "fullscreen": [
+            142.3274,
+            7.3,
+            13.5
+          ],
+          "archive": "miss",
+          "paired": "pass"
+        },
+        "control-entertainment": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/control-entertainment/report.json",
+          "sha256": "a297d43cc9ebd9bdac3d5f4d3843bb44ef99423b3ee1871b785c6cd574c2309e",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -2751192,
+          "extendedMs": 30001.8,
+          "fullscreen": [
+            141.6781,
+            9.8,
+            12.7
+          ]
+        },
+        "concurrent": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU/concurrent/report.json",
+          "sha256": "693c0827bebac0013262a3496b9ab627ad3e1d7b7db90d24a4304443749a62ee",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -14708952,
+          "extendedMs": 30007.3,
+          "fullscreen": [
+            111.6273,
+            14.1,
+            20.8
+          ],
+          "inference": {
+            "sha256": "bd18aaf867b54c42056812895d3910ac644b4d88c0cc9ef362cc9204d6b833cd",
+            "count": 117,
+            "medianMs": 19.283,
+            "p95Ms": 62.272,
+            "p99Ms": 141.648,
+            "maxMs": 367.942
+          },
+          "archive": "miss",
+          "paired": "cadence",
+          "loadedArchive": "miss"
+        }
+      }
+    },
+    "recheck": {
+      "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-recheck/native.json",
+      "sha256": "f54bc1c46b6cef17cc44e0f7de83923f08c2f680e61a29f1b12ae93f53ef6379",
+      "trials": {
+        "movies": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-recheck/movies/report.json",
+          "sha256": "be25319d78f46b17a261ac04422bba0edcb7651f70f4ae352d8ffd8d44d254f8",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": 481372,
+          "extendedMs": 30003.3,
+          "fullscreen": [
+            141.6563,
+            9.9,
+            12.3
+          ],
+          "archive": "miss",
+          "paired": "miss"
+        },
+        "control-movies": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-recheck/control-movies/report.json",
+          "sha256": "b707b9b52014d867e870a3febfa46cb53431e5353fc7fe03db84ee7eefc61841",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -2688748,
+          "extendedMs": 30000.7,
+          "fullscreen": [
+            143.3381,
+            7.2,
+            7.5
+          ]
+        },
+        "airlines": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-recheck/airlines/report.json",
+          "sha256": "f5aea742f6a18581a23d345b224d19a3ebf2aa781ed65a0536c6de9ba137bce0",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -257412,
+          "extendedMs": 30006.6,
+          "fullscreen": [
+            142.4425,
+            8.4,
+            12.6
+          ],
+          "archive": "miss",
+          "paired": "miss"
+        },
+        "control-airlines": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-recheck/control-airlines/report.json",
+          "sha256": "b06338289901ee4d44fdb764e5978597421fca27f2f87e2ac87d33b4aadb1aec",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": 392984,
+          "extendedMs": 30000.4,
+          "fullscreen": [
+            143.9904,
+            7.2,
+            7.7
+          ]
+        },
+        "cruises": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-recheck/cruises/report.json",
+          "sha256": "ed6cf82760e5385df689c0ede608dd46237f12414aa214d09314029480990821",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": 1445100,
+          "extendedMs": 30000.9,
+          "fullscreen": [
+            142.0027,
+            8,
+            12.8
+          ],
+          "archive": "miss",
+          "paired": "pass"
+        },
+        "control-cruises": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-recheck/control-cruises/report.json",
+          "sha256": "8dc20d660fe056c25b7f4e86bd55034c443ee8d748a58bfe04ea3430ea048cac",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": 1287240,
+          "extendedMs": 30005,
+          "fullscreen": [
+            143.1623,
+            9.3,
+            12
+          ]
+        },
+        "yachts": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-recheck/yachts/report.json",
+          "sha256": "442ff4812d680d54625dc588ca409489c3ef653c96b9db8ef8c595d06cf940b6",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -8513800,
+          "extendedMs": 30003.7,
+          "fullscreen": [
+            142.3096,
+            7.7,
+            12
+          ],
+          "archive": "cadence",
+          "paired": "cadence"
+        },
+        "control-yachts": {
+          "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-recheck/control-yachts/report.json",
+          "sha256": "afedbc0c396c8815bca54a5d5138e43325b0b633bb96c4114a08571f7eb23a75",
+          "idle": 0,
+          "replay": 288,
+          "heapDelta": -13338020,
+          "extendedMs": 30001.5,
+          "fullscreen": [
+            141.6308,
+            9.7,
+            12.6
+          ]
+        }
+      }
+    },
+    "interrupted": {
+      "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-reverse-load/native.json",
+      "sha256": "b77fe87367074dc0924aa0bd4d71f706ad3ab9351b910487353a683b4d19a7bd",
+      "report": "8444d674194fe8173e46f716843428c692c6e674c7106ea2374433e2bceeae71",
+      "start": {
+        "mode": [
+          32,
+          1920,
+          1200,
+          0,
+          144
+        ],
+        "power": [
+          1,
+          9,
+          99,
+          0
+        ]
+      },
+      "end": {
+        "mode": [
+          32,
+          1920,
+          1200,
+          0,
+          60
+        ],
+        "power": [
+          0,
+          1,
+          99,
+          0
+        ]
+      },
+      "decision": "ineligible-power-and-display-change"
+    }
+  },
+  "decisions": 27
+}

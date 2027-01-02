@@ -2,6 +2,18 @@
 
 **Experience Before You Book.** An India-first seat discovery and immersive preview platform. The cricket MVP starts with Wankhede Stadium and includes Eden Gardens and Narendra Modi Stadium. The first commercial journey ends at an authorized provider.
 
+## Current status · 2 January 2027
+
+[Phase 11 milestone decisions](docs/design/PHASE_11.md#local-milestone-decisions) · [Local setup and founder guide](founder/PHASE_11_EXPLAINED.md) · [Operating guide](docs/design/PHASE_11_OPERATIONS.md) · [Validation workflow](.github/workflows/validate.yml)
+
+PickMyView combines a Next.js discovery interface, interactive first-person 3D across seven domains, a NestJS API, PostgreSQL-backed accounts and a CPU recommendation model trained on synthetic choices. All eight representative fixtures have local visual checks. Bookings and prices are simulated. No commercial provider, public deployment or physical seat-accuracy claim is active.
+
+Eight of ten local Phase 11 milestones passed. Five of eight isolated [144 Hz pairs](docs/design/PHASE_11.md#recovered-144-hz-decisions) passed. Movies, Airlines, Yachts, concurrent Cricket and final release qualification remain open. The founder authorized a conditional non-commercial demonstration at ₹0. Suchit Raute operates this independent non-commercial project. The [review packet](docs/design/PHASE_11_REVIEW.md) covers outstanding display rights, privacy, accessibility, identity, hosting and operational checks. There is no verified public URL. Phase 12 remains deferred.
+
+## Historical checkpoints
+
+The dated entries below preserve the decisions at each checkpoint. Use the current status above for the latest authorization.
+
 Phase 1 covers planning, research, requirements analysis and system design. The [completion report](docs/PHASE_1_COMPLETION_REPORT.md) maps the 22 deliverables and records prior local prototype work. Phase 2.0 verification is complete. Phase 2.1 setup and quality checks are in the [frontend foundation guide](docs/architecture/FRONTEND_FOUNDATION.md). Start with the [founder guide](founder/README.md), [technical index](docs/MASTER_PROJECT_DOCUMENT.md) or [handover](docs/PROJECT_CONTEXT.md).
 
 The [Phase 2.2 design system](docs/design/PHASE_02_02.md) includes both studio screenshots, component inventory and clean-checkout results.

@@ -35,28 +35,40 @@ function reportOption(flag) {
 const geometryPath = reportOption("--room-geometry");
 const replayPath = reportOption("--bus-replay");
 const phase9Control = reportOption("--phase9-control");
+const phase10Control = reportOption("--phase10-control");
 const phase8Control = reportOption("--phase8-control");
 const phase7Control = reportOption("--phase7-control");
 const phase6Control = reportOption("--phase6-control");
 assert.ok(
-  [phase6Control, phase7Control, phase8Control, phase9Control].filter(Boolean)
-    .length <= 1,
+  [
+    phase6Control,
+    phase7Control,
+    phase8Control,
+    phase9Control,
+    phase10Control,
+  ].filter(Boolean).length <= 1,
 );
 const controlPath =
-  phase9Control ?? phase8Control ?? phase7Control ?? phase6Control;
+  phase10Control ??
+  phase9Control ??
+  phase8Control ??
+  phase7Control ??
+  phase6Control;
 let timing = before;
 if (controlPath) {
   // Keep the signed-off reference report as the identity and workload anchor.
   // A fresh run of that build can supply the timing side of an explicit pair.
   assert.equal(
     before.build,
-    phase9Control
-      ? "K13VTw_w-PmiIpoT3EMgJ"
-      : phase8Control
-        ? "R-1IL6i810fK2DVub7Xuo"
-        : phase7Control
-          ? "tA1lvF4BrQ_j36v08p3bZ"
-          : "M4SNotNguwPo3PEv-b_9E",
+    phase10Control
+      ? "PjMjoQQGXPxViyvb4g695"
+      : phase9Control
+        ? "K13VTw_w-PmiIpoT3EMgJ"
+        : phase8Control
+          ? "R-1IL6i810fK2DVub7Xuo"
+          : phase7Control
+            ? "tA1lvF4BrQ_j36v08p3bZ"
+            : "M4SNotNguwPo3PEv-b_9E",
   );
   assert.equal(before.headingRole, "candidate");
   const control = await load(controlPath);
@@ -145,7 +157,25 @@ const matched = before.headingRole || after.headingRole;
 if (matched) {
   assert.equal(after.headingRole, "candidate");
   const phase8 = before.build === "R-1IL6i810fK2DVub7Xuo";
-  if (before.build === "K13VTw_w-PmiIpoT3EMgJ") {
+  if (before.build === "PjMjoQQGXPxViyvb4g695") {
+    const receipt = await load(
+      new URL("../docs/design/evidence/phase-10/native.json", import.meta.url),
+    );
+    assert.equal(before.headingRole, "candidate");
+    assert.equal(before.build, receipt.build);
+    assert.equal(before.harness, receipt.harness);
+    assert.equal(before.fixtures.length, 1);
+    assert.equal(receipt.comparisonsReproduced, 22);
+    const fixture = receipt.fixtures[before.fixtures[0]];
+    assert.equal(fixture.idle, 0);
+    assert.equal(fixture.replay, 288);
+    assert.equal(
+      createHash("sha256")
+        .update(await readFile(reference))
+        .digest("hex"),
+      fixture.sha256,
+    );
+  } else if (before.build === "K13VTw_w-PmiIpoT3EMgJ") {
     const receipt = await load(
       new URL("../docs/design/evidence/phase-09/native.json", import.meta.url),
     );

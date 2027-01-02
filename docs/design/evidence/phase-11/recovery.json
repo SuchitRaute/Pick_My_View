@@ -1,0 +1,547 @@
+{
+  "original": "a88827c97163d71d76b248dcf6deba529067c1f7",
+  "build": "1pkEJyKy-U9zkB9m-0IRU",
+  "sourceChanges": {
+    "removed": "apps/web/public/design/stadium-study.jpg",
+    "archivedInputs": 256,
+    "filteredInputs": 255,
+    "compiled": 515
+  },
+  "distribution": {
+    "path": "builds/phase11-filtered-1pkEJyKy-U9zkB9m-0IRU/filtered-files.json",
+    "sha256": "bb2317d54721410296329329f16b3ca7b805b20fbf6e1225620015e467098785"
+  },
+  "profile": {
+    "path": "logs/phase11-resume/pacing.json",
+    "sha256": "ae4285ccc15b9719e0cc8385cabcc17de5c294f12311592d10acddc0b35f479d",
+    "diagnostic": true,
+    "browser": "160.0.8195.19",
+    "initial": {
+      "mode": [
+        32,
+        1920,
+        1200,
+        0,
+        60
+      ],
+      "power": [
+        0,
+        1,
+        70,
+        0
+      ]
+    },
+    "final": {
+      "mode": [
+        32,
+        1920,
+        1200,
+        0,
+        60
+      ],
+      "power": [
+        0,
+        1,
+        69,
+        0
+      ]
+    },
+    "assets": {
+      "/design-system": 404,
+      "/design/stadium-study.jpg": 404,
+      "/_next/image?url=%2Fdesign%2Fstadium-study.jpg&w=640&q=75": 404,
+      "/discovery/stadium.webp": 200,
+      "/surfaces/daylight-f316869a4f00.webp": 200
+    },
+    "windows": [
+      {
+        "name": "movies",
+        "build": "PjMjoQQGXPxViyvb4g695",
+        "stage": "rotation",
+        "requests": 0,
+        "dimensions": {
+          "width": 1238,
+          "height": 527,
+          "dpr": 1
+        },
+        "activity": {
+          "FireAnimationFrame": {
+            "count": 363,
+            "maxMs": 7.536
+          },
+          "Layout": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "UpdateLayoutTree": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MajorGC": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MinorGC": {
+            "count": 1,
+            "maxMs": 2.375
+          },
+          "Paint": {
+            "count": 0,
+            "maxMs": 0
+          }
+        },
+        "pixels": [
+          1238,
+          527
+        ]
+      },
+      {
+        "name": "movies",
+        "build": "PjMjoQQGXPxViyvb4g695",
+        "stage": "fullscreen",
+        "requests": 0,
+        "dimensions": {
+          "width": 1347,
+          "height": 527,
+          "dpr": 1
+        },
+        "activity": {
+          "FireAnimationFrame": {
+            "count": 363,
+            "maxMs": 7.115
+          },
+          "Layout": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "UpdateLayoutTree": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MajorGC": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MinorGC": {
+            "count": 1,
+            "maxMs": 1.512
+          },
+          "Paint": {
+            "count": 0,
+            "maxMs": 0
+          }
+        },
+        "pixels": [
+          1347,
+          527
+        ]
+      },
+      {
+        "name": "airlines",
+        "build": "PjMjoQQGXPxViyvb4g695",
+        "stage": "rotation",
+        "requests": 0,
+        "dimensions": {
+          "width": 1156,
+          "height": 527,
+          "dpr": 1
+        },
+        "activity": {
+          "FireAnimationFrame": {
+            "count": 363,
+            "maxMs": 12.448
+          },
+          "Layout": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "UpdateLayoutTree": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MajorGC": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MinorGC": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "Paint": {
+            "count": 0,
+            "maxMs": 0
+          }
+        },
+        "pixels": [
+          1156,
+          527
+        ]
+      },
+      {
+        "name": "airlines",
+        "build": "PjMjoQQGXPxViyvb4g695",
+        "stage": "fullscreen",
+        "requests": 0,
+        "dimensions": {
+          "width": 1347,
+          "height": 527,
+          "dpr": 1
+        },
+        "activity": {
+          "FireAnimationFrame": {
+            "count": 361,
+            "maxMs": 9.223
+          },
+          "Layout": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "UpdateLayoutTree": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MajorGC": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MinorGC": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "Paint": {
+            "count": 0,
+            "maxMs": 0
+          }
+        },
+        "pixels": [
+          1347,
+          527
+        ]
+      },
+      {
+        "name": "movies",
+        "build": "1pkEJyKy-U9zkB9m-0IRU",
+        "stage": "rotation",
+        "requests": 0,
+        "dimensions": {
+          "width": 1238,
+          "height": 527,
+          "dpr": 1
+        },
+        "activity": {
+          "FireAnimationFrame": {
+            "count": 360,
+            "maxMs": 10.187
+          },
+          "Layout": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "UpdateLayoutTree": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MajorGC": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MinorGC": {
+            "count": 1,
+            "maxMs": 2.571
+          },
+          "Paint": {
+            "count": 0,
+            "maxMs": 0
+          }
+        },
+        "pixels": [
+          1238,
+          527
+        ]
+      },
+      {
+        "name": "movies",
+        "build": "1pkEJyKy-U9zkB9m-0IRU",
+        "stage": "fullscreen",
+        "requests": 0,
+        "dimensions": {
+          "width": 1347,
+          "height": 527,
+          "dpr": 1
+        },
+        "activity": {
+          "FireAnimationFrame": {
+            "count": 363,
+            "maxMs": 8.829
+          },
+          "Layout": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "UpdateLayoutTree": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MajorGC": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MinorGC": {
+            "count": 1,
+            "maxMs": 1.584
+          },
+          "Paint": {
+            "count": 0,
+            "maxMs": 0
+          }
+        },
+        "pixels": [
+          1347,
+          527
+        ]
+      },
+      {
+        "name": "airlines",
+        "build": "1pkEJyKy-U9zkB9m-0IRU",
+        "stage": "rotation",
+        "requests": 0,
+        "dimensions": {
+          "width": 1156,
+          "height": 527,
+          "dpr": 1
+        },
+        "activity": {
+          "FireAnimationFrame": {
+            "count": 363,
+            "maxMs": 9.041
+          },
+          "Layout": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "UpdateLayoutTree": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MajorGC": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MinorGC": {
+            "count": 1,
+            "maxMs": 5.89
+          },
+          "Paint": {
+            "count": 0,
+            "maxMs": 0
+          }
+        },
+        "pixels": [
+          1156,
+          527
+        ]
+      },
+      {
+        "name": "airlines",
+        "build": "1pkEJyKy-U9zkB9m-0IRU",
+        "stage": "fullscreen",
+        "requests": 0,
+        "dimensions": {
+          "width": 1347,
+          "height": 527,
+          "dpr": 1
+        },
+        "activity": {
+          "FireAnimationFrame": {
+            "count": 359,
+            "maxMs": 9.318
+          },
+          "Layout": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "UpdateLayoutTree": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MajorGC": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "MinorGC": {
+            "count": 0,
+            "maxMs": 0
+          },
+          "Paint": {
+            "count": 0,
+            "maxMs": 0
+          }
+        },
+        "pixels": [
+          1347,
+          527
+        ]
+      }
+    ]
+  },
+  "loopback": {
+    "path": "temp/phase3-db-7255225f57b84778a858797e1d89037d/probe.json",
+    "sha256": "44a00feb5c0623ebb50a8ee49839a92c7a48e836e04a14e1952af2c7fdcc668c",
+    "report": {
+      "local": true,
+      "build": "1pkEJyKy-U9zkB9m-0IRU",
+      "ok": true,
+      "learned": 8,
+      "rows": [
+        {
+          "check": "direct",
+          "status": 404,
+          "ms": 17
+        },
+        {
+          "check": "live-private",
+          "status": 404,
+          "ms": 25
+        },
+        {
+          "check": "live",
+          "status": 200,
+          "ms": 28
+        },
+        {
+          "check": "ready-private",
+          "status": 404,
+          "ms": 11
+        },
+        {
+          "check": "ready",
+          "status": 200,
+          "ms": 895
+        },
+        {
+          "check": "privacy",
+          "status": 200,
+          "ms": 1301
+        },
+        {
+          "check": "terms",
+          "status": 200,
+          "ms": 179
+        },
+        {
+          "check": "access",
+          "status": 200,
+          "ms": 117
+        },
+        {
+          "check": "admin",
+          "status": 404,
+          "ms": 22
+        },
+        {
+          "check": "callback",
+          "status": 404,
+          "ms": 56
+        },
+        {
+          "check": "design-route",
+          "status": 404,
+          "ms": 66
+        },
+        {
+          "check": "design-image",
+          "status": 404,
+          "ms": 157
+        },
+        {
+          "check": "matches",
+          "status": 200,
+          "ms": 159
+        },
+        {
+          "check": "catalogue",
+          "status": 200,
+          "ms": 170
+        },
+        {
+          "check": "daylight-f316869a4f00.webp",
+          "status": 200,
+          "ms": 78,
+          "bytes": 355566,
+          "immutable": false
+        },
+        {
+          "check": "mown-grass-ef01fdb66a86.webp",
+          "status": 200,
+          "ms": 28,
+          "bytes": 32102,
+          "immutable": false
+        },
+        {
+          "check": "recommendation-1",
+          "status": 200,
+          "ms": 443,
+          "method": "learned"
+        },
+        {
+          "check": "recommendation-2",
+          "status": 200,
+          "ms": 47,
+          "method": "learned"
+        },
+        {
+          "check": "recommendation-3",
+          "status": 200,
+          "ms": 51,
+          "method": "learned"
+        },
+        {
+          "check": "recommendation-4",
+          "status": 200,
+          "ms": 37,
+          "method": "learned"
+        },
+        {
+          "check": "recommendation-5",
+          "status": 200,
+          "ms": 42,
+          "method": "learned"
+        },
+        {
+          "check": "recommendation-6",
+          "status": 200,
+          "ms": 54,
+          "method": "learned"
+        },
+        {
+          "check": "recommendation-7",
+          "status": 200,
+          "ms": 35,
+          "method": "learned"
+        },
+        {
+          "check": "recommendation-8",
+          "status": 200,
+          "ms": 42,
+          "method": "learned"
+        }
+      ],
+      "events": 20
+    }
+  },
+  "testInputs": {
+    "scripts/verify-database.ps1": "c2a446b8df9cbe78dde5ed8f0dfe18ca0c27b0107a7701d0771de493854a8caa",
+    "infrastructure/supabase/demo-runtime.sql": "c37e1270ec9cae6720476b230c875ae3097e0023dd6331d3cfc8a6e848b01bc1",
+    "tests/database/demo-runtime.sql": "2ec55b6b8c7a7f7ecc67d025945bcded1672f4fb83e17301c78e5e80b5db8692",
+    "scripts/probe-hosted.mjs": "90af7077a6ae97af3ed2e819feafc5fb42dc860cbeefe0d06dd5c4d1ec3f9b63",
+    "tests/hosted-probe.mjs": "311fb4213ff011594df1b6c71061cc2ec7fd1d5732962448e8d7e7a56431df4c",
+    "tests/loopback-probe.mjs": "91ddabdbe5ca6cce47c121d61f1120dba3caf90c7455c93d9b87152210711463",
+    "scripts/release_assets.py": "4178bae5d706ea1753f7ccead33b7ca687d2b7168a257675cbe1b05dfaafa843",
+    "scripts/replay-native.py": "5e793f30345f4da53d9808829178fbf1bfe524658f9b24e8bbb6627d47a2c6e3",
+    "scripts/resume-cricket.py": "c830dadc59ace5631fb33e3249f45b5086b00c54666eba423d08ca9756d356a4",
+    "tests/profile-pacing.mjs": "d74889c5fd8b9feab54df11f82cd67b6f20ab055f727dbc83234f8ac233be0dc"
+  },
+  "comparisonSHA256": "7e58a4fb16344b3ebc8571147c49480d8765bbad56716c7f8b8aff2b2f0ccec1",
+  "publicFilesSHA256": "4f238e6d613147428ed6681c638e8830ae57ce552748596e0f3077d9d9c2fd5e",
+  "localOnly": true
+}

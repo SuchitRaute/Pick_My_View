@@ -1,0 +1,50 @@
+{
+  "build": "1pkEJyKy-U9zkB9m-0IRU",
+  "receipt": "2a622b79db2a89d2b1ffd473d75217c487ea8b75e0b1cf75c216f9468c865b25",
+  "testSHA256": "f9e30599b9a74272ed77ac2b95b9f5e87ee51f731bb829a43bc70cae98634ff6",
+  "reportSHA256": "3d35b1420513e5349cdbb9f960fdd1c2e89049c8b74d5190b4ad228754502114",
+  "repeat": {
+    "checks": [
+      {
+        "build": "1pkEJyKy-U9zkB9m-0IRU",
+        "readyMs": 6225
+      },
+      {
+        "build": "7molF1NgG8sNwpn8GCfJL",
+        "readyMs": 6744
+      },
+      {
+        "build": "1pkEJyKy-U9zkB9m-0IRU",
+        "readyMs": 5513
+      }
+    ],
+    "pages": [
+      {
+        "topic": "privacy",
+        "width": 320
+      },
+      {
+        "topic": "terms",
+        "width": 320
+      },
+      {
+        "topic": "access",
+        "width": 320
+      },
+      {
+        "topic": "privacy",
+        "width": 1280
+      },
+      {
+        "topic": "terms",
+        "width": 1280
+      },
+      {
+        "topic": "access",
+        "width": 1280
+      }
+    ],
+    "events": 43,
+    "unavailable": 4
+  }
+}

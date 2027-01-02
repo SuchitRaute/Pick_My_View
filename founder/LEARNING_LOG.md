@@ -138,3 +138,7 @@ Phase 6 started with a check of the previous build and measurements. To compare 
 1 January 2027 · [The first load test](PHASE_10_EXPLAINED.md#a-search-that-took-too-long) returned every answer but still missed its time limit. We checked both correctness and timing again after changing how the database handles a listing without a published seating plan.
 
 1 January 2027 · [Phase 11](PHASE_11_EXPLAINED.md) exposed an incorrect success response. The server had already started sending a page before learning that a category did not exist. Checking the category first restored the correct 404 response.
+
+1 January 2027 · A build can pass a browser test yet fail a check of its files. Next wrote an icon cache when the first browser asked for it. We matched its bytes to the tracked icon and checked its route details before separating it from compiled files. [Recovery record](../docs/design/PHASE_11.md#recovery-and-security-milestone--1-january-2027)
+
+2 January 2027 · A hidden screen can still have a public image. The protected design page and the image have separate addresses. We moved the original to private storage and tested the page, direct file and resized version. All three returned 404 while the licensed discovery image still loaded. [Recovery lesson](PHASE_11_EXPLAINED.md#checking-the-january-recovery)

@@ -1,0 +1,1067 @@
+Source: founder attachment received 2 January 2027. Original SHA-256 51a28fec3ee09494df68419ad6bc73a6e9442bc5e8f74d472867855e4902ffbe.
+Publication copy. The four private login addresses are redacted and trailing whitespace normalized. Retain the original only in private storage.
+
+# PICKMYVIEW — FINAL PHASE 11 RESUME PROMPT
+
+## FINAL QUALIFICATION, FULL-STACK DEPLOYMENT AND PROJECT COMPLETION
+
+**Founder:** Suchit Raute
+**Repository:** https://github.com/SuchitRaute/Pick_My_View
+**Branch:** `main`
+**Authorized deployment account:** `[private deployment account]`
+**Active roadmap:** 11 phases
+**Current phase:** Phase 11 — Final active development phase
+**API, hosting and commercial expenditure budget:** ₹0
+
+Resume immediately from the latest interrupted Phase 11 checkpoint.
+
+Complete all remaining technically achievable work from Phases 1–11, perform final qualification and deploy the complete PickMyView application online using my authorized Gmail account.
+
+Do not restart completed development or repeat previously validated work unnecessarily.
+
+Maintain maximum photorealistic quality, maximum achievable FPS, native resolution, security, functionality and the permanent 48 GB D-drive storage policy.
+
+This prompt authorizes an eligible, secure, publicly accessible non-commercial demonstration. Commercial activation remains separately gated.
+
+---
+
+## 1. Latest Phase 11 recovery checkpoint
+
+| Item | Latest reported result |
+|---|---|
+| Published security milestone | `a88827c` |
+| Production candidate | `1pkEJyKy-U9zkB9m-0IRU` |
+| Regression tests | 111/111 passed |
+| PostgreSQL integration tests | 25/25 passed |
+| API controller test | Passed |
+| TypeScript checks | 2/2 passed |
+| ESLint and formatting | Passed |
+| npm audit | Zero known vulnerabilities |
+| GitHub Actions | Passed |
+| Release checks | 9/9 passed |
+| Browser and viewport combinations | 12/12 passed |
+| Visual comparisons | 8/8 passed |
+| Camera journeys | 8/8 passed |
+| Simulated stereo positions | 16/16 passed |
+| Isolated rendering cases at 60 Hz | 32/32 completed |
+| Concurrent cases at 60 Hz | 4/4 completed |
+| Camera and draw-command replay | 2,304 matched |
+| Stationary zero-submission windows | 48/48 |
+| Verified production inputs | 256 |
+| Verified production outputs | 515 |
+| Saved evidence files | 100 |
+| Additional test inputs | 86 |
+| Previous evidence references | 116 |
+| Initial JavaScript shell | 167,155 bytes |
+| Inclusive storage | 31.647 GB |
+| API expenditure | ₹0 |
+| Native 144 Hz qualification | Pending |
+| Public deployment | Pending |
+
+Verify these values against the actual repository and retained evidence.
+
+If a newer valid checkpoint exists, recover it instead.
+
+The interruption was caused by workspace usage exhaustion. Do not treat it as an implementation failure.
+
+---
+
+## 2. Recover all completed and interrupted work
+
+Start by inspecting:
+
+- Local Git status.
+- Staged, unstaged and untracked changes.
+- Local `main`, `origin/main` and live GitHub main.
+- Existing Phase 11 production build.
+- Saved validation logs.
+- Background jobs and completed reports.
+- Phase 11 acceptance register.
+- Release checklist and founder guide.
+- Existing deployment configurations.
+- Current storage allocation.
+
+Recover any completed final documentation or publication work that finished immediately before the interruption.
+
+Do not overwrite valid changes.
+
+Do not reset the repository.
+
+Do not recreate the production candidate unless its identity or inputs have genuinely changed.
+
+---
+
+## 3. Accelerated execution strategy
+
+Use the following approach to minimize remaining execution time and Codex usage.
+
+### Reuse verified results
+
+Carry forward valid security, application, database, browser, visual and immersive results when their source inputs and build identities remain unchanged.
+
+Do not repeat:
+
+- All 111 regression tests merely because the previous session ended.
+- All 25 database integrations without a relevant change.
+- All browser and accessibility checks unnecessarily.
+- Already verified builds.
+- Already completed AI training.
+- Previously successful storage-intensive checks.
+
+Run focused checks when changes affect specific components, followed by consolidated final validation where required.
+
+### Avoid redundant downloads and builds
+
+Reuse:
+
+- Existing npm dependencies and lockfile.
+- Installed browser binaries on D.
+- Retained production candidates.
+- Historical rendering references.
+- Existing AI model weights.
+- Existing approved assets.
+- Existing deployment scripts.
+
+### Schedule efficiently
+
+Perform independent lightweight work concurrently where safe.
+
+Keep native rendering benchmarks isolated from builds, database load testing, storage audits and other intensive processes.
+
+If a benchmark requires mains power, 144 Hz display support or founder assistance, continue other authorized tasks rather than unnecessarily stopping all development.
+
+Do not compromise testing quality to accelerate execution.
+
+---
+
+## 4. Remaining Phase 11 milestones
+
+Preserve the existing ten milestones:
+
+| Milestone | Development focus |
+|---|---|
+| 11.1 | Final project audit and recovery |
+| 11.2 | Production architecture and ₹0 infrastructure |
+| 11.3 | Production cybersecurity and privacy |
+| 11.4 | Final seven-domain experience and realism qualification |
+| 11.5 | AI and booking-provider readiness |
+| 11.6 | Deployment automation and staging |
+| 11.7 | Production performance and device qualification |
+| 11.8 | Operational readiness and disaster recovery |
+| 11.9 | Public demonstration and India launch preparation |
+| 11.10 | Final validation, publication and founder handover |
+
+Recover the actual acceptance decisions from the repository.
+
+Do not reopen completed milestones unnecessarily.
+
+Complete every outstanding locally achievable requirement.
+
+---
+
+## 5. Finish the remaining native 144 Hz qualification
+
+The latest 60 Hz battery-powered diagnostic completed all 32 isolated rendering cases and four concurrent cases.
+
+The diagnostic preserved:
+
+- All 2,304 camera and draw-command replay steps.
+- Native drawing-buffer dimensions.
+- All 48 stationary zero-submission windows.
+- Canvas and geometry-buffer reuse.
+- Existing scene geometry and appearance.
+
+Concurrent Cricket measured:
+
+- 60.00 FPS.
+- 17.2 ms p95.
+- 17.4 ms p99.
+
+These results are valid for their recorded 60 Hz conditions only.
+
+All nine cross-clock timing comparisons were correctly rejected. Do not count the 60 Hz diagnostic as a pass against the 144 Hz acceptance baseline.
+
+### Remaining work
+
+- Check whether the laptop is connected to mains power.
+- Verify that native 144 Hz mode is available.
+- Record the original display configuration.
+- Use the accepted native-resolution test configuration.
+- Complete the outstanding matched 144 Hz comparisons across all eight fixtures.
+- Complete required concurrent recommendation and extended rendering gates.
+- Restore the original display settings afterward.
+
+Avoid unnecessary renderer changes unless the matched measurements establish a genuine regression.
+
+---
+
+## 6. Preserve the Phase 10 performance baseline
+
+| Fixture | FPS | p95 | p99 |
+|---|---:|---:|---:|
+| Cricket | 144.00 | 7.2 ms | 7.5 ms |
+| Movies | 144.00 | 7.1 ms | 7.4 ms |
+| Entertainment | 143.99 | 7.1 ms | 7.4 ms |
+| Railways | 144.00 | 7.1 ms | 7.6 ms |
+| Buses | 143.68 | 7.2 ms | 7.5 ms |
+| Airlines | 144.00 | 7.1 ms | 7.6 ms |
+| Cruises | 144.00 | 7.1 ms | 7.5 ms |
+| Yachts | 144.00 | 7.1 ms | 7.4 ms |
+
+Reference commit:
+
+`bdc582644794243b1fb7162eeb7ebe38e00e8d2a`
+
+Production build:
+
+`PjMjoQQGXPxViyvb4g695`
+
+The historical Cricket pacing variability must remain documented. Phase 10 achieved 144 FPS, but the unchanged Phase 9 control also achieved 143.67 FPS in the same session.
+
+Do not falsely attribute the entire historical improvement to renderer changes.
+
+### Mandatory FPS policy
+
+- Highest achievable sustainable FPS.
+- Target up to 240 FPS on capable hardware.
+- Native display resolution.
+- Native framebuffer density.
+- No artificial 30 FPS or 60 FPS caps.
+- No hidden resolution reduction.
+- No unapproved dynamic resolution scaling.
+- No reduction of important geometry, textures, lighting or materials.
+- Zero unnecessary stationary submissions outside XR.
+- Respect XR runtime presentation timing.
+- Preserve canvas and geometry-buffer reuse.
+- Prevent memory leaks.
+
+Preserve failed comparisons and use the established controlled methodology for genuine regression investigations.
+
+Do not weaken thresholds or cherry-pick passing trials.
+
+Do not claim physical 240 Hz qualification without physical presentation evidence.
+
+---
+
+## 7. Resolve the historical benchmark runner discrepancy
+
+The latest recovery identified a mismatch between the recorded Phase 10 native runner digest and its Git bytes.
+
+All 116 referenced historical evidence files matched.
+
+Perform a focused provenance investigation:
+
+1. Identify the exact recorded runner digest.
+2. Compare the retained runner, Git version and candidate files.
+3. Check whether line endings, historical edits or another legitimate difference explains the mismatch.
+4. Preserve all original reports.
+5. Determine which comparisons remain valid.
+6. Recreate affected evidence only if necessary.
+7. Document the final finding.
+
+Do not silently rewrite archived digests or alter historical evidence to manufacture a match.
+
+If provenance cannot be established, retain the discrepancy and use a newly verified reference where the existing methodology permits.
+
+---
+
+## 8. Explicit founder deployment authorization
+
+I authorize the use of:
+
+**Email: `[private deployment account]`**
+
+For the following project-specific actions:
+
+- Accessing or creating eligible free hosting accounts.
+- Connecting the existing PickMyView GitHub repository.
+- Creating necessary free frontend, backend and database resources.
+- Deploying the complete application.
+- Establishing a public non-commercial portfolio demonstration.
+- Configuring authorized free monitoring and asset delivery.
+
+Do not request another general founder approval for this already authorized demonstration deployment.
+
+However, respect actual platform permissions, security requirements and execution-environment approval policies.
+
+Request my assistance for passwords, OTPs, MFA, Google sign-in, OAuth consent or account verification.
+
+Commercial provider activation, paid services and binding commercial agreements still require separate authorization.
+
+---
+
+## 9. Preferred deployment architecture
+
+| Component | Preferred platform |
+|---|---|
+| Frontend | Vercel |
+| Backend API | Render |
+| PostgreSQL database | Supabase |
+| AI/ML recommendation engine | Existing backend on Render |
+| 3D rendering and WebXR | User's browser and GPU |
+| CDN and asset delivery | Cloudflare, if required |
+| Source control and CI/CD | GitHub and GitHub Actions |
+| Error monitoring | Sentry, if required |
+
+Preferred website address:
+
+`pickmyview.vercel.app`
+
+Use that address only if available.
+
+Verify current official free-plan terms, usage eligibility, quotas and billing behavior.
+
+Previous research identified restrictions on Vercel Hobby commercial use and limitations of Render's free instances.
+
+Therefore:
+
+- Deploy the authorized personal, non-commercial demonstration where permitted.
+- Do not activate commercial transactions on an ineligible free plan.
+- Clearly disclose free hosting limitations.
+- Evaluate compatible ₹0 alternatives if necessary.
+- Do not unnecessarily rewrite the existing application to change providers.
+
+Do not stop at localhost merely because commercial production hosting is unavailable for free.
+
+Aim to deliver a genuinely operational online demonstration.
+
+---
+
+## 10. Gmail login and account security
+
+Use `[private deployment account]` for authorized deployment accounts.
+
+- Reuse existing accounts where available.
+- Use official sign-in flows.
+- Request minimum necessary access.
+- Connect only the intended GitHub repository.
+- Keep the founder's email private unless publication is separately authorized.
+- Allow the founder to complete sensitive verification securely.
+
+Do not expose credentials, database passwords, API keys, OAuth tokens or OTPs in:
+
+- GitHub.
+- Source code.
+- Browser bundles.
+- Logs.
+- Screenshots.
+- Public documentation.
+
+Do not access unrelated account information.
+
+Do not enter payment-card details or activate billing.
+
+---
+
+## 11. Separate genuine public-demo blockers from commercial blockers
+
+The previous execution kept public deployment on hold because external sign-offs were unavailable.
+
+Review the consolidated qualification register and classify every outstanding requirement as:
+
+1. Mandatory for any public demonstration.
+2. Mandatory only for commercial activation or a specific real-world claim.
+3. Required for an external physical qualification.
+4. Locally resolvable.
+
+### Public demonstration
+
+An eligible demonstration may proceed when:
+
+- Publicly served assets are rights-cleared.
+- Demonstration security and privacy requirements pass.
+- Hosting terms permit the intended use.
+- Representative 3D environments are clearly disclosed.
+- Booking and inventory remain explicitly simulated.
+- Unauthorized external redirects and live transactions remain disabled.
+- Any feature requiring unavailable safety or rights approval is not publicly exposed.
+- Expenditure remains ₹0.
+
+Do not waive genuine mandatory sign-offs.
+
+If a documented approval requirement is ambiguous, resolve it explicitly with the founder or appropriate owner rather than silently overriding it.
+
+### Commercial launch
+
+Commercial activation remains blocked until relevant provider authorizations, actual inventory access, commercial seat mappings, production security, privacy and operational prerequisites are satisfied.
+
+A successful public portfolio demonstration must not be reported as a fully operational commercial booking service.
+
+---
+
+## 12. Deploy the complete full-stack application
+
+After verifying hosting eligibility, deploy a protected staging candidate first wherever practical.
+
+### Supabase
+
+- Configure cloud PostgreSQL.
+- Preserve the existing database schema.
+- Apply the verified migrations in order.
+- Use restricted runtime database privileges.
+- Configure secure connections and pooling.
+- Restrict exposed database interfaces.
+- Preserve the existing authentication architecture.
+- Do not unnecessarily migrate authentication to Supabase Auth.
+- Seed only authorized demonstration records.
+- Validate database connectivity, backup, restoration and account erasure.
+
+### Backend
+
+- Deploy the existing API.
+- Include the accepted AI/ML recommendation model.
+- Configure secure environment variables.
+- Preserve admission controls and authentication.
+- Configure exact allowed origins and protected frontend-to-API communication.
+- Establish health and readiness endpoints.
+- Verify database connections.
+- Disable unauthorized live booking operations.
+
+### Frontend
+
+- Deploy the existing Next.js application.
+- Connect to the real deployed API.
+- Preserve all routes and functionality.
+- Preserve both approved themes.
+- Preserve interactive 3D rendering, VR, comparison and recommendations.
+- Deploy authorized assets without visual degradation.
+- Verify HTTPS.
+- Validate production security headers.
+
+### Public release
+
+Once the genuine demonstration gates pass, publish the authorized demonstration and confirm its actual public URL.
+
+Do not claim a frontend-only deployment as full-stack success.
+
+---
+
+## 13. Complete production security and privacy
+
+Preserve the successfully validated security milestone at `a88827c`.
+
+The latest build already passed:
+
+- Exact Origin verification.
+- No-referrer behavior.
+- Per-page CSP nonce validation.
+- Unauthorized inline-script blocking.
+- CSRF protection.
+- Two-step account deletion.
+- Revocation of multiple active sessions.
+- Missing-permission outage recovery.
+- Sign-in and recovery across Chromium, Firefox and WebKit.
+- Backup restoration and erasure replay.
+- Zero known npm vulnerabilities.
+
+Carry forward valid local evidence and test deployment-specific differences.
+
+Complete:
+
+- HTTPS and secure cookies.
+- Production CSP.
+- Frontend-to-API authorization.
+- Shared ingress protection.
+- Request admission and rate limiting.
+- Authentication and authorization.
+- Input validation.
+- Database least privilege.
+- Secret management.
+- Sensitive-data protection.
+- Logging privacy.
+- Provider callback security.
+- Recovery and rollback.
+- India-facing privacy, terms and accessibility pages.
+
+Preserve the previously rejected referrer-policy change as rejected. Do not circumvent review restrictions.
+
+Do not expose a public deployment with unresolved critical or high-severity vulnerabilities affecting that release.
+
+Use current authoritative sources for applicable legal and security requirements.
+
+---
+
+## 14. Permanent photorealistic and immersive quality
+
+Maintain the standard that users should feel as though they are sitting in their selected seat.
+
+Cricket's immersive experience remains the minimum reference for all domains.
+
+Preserve:
+
+- Genuine interactive 3D geometry.
+- Realistic materials and textures.
+- Lighting, shadows and spatial depth.
+- Accurate modeled eye-level seat anchors.
+- Sightline and obstruction estimates.
+- Independent comparison cameras.
+- Matched comparison lenses.
+- Cinematic collision-checked seat transitions.
+- Interactive 360° viewing.
+- Mobile motion controls.
+- WebXR and VR.
+- Simulated stereo functionality.
+- Digital 4D-style ambience.
+- Native-resolution fullscreen.
+- Graphics and tracking recovery.
+- Reduced-motion support.
+
+Do not substitute static images or illustrative previews.
+
+Do not reduce visual quality to satisfy hosting limits or save storage.
+
+Maintain truthful disclosures about representative versus independently verified venue geometry.
+
+---
+
+## 15. Seven-domain permanent scope freeze
+
+The only approved domains remain:
+
+1. Cricket.
+2. Movies.
+3. Entertainment.
+4. Railways.
+5. Buses.
+6. Airlines.
+7. Cruises & Yachts.
+
+Preserve all eight representative fixtures, with Cruises and Yachts tested separately.
+
+Preserve:
+
+- Wankhede Stadium.
+- Eden Gardens.
+- Narendra Modi Stadium.
+- Visible Cricket label.
+- Backward-compatible routes and saved selections.
+
+Do not introduce Football, FIFA, Basketball, Baseball, Badminton, Motorsport or additional domains.
+
+Keep PickMyView India-first.
+
+---
+
+## 16. AI/ML final preservation and online validation
+
+Preserve the existing lightweight, locally trained pairwise logistic regression model.
+
+| Accepted metric | Result |
+|---|---:|
+| Synthetic training comparisons | 9,427 |
+| Guarded nDCG@5 | 0.9580 |
+| Precision@5 | 81.56% |
+| Recall@5 | 72.75% |
+| Language checks | 24/24 |
+| Budget checks | 11/11 |
+| Fresh affordability challenge | 32/32 |
+| Latest warm inference median | 0.292 ms |
+| Latest warm inference p95 | 1.998 ms |
+
+The latest measurement covered 160 warm requests.
+
+Deploy this existing model alongside the backend.
+
+Preserve:
+
+- CPU inference outside the rendering thread.
+- Deterministic eligibility filtering.
+- Group seating.
+- Hard budget and accessibility constraints.
+- Comfort preferences.
+- Server-authoritative price and availability.
+- Factual explanations.
+- Session personalization.
+- Deterministic fallback.
+- English, Hindi and Hinglish functionality.
+
+Do not introduce external paid AI services.
+
+Do not retrain the accepted model unnecessarily.
+
+Measure actual deployed recommendation latency separately from local inference latency.
+
+Retain the distinction between synthetic evaluation and independent real-world accuracy.
+
+---
+
+## 17. Booking-provider requirements
+
+Preserve the approved provider research targets.
+
+| Domain | Potential providers |
+|---|---|
+| Cricket | BookMyShow, District, authorized franchise partners |
+| Movies | BookMyShow, PVR INOX, District |
+| Entertainment | District, BookMyShow, Eventbrite |
+| Railways | IRCTC and authorized partners |
+| Buses | redBus, SeatSeller |
+| Airlines | Skyscanner, MakeMyTrip, IndiGo, Air India |
+| Cruises & Yachts | Cordelia Cruises, Mumbai Sailing Club and authorized Indian operators |
+
+These are potential integration targets, not confirmed commercial partnerships.
+
+Preserve all seven operational simulated integrations.
+
+Current reported permissions:
+
+- Authorized external redirects: 0/7.
+- Authorized sandbox access: 0/7.
+- Authorized live providers: 0/7.
+- Verified commercial exact-seat mappings: Pending.
+
+The public demonstration must clearly distinguish simulated inventory, estimated prices and simulated receipts from genuine reservations.
+
+Preserve offer expiry, mapping validation, signed events, referrals, duplicate prevention and retry behavior.
+
+PickMyView remains an aggregator.
+
+Providers remain responsible for reservations, payments, tickets, cancellations and refunds.
+
+Do not introduce unauthorized scraping, external handoffs, live payments or genuine booking claims.
+
+---
+
+## 18. Premium UI/UX and accessibility
+
+Preserve:
+
+- Electric Ocean light theme.
+- Cinematic Dark immersive theme.
+- Existing premium interface.
+- Responsive desktop, tablet and mobile layouts.
+- Search and navigation.
+- Seat comparisons.
+- Authentication and account deletion.
+- AI assistant.
+- Camera controls and fullscreen.
+- Motion and VR.
+- Simulated booking journeys.
+- Keyboard accessibility.
+- Screen-reader accessibility.
+- Reduced motion.
+- Loading and error handling.
+
+The latest privacy, terms and accessibility pages were checked at 320 and 1280 pixels.
+
+Preserve valid evidence and verify deployed behavior.
+
+Do not unnecessarily redesign the application.
+
+---
+
+## 19. Final performance and scalability
+
+Preserve the Phase 10 accepted backend baseline:
+
+| Metric | Result |
+|---|---:|
+| Database p95 | 9.959 ms |
+| Database p99 | 13.673 ms |
+| Repeated search API p95 | 14.687 ms |
+| Distinct search API p95 | 15.105 ms |
+| Timed searches | 18,000 |
+| Failed requests | 0 |
+| Latest JavaScript shell | 167,155 bytes |
+
+Maintain the existing 220 KiB initial JavaScript shell budget wherever applicable.
+
+The earlier local scalability test does not establish unlimited production capacity.
+
+Validate actual deployed:
+
+- Startup latency.
+- Cold starts.
+- API latency.
+- Database connectivity.
+- Recommendation latency.
+- Asset loading.
+- Caching.
+- Graceful errors.
+- Admission control.
+- Backend resource limits.
+
+Keep deployed network performance separate from steady-state rendering FPS.
+
+Respect hosting quotas and use only authorized bounded load tests.
+
+---
+
+## 20. Absolute ₹0 expenditure policy
+
+The total authorized expenditure remains ₹0.
+
+Do not activate:
+
+- Paid hosting.
+- Paid database plans.
+- Paid booking APIs.
+- Paid AI inference.
+- Paid monitoring.
+- Paid CDN or storage.
+- Paid security services.
+- Paid datasets.
+- Paid hardware.
+- Paid custom domains.
+- Automatically billing trials.
+
+Verify free-plan eligibility before creating resources.
+
+Prefer enforceable free limits and spending protections.
+
+Do not enter payment-card information.
+
+If an essential requirement cannot be achieved at ₹0, clearly explain the blocker and alternatives.
+
+Do not spend money without explicit founder authorization.
+
+---
+
+## 21. Permanent D-drive-only 48 GB storage policy
+
+Latest inclusive measurement:
+
+| Storage requirement | Value |
+|---|---:|
+| Current usage | 31.647 GB |
+| Normal operating target | 43 GB |
+| Remaining operating space | 11.353 GB |
+| Absolute ceiling | 48 GB |
+| Remaining below ceiling | 16.353 GB |
+| Mandatory reserve | 5 GB intact |
+
+Recalculate current usage before additional storage-intensive work.
+
+Include all project-related storage:
+
+- Workspace.
+- Git history.
+- Dependencies.
+- Database files.
+- Builds.
+- Assets and textures.
+- GLB models.
+- AI models and datasets.
+- Browser binaries and profiles.
+- Package caches.
+- Logs.
+- Screenshots.
+- Temporary files.
+- Test evidence.
+- Backups.
+- Historical project-related C-drive caches.
+
+Use the established `scripts/storage-env.ps1` and storage audit.
+
+Direct all controllable writes to approved D-drive storage, including `D:/DevStorage/PickMyView`.
+
+Avoid duplicate builds and unnecessary downloads.
+
+Preserve essential reference builds, unique evidence and recovery checkpoints.
+
+Do not delete unrelated files.
+
+Document unavoidable C-drive allocations.
+
+Pause storage-intensive work if projected usage exceeds 43 GB and safely optimize.
+
+Never exceed 48 GB.
+
+Do not compromise visual quality, FPS, functionality or evidence quality to save storage.
+
+---
+
+## 22. Outstanding external qualifications
+
+Complete these requirements wherever the necessary authorized evidence and equipment are available.
+
+### Phase 5
+
+- Official fixture acceptance currently remains 0/8.
+- Independent realism review.
+- Rights-cleared physical measurements.
+- Verified venue and vehicle accuracy.
+- Physical 240 Hz presentation traces.
+
+### Phase 7
+
+- Actual VR headsets.
+- Actual mobile sensors.
+- Native XR presentation.
+- Reprojection measurements.
+
+### Phase 8
+
+- Written provider authorization.
+- Commercial agreements.
+- Live inventory.
+- Exact-seat mappings.
+- Genuine confirmations.
+
+### Phase 9
+
+- Consented real-user feedback.
+- Independent recommendation evaluation.
+- Real-world recommendation accuracy.
+
+### Phases 10–11
+
+- Independent accessibility review.
+- Production-specific security qualification.
+- Shared ingress protection.
+- Operational monitoring.
+- Disaster-recovery qualification.
+- Staging scalability.
+- Relevant privacy and legal review.
+
+Do not purchase equipment or data without approval.
+
+Do not fabricate external evidence or sign-offs.
+
+Record each unresolved requirement and whether it blocks a public demonstration, commercial activation or a specific qualification claim.
+
+---
+
+## 23. Monitoring, CI/CD and disaster recovery
+
+Preserve the successful GitHub Actions validation workflow.
+
+Preserve the private rollback rehearsal, including its four expected outage responses.
+
+Complete deployment-specific:
+
+- Health checks.
+- Readiness checks.
+- Error monitoring.
+- Resource and quota monitoring.
+- Secure environment management.
+- Database migration.
+- Backup and restoration.
+- Incident-response procedures.
+- Deployment rollback.
+- Privacy-conscious logging.
+
+Keep GitHub publication separate from automatic public release.
+
+Do not automatically expose unvalidated changes.
+
+Use authorized free tools only.
+
+---
+
+## 24. Final comprehensive acceptance
+
+Complete or verify valid current evidence for:
+
+- Regression tests.
+- API controller tests.
+- PostgreSQL integration tests.
+- TypeScript.
+- ESLint and formatting.
+- Production builds.
+- Dependency audit.
+- Secret scanning.
+- Account deletion and session revocation.
+- Production CSP.
+- All seven domains.
+- All eight representative fixtures.
+- Camera and visual comparisons.
+- Simulated stereo.
+- Native 144 Hz acceptance.
+- Concurrent AI performance.
+- Camera and draw-command replay.
+- Zero-idle-submission gates.
+- Browser and responsive checks.
+- Accessibility.
+- Simulated booking journeys.
+- Deployed frontend and backend.
+- Supabase database.
+- Secure service communication.
+- Monitoring and recovery.
+- Final inclusive storage.
+- Actual zero-cost compliance.
+
+Run only genuinely necessary remaining tests.
+
+Do not weaken thresholds.
+
+Report actual results, including any pending or failed gates.
+
+---
+
+## 25. GitHub publication
+
+Repository: https://github.com/SuchitRaute/Pick_My_View
+
+Branch: `main`
+
+Commit and push every validated milestone.
+
+Before publishing:
+
+1. Review changed files.
+2. Verify relevant tests.
+3. Scan for secrets and personal information.
+4. Check storage compliance.
+5. Exclude unnecessary large artifacts.
+6. Create a descriptive commit.
+7. Push to GitHub main.
+8. Verify local and remote commit hashes.
+
+Preserve history.
+
+No force pushes or destructive resets.
+
+Respect execution-environment approval requirements.
+
+Retain a recoverable checkpoint if interrupted again.
+
+---
+
+## 26. Complete approved 11-phase roadmap
+
+| Phase | Development focus |
+|---|---|
+| 1 | Research, Planning and System Architecture |
+| 2 | Premium UI/UX and Frontend Development |
+| 3 | Backend, Database and Authentication |
+| 4 | Advanced Discovery, Search and Filtering |
+| 5 | Advanced 3D Venue and Vehicle Modelling |
+| 6 | Realistic First-Person Seat Experience |
+| 7 | Immersive 360°, 4D-Style Experience and Virtual Reality |
+| 8 | Authorized Booking Integrations |
+| 9 | AI/ML and Intelligent Recommendation System |
+| 10 | Cybersecurity, Performance and Quality Assurance |
+| 11 | Production Deployment and India Launch |
+
+Phase 11 is the final active development phase.
+
+**Phase 12 — Global Expansion and Enterprise Scaling remains deferred indefinitely.**
+
+No additional domains, global market expansion, international partnerships, multicurrency infrastructure or global enterprise features are authorized.
+
+---
+
+## 27. Final documentation and founder handover
+
+Update the existing authoritative documentation as appropriate:
+
+- `README.md`
+- `AGENTS.md`
+- `docs/PROJECT_CONTEXT.md`
+- `docs/roadmap/DEVELOPMENT_ROADMAP.md`
+- `docs/design/PHASE_11.md`
+- `docs/design/PHASE_11_OPERATIONS.md`
+- `founder/PROJECT_PROGRESS.md`
+- `founder/PHASE_11_EXPLAINED.md`
+- `founder/TECHNOLOGY_GUIDE.md`
+- `founder/LEARNING_LOG.md`
+
+Complete the founder guide with beginner-friendly instructions covering:
+
+- Running PickMyView locally.
+- Managing Vercel.
+- Managing Render.
+- Managing Supabase.
+- Understanding the frontend, backend and AI/ML architecture.
+- Checking deployment health.
+- Updating the application.
+- Restoring failed releases.
+- Monitoring storage and expenditure.
+- Safely maintaining the platform.
+
+Update project documentation with the verified live demonstration URL after successful deployment.
+
+Prepare accurate resume, portfolio and technical interview summaries.
+
+---
+
+## 28. Final founder completion report
+
+Deliver one consolidated report containing:
+
+- Actual Phase 11 local acceptance percentage.
+- All ten milestone decisions.
+- Complete eleven-phase roadmap status.
+- Actual live public website URL.
+- Frontend hosting status.
+- Backend hosting status.
+- Supabase database status.
+- AI/ML deployment status.
+- Seven-domain and eight-fixture coverage.
+- Final FPS, p95 and p99 values.
+- Native 144 Hz acceptance status.
+- Physical 240 Hz qualification status.
+- Security and accessibility results.
+- Complete automated test results.
+- API and database performance.
+- Provider authorization status.
+- Final inclusive storage.
+- Remaining capacity below 43 GB and 48 GB.
+- Mandatory 5 GB reserve status.
+- Verified ₹0 expenditure.
+- Final production build identities.
+- Final GitHub commit.
+- Local and remote synchronization.
+- Working-tree cleanliness.
+- Public demonstration readiness.
+- Commercial India launch readiness.
+- Outstanding external requirements.
+- Required founder actions.
+
+Do not declare deployment successful until the public URL and its required application services have actually been verified.
+
+Do not falsely declare commercial production readiness.
+
+---
+
+# FINAL ACCELERATED EXECUTION DIRECTIVE
+
+Resume from the latest verified checkpoint after `a88827c`.
+
+Prioritize the remaining work in this order:
+
+1. Recover the interrupted final validation and publication.
+2. Reuse all valid existing evidence.
+3. Resolve or document the historical benchmark runner discrepancy.
+4. Complete the outstanding native 144 Hz mains-powered tests.
+5. Publish all completed local milestones.
+6. Finalize the public demonstration eligibility and security review.
+7. Verify ₹0 hosting options.
+8. Use `[private deployment account]` for authorized deployment accounts.
+9. Configure Supabase PostgreSQL.
+10. Deploy the backend and existing AI/ML engine.
+11. Deploy the complete Next.js frontend.
+12. Connect and validate all deployed services.
+13. Verify actual HTTPS, authentication, account deletion, recommendations, immersive rendering and simulated booking journeys.
+14. Publish the authorized non-commercial demonstration when its genuine release gates pass.
+15. Complete remaining project documentation.
+16. Verify final storage and expenditure.
+17. Push all validated work to GitHub main.
+18. Return the actual live website URL and final founder handover.
+
+Finish all locally achievable development rather than inventing unnecessary additional phases.
+
+Do not restart completed work.
+
+Do not repeatedly request general approvals already granted.
+
+Do not bypass actual security or release requirements.
+
+Do not compromise maximum photorealistic quality.
+
+Do not reduce achievable FPS.
+
+Do not reduce native resolution.
+
+Do not exceed 48 GB inclusive D-drive storage.
+
+Do not consume the mandatory 5 GB reserve during ordinary operation.
+
+Do not introduce paid APIs, hosting or services.
+
+Do not expand beyond the seven approved domains.
+
+**Complete Phase 11 with maximum quality and efficiency. Deliver an operational, secure, full-stack PickMyView public demonstration at ₹0 wherever verified conditions allow, and report any genuine external blockers transparently.**
+
+**This is the final active development phase of PickMyView. Phase 12 remains deferred indefinitely.**
