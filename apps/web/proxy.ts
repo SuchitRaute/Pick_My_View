@@ -3,6 +3,13 @@ import { randomBytes } from "node:crypto";
 import { relay } from "./api-relay";
 import { category } from "./features/platform/catalogue";
 
+// Only the reviewed, content-addressed surfaces may outlive a request.
+// Protected previews and unapproved deployments must remain non-cacheable.
+const surfaces = new Set([
+  "/surfaces/daylight-f316869a4f00.webp",
+  "/surfaces/mown-grass-ef01fdb66a86.webp",
+]);
+
 export function proxy(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith("/v1/")) {
     if (
@@ -54,7 +61,16 @@ export function proxy(request: NextRequest) {
   headers.set("Content-Security-Policy", policy);
   const response = NextResponse.next({ request: { headers } });
   response.headers.set("Content-Security-Policy", policy);
-  response.headers.set("Cache-Control", "private, no-store");
+  const cacheSurface =
+    process.env.PICKMYVIEW_PUBLIC_SURFACE_CACHE === "1" &&
+    (!process.env.VERCEL || process.env.VERCEL_ENV === "production") &&
+    (request.method === "GET" || request.method === "HEAD") &&
+    !request.nextUrl.search &&
+    surfaces.has(path);
+  response.headers.set(
+    "Cache-Control",
+    cacheSurface ? "private, max-age=3600, immutable" : "private, no-store",
+  );
   return response;
 }
 

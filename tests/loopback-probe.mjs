@@ -36,21 +36,16 @@ db.password = credential;
 const storage = "D:/DevStorage/PickMyView";
 const release = JSON.parse(
   await readFile(
-    new URL(
-      "../docs/design/evidence/phase-11/validation.json",
-      import.meta.url,
-    ),
+    new URL("../docs/design/evidence/phase-11/studio.json", import.meta.url),
   ),
 );
-const source = join(storage, "builds", release.label);
-const cwd = join(storage, "builds", "phase11-filtered-" + release.build);
-const manifest = await readFile(join(cwd, "filtered-files.json"));
+const source = join(storage, "builds", "phase11-rc4");
+const cwd = source;
+const manifest = await readFile(join(cwd, "candidate.json"));
 const sha = (data) => createHash("sha256").update(data).digest("hex");
-assert.equal(
-  sha(manifest),
-  "bb2317d54721410296329329f16b3ca7b805b20fbf6e1225620015e467098785",
-);
-for (const [file, hash] of Object.entries(JSON.parse(manifest))) {
+assert.equal(sha(manifest), release.receipt);
+const { inputs: files, outputs } = JSON.parse(manifest);
+for (const [file, hash] of Object.entries({ ...files, ...outputs })) {
   assert.equal(sha(await readFile(join(cwd, file))), hash, file);
 }
 const inputs = await samples(source);
@@ -157,10 +152,13 @@ try {
       if (opts.headers.origin) opts.headers.origin = origin;
       // Only local transports. Both fixture hostnames are labels for the injected sender.
       return fetch(
-        (target.origin === site ? origin : upstream) + target.pathname,
+        (target.origin === site ? origin : upstream) +
+          target.pathname +
+          target.search,
         opts,
       );
     },
+    "public",
   );
   const report = {
     local: true,
@@ -175,7 +173,7 @@ try {
   );
   console.log(JSON.stringify(report));
   assert.ok(result.ok, result.failed);
-  assert.equal(result.rows.length, 24);
+  assert.equal(result.rows.length, 27);
   assert.equal(result.learned, 8);
 } finally {
   gateway.close();

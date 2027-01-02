@@ -248,7 +248,7 @@ export default function Studio({
           <p>Explore the stands and compare your view of the pitch.</p>
         </div>
         <div className="provenance">
-          Original stadium study
+          Photo by Manas46951 · CC BY-SA 4.0
           <br />
           <small>Synthetic layout, prices and availability</small>
         </div>

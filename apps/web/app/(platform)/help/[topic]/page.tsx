@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Operator } from "../Operator";
 import styles from "./reader.module.css";
 
 const guides = {
@@ -25,7 +26,7 @@ const guides = {
       ],
       [
         "What can remain",
-        "You can review and change your preferences in Profile. Stop using the test at any time. A deletion record helps prevent a restored backup from bringing back the account. Unlinked simulation records and restricted test backups can remain. Retention periods, processor arrangements and a contact for access, correction, consent withdrawal and complaints still need approval before public use.",
+        "You can review and change your preferences in Profile. Stop using the test at any time. A deletion record helps prevent a restored backup from bringing back the account. Unlinked simulation records and restricted test backups can remain. For access, correction, withdrawal or a complaint, use the privacy contact below. Retention periods, processor arrangements and the complaints process still need review before public use.",
       ],
     ],
   },
@@ -75,7 +76,7 @@ const guides = {
       ],
       [
         "Report a security issue",
-        "Stop the test and tell the organiser privately. Share the screen name, approximate time and impact. Never share a password, cookie, sign-in link, private record or payment details. Public support, grievance and security contacts are pending approval.",
+        "Stop the test and tell the organiser privately. Share the screen name, approximate time and impact. Never share a password, cookie, sign-in link, private record or payment details. A dedicated security reporting process is still under review.",
       ],
     ],
   },
@@ -105,6 +106,7 @@ export default async function Reader(props: Props) {
             <p>{copy}</p>
           </section>
         ))}
+        <Operator />
         <nav aria-label="Related guidance">
           {Object.entries(guides)
             .filter(([, entry]) => entry !== current)

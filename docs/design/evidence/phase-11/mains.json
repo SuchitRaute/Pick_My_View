@@ -1,0 +1,183 @@
+{
+  "build": "1pkEJyKy-U9zkB9m-0IRU",
+  "reference": "PjMjoQQGXPxViyvb4g695",
+  "archiveSHA256": "37f88cf5bfbabcade2f70c553089c4c0c05f590aafe1fc5a6380590c6c94ab83",
+  "reverse": {
+    "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-reverse-recovered/native.json",
+    "sha256": "76e3bfa8329ee8cac5050c0785b59404f9e07caf089e85b76baba742b981087d",
+    "initial": {
+      "mode": [
+        32,
+        1920,
+        1200,
+        0,
+        144
+      ],
+      "power": [
+        1,
+        9,
+        69,
+        0
+      ]
+    },
+    "final": {
+      "mode": [
+        32,
+        1920,
+        1200,
+        0,
+        144
+      ],
+      "power": [
+        1,
+        9,
+        77,
+        0
+      ]
+    },
+    "trials": {
+      "concurrent": {
+        "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-reverse-recovered/concurrent/report.json",
+        "sha256": "9b14fdc6f42ed55357a7a647da3d114f05b895502fa62f9b7a493dd3fabf4b9f",
+        "idle": 0,
+        "replay": 288,
+        "heapDelta": -6033972,
+        "extendedMs": 30002.8,
+        "fullscreen": [
+          136.6568,
+          13.4,
+          14
+        ],
+        "inference": {
+          "sha256": "42534056df37dfbb594fe004132266d1b4660c3ae973fe72b3ee36523246ca5b",
+          "count": 113,
+          "medianMs": 14.175,
+          "p95Ms": 63.683,
+          "p99Ms": 135.76,
+          "maxMs": 225.633
+        },
+        "archive": "miss",
+        "paired": "cadence",
+        "loadedArchive": "miss",
+        "loadedPair": "pass"
+      },
+      "control-concurrent": {
+        "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-reverse-recovered/control-concurrent/report.json",
+        "sha256": "518bc2077da0218d70f07b9a7dee00cec23dff5b60143bdc9ccd693822695acc",
+        "idle": 0,
+        "replay": 288,
+        "heapDelta": 23684620,
+        "extendedMs": 30002.5,
+        "fullscreen": [
+          124.6033,
+          13.9,
+          15.5
+        ]
+      },
+      "cricket": {
+        "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-reverse-recovered/cricket/report.json",
+        "sha256": "234412b954c18f92c21aa9f63540427730cbae2c5c2894e342d07af6bfdbd5c1",
+        "idle": 0,
+        "replay": 288,
+        "heapDelta": 956776,
+        "extendedMs": 30003.5,
+        "fullscreen": [
+          121.7953,
+          14,
+          17.9
+        ],
+        "archive": "miss",
+        "paired": "cadence"
+      },
+      "control-loaded": {
+        "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-reverse-recovered/control-loaded/report.json",
+        "sha256": "5cad7aa0c828876e0a17f78377bdb51e6d81cb6006117bdf839f0164358f46e7",
+        "idle": 0,
+        "replay": 288,
+        "heapDelta": 20075656,
+        "extendedMs": 30003.8,
+        "fullscreen": [
+          122.3262,
+          14,
+          15.3
+        ],
+        "inference": {
+          "sha256": "5dbdb62a7674702a9e3308dd2c3c64ad9ddef056f5ac6fb88c581bac5962555e",
+          "count": 114,
+          "medianMs": 15.97,
+          "p95Ms": 61.4,
+          "p99Ms": 245.715,
+          "maxMs": 269.173
+        }
+      }
+    }
+  },
+  "yachts": {
+    "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-yachts-recovered/native.json",
+    "sha256": "6e521614a3aba80e3a38f519b7bd1900e17ca27d927b0b21eb57775b269d9990",
+    "initial": {
+      "mode": [
+        32,
+        1920,
+        1200,
+        0,
+        144
+      ],
+      "power": [
+        1,
+        9,
+        77,
+        0
+      ]
+    },
+    "final": {
+      "mode": [
+        32,
+        1920,
+        1200,
+        0,
+        144
+      ],
+      "power": [
+        1,
+        9,
+        80,
+        0
+      ]
+    },
+    "trials": {
+      "yachts": {
+        "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-yachts-recovered/yachts/report.json",
+        "sha256": "715cac2b9b56891610dace67908ef7ff38136fd06ee36e879855cf8db3e629a7",
+        "idle": 0,
+        "replay": 288,
+        "heapDelta": -13059548,
+        "extendedMs": 30008.9,
+        "fullscreen": [
+          143.0242,
+          7.2,
+          9.5
+        ],
+        "archive": "miss",
+        "paired": "pass"
+      },
+      "control-yachts": {
+        "path": "temp/phase11-native-1pkEJyKy-U9zkB9m-0IRU-yachts-recovered/control-yachts/report.json",
+        "sha256": "e6840b2470dc6b3cd7d3ef211a7b83f46ddb8aaa5e84d2254f0551ecad73c20f",
+        "idle": 0,
+        "replay": 288,
+        "heapDelta": -5160340,
+        "extendedMs": 30001.5,
+        "fullscreen": [
+          142.9956,
+          7.3,
+          10.7
+        ]
+      }
+    }
+  },
+  "diagnostic": {
+    "path": "logs/phase11-resume/pacing-mains.json",
+    "sha256": "a69820aed27783c723b61152c3a53ea78687c3e2a2b1ab1efca27a2b72fc160f"
+  }
+}

@@ -107,3 +107,46 @@ Eight of ten local milestones passed. The [decision table](../docs/design/PHASE_
 The temporary database contained 116 synthetic listings. The check made 24 requests, including eight recommendations. The model answered all eight. Two image fingerprints matched. The test also checked that a visitor could not go directly to a private status page. These results came from one laptop. A real host still has to prove sign-in, privacy, delivery speed, alerts, backup recovery and free-plan limits.
 
 For an incident, stop new visits first. Keep a timeline with request IDs, service versions and status codes. Leave out addresses, search text and sign-in details. Verify the last compatible web and API versions and the deletion list before restoring data. Reopen only after private checks pass. The [operations guide](../docs/design/PHASE_11_OPERATIONS.md#monitoring-rollback-and-recovery) describes the steps.
+
+## What the final laptop checks showed
+
+The earlier upload to GitHub had succeeded. On mains power, the display stayed at 144 Hz. The new Yacht comparison passed. Cricket with suggestions passed against another run with suggestions. Its comparison with a run without suggestions could not be used because the browser called the two versions at different rates. Movies and Airlines still had delays between frames. We found longer gaps between browser callbacks and higher GPU times during a short diagnostic. That observation alone cannot tell us which part of the computer caused the delay. We kept the original settings and all the unsuccessful results.
+
+Help, Privacy, Terms and Accessibility now name Suchit Raute and link to the approved mailbox. The address is public contact information. A password or one-time code belongs only on the service sign-in screen. The mailbox still needs a real delivery and reply check. The remaining privacy wording needs review.
+
+### Continuing safely
+
+1. Use the [local setup](#run-the-project-on-the-development-machine) and the [host checklist](#operating-the-proposed-demo). Keep controlled files on D. Before an update, allow room for both old and new builds. Stop ordinary work above a projected 43 GB. Keep the last 5 GB of the 48 GB budget free.
+2. Connect the approved Google account to Supabase, Render and Vercel through their own sign-in pages. Confirm the project, free plan and permissions on each. Never send passwords, codes or keys in a support message. If a service asks for payment details, stop. Avoid an automatic live deployment when linking GitHub.
+3. Apply the nine migrations with the database owner. Use the restricted login for the API. Check a synthetic account, delete it and verify it stays deleted after restoring a private backup. Keep the website and the database login separate. Check a cold start, alert delivery, charge limits and the ability to return to the previous compatible release.
+4. Confirm that a signed-out visitor cannot open the preview or its files. Keep the extra cache setting off. A cache lets a browser keep a copy of a file. Only two versioned surfaces qualify for an optional one-hour browser copy after public approval. A replacement needs a new filename.
+5. Give the [review packet](../docs/design/PHASE_11_REVIEW.md#sign-off-record-for-the-next-preview) to the reviewers. Record names, dates, decisions and unresolved problems privately. Leave the public link blank until a signed-out visitor can use the approved site and the release checks pass.
+
+**Portfolio wording** — Built an India-first seat preview with interactive 3D across seven domains, a PostgreSQL-backed API, a CPU recommendation model and simulated booking journeys. Verified eight modeled views locally and documented independent review and deployment requirements.
+
+**Interview example** — A smoother average hid a problem with slow frames. I compared the same cameras on the same laptop, measured the slowest frame intervals and kept a comparison out of the decision when the two runs had different browser timing. I also checked that a private image stayed unavailable even through the image optimizer.
+
+## Operating the corrected studio
+
+The private picture was removed. The studio still tried to download it. That stopped the immersive test on Cricket even though Help and the camera checks passed. The corrected header reuses the existing Wankhede photo and credits its photographer. Seat exploration still uses interactive geometry. Keep the original failure in the [release history](../docs/design/PHASE_11.md#help-and-cache-recovery).
+
+1. Start with the [review sheet](../docs/design/PHASE_11_REVIEW.md#release-decision-sheet). Keep private approvals and evidence outside Git. Confirm the account and region on each provider, complete any Google sign-in and MFA there, and choose the dedicated free workspace. Do not add a card or start a trial.
+2. Follow the [preview procedure](../docs/design/PHASE_11_OPERATIONS.md#studio-correction-and-private-preview). Keep automatic releases off. An operator must check the actual service addresses, secure sign-in, recovery, private logs, billing stops and access rules. Never upload a laptop build folder. Keep the private study out of every host.
+3. Confirm the sign-in screen protects the preview and its pictures. A successful automated check requires 44 responses, 17 of them signed-out access denials, including eight suggestions from the model. Run the independent browser and accessibility reviews too. If a check fails, keep traffic closed, preserve the result privately and assign a person to resolve it.
+4. Record the backup time, replay deletions after a restore and prove an alert reaches the operator. Stop access if an image loses permission or a service could charge money. Promote only a reviewed version after all mandatory gates pass.
+
+**Résumé** — Developed and tested an India-first seat preview across seven domains with interactive 3D, a PostgreSQL-backed API and local recommendations trained on synthetic choices. Implemented protected preview checks and rehearsed account erasure and recovery locally.
+
+**Portfolio** — Eight representative experiences support eye-level comparison and simulated booking handoffs. The project records measured browser performance separately from device and public release qualification.
+
+**Pitch** — PickMyView helps people compare where they could sit before choosing where to book. The independent demonstration uses sample layouts and prices. Live reservations require authorized providers.
+
+## What passed on the corrected build
+
+The interrupted build finished. Its ID is lWG3sIs4gmuO-fqFPcA0m. All eight scenes finished the immersive test. Cricket reached both camera positions and respected reduced motion. The picture credit and new file worked at three screen widths. The program loaded 167,176 bytes of JavaScript at each width, below the 225,280-byte allowance. The check also tried to open the old picture deliberately. Returning a missing-file message was the safe result there.
+
+We brought up a new database with seven domain names, nine recorded changes and zero accounts. We loaded 116 sample listings, tested the website and API together over local HTTPS and shut the database down. All 27 checks passed. The model answered all eight recommendation requests. There is still no verified internet address. Two laptop timing checks, a protected deployment and independent approvals remain open.
+
+**Next operator steps** — Connect the approved accounts on the [provider screens](../docs/design/PHASE_11_OPERATIONS.md#connecting-the-approved-account), check free allowances, keep automatic publication off and use the [review sheet](../docs/design/PHASE_11_REVIEW.md#release-decision-sheet). Keep passwords and sign-in codes on those sites. If a provider asks for money, stop. Keep the preview private until the operator has recorded every required decision.
+
+**Interview lesson** — I kept the failed build and proved exactly which files changed. One decorative image caused five failed requests. Comparing the corrected camera and scene with saved images gave me evidence that the picture fix preserved the interactive view. A browser simulation cannot tell me how a physical headset feels.

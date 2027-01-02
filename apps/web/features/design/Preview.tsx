@@ -198,15 +198,15 @@ export default function Preview() {
         <SectionHeading title="Discovery" />
         <div className="pm-columns">
           <DiscoveryCard
-            title="Stadium study"
+            title="Wankhede Stadium"
             meta="Mumbai · Cricket"
             media={
-              <MediaFrame caption="Original illustrative render">
+              <MediaFrame caption="Photo by Manas46951 · CC BY-SA 4.0">
                 <Image
-                  src="/design/stadium-study.jpg"
-                  alt="Elevated view of the illustrative cricket bowl"
-                  width={789}
-                  height={529}
+                  src="/discovery/stadium.webp"
+                  alt="View across Wankhede Stadium from the stands"
+                  width={1680}
+                  height={1260}
                 />
               </MediaFrame>
             }

@@ -126,3 +126,9 @@ The [demo handoff walkthrough](PHASE_08_EXPLAINED.md#what-happens-when-a-visitor
 [Run the project locally](PHASE_11_EXPLAINED.md#run-the-project-on-the-development-machine) · [Manage a future deployment](PHASE_11_EXPLAINED.md#manage-a-future-deployment) · [Portfolio and interview notes](PHASE_11_EXPLAINED.md#maintenance-and-interview-lessons)
 
 2 January 2027 · [Check a release and understand the timing results](PHASE_11_EXPLAINED.md#checking-the-january-recovery) · [Review the India notice and accessible journeys](../docs/design/PHASE_11_REVIEW.md).
+
+2 January 2027 · [Read the final laptop results and next steps](PHASE_11_EXPLAINED.md#what-the-final-laptop-checks-showed). The approved contact appears on four Help pages. Publication remains conditional.
+
+2 January 2027 · Use [Operating the corrected studio](PHASE_11_EXPLAINED.md#operating-the-corrected-studio) for access, costs and recovery. The [review sheet](../docs/design/PHASE_11_REVIEW.md#release-decision-sheet) lists each remaining decision and its owner.
+
+2 January 2027 · [Corrected build and operator steps](PHASE_11_EXPLAINED.md#what-passed-on-the-corrected-build) cover the local result, what is still private and the decisions needed for a public demonstration.

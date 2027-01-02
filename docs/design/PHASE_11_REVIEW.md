@@ -1,6 +1,20 @@
 # India demonstration review packet
 
-Prepared 2 January 2027. Suchit Raute is the approved operator of this independent, non-commercial project demonstration. The founder approved a shared public support and privacy address. The completed contact line is in the local notice draft on D. No delivery test, independent accessibility decision or legal approval is recorded. Use synthetic identities only in protected staging. The [release register](PHASE_11.md#outstanding-qualification-register) records the distinct demonstration, commercial and hardware decisions.
+Prepared 2 January 2027. Suchit Raute is the approved operator of this independent, non-commercial project demonstration. The founder approved a shared public support and privacy address. The approved public contact appears on the four Help pages in rc3 and rc4. The full draft is retained on D. No delivery test, independent accessibility decision or legal approval is recorded. Use synthetic identities only in protected staging. The [release register](PHASE_11.md#outstanding-qualification-register) records the distinct demonstration, commercial and hardware decisions.
+
+## Release decision sheet
+
+Use this sheet for one private release review of the [corrected candidate](evidence/phase-11/studio.json) and its separately identified hosted build. All rows are open. Record the date, reviewer, exact source and hosted revisions, restricted evidence location, decision, expiry and owner of each remaining issue. Keep accounts, URLs and raw logs private.
+
+| Responsible person | Evidence required | Founder action |
+| --- | --- | --- |
+| Suchit Raute and rights reviewer | Authorizations, notices and withdrawal terms for the 14 files, modeled names, scenes and bundled material in the [distribution register](#distribution-register). Confirm all three study paths return 404 behind protection. | Approve the exact display set and the synthetic import manifest, including expiry. |
+| Privacy reviewer and operator | Approved notice covering the data and processor table below, retention, recovery, erasure, age and grievance procedures. Record a synthetic support delivery and reply. | Choose retention and support commitments and approve the notice revision. |
+| Independent accessibility reviewer | Spoken desktop and mobile journeys in both themes, keyboard and zoom results, defects and verified resolutions. | Assign the reviewer and require resolution of blocking findings. |
+| Security lead and identity administrator | Verified issuer and callback, recovery, secure cookies, exact Origin and CSRF checks, service isolation, shared limits, restricted logs and no unresolved high or critical blockers. | Name responders and approve access scope and processor regions. |
+| Hosting operator and recovery reviewer | Dedicated free plans with billing disabled, signed-out denials and protected probe, browser journeys, load limits, delivered alert, compatible rollback and isolated restore with deletion replay. | Connect the three accounts, confirm ₹0 safeguards and record recovery and stop limits. |
+
+Keep public access closed until required decisions and [milestone checks](PHASE_11.md#local-milestone-decisions) pass. Live provider grants and accuracy or hardware claims remain separate.
 
 ## Decisions for the operator and privacy reviewer
 
@@ -40,3 +54,27 @@ Store the service-specific report privately. Require endpoints owned by the oper
 | Traffic | Private health, direct-service denial, canonical origin, CSRF, CSP, secure cookies, callback and invalid-input handling, signed-out access, distributed quotas, overload recovery, sensitive-log inspection and credential rotation. |
 | Journeys | Eight recommendations with method and latency, initial wake, search, asset cache and timing, browser layouts, visual parity, keyboard and reader review, sign-in and recovery, logout and erasure, two themes and simulation-only receipts. |
 | Operations | Actual usage and hard stops, alert delivery and owner, compatible app rollback, encrypted isolated restore, tombstone replay, measured recovery time and loss, operator decision and independent reviews. |
+
+## Sign-off record for the next preview
+
+Use one private copy per review. Enter the named reviewer and role, UTC date, source SHA, host build identities, evidence digest or restricted location, tested scope, observed result, gaps, severity, owner and due date, decision (approved, rejected or restricted), expiry and retest evidence. A blank field leaves the decision open. Ask the operator to confirm the exact revision after any change. A GitHub workflow result cannot approve a public release.
+
+### Distribution register
+
+Match all 14 files against the [path and SHA-256 inventory](evidence/phase-11/public-files.json), then review compiled and generated content separately. Record licensor, source revision, allowed use, modifications, required credit, territory, permission date, withdrawal procedure and reviewer decision for each. No new permission was supplied.
+
+| Delivered or excluded material | Current evidence | Decision needed |
+| --- | --- | --- |
+| Three discovery photos | [Source and licence checks](PHASE_11_OPERATIONS.md#what-blocks-this-particular-demonstration) and visible Help credits. Stadium CC BY-SA 4.0, cinema CC BY 2.0, crowd CC0. | Check served derivatives, attribution and share-alike obligations on actual host. |
+| Four movie stills | [Original stills](PHASE_02_07_01.md) and four WebP fingerprints. | Confirm authorship and release scope for each. |
+| Two versioned surfaces | [Sky source and procedural turf](../three-d/ASSET_PIPELINE.md), separate content fingerprints. | Confirm provenance and hosted byte identity. Keep caching off pending approval. |
+| Five notices | Inter, JetBrains Mono, Plus Jakarta Sans, Lucide and Motion notices in the inventory. | Match bundled font and library versions, licence texts and redistribution terms. |
+| Eight modeled scenes and in-bundle content | [Fixture decisions](PHASE_05_ACCEPTANCE.md), reviewed camera and framebuffer evidence. | Check generated geometry, names, marks, embedded media, fonts and exported previews. Record permission separately from physical accuracy. |
+| Excluded stadium study | Private copy and historical source only. | Deny all direct and optimized routes and check cache withdrawal. Never upload old builds. |
+
+### Acceptance order
+
+1. The operator confirms a free, isolated project for each host, no payment method or automatic upgrade, approved processing region and preview-only access. Check the actual account before transfer. Keep the historical source archive off hosts.
+2. The operator and privacy reviewer complete the data table above, approve notice versions and processor arrangements, and test receipt and reply with a synthetic request. Record delivery privately. The Help address is approved. Service hours, retention and grievance deadlines remain open.
+3. An independent reviewer completes the spoken journeys above. The security reviewer checks the issuer, TLS, direct-service denial, shared ingress quotas, private logs and incident handling. Operations proves a second isolated restore, deletion replay, alert delivery and compatible rollback on the hosts.
+4. Attach the protected service report, access denials, browser evidence and the outstanding performance decisions to the specific release. Resolve mandatory findings before aliasing a public domain. Keep device and live provider claims outside the demonstration.

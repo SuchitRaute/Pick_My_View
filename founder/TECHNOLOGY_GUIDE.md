@@ -167,3 +167,15 @@ A browser can tell the server which site sent a form while keeping the full page
 1 January 2027 · The [release guide](PHASE_11_EXPLAINED.md#manage-a-future-deployment) explains a relay. It receives requests on the website and forwards approved ones to the API. This keeps service credentials on the server. The private rehearsal used the same browser address for sign-in and account changes.
 
 2 January 2027 · A frame time is the gap between two frames. A 12.3 ms p99 means roughly 99 in 100 measured gaps were at most 12.3 ms. A high average FPS can hide distracting pauses. A paired test compares two versions under similar conditions. A fingerprint checks that the files are the same. It cannot grant permission to publish an image. [Phase 11 examples](PHASE_11_EXPLAINED.md#checking-the-january-recovery)
+
+## Browser caching and release evidence
+
+A content fingerprint is a short identifier derived from a file. Replacing a texture changes the identifier and gives it a new address. In a future approved public release, two textures can stay in a browser for one hour. Protected previews keep the original no-store rule. A website build also has an identifier. Always match it to the report before quoting a result. [Worked example](PHASE_11_EXPLAINED.md#what-the-final-laptop-checks-showed)
+
+## 2 January 2027 · Protected preview
+
+A protected preview asks a visitor to sign in before showing the site. Check a page, a picture and an API route from a signed-out browser. The separate automated test uses a private preview credential only with the web host. A different credential protects the API. Keep both in a secret store. The test also checks that suggestions used the trained model for each of the eight examples. A rule-based suggestion is still useful to a visitor if the model fails, but it leaves the model check open.
+
+## What a protected preview checks
+
+A browser can ask for a picture directly, without opening the home page. A private preview must refuse that request before sign-in. The [preview check](../scripts/probe-hosted.mjs) tries 14 file addresses and three page or API addresses with no credentials. It then checks 27 responses with access, including the stadium photograph and eight suggestions. An approved photograph has a known file fingerprint. The fingerprint can show whether the bytes changed. A separate record establishes permission to display them.

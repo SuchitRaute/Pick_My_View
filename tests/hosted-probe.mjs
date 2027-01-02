@@ -4,6 +4,11 @@ import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { probe } from "../scripts/probe-hosted.mjs";
 
+const operator = await readFile(
+  new URL("../apps/web/app/(platform)/help/Operator.tsx", import.meta.url),
+  "utf8",
+);
+const address = operator.match(/const contact = "([^"]+)"/)[1];
 const api = "https://fixture.onrender.com";
 const site = "https://fixture.vercel.app";
 const key = randomBytes(32).toString("hex");
@@ -22,6 +27,9 @@ function mock({
   source = "simulated",
   ready = true,
   corrupt = false,
+  cache = "private, no-store",
+  method = "learned",
+  contact = true,
 } = {}) {
   let n = 0;
   return async (url, opts) => {
@@ -45,9 +53,14 @@ function mock({
     }
     assert.equal(origin, site);
     assert.ok(!JSON.stringify(opts).includes(key));
-    if (pathname.startsWith("/help/")) {
+    if (pathname === "/help" || pathname.startsWith("/help/")) {
       const nonce = duplicate ? "abc" : String(++n);
-      return new Response('<script nonce="' + nonce + '"></script>', {
+      const info = contact
+        ? '<section id="operator">Suchit Raute non-commercial demonstration <a href="mailto:' +
+          address +
+          '">Help</a></section>'
+        : "";
+      return new Response(info + '<script nonce="' + nonce + '"></script>', {
         headers: {
           ...headers,
           "content-security-policy":
@@ -64,15 +77,19 @@ function mock({
         { items: [{}], source: "demo", member: false },
         { headers },
       );
-    if (pathname.startsWith("/surfaces/")) {
+    if (
+      pathname.startsWith("/surfaces/") ||
+      pathname === "/discovery/stadium.webp"
+    ) {
       const bytes = await readFile(
         new URL("../apps/web/public" + pathname, import.meta.url),
       );
-      return new Response(corrupt ? bytes.subarray(1) : bytes, {
+      const surface = pathname.startsWith("/surfaces/");
+      return new Response(corrupt && surface ? bytes.subarray(1) : bytes, {
         headers: {
           ...headers,
           "content-type": "image/webp",
-          "cache-control": "public, immutable, max-age=31536000",
+          "cache-control": surface ? cache : "private, no-store",
         },
       });
     }
@@ -83,7 +100,7 @@ function mock({
         {
           scope: JSON.parse(opts.body).scope,
           source,
-          method: "learned",
+          method,
           groups: [{}],
         },
         { headers },
@@ -92,11 +109,15 @@ function mock({
     return denied();
   };
 }
+const publicProbe = (env, inputs, send) => probe(env, inputs, send, "public");
 test("host sample uses two private health requests and eight scoped simulations", async () => {
-  const result = await probe(env, inputs, mock());
+  const result = await publicProbe(env, inputs, mock());
   assert.equal(result.ok, true);
-  assert.equal(result.rows.length, 24);
-  assert.equal(result.rows.filter((x) => x.immutable).length, 2);
+  assert.equal(result.rows.length, 27);
+  assert.equal(
+    result.rows.filter((x) => x.cache === "private, no-store").length,
+    3,
+  );
   assert.equal(result.rows.filter((x) => x.method === "learned").length, 8);
   assert.ok(!JSON.stringify(result).includes(key));
 });
@@ -107,7 +128,7 @@ test("invalid targets or TLS fail before sending", async () => {
     { PICKMYVIEW_SITE_ORIGIN: site + "/" },
     { NODE_TLS_REJECT_UNAUTHORIZED: "0" },
   ]) {
-    const result = await probe({ ...env, ...changes }, inputs, () => {
+    const result = await publicProbe({ ...env, ...changes }, inputs, () => {
       sent = true;
     });
     assert.equal(result.failed, "configuration");
@@ -116,11 +137,14 @@ test("invalid targets or TLS fail before sending", async () => {
 });
 test("host sample rejects stale nonces, a missing catalogue and a live response", async () => {
   for (const [settings, label] of [
-    [{ duplicate: true }, "terms"],
+    [{ duplicate: true }, "privacy"],
     [{ ready: false }, "ready"],
     [{ source: "live" }, "recommendation-1"],
   ]) {
-    assert.equal((await probe(env, inputs, mock(settings))).failed, label);
+    assert.equal(
+      (await publicProbe(env, inputs, mock(settings))).failed,
+      label,
+    );
   }
 });
 test("redirects and private error details do not escape the probe", async () => {
@@ -130,19 +154,19 @@ test("redirects and private error details do not escape the probe", async () => 
       throw Error(key + api);
     },
   ]) {
-    const result = await probe(env, inputs, send);
+    const result = await publicProbe(env, inputs, send);
     assert.equal(result.failed, "direct");
     assert.ok(!JSON.stringify(result).includes(key));
     assert.ok(!JSON.stringify(result).includes(api));
   }
 });
 test("asset byte changes stop the sample before recommendations", async () => {
-  const result = await probe(env, inputs, mock({ corrupt: true }));
+  const result = await publicProbe(env, inputs, mock({ corrupt: true }));
   assert.equal(result.failed, "daylight-f316869a4f00.webp");
 });
 test("the study must be absent even when the design page is blocked", async () => {
   const send = mock();
-  const result = await probe(env, inputs, (url, opts) =>
+  const result = await publicProbe(env, inputs, (url, opts) =>
     url.endsWith("/design/stadium-study.jpg")
       ? new Response("study")
       : send(url, opts),
@@ -168,7 +192,8 @@ test("a preview credential is scoped to the web host and redacted on failure", a
   };
   const result = await probe(preview, inputs, inspect);
   assert.equal(result.learned, 8);
-  assert.equal(result.rows.length, 27);
+  assert.equal(result.rows.length, 44);
+  assert.equal(result.rows.filter((row) => row.status === 401).length, 17);
   for (const response of [
     new Response("public"),
     Response.redirect("https://other.example"),
@@ -183,7 +208,7 @@ test("a preview credential is scoped to the web host and redacted on failure", a
     if (url.startsWith(site) && result.ok) result.headers.set("x-echo", secret);
     return result;
   });
-  assert.equal(reflected.failed, "privacy");
+  assert.equal(reflected.failed, "help");
   assert.ok(!JSON.stringify(reflected).includes(secret));
   assert.equal(
     (
@@ -195,4 +220,95 @@ test("a preview credential is scoped to the web host and redacted on failure", a
     ).failed,
     "configuration",
   );
+});
+
+test("a protected page cannot hide a public asset or an incorrect stadium photo", async () => {
+  const preview = {
+    ...env,
+    VERCEL_AUTOMATION_BYPASS_SECRET: randomBytes(24).toString("hex"),
+  };
+  for (const file of [
+    "discovery/stadium.webp",
+    "movies/orbit-of-sand.webp",
+    "licenses/inter.txt",
+  ]) {
+    const result = await probe(preview, inputs, async (url, opts) => {
+      assert.deepEqual(opts.headers, {});
+      return new Response(null, {
+        status: url.endsWith("/" + file) ? 200 : 403,
+      });
+    });
+    assert.equal(result.failed, "preview-" + file);
+  }
+  const send = mock();
+  const result = await publicProbe(env, inputs, (url, opts) =>
+    url.endsWith("/discovery/stadium.webp")
+      ? send(site + "/surfaces/daylight-f316869a4f00.webp", opts)
+      : send(url, opts),
+  );
+  assert.equal(result.failed, "stadium");
+});
+test("a preview fails closed without credentials and public checks refuse credentials", async () => {
+  const secret = randomBytes(24).toString("hex");
+  let sent = 0;
+  const send = () => {
+    sent++;
+  };
+  assert.equal((await probe(env, inputs, send)).failed, "configuration");
+  assert.equal(
+    (
+      await publicProbe(
+        { ...env, VERCEL_AUTOMATION_BYPASS_SECRET: secret },
+        inputs,
+        send,
+      )
+    ).failed,
+    "configuration",
+  );
+  assert.equal(sent, 0);
+});
+test("protected surfaces require strict private no-store even for correct bytes", async () => {
+  for (const cache of [
+    "",
+    "public, immutable, max-age=31536000",
+    "private, max-age=3600, immutable",
+    "private, no-store, public",
+    "private, no-store, s-maxage=60",
+  ]) {
+    const send = mock({ cache });
+    const result = await probe(
+      {
+        ...env,
+        VERCEL_AUTOMATION_BYPASS_SECRET: randomBytes(24).toString("hex"),
+      },
+      inputs,
+      (url, opts) =>
+        opts.redirect === "manual"
+          ? new Response(null, { status: 403 })
+          : send(url, opts),
+    );
+    assert.equal(result.failed, "daylight-f316869a4f00.webp");
+    assert.ok(!result.rows.some((row) => row.method));
+  }
+});
+test("a missing notice or accessible optimized study stops the sample", async () => {
+  assert.equal(
+    (await publicProbe(env, inputs, mock({ contact: false }))).failed,
+    "help",
+  );
+  const send = mock();
+  const result = await publicProbe(env, inputs, (url, opts) => {
+    const image = new URL(url);
+    if (image.pathname !== "/_next/image") return send(url, opts);
+    assert.equal(image.searchParams.get("url"), "/design/stadium-study.jpg");
+    return new Response("study");
+  });
+  assert.equal(result.failed, "design-optimizer");
+});
+test("eight fallback responses cannot qualify the hosted model", async () => {
+  const result = await publicProbe(env, inputs, mock({ method: "rules" }));
+  assert.equal(result.ok, false);
+  assert.equal(result.failed, "model");
+  assert.equal(result.learned, 0);
+  assert.equal(result.rows.filter((row) => row.method === "rules").length, 8);
 });

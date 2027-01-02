@@ -1,0 +1,291 @@
+{
+  "localOnly": true,
+  "build": "lWG3sIs4gmuO-fqFPcA0m",
+  "previous": "yWzxWb8zWWkR8d-hMNxjt",
+  "receipt": "aadf04ccd42e66664663efa8e7eb9a935a786d3d5735627b118d511cc57ac6cb",
+  "changes": {
+    "apps/web/app/style.css": "ddccffb57e882c48bba82f8f226080141b5cac3d840f321c6e9fa7795cc9be1e",
+    "apps/web/features/cricket/Studio.tsx": "3c594b306caf93d97bbfbd4b676fb1883835a12f979737ea80f43a9eaf453a62",
+    "apps/web/features/design/Preview.tsx": "c694fd686bc3ae379583c1e22a399db94ae5c0cc1db5b19c27c9777019ee5354"
+  },
+  "checks": {
+    "scripts/release_assets.py": "c21546c342fcf60ecc67b00afef90cc0d3041629a9151af8c794872464e100d3",
+    "scripts/verify-evidence.py": "18e3f4a40c54ffc06fe002fb759a1153b3b8fb225c57cf140d0e9daefeb9139c",
+    "tests/release-notices.mjs": "6521406936f74fb7394562c51fe7693e613dba310314ad34e6c697c36fab20c1",
+    "scripts/probe-hosted.mjs": "dac112b6d750b03a37d1e76d6869d74cc019afacd6c1956c7489a62eb28ffde8",
+    "tests/hosted-probe.mjs": "9b7839402ced4271017abb0ac085a63cd36e76cad9406a7d11544a4762da54f2",
+    "tests/loopback-probe.mjs": "e28611dfba9a7ba2c4dacb313b316ffd970be0963162fa749f233a9f0369e6f9"
+  },
+  "files": {
+    "logs/phase11-rc4/build.log": "97a6f7a6f5bc7e6cc7c45c5f0a5a3491d66aed22620f6dc161860d1ff6f641fa",
+    "logs/phase11-rc4/camera/cricket-arrival.png": "5bd55d16312e665b72fedad0c4bdd94de840b731d2a198b389d6aa317fb9baf4",
+    "logs/phase11-rc4/camera/cricket-frames.json": "8c885961e9e3bb0f3740465c816217fb20ae5834fb95f6243a1d034d32649fb2",
+    "logs/phase11-rc4/camera/cricket-projection.json": "980ce25ce8465a04fcb2004444fd98c52869e90d165b7d4c620afd7efba5b3eb",
+    "logs/phase11-rc4/camera/cricket.webm": "f335f9e5ba00d9912fd5fb6eaed0dc4d9caea49c4c6c46b0bede666448b1e974",
+    "logs/phase11-rc4/camera.log": "ea605825aa889cdc04c544ae1362257d9c4f4be47abfddabc4345c1b743ed571",
+    "logs/phase11-rc4/camera.status": "453bede84f9afa3089d58633c09d69ec02f5ac01ccb83f4d6fcddc01aceed991",
+    "logs/phase11-rc4/checks.status": "aed041bf7e642a05b40b8ee100d733ea65c3c42bca4962cb803a5c36381df10b",
+    "logs/phase11-rc4/local-stack-639345236749857688.log": "8a327d32008ca92c8c195a3557c72738b60b38330ec54fa9da4867fc589240c0",
+    "logs/phase11-rc4/notices.err": "fe917af669082f6fb4a95d586c1732f8d9c85685ca451445449cd5ad349fb7b5",
+    "logs/phase11-rc4/notices.json": "5a8b6585e39520a349065689c52154fe96759c149bfd0fdf86867a66bd0a61df",
+    "logs/phase11-rc4/probe.json": "b69afdf68d869f77c48645ec92f4b7dca88ee59117ca16a1e96ef72a253e1eda",
+    "logs/phase11-rc4/session/airlines-1.png": "d7399b79174018fd7818733b421dd280d7da9bfa12291327267a5d1fb3bdac25",
+    "logs/phase11-rc4/session/airlines-2.png": "72d23a3b1a13628059d79e06062a762437de8c14a997600902d71bf48abee4c9",
+    "logs/phase11-rc4/session/airlines-3.png": "7bce24f77846b9ce96cdac403ae0010b1921b038acb54d38fa1c294eeeea010f",
+    "logs/phase11-rc4/session/airlines-panel.png": "ac427616f68ace37d7b3a82040eab83ff7a5a55318523af88b63622c3134b937",
+    "logs/phase11-rc4/session/buses-1.png": "abed37975ea342f5db7366761203a12408f9ac51d725ab52d960eee8f3aecd6f",
+    "logs/phase11-rc4/session/buses-2.png": "dbf7ccbeff974b21986fe0ce0929e5657112134b4f83f8c8f0775115405bfc69",
+    "logs/phase11-rc4/session/buses-3.png": "f02aec16117339bd05ba3c97283106ce87ef4d5c47658a91ead83b0a0e1d1ecd",
+    "logs/phase11-rc4/session/buses-panel.png": "79fbfd7e22112d132733f07f26ad9fd8352896ac480cd774d8e996a313d947e1",
+    "logs/phase11-rc4/session/cricket-1.png": "cea2357f70efe4a0572c5d8b0fdabdd80ef2bae5466fc947df2f285a67efec6d",
+    "logs/phase11-rc4/session/cricket-2.png": "765707e9d848737be3bbf926924f828b06b5b032b294729871332cf1a3533904",
+    "logs/phase11-rc4/session/cricket-3.png": "84787ec7a6b506698de44d135fe436053bb5c0c436cc85ca4d7e72694e09ee39",
+    "logs/phase11-rc4/session/cricket-panel.png": "972655a23111890f0be9505efea8601b01f70be75a43a788c2052ccf4e4b9648",
+    "logs/phase11-rc4/session/cruises-1.png": "573b4d39c1851c27da67a0410436316dd12f5fdcb6b8f3c6f97c1299e44214c6",
+    "logs/phase11-rc4/session/cruises-2.png": "1cd00f2f7550c010101e31ab307fef0cb31dffe4774f7a595a5657619eb04ca5",
+    "logs/phase11-rc4/session/cruises-3.png": "9db63b66028e4c3ca7bad2e4bbceb6739fd883cce9a463bdffffe8ac18705c22",
+    "logs/phase11-rc4/session/cruises-panel.png": "23e5e5745de02b70ecd0c12259910ef6ec50e38492086d7d63b2536167699cfa",
+    "logs/phase11-rc4/session/entertainment-1.png": "a5905042a8233c1e0d549875fbfa169c0c0156cbd1ff76340d3cc55ba85f1cdf",
+    "logs/phase11-rc4/session/entertainment-2.png": "1ee5b179c4e755bc394c00c081ad2b6616c8b78fd2e5a5e53262ddfd1e89910a",
+    "logs/phase11-rc4/session/entertainment-3.png": "c030b3336e91b5507fc47e317ae5ff23da5186a91455532cee3378a37bf5df78",
+    "logs/phase11-rc4/session/entertainment-panel.png": "82da6df51ec233b9a4de2a9e22214d6a48ed7a1d67d85b6ff040681b7f71a372",
+    "logs/phase11-rc4/session/movies-1.png": "68911f37c96e58d3f3f50380cc9f36c7e2dab1163d3ba01f1bbf4f5ac3192c9a",
+    "logs/phase11-rc4/session/movies-2.png": "a2344d7eac2b76fbe540d9d1e48e0d7932a55ac9bd6b0ce624777b894e3bcfd6",
+    "logs/phase11-rc4/session/movies-3.png": "73f5b4537d170d4b2a75450d180ade012841ed44ca5e5b718a6cdaba5d541eba",
+    "logs/phase11-rc4/session/movies-panel.png": "689357635fa21db04e286348573a4b4383b2b52f3b849bd92e3de004e5db58b9",
+    "logs/phase11-rc4/session/railways-1.png": "f2a393072fb7ac2dd76bab90546daa781d97e49db87c5ea429422ab41d116280",
+    "logs/phase11-rc4/session/railways-2.png": "6fce0f9a2af8a6dc954d5b20d2dcaf31ea38a711872c7400a91f07a4f6c1e2e3",
+    "logs/phase11-rc4/session/railways-3.png": "3d70d61755187bd925604fd357b2e61cd16c41cef4b736b959ca977ab91b4a97",
+    "logs/phase11-rc4/session/railways-panel.png": "556fa987929c88904bff981612cebdbe677fb8337f4a7b5f04a5af7bb66bdbaa",
+    "logs/phase11-rc4/session/report.json": "e676bc616f8601dce83ff10361997540a9f66aa470ddc792256800f1fabd7c46",
+    "logs/phase11-rc4/session/yachts-1.png": "d41f9204a1b1c18c69ac420e8acf09dc549ee8850b3f52a29d836da3afd93d4b",
+    "logs/phase11-rc4/session/yachts-2.png": "49932f459951d70e59b49ffb9cab05bfa5e948eab59d374dca18eba4cb7fb187",
+    "logs/phase11-rc4/session/yachts-3.png": "c6ee44deca3ee01f6f27dd51789aeb76d397aa9fbcb75a4d201a88ac8e06f118",
+    "logs/phase11-rc4/session/yachts-panel.png": "eff7811ed0dd829b8ff5da97f54b276916d5fd836e6e2a74c95ff5c40a95ba76",
+    "logs/phase11-rc4/session.log": "87e0b28ec62befb469840f3f46942087e92ed6cf928535213fb00a7b7d8ff50c",
+    "logs/phase11-rc4/visual/airlines-0-buffer.png": "cf18c7e5ae4beb69b6ba2d98abed5957d5fe3467eb48f376b52732f90c0a5dc9",
+    "logs/phase11-rc4/visual/airlines-0.png": "0545868087e26083c15b5de401ded15d16a09ae8e8a7e1ca4f5b1d470c77da76",
+    "logs/phase11-rc4/visual/airlines-1-buffer.png": "f5442bec8ffaa00c4455395cda0daf33495287b14e8db3f97223586541079a89",
+    "logs/phase11-rc4/visual/airlines-1.png": "f0a5926fbcacdb6eb75a9fe38097a5d3a94921ebcfe8476b5f83beb18ad88874",
+    "logs/phase11-rc4/visual/buses-0-buffer.png": "1ee9a7f6d3d32df6298707c51057e5cc16cb868ebdecaefd03312903bf7131bb",
+    "logs/phase11-rc4/visual/buses-0.png": "dcb0fecaf47fe8db75dfa3d30969c2dc2deac448494803c9f3089e3ed563f731",
+    "logs/phase11-rc4/visual/buses-1-buffer.png": "8287a7029b559b4d1f16916e79561c1dd335f3f0c887a5afbf520d4ec4fade1d",
+    "logs/phase11-rc4/visual/buses-1.png": "49540ec3e6032049be8ed0ea1e7bd7d8d4cd09cce1e5f39746a9a514372be1d3",
+    "logs/phase11-rc4/visual/comparison.json": "7bb8f983cce19b5cc0d15add0971ed1321bba3247354996b0b9ad5b4d6bcd3a3",
+    "logs/phase11-rc4/visual/cricket-0-buffer.png": "9e154f3e051ca5451ea0f6bd0af017df978dcfa54b8297c25b014ebbaaa68eac",
+    "logs/phase11-rc4/visual/cricket-0.png": "c69e1ad46a4cb012bc69adb92b9fd3802162300866d8421a07606dab96956558",
+    "logs/phase11-rc4/visual/cricket-1-buffer.png": "77ce3fc0a8539d4117fc668dc097ac7a72bc1a9243359c5c1d8ae93e0bb1a6b0",
+    "logs/phase11-rc4/visual/cricket-1.png": "28e4bf4a854abad06125ba9ff1fb386d45d9531f70db5d332442847b62122cea",
+    "logs/phase11-rc4/visual/cricket-memory-0.json": "1130095885b94d663cc68ff51475ccd4898e4278c841731a1e2b9e77d9148cd0",
+    "logs/phase11-rc4/visual/cricket-memory-1.json": "11afd3906c9aeff54a8a46df6bbe79bf24712e4b93058000775e464b13a41720",
+    "logs/phase11-rc4/visual/cruises-0-buffer.png": "b845560a77a33f1020f111b1e9bdc1d36886e5d144e454018cbaab66f8bb403e",
+    "logs/phase11-rc4/visual/cruises-0.png": "ed5c7a9d76ca52202661e6069ecc583626f14d2fb377d5f8423e3b22930e9b34",
+    "logs/phase11-rc4/visual/cruises-1-buffer.png": "56043a72cb3b277eaaa240f2a8c36e9b7e1c0da6aca6c8204674304a1916c25a",
+    "logs/phase11-rc4/visual/cruises-1.png": "ca5b0bea76218f4e78402153162b38d5113f39cbbf5bf018aa8da0839a7fa4f8",
+    "logs/phase11-rc4/visual/entertainment-0-buffer.png": "4e56adfdd9b4fbdb7825d3de1cb3e417c0c82c826ba781114ea7fd93be5de4b3",
+    "logs/phase11-rc4/visual/entertainment-0.png": "b3337dd361285bf96dfc6104118380a92ee138239cf9a015e430c93f2f8355b2",
+    "logs/phase11-rc4/visual/entertainment-1-buffer.png": "e9020202ac4d8c987cf53d62442e1db4527dceb9a591b459cab32fd482a65542",
+    "logs/phase11-rc4/visual/entertainment-1.png": "2a79cdc40528b714c2c4a4810b6420ada482fe68e56fd8c6e18acc8cd33cc684",
+    "logs/phase11-rc4/visual/high-dpi.json": "0e9f0ab9404cc9159af8001a25afb907305dfdb9a25d5cff81bbf25de8692693",
+    "logs/phase11-rc4/visual/movies-0-buffer.png": "6bcc6526432371ff2ad3b8954c0beb75f1368cf91faa5f50fcc10221180a58ce",
+    "logs/phase11-rc4/visual/movies-0.png": "f03fd30fa5b1445f5aad995d898629e7d35d56f2fdf7099448153d0abb4789d8",
+    "logs/phase11-rc4/visual/movies-1-buffer.png": "d50d85482eb05e1fbfca360be750d08c28b7f6d3e27f9e3c03689e16289bf5b4",
+    "logs/phase11-rc4/visual/movies-1.png": "7f22c9cca10c1a0075d7f8b52a2acd475ae1a46efeae70b652ee253f3f53f226",
+    "logs/phase11-rc4/visual/railways-0-buffer.png": "cb7f0737084fe8d1ef72f297e3e9f752d7666bd00b52bb71c0f2dd3eec88e53c",
+    "logs/phase11-rc4/visual/railways-0.png": "5cd11d4614cda0a9fb243452c87ad12c6d38619674a39b1ceaf89c6b16d9ee4e",
+    "logs/phase11-rc4/visual/railways-1-buffer.png": "2c1dd231b108fa44f02e65250a46904915a7bbc58d60dc623de4776f67cc6718",
+    "logs/phase11-rc4/visual/railways-1.png": "030ee6e23398be8040ce04c54f5b7986bd8f1d62c732c051decaa9903d952ce5",
+    "logs/phase11-rc4/visual/switches-0.json": "736c8f3808c6787c9fb8c6023485eeebe7b7420dc2a8e5c9d177f432c2f17fc3",
+    "logs/phase11-rc4/visual/switches-1.json": "0a3e57183beb36fe61509b4f47d9e45a20e427ba9c866a0ee331eeb872319fb9",
+    "logs/phase11-rc4/visual/yachts-0-buffer.png": "d3f3478a769455c45a22655a24153b239058ccf43086d0c0f0b66727646bb556",
+    "logs/phase11-rc4/visual/yachts-0.png": "8fe215ab85b25af0fa432afc07b9b38d1d9f55eb09a6e74a6aba9b8eb04a8c91",
+    "logs/phase11-rc4/visual/yachts-1-buffer.png": "b0a0abcb0c00ad3cdba9029bbcfa4d586352b7f00de011b40365ea8a6b0b6132",
+    "logs/phase11-rc4/visual/yachts-1.png": "80b275b5a866d8ed9b8edc33835492c3f097ebf8bb1fac59a8df2331d7891118",
+    "logs/phase11-rc4/visual.log": "b9712822c8b17eaec53f95e5a71555d81e2d1954d04964fcf8b81207dc5680d8"
+  },
+  "restore": {
+    "script": "logs/phase11-resume/rc4-restored-probe.ps1",
+    "sha256": "115784331191f5ff25410f5199ba492bdcc6eaf0c633581eed1b86a2ffc7df75",
+    "schemaDump": "f6d5b34e2663f38da6d38eeda3c67f4a04a07c6d4a3b1f26d63b0d1dd5a309da",
+    "domains": 7,
+    "accountsBeforeSeed": 0,
+    "migrations": 9,
+    "syntheticListings": 116
+  },
+  "scope": "Local loopback only. No hosted authentication, deployment, physical XR or timing qualification.",
+  "localProbe": {
+    "local": true,
+    "build": "lWG3sIs4gmuO-fqFPcA0m",
+    "ok": true,
+    "learned": 8,
+    "rows": [
+      {
+        "check": "direct",
+        "status": 404,
+        "ms": 9
+      },
+      {
+        "check": "live-private",
+        "status": 404,
+        "ms": 12
+      },
+      {
+        "check": "live",
+        "status": 200,
+        "ms": 32
+      },
+      {
+        "check": "ready-private",
+        "status": 404,
+        "ms": 6
+      },
+      {
+        "check": "ready",
+        "status": 200,
+        "ms": 714
+      },
+      {
+        "check": "help",
+        "status": 200,
+        "ms": 718
+      },
+      {
+        "check": "privacy",
+        "status": 200,
+        "ms": 130
+      },
+      {
+        "check": "terms",
+        "status": 200,
+        "ms": 87
+      },
+      {
+        "check": "access",
+        "status": 200,
+        "ms": 80
+      },
+      {
+        "check": "admin",
+        "status": 404,
+        "ms": 10
+      },
+      {
+        "check": "callback",
+        "status": 404,
+        "ms": 31
+      },
+      {
+        "check": "design-route",
+        "status": 404,
+        "ms": 63
+      },
+      {
+        "check": "design-image",
+        "status": 404,
+        "ms": 115
+      },
+      {
+        "check": "design-optimizer",
+        "status": 404,
+        "ms": 936
+      },
+      {
+        "check": "matches",
+        "status": 200,
+        "ms": 130
+      },
+      {
+        "check": "catalogue",
+        "status": 200,
+        "ms": 286
+      },
+      {
+        "check": "stadium",
+        "status": 200,
+        "ms": 46,
+        "bytes": 150808,
+        "cache": "private, no-store"
+      },
+      {
+        "check": "daylight-f316869a4f00.webp",
+        "status": 200,
+        "ms": 59,
+        "bytes": 355566,
+        "cache": "private, no-store"
+      },
+      {
+        "check": "mown-grass-ef01fdb66a86.webp",
+        "status": 200,
+        "ms": 49,
+        "bytes": 32102,
+        "cache": "private, no-store"
+      },
+      {
+        "check": "recommendation-1",
+        "status": 200,
+        "ms": 501,
+        "method": "learned"
+      },
+      {
+        "check": "recommendation-2",
+        "status": 200,
+        "ms": 49,
+        "method": "learned"
+      },
+      {
+        "check": "recommendation-3",
+        "status": 200,
+        "ms": 59,
+        "method": "learned"
+      },
+      {
+        "check": "recommendation-4",
+        "status": 200,
+        "ms": 39,
+        "method": "learned"
+      },
+      {
+        "check": "recommendation-5",
+        "status": 200,
+        "ms": 35,
+        "method": "learned"
+      },
+      {
+        "check": "recommendation-6",
+        "status": 200,
+        "ms": 47,
+        "method": "learned"
+      },
+      {
+        "check": "recommendation-7",
+        "status": 200,
+        "ms": 42,
+        "method": "learned"
+      },
+      {
+        "check": "recommendation-8",
+        "status": 200,
+        "ms": 43,
+        "method": "learned"
+      }
+    ],
+    "events": 23
+  },
+  "studio": [
+    {
+      "width": 390,
+      "jsBytes": 167176,
+      "violations": 0
+    },
+    {
+      "width": 768,
+      "jsBytes": 167176,
+      "violations": 0
+    },
+    {
+      "width": 1366,
+      "jsBytes": 167176,
+      "violations": 0
+    }
+  ]
+}

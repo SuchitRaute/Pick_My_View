@@ -142,3 +142,15 @@ Phase 6 started with a check of the previous build and measurements. To compare 
 1 January 2027 · A build can pass a browser test yet fail a check of its files. Next wrote an icon cache when the first browser asked for it. We matched its bytes to the tracked icon and checked its route details before separating it from compiled files. [Recovery record](../docs/design/PHASE_11.md#recovery-and-security-milestone--1-january-2027)
 
 2 January 2027 · A hidden screen can still have a public image. The protected design page and the image have separate addresses. We moved the original to private storage and tested the page, direct file and resized version. All three returned 404 while the licensed discovery image still loaded. [Recovery lesson](PHASE_11_EXPLAINED.md#checking-the-january-recovery)
+
+## 2 January 2027 · Comparing like with like
+
+A test with recommendations running passed against a second run with the same work. Another comparison was unusable because the browser called the two versions at different rates. A faster average alone cannot answer whether the application slowed down. Keep both records, report the slow frames and investigate the cause before changing picture quality. [Phase 11 lesson](PHASE_11_EXPLAINED.md#what-the-final-laptop-checks-showed)
+
+## 2 January 2027 · Checking a missing image
+
+Blocking a private picture worked, but the studio still tried to load it five times. I checked the actual exit code and browser log, kept the failed session and replaced the stale link with the existing credited photo. The 3D renderer did not need a change. My interview takeaway is to check what the browser requests as well as what a server refuses to serve.
+
+## 2 January 2027 · Reproducing a failure after the test changed
+
+The earlier test files were still in Git's staging area. Saving those versions let us verify their original fingerprints while improving the new checks. In an interview I would explain how five missing-picture errors stopped a whole session and why I tested the picture address, the optimized image address and the visible studio separately. A logged-in page also needs a signed-out test of its files.

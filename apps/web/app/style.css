@@ -404,7 +404,7 @@ aside {
   width: min(65%, 48rem);
   background:
     linear-gradient(90deg, var(--midnight), transparent 70%),
-    url("/design/stadium-study.jpg") center 53% / cover no-repeat;
+    url("/discovery/stadium.webp") center 53% / cover no-repeat;
   opacity: 0.74;
 }
 .seat-studio .studio-mast p:first-child {

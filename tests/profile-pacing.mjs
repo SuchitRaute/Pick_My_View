@@ -37,6 +37,14 @@ const fixtures = JSON.parse(
 );
 const origin = "http://127.0.0.1:3196";
 const report = { diagnostic: true, initial: state(), windows: [] };
+const mains = process.argv.includes("--mains");
+function requireMains() {
+  const { mode, power } = state();
+  assert.deepEqual(mode, [32, 1920, 1200, 0, 144]);
+  assert.equal(power[0], 1);
+  assert.equal(power[3], 0);
+}
+if (mains) requireMains();
 
 async function profile(page, cdp, canvas, sample) {
   const events = [];
@@ -83,7 +91,22 @@ async function profile(page, cdp, canvas, sample) {
     dpr: window.devicePixelRatio,
   }));
   assert.equal(measure.submissions > 0, true);
-  return { requests, dimensions, activity, measure };
+  // Measure gaps between main-thread callback bursts. A gap can include
+  // browser scheduling, other tasks or a wait for the next presentation.
+  // It cannot by itself identify a missed physical presentation.
+  let lastEnd = 0;
+  const gaps = [];
+  for (const event of main
+    .filter((e) => e.name === "FireAnimationFrame")
+    .sort((a, b) => a.ts - b.ts)) {
+    if (lastEnd && event.ts > lastEnd) gaps.push((event.ts - lastEnd) / 1000);
+    lastEnd = Math.max(lastEnd, event.ts + event.dur);
+  }
+  const scheduling = {
+    longestGapMs: Math.max(0, ...gaps),
+    gapsOver10Ms: gaps.filter((ms) => ms > 10).length,
+  };
+  return { requests, dimensions, activity, measure, scheduling };
 }
 
 async function run(build) {
@@ -192,7 +215,9 @@ async function run(build) {
           .getByRole("button", { name: "Reset view", exact: true })
           .click();
         await page.waitForTimeout(150);
+        if (mains) requireMains();
         const window = await profile(page, cdp, canvas, sample);
+        if (mains) requireMains();
         report.windows.push({ build, name, stage, ...window });
         console.log(
           build,
@@ -219,7 +244,11 @@ await run(candidate);
 report.final = state();
 console.log(report.initial, report.final, report.assets);
 await writeFile(
-  join(storage, "logs/phase11-resume/pacing.json"),
+  join(
+    storage,
+    "logs/phase11-resume",
+    mains ? "pacing-mains.json" : "pacing.json",
+  ),
   JSON.stringify(report, null, 2) + "\n",
   { flag: "wx" },
 );

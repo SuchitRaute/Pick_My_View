@@ -1,4 +1,5 @@
 import { Intro } from "../../../features/platform/Explore";
+import { Operator } from "./Operator";
 export const metadata = { title: "Help & support · PickMyView" };
 export default function Help() {
   return (
@@ -31,6 +32,7 @@ export default function Help() {
           </details>
         ))}
       </div>
+      <Operator />
       <nav className="credits" aria-label="India preview information">
         <h2>Using the preview</h2>
         <ul>

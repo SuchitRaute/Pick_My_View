@@ -1,6 +1,33 @@
 # Phase 11 · India release decisions
 
-Start with the [latest decisions](#qualification-on-2-january-2027) and [release conditions](PHASE_11_OPERATIONS.md#2-january-2027-demo-decision). The intake plan and earlier counts below are historical.
+Start with the [latest decisions](#corrected-studio-and-local-stack) and [release conditions](PHASE_11_OPERATIONS.md#2-january-2027-demo-decision). The intake plan and earlier counts below are historical.
+
+## Accelerated qualification on 2 January 2027
+
+The [founder attachment](../prompts/2027-01-02-phase-11-accelerated.txt) continues the same ten [local milestone decisions](#local-milestone-decisions). The interrupted publication had finished. Local main, tracking main and GitHub all held 9aaad7f554eb77ebd3947d1d6ad84c8a32d6e152 with a clean index and [successful Actions](https://github.com/SuchitRaute/Pick_My_View/actions/runs/53257228930). No missing edits were found. The Windows laptop was already on mains at 1920 × 1200, 144 Hz, saver off. No display or power setting changed. No unrelated application was closed.
+
+### Recovered comparisons and remaining failures
+
+[Eight additional decisions](evidence/phase-11/mains.json) · [Replay](../../scripts/verify-mains.py) · [Previous 27 decisions](#recovered-144-hz-decisions). Both sets refer to rc2, 1pkEJyKy-U9zkB9m-0IRU, and the same Phase 10 reference, PjMjoQQGXPxViyvb4g695. All six new trials matched the GPU, native buffer dimensions, browser, headings and 288 draw steps each. All 36 stationary windows submitted zero frames. Each trial includes a 30-second extension. The pre-block six-second process samples were approximately 4.9% and 7.0% CPU. These samples do not measure concurrent load throughout a trial. The fresh pairs used the existing comparator unchanged.
+
+| Two-seat fullscreen | Candidate FPS / p95 / p99 ms | Fresh control FPS / p95 / p99 ms | Decision over four cases |
+| --- | --- | --- | --- |
+| Cricket, isolated, reverse | 121.80 / 14.0 / 17.9 | 124.60 / 13.9 / 15.5 | Archive miss. Fresh isolated pair ineligible on cadence. Keep the earlier isolated pair pass. |
+| Cricket with recommendations | 136.66 / 13.4 / 14.0 | 122.33 / 14.0 / 15.3 | Pass against fresh loaded control. Both archives missed. Fresh unloaded comparison ineligible. |
+| Yachts | 143.02 / 7.2 / 9.5 | 143.00 / 7.3 / 10.7 | Fresh pair passed. Archive missed. Prior miss and incompatible repeat retained. |
+
+The recovery runner completed its four trials and returned a nonzero review status. One idle window of the unloaded control had 126.2 callbacks/s against 145.1 for concurrent Cricket and 148.0 for isolated Cricket. This crossed the existing tolerance. The candidate handled 113 local recommendation requests in 14.175 / 63.683 / 135.760 ms median / p95 / p99. The loaded control handled 114 in 15.970 / 61.400 / 245.715 ms. The earlier mixed-clock sample stays ineligible. Yachts used one candidate-first pair on the same laptop after a stable preflight, preserving both earlier attempts. Six fixtures have at least one valid isolated pair pass. Full 144 Hz acceptance is still open. These are browser submissions, with no physical 240 Hz or headset claim.
+
+### Mains diagnostic for Movies and Airlines
+
+The [diagnostic](../../tests/profile-pacing.mjs) recorded eight instrumented windows, control first, separate from the uninstrumented verdicts. Power and refresh checks passed around each sample. No measured window recorded requests, layout, style recalculation or paint. Two-seat fullscreen data follow. A gap measures wall time between the end of one main-thread animation callback and the start of the next. It can include waits and other work.
+
+| Candidate / control | FPS | p95 / p99 ms, candidate vs control | CPU submit ms | Sampled GPU ms | Gaps over 10 ms | Longest gap ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| Movies | 133.32 / 144.03 | 13.8 / 16.4 vs 7.1 / 7.4 | 0.587 / 0.471 | 3.240 / 1.932 | 12 / 0 | 17.648 / 9.060 |
+| Airlines | 131.33 / 142.65 | 13.9 / 17.0 vs 9.8 / 12.0 | 0.833 / 0.832 | 2.907 / 1.743 | 11 / 6 | 22.141 / 14.544 |
+
+Movies had one candidate minor collection of 4.630 ms. Airlines had two with a 2.825 ms maximum. The only major collection was on the Airlines control (12.309 ms). Candidate draw counts still matched at 10 / 64,536 calls / triangles for Movies and 14 / 58,504 for Airlines. GPU samples were higher in this trace, unlike the earlier uninstrumented repeat. The post-test Windows sample was 32% CPU. Neither sampling nor this fixed-order trace establishes the reason for the scheduling gaps. A device trace correlating CPU scheduling, GPU queue, thermal state and actual presentation under matched controlled conditions is needed to separate them. Keep the original misses. No scene, frame clock, framebuffer density, graphics setting or threshold changed.
 
 ## Qualification on 2 January 2027
 
@@ -129,7 +156,7 @@ The denominator is ten equally counted local milestones. Eight pass, so **local 
 | 11.4 Experience and realism | Pass | All seven domains, eight paired fixtures, 16 framebuffer hashes, eight camera journeys and 16 simulated stereo positions. Official fixture acceptance remains 0/8. |
 | 11.5 AI and providers | Pass | Unchanged synthetic ranker, guarded recommendations and simulated provider journeys. No commercial provider grants. |
 | 11.6 Automation and staging | Pass | Locked offline candidate, [hosted CI](https://github.com/SuchitRaute/Pick_My_View/actions/runs/53150540345) and local full-stack HTTPS staging. Managed staging remains held. |
-| 11.7 Performance and devices | Open | [Recovered mains decisions](#recovered-144-hz-decisions) include five isolated paired passes. Movies, Airlines, Yachts and concurrent Cricket remain unresolved. Device evidence is separate. |
+| 11.7 Performance and devices | Open | [Recovered mains decisions](#recovered-144-hz-decisions) now include [six isolated paired passes](#recovered-comparisons-and-remaining-failures) and a fresh loaded Cricket pass. Movies, Airlines and the incomplete native qualification remain open. Device evidence is separate. |
 | 11.8 Operations and recovery | Pass | Private probes, simulated grant loss, sanitized observations, populated restore, erasure replay and two software switches. No external alert or off-site recovery qualification. |
 | 11.9 India demonstration preparation | Pass | Help, privacy, support and simulation terms reviewed as drafts. Public permissions and qualified review still required. |
 | 11.10 Final validation and handover | Open | Code, evidence and operating instructions prepared. Full timing acceptance and live deployment verification outstanding. |
@@ -197,3 +224,51 @@ Seven offline probe tests passed. On a separate, disposable loopback database al
 The separate eight-window diagnostic stayed on battery at 60 Hz with saver off. Control and candidate buffers matched CSS dimensions at DPR 1, including 1,347 × 527 fullscreen for both two-seat fixtures. Neither version issued requests or recorded main-thread layout, paint or major collection events in these instrumented windows. Movies had a minor collection in each window on both builds. Airlines had one 5.89 ms minor collection during candidate rotation and none during candidate fullscreen. The longest animation callback was 12.448 ms on the control and 10.187 ms on the candidate. These samples cannot identify the cause of the earlier mains misses. No power or display settings changed.
 
 The initial inclusive audit measured 31,647,882,856 bytes and projected 33,147,882,856. The D child environment, package cache, temporary paths, historical inventory and three historical D worktrees were checked. No paid service, hosting, API, AI or commercial access was used. The operator and shared public contact were approved for the draft. Retention, delivery, independent review, rights, host accounts, OIDC, monitoring, recovery, staging and public release remain open. No managed service was provisioned. Keep local acceptance at 80%.
+
+## Help and cache recovery
+
+The [final instruction](../prompts/2027-01-02-phase-11-final-accelerated.txt) arrived with live main still at [9aaad7f](https://github.com/SuchitRaute/Pick_My_View/actions/runs/53257228930). The index held 25 changes. The follow-up receipt was missing and the rc3 closure file was empty. The [reconstructed receipt](evidence/phase-11/followup.json) records the files present at recovery. Its digests can detect later changes. They cannot establish an independent timestamp for the original tests.
+
+The retained build yWzxWb8zWWkR8d-hMNxjt matched 256 inputs and 515 outputs. Three Help files and the proxy differ from the filtered tree. Both dependency locks and all 148 API outputs agree with rc2. The unapproved JPEG was absent from the public inventory and its bytes and base64 were absent from the rc3 input and output files. The [notice test](../../tests/release-notices.mjs) checks the design page, direct image and optimizer denial. Two surfaces stayed private with no storage by default and in preview. Explicit opt-in on the local production simulation returned a private one-hour policy.
+
+The retained results cover 12 browser layouts, eight Help accessibility scans at two widths, six cache observations, eight image pairs and eight camera journeys. The immersive session failed on Cricket after five HTTP 404 errors from the removed stadium study. It produced no final report. The cold studio shell measured 167,155 bytes at three widths, below 225,280 bytes. The 111 regression tests, controller, 25 database integrations, nine migrations, 24 loopback responses, 116 synthetic listings and seven offline probe tests remain earlier evidence. The 27 original and eight follow-up timing decisions belong to rc2. Keep the mixed-clock attempt, all misses, six matched isolated successes and the fresh loaded Cricket pass separate from rc3.
+
+## Hosted probe and timing review
+
+The [release decision sheet](PHASE_11_REVIEW.md#release-decision-sheet) assigns the missing approvals. Access to the three hosting accounts is unverified. No protected site, managed database, deployed API or public address was verified. The local register remains 8/10. Milestones 11.7 and 11.10 remain open.
+
+### Focused frame-time review
+
+The current Windows preflight measured 1920 × 1200 on battery at 60 Hz. No display changes or new timing trials were made. The following findings use the [existing comparator](../../tests/render-regression.mjs) and the hash-checked rc2 recheck files in the [native register](evidence/phase-11/native.json). Each tail limit is the larger of 125% of the control and the control plus 2 ms. Keep all three repetitions.
+
+| Two-seat case | Candidate p99 across three runs, ms | Fresh control median p99 and allowed maximum, ms | Finding |
+| --- | --- | --- | --- |
+| Movies fullscreen | 12.3, 12.3, 20.8 | 7.5 and 9.5 | Both faster runs still exceed the p99 limit. Median p95 of 9.9 exceeds 9.2. |
+| Airlines windowed | 13.9, 12.1, 13.3 | 8.6 and 10.75 | All three exceed the limit. Median p95 of 9.7 exceeds 9.2. |
+| Airlines fullscreen | 14.0, 11.4, 12.6 | 7.7 and 9.7 | All three exceed the p99 limit. Median p95 of 8.4 stays below 9.2. |
+
+The separate 30-second windowed extensions measured candidate/control p99 of 11.5/10.9 ms for Movies and 11.5/11.9 ms for Airlines. They do not replace any short case. The instrumented windows show larger callback gaps. Sampled GPU time changes direction between the diagnostic and the formal comparisons. Matching draws, camera, density and unchanged renderer inputs give no basis for a graphics downgrade or a specific code fix. Preserve all prior misses, incompatible cadence and mixed-clock records. A new comparison on the corrected build requires verified 144 Hz mains conditions and isolation from other work.
+
+## Corrected studio and local stack
+
+The [deployment instruction](../prompts/2027-01-02-phase-11-final-deployment.txt) resumed live main 9aaad7f554eb77ebd3947d1d6ad84c8a32d6e152 with both indexed and additional working changes. The locked offline build had finished. [rc4](evidence/phase-11/studio.json) identifies **lWG3sIs4gmuO-fqFPcA0m**, manifest SHA-256 aadf04ccd42e66664663efa8e7eb9a935a786d3d5735627b118d511cc57ac6cb. All 256 input and 515 generated hashes matched. The two locks, toolchain and 148 API outputs agree with the previous build. Only the shared stylesheet, Cricket credit and design preview changed from rc3. The stylesheet changes the masthead and lead image. The missing image had interrupted Cricket before a complete session report existed. Preserve [rc3](evidence/phase-11/followup.json), its 90 files, five 404 responses, exit 1 and missing report. Three earlier verification tools were recovered from the Git index and fingerprinted separately from their updated versions.
+
+### Browser decision
+
+The corrected immersive session passed eight fixtures with zero recorded errors. The session covered rotation, motion input, ambience, fullscreen, recovery and two simulated stereo seats per fixture. The corrected studio reused the credited Wankhede WebP. The public inventory matched all 14 registered files. Searches of inputs and outputs found neither raw nor base64-encoded study bytes. The preserved original on D matched its recorded hash. Historical versions remain unsuitable for hosting.
+
+The shared stylesheet and changed build identity warranted the eight-frame comparison, including the reviewed Cricket view. All pairs and high-density dimensions matched. Cricket recorded 330 camera submissions with both arrivals and reduced motion verified. The renderer, camera settings, geometry, quality and model remained unchanged. The Help checks covered four routes at 320 and 1280 pixels. Studio used 390, 768 and 1366 pixels. Eleven automated accessibility scans reported zero violations. Each cold studio sample used 167,176 encoded JavaScript bytes, 58,104 below the 220 KiB limit. The design page, original image URL and optimizer all returned 404. Three optimizer diagnostics were expected from deliberate rejection checks in the three cache modes. Six surface policy observations matched.
+
+### Disposable local stack
+
+The restricted local PostgreSQL cluster restored schema, seven domain labels and nine migration history records from the hash-checked fixture. The account count was zero before seeding. The role, lock-only and erasure checks passed. The synthetic catalogue contained 116 rows. A loopback TLS gateway and the compiled API passed 27/27 responses, including four Help routes with fresh nonces, restricted direct access, protected health, design denials, the replacement photo, both surfaces, discovery and eight learned responses. The fixture used a temporary certificate, fresh role password and separate relay secret. It did not authenticate to any cloud provider.
+
+The [probe suite](../../tests/hosted-probe.mjs) passed 12 offline tests. A protected preview requires a further 17 signed-out denials, for 44 responses in total. The 111 regressions, controller, 25 database checks and original migration/restore tests remain scoped to their original records. The [evidence verifier](../../scripts/verify-evidence.py) reconciles the historical and corrected checks. The operative storage preflight counted 34,413,857,864 bytes including historical caches and projected 38,413,857,864 bytes with the 4 GB allowance. Controllable paths and the npm cache were verified on D. No recovery artifact was removed.
+
+### Timing decision
+
+Replaying the comparator reproduced 27 original decisions and eight follow-ups, including incompatible clocks and failures. The [two-seat measurements](#recovered-144-hz-decisions) and [Yachts and concurrent updates](#recovered-comparisons-and-remaining-failures) describe rc2. A decorative image and attribution change supplies no evidence of a renderer correction or a timing pass on rc4. Six isolated fixtures have a matched pair pass and loaded Cricket passed against the fresh loaded control. Keep Movies and Airlines open under the [unchanged limits](#focused-frame-time-review). The current device reported 1920 × 1200, battery, 60 Hz. No formal trial ran and no settings changed. Use the [two-fixture procedure](PHASE_11_OPERATIONS.md#maintenance-and-release-evidence) when conditions permit.
+
+### Release decision
+
+Phase 11 remains **8/10 locally**. Milestones 11.7 and 11.10 remain open. The [single review sheet](PHASE_11_REVIEW.md#release-decision-sheet) lists the founder and independent decisions still required. Vercel, Render and Supabase connections, billing settings, quotas and managed access were unavailable. No preview hostname, public alias, hosted probe, external alert or managed restore was verified. The source publication is independent of service deployment. No paid service, trial, card, commercial integration or external AI request was used. Incremental service expenditure was ₹0. The seven simulations remain active, with 0/7 live authorizations. Phase 12 remains deferred indefinitely.

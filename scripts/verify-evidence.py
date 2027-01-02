@@ -96,9 +96,127 @@ def verify_recovery(record, original):
     return proof["testInputs"]
 
 
+def verify_followup(record, followup):
+    root = STORE / "logs/phase11-rc3"
+    build = followup["build"]
+    require(build != record["build"], "New build must have its own identity")
+    prior = read(STORE / "builds/phase11-rc2/candidate.json")
+    current = read(STORE / "builds/phase11-rc3/candidate.json")
+
+    def api(data):
+        return {k: v for k, v in data["outputs"].items() if k.startswith("apps/api/")}
+
+    require(api(prior) == api(current) and len(api(current)) == 148, "API output changed")
+    notice = read(root / "notices.json")
+    require(notice["build"] == build and notice["pages"] == [
+        {"path": page, "width": width, "violations": 0}
+        for width in (320, 1280) for page in ("/help", "/help/privacy", "/help/access", "/help/terms")
+    ], "Information pages")
+    surfaces = [name for name in read(FILE.with_name("public-files.json")) if name.startswith("surfaces/")]
+    require(len(surfaces) == 2 and notice["policies"] == [
+        {"mode": mode, "file": name, "policy": "private, max-age=3600, immutable"
+         if mode == "opt-in" else "private, no-store"}
+        for mode in ("default", "preview", "opt-in") for name in surfaces
+    ], "Surface cache policies")
+    matrix = read(root / "matrix.json")
+    require(matrix["build"] == build and len(matrix["results"]) == 12
+            and all(row["pass"] for row in matrix["results"]), "New browser matrix")
+    visual = root / "visual"
+    previous = STORE / "temp" / record["browserRun"] / "visual"
+    frames = read(visual / "comparison.json")
+    require(len(frames) == 8 and frames == read(previous / "comparison.json"), "Reviewed images")
+    for row in frames:
+        for i, kind in enumerate(("reference", "candidate")):
+            require(sha(visual / f"{row['name']}-{i}-buffer.png") == row[kind], "Framebuffer")
+    require(read(visual / "high-dpi.json") == read(previous / "high-dpi.json"), "High DPI")
+    require((root / "journeys.status").read_text().splitlines() ==
+            ["smoke 0", "camera 0", "session 1"], "Original rc3 session failure")
+    require((root / "session.log").read_text().count("404 http://127.0.0.1:3198/design/stadium-study.jpg") == 5
+            and not (root / "session/report.json").exists(), "Missing rc3 failure evidence")
+    print("rc3 verified 8 Help views, 6 cache policies, 12 layouts, 8 images and the failed session")
+
+    studio = read(FILE.with_name("studio.json"))
+    root = STORE / "logs/phase11-rc4"
+    build = studio["build"]
+    require(studio["localOnly"] and studio["previous"] == followup["build"], "Studio scope")
+    for path, expected in studio["files"].items():
+        local = (STORE / path).resolve()
+        require(local.is_relative_to(root) and sha(local) == expected, path)
+    actual = read(root / "notices.json")
+    widths = actual.pop("studio")
+    require(widths == studio["studio"] and [w["width"] for w in widths] == [390, 768, 1366] and
+            all(0 < w["jsBytes"] <= 220 * 1024 and w["violations"] == 0 for w in widths),
+            "Studio budget or accessibility")
+    require(actual == {**notice, "build": build}, "Studio Help and cache")
+    require((root / "checks.status").read_text().splitlines() ==
+            ["session 0", "notices 0", "visual 0"], "Corrected studio checks")
+    require((root / "camera.status").read_text().splitlines() == ["camera 0"], "Cricket camera")
+    require(read(root / "visual/comparison.json") == frames, "Studio visual comparison")
+    require(read(root / "visual/high-dpi.json") == read(visual / "high-dpi.json"), "Studio density")
+    for row in frames:
+        for i, kind in enumerate(("reference", "candidate")):
+            require(sha(root / f"visual/{row['name']}-{i}-buffer.png") == row[kind], "Studio image")
+    session = read(root / "session/report.json")
+    require(session["build"] == build and set(session["fixtures"]) == {r["name"] for r in frames}
+            and all(f["stereoVerified"] and len(f["stereo"]) == 2 and not f["errors"]
+                    and f["motion"] and f["ambience"] and f["fullscreen"]
+                    for f in session["fixtures"].values()), "Stereo")
+    print("rc4 verified 8 Help views, 6 cache policies, 8 images and 16 simulated positions")
+    report = read(root / "probe.json")
+    restore = studio["restore"]
+    helper = STORE / "logs/phase11-resume/rc4-restored-probe.ps1"
+    require(restore["script"] == helper.relative_to(STORE).as_posix() and
+            sha(helper) == restore["sha256"] and
+            restore["schemaDump"].upper() in helper.read_text(encoding="utf-8"),
+            "Restore helper or checked dump changed")
+    logs = sorted(root.glob("local-stack-*.log"))
+    log = logs[-1].read_text(encoding="utf-8-sig")
+    require(logs[-1].relative_to(STORE).as_posix() in studio["files"] and
+            "Verified domains, accounts, applied history 7|0|9" in log and
+            "Verified demonstration roles, lock-only writes and account erasure" in log and
+            "Synthetic discovery rows 116" in log and
+            [restore[key] for key in ("domains", "accountsBeforeSeed", "migrations", "syntheticListings")]
+            == [7, 0, 9, 116], "Restore verification")
+    require(report == studio["localProbe"] and report["local"] and report["ok"]
+            and report["build"] == build and report["learned"] == 8,
+            "Corrected loopback identity")
+    rows = report["rows"]
+    denied = {"direct", "live-private", "ready-private", "admin", "callback",
+              "design-route", "design-image", "design-optimizer"}
+    assets = {"stadium", *(name.split("/")[-1] for name in surfaces)}
+    learned = {"recommendation-" + str(i) for i in range(1, 9)}
+    expected = denied | assets | learned | {"live", "ready", "help", "privacy", "terms",
+                                             "access", "matches", "catalogue"}
+    require(len(rows) == len(expected) and {row["check"] for row in rows} == expected,
+            "Loopback coverage")
+    for row in rows:
+        name = row["check"]
+        require(row["status"] == (404 if name in denied else 200), name)
+        if name in assets:
+            require(row["bytes"] > 0 and row["cache"] == "private, no-store", name)
+        if name in learned:
+            require(row["method"] == "learned", name)
+    print("rc4 verified", len(rows), "local HTTPS responses including 8 model recommendations")
+
+
 def verify():
     record = read(FILE)
-    _, original_manifest = archived(record)
+    followup = read(FILE.with_name("followup.json"))
+    _, original_manifest = archived(record, followup)
+    previous = "9aaad7f554eb77ebd3947d1d6ad84c8a32d6e152"
+    studio = read(FILE.with_name("studio.json"))
+    # Preserve the original index versions when a check itself changed after rc3.
+    replacements = {"scripts/release_assets.py", "scripts/verify-evidence.py", "tests/release-notices.mjs"}
+    probes = {"scripts/probe-hosted.mjs", "tests/hosted-probe.mjs", "tests/loopback-probe.mjs"}
+    require(set(studio["checks"]) == replacements | probes, "Studio check inventory")
+    for name, expected in followup["checks"].items():
+        base = STORE / "logs/phase11-rc4/rc3-checks" if name in replacements else ROOT
+        require(digest((base / name).read_bytes().replace(b"\r\n", b"\n")) == expected, name)
+    for name, expected in studio["checks"].items():
+        require(digest((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == expected, name)
+    for name, expected in followup["files"].items():
+        path = (STORE / name).resolve()
+        require(path.is_relative_to(STORE) and sha(path) == expected, name)
     candidate = STORE / "builds" / record["label"] / "candidate.json"
     manifest = read(candidate)
     require(sha(candidate) == record["receipt"] and manifest["build"] == record["build"],
@@ -109,11 +227,18 @@ def verify():
     changes = verify_recovery(record, original_manifest)
     require(set(changes).intersection(record["testInputs"]) == {runner}, "Unexpected test replacement")
     for name, expected in (record["testInputs"] | verify_operations(record) | changes).items():
-        # Git checkout settings can change line endings of text scripts.
-        require(digest((ROOT / name).read_bytes().replace(b"\r\n", b"\n")) == expected, name)
+        if name in {"scripts/check-publication.py", "scripts/release_assets.py",
+                    "tests/profile-pacing.mjs", "scripts/probe-hosted.mjs",
+                    "tests/hosted-probe.mjs", "tests/loopback-probe.mjs"}:
+            require(name in followup["checks"] or name in studio["checks"], "Missing replacement " + name)
+            data = subprocess.check_output(["git", "show", previous + ":" + name], cwd=ROOT)
+        else:
+            data = (ROOT / name).read_bytes()
+        require(digest(data.replace(b"\r\n", b"\n")) == expected, name)
     for name, expected in record["files"].items():
         path = (STORE / name).resolve()
         require(path.is_relative_to(STORE) and sha(path) == expected, name)
+    verify_followup(record, followup)
     prior = ROOT / "docs/design/evidence/phase-10"
     refs = [row for name in prior.glob("*.json") for row in references(read(name))]
     require(len(refs) == 116 and len(set(refs)) == 107, "Phase 10 references")

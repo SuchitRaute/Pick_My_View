@@ -13,12 +13,17 @@ const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
 export async function samples(root) {
   const raw = await readFile(resolve(root, "candidate.json"));
   const receipt = JSON.parse(raw);
-  const release = JSON.parse(
+  const baseline = JSON.parse(
     await readFile(
       new URL(
         "../docs/design/evidence/phase-11/validation.json",
         import.meta.url,
       ),
+    ),
+  );
+  const release = JSON.parse(
+    await readFile(
+      new URL("../docs/design/evidence/phase-11/studio.json", import.meta.url),
     ),
   );
   ensure(receipt.build === release.build && digest(raw) === release.receipt);
@@ -36,7 +41,7 @@ export async function samples(root) {
     new URL("../tests/render-fixtures.json", import.meta.url),
   );
   ensure(
-    digest(fixtureData) === release.testInputs["tests/render-fixtures.json"],
+    digest(fixtureData) === baseline.testInputs["tests/render-fixtures.json"],
   );
   const fixtures = JSON.parse(fixtureData);
   return fixtures.map(({ name, path }) => {
@@ -59,11 +64,11 @@ export async function samples(root) {
   });
 }
 
-export async function probe(env, inputs, send = fetch) {
+export async function probe(env, inputs, send = fetch, mode = "preview") {
   const api = env.PICKMYVIEW_API_ORIGIN;
   const site = env.PICKMYVIEW_SITE_ORIGIN;
   const key = env.PICKMYVIEW_RELAY_KEY;
-  // Optional Vercel automation credential. Never forward it to the API.
+  // Required for previews. Never forward it to the API.
   const preview = env.VERCEL_AUTOMATION_BYPASS_SECRET;
   const rows = [];
   let stage = "configuration";
@@ -75,8 +80,9 @@ export async function probe(env, inputs, send = fetch) {
         env.NODE_TLS_REJECT_UNAUTHORIZED !== "0",
     );
     ensure(
-      preview === undefined ||
-        (typeof preview === "string" &&
+      (mode === "public" && preview === undefined) ||
+        (mode === "preview" &&
+          typeof preview === "string" &&
           /^[A-Za-z0-9_-]{16,256}$/.test(preview) &&
           preview !== key),
     );
@@ -139,10 +145,15 @@ export async function probe(env, inputs, send = fetch) {
             ensure(
               result.headers.get("content-type")?.startsWith("image/webp") &&
                 digest(data) === assetHash &&
-                policy.length > 0,
+                policy
+                  .toLowerCase()
+                  .split(",")
+                  .map((v) => v.trim())
+                  .sort()
+                  .join(",") === "no-store,private",
             );
             row.bytes = size;
-            row.immutable = /\bimmutable\b/i.test(policy);
+            row.cache = "private, no-store";
             return;
           }
           const text = data.toString("utf8");
@@ -153,11 +164,29 @@ export async function probe(env, inputs, send = fetch) {
         row.ms = Math.round(performance.now() - start);
       }
     }
+    const inventory = JSON.parse(
+      await readFile(
+        new URL(
+          "../docs/design/evidence/phase-11/public-files.json",
+          import.meta.url,
+        ),
+      ),
+    );
+    const files = Object.keys(inventory);
+    ensure(
+      files.length === 14 &&
+        files.every((file) =>
+          /^(discovery|licenses|movies|surfaces)\/[a-z0-9-]+\.(webp|txt)$/.test(
+            file,
+          ),
+        ),
+    );
     if (preview) {
       for (const [label, path] of [
         ["preview-page", "/help/privacy"],
-        ["preview-image", "/surfaces/daylight-f316869a4f00.webp"],
+        ["preview-studio", "/studio"],
         ["preview-api", "/v1/sessions"],
+        ...files.map((file) => ["preview-" + file, "/" + file]),
       ]) {
         stage = label;
         const start = performance.now();
@@ -192,8 +221,9 @@ export async function probe(env, inputs, send = fetch) {
       );
     }
     const nonces = new Set();
-    for (const page of ["privacy", "terms", "access"]) {
-      await check(page, site, "/help/" + page, 200, (text, h) => {
+    for (const page of ["help", "privacy", "terms", "access"]) {
+      const path = page === "help" ? "/help" : "/help/" + page;
+      await check(page, site, path, 200, (text, h) => {
         const scripts = h
           .get("content-security-policy")
           ?.split(";")
@@ -201,7 +231,12 @@ export async function probe(env, inputs, send = fetch) {
           .find((x) => x.startsWith("script-src "));
         const nonce = scripts?.match(/'nonce-([a-zA-Z0-9+/=]+)'/)?.[1];
         ensure(
-          nonce &&
+          text.includes('id="operator"') &&
+            text.includes("Suchit Raute") &&
+            text.includes("non-commercial demonstration") &&
+            digest(text.match(/href="mailto:([^"]+)"/)?.[1] ?? "") ===
+              "cc658adeabb9f571a3c191f166f131b8d5751298657a2b91c73874dff7de40b9" &&
+            nonce &&
             !nonces.has(nonce) &&
             !scripts.includes("'unsafe-inline'") &&
             scripts.includes("'strict-dynamic'") &&
@@ -216,6 +251,12 @@ export async function probe(env, inputs, send = fetch) {
     await check("callback", site, "/v1/referrals/simulation-events", 404);
     await check("design-route", site, "/design-system", 404);
     await check("design-image", site, "/design/stadium-study.jpg", 404);
+    await check(
+      "design-optimizer",
+      site,
+      "/_next/image?url=%2Fdesign%2Fstadium-study.jpg&w=640&q=75",
+      404,
+    );
     await check("matches", site, "/v1/matches", 200, (text) =>
       ensure(JSON.parse(text).items?.length > 0),
     );
@@ -229,6 +270,17 @@ export async function probe(env, inputs, send = fetch) {
       );
     });
     stage = "assets";
+    const photo = "discovery/stadium.webp";
+    ensure(/^[a-f0-9]{64}$/.test(inventory[photo]));
+    await check(
+      "stadium",
+      site,
+      "/" + photo,
+      200,
+      null,
+      undefined,
+      inventory[photo],
+    );
     for (const file of [
       "daylight-f316869a4f00.webp",
       "mown-grass-ef01fdb66a86.webp",
@@ -237,7 +289,10 @@ export async function probe(env, inputs, send = fetch) {
       const expected = digest(
         await readFile(new URL("../apps/web/public" + path, import.meta.url)),
       );
-      ensure(file.includes(expected.slice(0, 12)));
+      ensure(
+        inventory[path.slice(1)] === expected &&
+          file.includes(expected.slice(0, 12)),
+      );
       await check(file, site, path, 200, null, undefined, expected);
     }
     for (const [i, input] of inputs.entries()) {
@@ -261,6 +316,8 @@ export async function probe(env, inputs, send = fetch) {
       );
     }
     const learned = rows.filter((row) => row.method === "learned").length;
+    if (learned !== inputs.length)
+      return { ok: false, failed: "model", learned, rows };
     return { ok: true, learned, rows };
   } catch {
     // Network, TLS, parsing and assertion errors can contain private data.
@@ -273,7 +330,14 @@ if (
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
   try {
-    const result = await probe(process.env, await samples(process.argv[2]));
+    const [, , root, flag, ...extra] = process.argv;
+    ensure(!extra.length && (flag === undefined || flag === "--public"));
+    const result = await probe(
+      process.env,
+      await samples(root),
+      fetch,
+      flag ? "public" : "preview",
+    );
     console.log(JSON.stringify(result));
     if (!result.ok) process.exitCode = 1;
   } catch {

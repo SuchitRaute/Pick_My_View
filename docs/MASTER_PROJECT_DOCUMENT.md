@@ -180,3 +180,9 @@ The [Phase 7 evidence and device protocol](design/PHASE_07.md) cover 360° viewi
 1 January 2027 · [Phase 11 decisions](design/PHASE_11.md#local-milestone-decisions) and [operating guide](design/PHASE_11_OPERATIONS.md) govern local release testing and the gated non-commercial demonstration.
 
 2 January 2027 · [Phase 11 native decisions](design/PHASE_11.md#recovered-144-hz-decisions), [independent review packet](design/PHASE_11_REVIEW.md), [asset and staging checks](design/PHASE_11_OPERATIONS.md#distribution-and-local-checks) and [founder operator decision](prompts/2027-01-02-phase-11-operator.md).
+
+2 January 2027 · [Accelerated Phase 11 qualification](design/PHASE_11.md#accelerated-qualification-on-2-january-2027) · [Founder continuation](prompts/2027-01-02-phase-11-accelerated.txt) · [Deployment and sign-off record](design/PHASE_11_REVIEW.md#sign-off-record-for-the-next-preview).
+
+2 January 2027 · The [final accelerated instruction](prompts/2027-01-02-phase-11-final-accelerated.txt), [hosted checks](design/PHASE_11_OPERATIONS.md#studio-correction-and-private-preview) and [review decisions](design/PHASE_11_REVIEW.md#release-decision-sheet) preserve the seven-domain scope and conditional, independent demonstration. The commercial flow and Phase 12 remain closed.
+
+2 January 2027 · [Final deployment instruction](prompts/2027-01-02-phase-11-final-deployment.txt) · [Corrected candidate](design/evidence/phase-11/studio.json) · [Account and maintenance procedure](design/PHASE_11_OPERATIONS.md#connecting-the-approved-account) · [Public review sheet](design/PHASE_11_REVIEW.md#release-decision-sheet).

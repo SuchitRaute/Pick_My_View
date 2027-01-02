@@ -201,3 +201,21 @@ Keep OIDC callbacks, browser cookies and mutations on the canonical web origin. 
 ## 2 January 2027 · Separate archived builds from distributable files
 
 Blocking a design route still left a file available through Next static serving. Retain the JPEG outside the web root on D and preserve historical evidence. Require a [public inventory](../design/evidence/phase-11/public-files.json) and [build check](../../scripts/release_assets.py). The controlled derivative removes one input and copies the same compiled bytes so performance and geometry evidence retain their original identities. Keep the archived rc2 off all hosts. Host builds require fresh proof. An approved preview operator may run the [probe](../../scripts/probe-hosted.mjs) after checking ownership, cost and protection. Separate preview authentication from the API relay. A dedicated [restricted PostgreSQL role](../../infrastructure/supabase/demo-runtime.sql) limits catalogue and account operations. Hosted validation and written approvals remain separate.
+
+## 2 January 2027 · Keep the public contact and surface caching narrowly scoped
+
+The founder approved one public address for support and privacy. Render it from a shared server component on four Help routes. Permit only its exact declaration at the start of that component in the [publication check](../../scripts/check-publication.py). Other lines and files retain the same checks. Keep credentials and the unredacted instruction out of Git.
+
+Two versioned surface URLs inherited private, no-store from the web proxy. Preserve that default on every route and keep Vercel previews private. The [opt-in](../design/PHASE_11_OPERATIONS.md#accelerated-follow-up-on-2-january-2027) permits one hour of browser reuse for those two exact resources. A public rollout requires host and rights verification first. This change and the Help component require a new build. Compare the four allowed source changes and the removed study against the original receipt. The [mains evidence](../design/PHASE_11.md#recovered-comparisons-and-remaining-failures) remains tied to rc2. No camera or rendering change follows from scheduling traces alone.
+
+## 2 January 2027 · Remove private image references and require protected probes
+
+The historical rc3 package omitted the stadium study but two web sources still requested it. Cricket failed during the immersive session. Use the existing credited discovery photo in the masthead and development card. Keep the design route and both study URLs unavailable. Check source references, built assets and a real browser request. No 3D geometry or rendering changes follow from a missing decorative image.
+
+The [hosted check](../../scripts/probe-hosted.mjs) defaults to a protected preview and requires a dedicated credential. Public checking must be selected explicitly without preview credentials. The probe checks both image paths and requires the default private no-store policy. It distinguishes working rule fallback from eight learned model responses. Retain earlier test digests against 9aaad7f and record the corrected tool versions separately.
+
+## 2 January 2027 · Bind the corrected candidate and check direct asset access
+
+The interrupted run changed verification tools after the rc3 tests. Retain their indexed versions under private D evidence, compare them against the unchanged [follow-up receipt](../design/evidence/phase-11/followup.json) and bind the revised tools to [rc4](../design/evidence/phase-11/studio.json). Check the excluded study as raw and encoded data as well as by URL. This preserves the failed browser result and prevents a newer script from silently standing in for the original check.
+
+A protected page can coexist with exposed static files. Require signed-out denial for each reviewed public file, the studio, the privacy page and the catalogue API before using the preview credential. Match the authorized stadium photo and both surfaces by hash. Use separate credentials for host protection and the API relay. The [operations guide](../design/PHASE_11_OPERATIONS.md#connecting-the-approved-account) covers host-specific checks and manual promotion.
